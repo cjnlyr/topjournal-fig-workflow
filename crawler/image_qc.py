@@ -26,7 +26,11 @@ CHART_TAXONOMY_RULES: List[Tuple[str, re.Pattern]] = [
     ("spectra_phase_3d", re.compile(r"\b(spectrum|spectra|spectroscopy|diffraction|xrd|raman|nmr|phase diagram|band structure|surface plot|3d |contour)\b", re.I)),
 ]
 
-_PANEL_RE = re.compile(r"(?:^|[\s,;(])([a-lA-L])(?:\)|\.|:)(?=\s+[A-Z0-9])|\(([a-lA-L])\)")
+_PANEL_RE = re.compile(
+    r"(?:^|[\s.;(])([a-l])\s*[,).:]\s+[A-Z0-9]|"
+    r"\(([a-lA-L])\)|"
+    r"(?:^|[\s.;])([A-L])\s*[,).:]\s+[A-Z]"
+)
 
 
 def infer_caption_tags(caption: str) -> Tuple[List[str], List[str]]:
@@ -44,10 +48,10 @@ def infer_caption_tags(caption: str) -> Tuple[List[str], List[str]]:
     panels_seen: List[str] = []
     if caption:
         for m in _PANEL_RE.finditer(caption):
-            lbl = (m.group(1) or m.group(2) or "").lower()
+            lbl = (m.group(1) or m.group(2) or m.group(3) or "").lower()
             if lbl and lbl not in panels_seen:
                 panels_seen.append(lbl)
-    # Require sequential panel letters starting with 'a' and at least 2 panels to avoid false positives
+    # Require sequential panel letters starting with 'a' and 'b' to avoid false positives
     if not (len(panels_seen) >= 2 and "a" in panels_seen and "b" in panels_seen):
         panels_seen = []
     return tags, sorted(panels_seen)

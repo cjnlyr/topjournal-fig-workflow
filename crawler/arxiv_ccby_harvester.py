@@ -50,7 +50,7 @@ def iter_arxiv_ccby_candidates(
     fetched = 0
     page = 1
 
-    while fetched < max_articles and page <= 8:
+    while fetched < max_articles and page <= 25:
         try:
             r = s.get(
                 "https://api.openalex.org/works",

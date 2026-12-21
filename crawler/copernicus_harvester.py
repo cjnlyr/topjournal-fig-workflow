@@ -35,7 +35,7 @@ def iter_copernicus_candidates(
 
     page = 1
     fetched = 0
-    while fetched < max_articles and page <= 4:
+    while fetched < max_articles and page <= 10:
         try:
             r = s.get(
                 "https://api.openalex.org/works",

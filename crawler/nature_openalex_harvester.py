@@ -63,7 +63,7 @@ def iter_nature_openalex_candidates(
 
     page = 1
     fetched = 0
-    while fetched < max_articles and page <= 6:
+    while fetched < max_articles and page <= 16:
         try:
             r = s.get(
                 "https://api.openalex.org/works",

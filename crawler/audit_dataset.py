@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .license_guard import ALLOWED_SPDX
+from .license_guard import ALLOWED_SPDX, caption_has_third_party_restriction
 
 ROOT = Path(__file__).resolve().parents[1]
 JSONL_PATH = ROOT / "registry" / "figures_metadata.jsonl"
@@ -28,10 +28,13 @@ def run_audit(check_local_shards: bool = True) -> int:
     if len(records) != len(df):
         errors.append(f"Row count mismatch: jsonl={len(records)} vs parquet={len(df)}")
 
-    # 1. License compliance
+    # 1. License compliance + zero third-party caption restrictions
     bad_lic = [r["figure_id"] for r in records if r.get("license_spdx") not in ALLOWED_SPDX]
     if bad_lic:
         errors.append(f"Non-allowlisted licenses detected ({len(bad_lic)}): {bad_lic[:5]}")
+    third_party = [r["figure_id"] for r in records if caption_has_third_party_restriction(r.get("caption"))]
+    if third_party:
+        errors.append(f"Caption third-party license restriction detected ({len(third_party)}): {third_party[:5]}")
 
     # 2. Uniqueness
     ids = [r["figure_id"] for r in records]

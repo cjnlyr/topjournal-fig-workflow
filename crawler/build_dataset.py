@@ -24,7 +24,7 @@ from .arxiv_ccby_harvester import iter_arxiv_ccby_candidates
 from .copernicus_harvester import iter_copernicus_candidates
 from .epmc_harvester import iter_epmc_candidates
 from .image_qc import hamming_distance_hex, infer_caption_tags, validate_and_encode_image
-from .license_guard import normalize_open_license
+from .license_guard import caption_has_third_party_restriction, normalize_open_license
 from .nature_openalex_harvester import iter_nature_openalex_candidates
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -213,9 +213,9 @@ def harvest_discipline(
                 for cand in cand_iter:
                     if got_this_round >= need or len(records) >= disc_target:
                         break
-                    # Final license re-verification
+                    # Final license re-verification + third-party caption restriction guard
                     lic = normalize_open_license(cand["license_spdx"])
-                    if lic is None:
+                    if lic is None or caption_has_third_party_restriction(cand.get("caption")):
                         continue
                     dl = _download_first_valid(session, cand["candidate_urls"])
                     if dl is None:
@@ -357,8 +357,8 @@ def render_contact_sheet(records: List[Dict[str, Any]], out_path: Path, per_disc
                     canvas.paste(im, (ox, oy))
             except Exception:
                 pass
-            cap_short = f"[{disc}] {rec['journal']} ({rec['year']}) · {rec['license_spdx']}"
-            draw.text((x0 + 2, y0 + cell_h + 4), cap_short[:54], fill=(35, 43, 51), font=font_lbl)
+            cap_short = f"[{disc}] {rec['journal'][:28]} ({rec['year']})"
+            draw.text((x0 + 2, y0 + cell_h + 4), cap_short[:50], fill=(35, 43, 51), font=font_lbl)
 
     canvas.save(out_path, format="JPEG", quality=88, optimize=True)
     print(f"[QC] Contact sheet saved: {out_path} ({round(out_path.stat().st_size / 1024, 1)} KB)")

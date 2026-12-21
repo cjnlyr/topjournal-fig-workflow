@@ -25,6 +25,22 @@ _REJECT_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Per-figure third-party rights restriction inside a CC-BY article's caption
+_CAPTION_RESTRICT_RE = re.compile(
+    r"(?:cc\s*by[\s\-]*n[cd]|cc\s*by[\s\-]*sa|reprinted\s+with\s+permission|"
+    r"reproduced\s+with\s+permission|adapted\s+with\s+permission|"
+    r"reprinted\s+courtesy\s+of|courtesy\s+of\s*\[|all\s+rights\s+reserved|"
+    r"permission\s+from\s+(?:elsevier|springer|wiley|ieee|aaas|acs|rsc))",
+    re.IGNORECASE,
+)
+
+
+def caption_has_third_party_restriction(caption: str | None) -> bool:
+    """Return True if a figure's own caption notes a restricted/ND/NC third-party sub-asset."""
+    if not caption:
+        return False
+    return bool(_CAPTION_RESTRICT_RE.search(caption))
+
 
 def normalize_open_license(raw: str | None) -> Optional[Tuple[str, str]]:
     """Return (spdx_id, canonical_url) if strictly CC-BY or CC0, else None."""
