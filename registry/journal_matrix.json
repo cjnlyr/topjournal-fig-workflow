@@ -1,0 +1,84 @@
+{
+  "version": "0.1.0",
+  "license_policy": "Strict CC-BY (4.0/3.0/2.0) and CC0-1.0 only; NC/ND/SA/non-exclusive strictly rejected",
+  "max_figs_per_article": 3,
+  "target_total_figures": 1500,
+  "disciplines": {
+    "multidisciplinary": {
+      "label": "Multidisciplinary Top Journals",
+      "target": 200,
+      "sources": [
+        {"harvester": "epmc_springer", "journal": "Nature", "publisher": "Springer Nature", "quota": 100},
+        {"harvester": "epmc_springer", "journal": "Nature Communications", "publisher": "Springer Nature", "quota": 100}
+      ]
+    },
+    "life_medicine": {
+      "label": "Life Sciences & Medicine",
+      "target": 200,
+      "sources": [
+        {"harvester": "epmc_springer", "journal": "Nature Methods", "publisher": "Springer Nature", "quota": 60},
+        {"harvester": "epmc_springer", "journal": "Nature Medicine", "publisher": "Springer Nature", "quota": 50},
+        {"harvester": "epmc_springer", "journal": "Nature Biotechnology", "publisher": "Springer Nature", "quota": 40},
+        {"harvester": "epmc_plos", "journal": "PLOS Biology", "plos_slug": "plosbiology", "publisher": "PLOS", "quota": 50}
+      ]
+    },
+    "ai_cs": {
+      "label": "AI, Machine Learning & Computer Science",
+      "target": 200,
+      "sources": [
+        {"harvester": "openalex_nature", "journal": "Nature Machine Intelligence", "issn": "2522-5839", "publisher": "Springer Nature", "quota": 45},
+        {"harvester": "openalex_nature", "journal": "Nature Computational Science", "issn": "2662-8457", "publisher": "Springer Nature", "quota": 35},
+        {"harvester": "openalex_arxiv_html", "journal": "arXiv (AI/CS CC-BY)", "arxiv_query": "machine learning deep learning computer vision transformer benchmark", "arxiv_categories": ["cs.CV", "cs.LG", "cs.CL", "cs.AI", "cs.RO"], "publisher": "arXiv (CC-BY)", "quota": 120}
+      ]
+    },
+    "physics_astronomy": {
+      "label": "Physics & Astronomy",
+      "target": 180,
+      "sources": [
+        {"harvester": "openalex_nature", "journal": "Nature Physics", "issn": "1745-2481", "publisher": "Springer Nature", "quota": 75},
+        {"harvester": "epmc_springer", "journal": "Communications Physics", "publisher": "Springer Nature", "quota": 55},
+        {"harvester": "openalex_arxiv_html", "journal": "arXiv (Physics/Astro CC-BY)", "arxiv_query": "quantum condensed matter astrophysics photonics plasma spectrum", "arxiv_categories": ["quant-ph", "cond-mat", "astro-ph", "physics", "hep-ph"], "publisher": "arXiv (CC-BY)", "quota": 50}
+      ]
+    },
+    "chemistry_materials": {
+      "label": "Chemistry & Materials Science",
+      "target": 180,
+      "sources": [
+        {"harvester": "openalex_nature", "journal": "Nature Chemistry", "issn": "1755-4349", "publisher": "Springer Nature", "quota": 45},
+        {"harvester": "openalex_nature", "journal": "Nature Materials", "issn": "1476-4660", "publisher": "Springer Nature", "quota": 45},
+        {"harvester": "epmc_springer", "journal": "Communications Chemistry", "publisher": "Springer Nature", "quota": 45},
+        {"harvester": "openalex_nature", "journal": "npj Computational Materials", "issn": "2057-3960", "publisher": "Springer Nature", "quota": 45}
+      ]
+    },
+    "earth_climate": {
+      "label": "Earth, Climate & Environmental Sciences",
+      "target": 180,
+      "sources": [
+        {"harvester": "openalex_nature", "journal": "Nature Climate Change", "issn": "1758-6798", "publisher": "Springer Nature", "quota": 45},
+        {"harvester": "epmc_springer", "journal": "Communications Earth & Environment", "publisher": "Springer Nature", "quota": 45},
+        {"harvester": "openalex_copernicus", "journal": "Atmospheric Chemistry and Physics", "issn": "1680-7324", "publisher": "Copernicus (EGU)", "quota": 30},
+        {"harvester": "openalex_copernicus", "journal": "Earth System Science Data", "issn": "1866-3516", "publisher": "Copernicus (EGU)", "quota": 30},
+        {"harvester": "openalex_copernicus", "journal": "Hydrology and Earth System Sciences", "issn": "1607-7938", "publisher": "Copernicus (EGU)", "quota": 30}
+      ]
+    },
+    "engineering_agriculture": {
+      "label": "Engineering, Energy & Agricultural Sciences",
+      "target": 180,
+      "sources": [
+        {"harvester": "openalex_nature", "journal": "Nature Energy", "issn": "2058-7546", "publisher": "Springer Nature", "quota": 50},
+        {"harvester": "openalex_nature", "journal": "Nature Sustainability", "issn": "2398-9629", "publisher": "Springer Nature", "quota": 45},
+        {"harvester": "epmc_springer", "journal": "Nature Food", "publisher": "Springer Nature", "quota": 40},
+        {"harvester": "epmc_springer", "journal": "Communications Engineering", "publisher": "Springer Nature", "quota": 45}
+      ]
+    },
+    "econ_social": {
+      "label": "Economics, Statistics & Social Sciences",
+      "target": 180,
+      "sources": [
+        {"harvester": "openalex_nature", "journal": "Nature Human Behaviour", "issn": "2397-3374", "publisher": "Springer Nature", "quota": 55},
+        {"harvester": "openalex_nature", "journal": "Humanities and Social Sciences Communications", "issn": "2662-9992", "publisher": "Springer Nature", "quota": 85},
+        {"harvester": "openalex_arxiv_html", "journal": "arXiv (Econ/Stat CC-BY)", "arxiv_query": "econometrics causal inference policy economic inequality statistics", "arxiv_categories": ["econ", "stat", "q-fin", "cs.SI", "cs.CY"], "publisher": "arXiv (CC-BY)", "quota": 40}
+      ]
+    }
+  }
+}

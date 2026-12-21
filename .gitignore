@@ -1,0 +1,33 @@
+# Local crawl caches and raw binary shards (stored in GitHub Releases, never in .git)
+.raw_cache/
+data_shards/
+*.tar.gz
+*.tar
+*.zip
+*.webp
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+!docs/samples/*.png
+!docs/samples/*.jpg
+
+# Auth & secrets (never commit)
+.gh_*/
+.env
+.env.*
+*.pem
+*.key
+
+# Python & IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.log
+tmp_*
