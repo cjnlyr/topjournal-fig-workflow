@@ -165,7 +165,7 @@ def plot_pareto_efficiency_frontier(
         ax1.set_xscale("log")
         ax1.set_xlim(c_arr.min() * 0.55, c_arr.max() * 2.2)
     # Non-overlapping staggered annotations
-    offsets_xy = [(6, 7), (6, -12), (6, 8), (6, -13), (-4, 9), (-42, -13)]
+    offsets_xy = [(6, 7), (6, -13), (-56, 7), (-34, 11), (8, -12), (-42, -13)]
     for i, nm in enumerate(models):
         dx, dy = offsets_xy[i % len(offsets_xy)]
         ax1.annotate(nm, (c_arr[i], s_arr[i]), xytext=(dx, dy), textcoords="offset points", fontsize=7.4, color=CHARCOAL)

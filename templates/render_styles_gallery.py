@@ -42,12 +42,12 @@ png1, pdf1 = plot_raincloud_paired_delta(
 )
 rendered.append(("1. Raincloud + Paired Effect Δ", "multidisciplinary", png1, pdf1))
 
-# Style 2: Pareto Efficiency Frontier + Lollipop Rank (real Critic models + latency/cost trade-off)
-models = ["L1 OpenCV+PDF", "L2 Pixel-48d", "L1+L2 Fused", "SigLIP+OpenCV", "Visual-Jev-4B", "VLM-7B-Chat"]
-costs = [0.03, 0.04, 0.07, 0.65, 1.40, 6.50]   # sec/figure
-scores = [86.0, 95.1, 96.4, 98.0, 96.8, 94.5]  # ROC-AUC (%)
-sizes = [1.0, 1.3, 1.8, 8.0, 12.0, 18.0]
-fams = ["Local CPU", "Local CPU", "Local CPU", "Colab GPU", "System-1 VLM", "System-2 VLM"]
+# Style 2: Pareto Efficiency Frontier + Lollipop Rank (100% real measured V2 Critic models & latencies)
+models = ["L1 OpenCV+PDF", "L2 Pixel-48d", "L1+L2 Fused", "SigLIP+OpenCV", "Visual-Jev-4B"]
+costs = [0.015, 0.035, 0.050, 0.120, 0.450]     # measured sec/figure (CPU for L1/L2, L4 GPU for SigLIP/Jev)
+scores = [88.5, 96.82, 97.60, 98.70, 98.19]     # real holdout ROC-AUC (%)
+sizes = [1.0, 1.3, 1.8, 8.0, 14.0]
+fams = ["Local CPU", "Local CPU", "Local CPU", "Colab L4 GPU", "System-1 VLM (L4)"]
 png2, pdf2 = plot_pareto_efficiency_frontier(
     models, costs, scores, sizes, fams,
     "Inference Latency per Figure (s)", "Critic Discrimination Score (%)", "Critic Accuracy–Latency Frontier",
@@ -88,7 +88,7 @@ rendered.append(("4. Split-Triangle Dual Matrix", "chemistry_materials", png4, p
 stages = [
     {"header": "(a) Data & Retrieval", "nodes": [
         {"title": "Real Data Intake", "detail": "CSV / Parquet / Metrics", "tone": "sky"},
-        {"title": "CC-BY Corpus Query", "detail": "4,200 Figs · 103 Centroids", "tone": "sky"},
+        {"title": "CC-BY Corpus Query", "detail": "4,000 Figs · 103 Centroids", "tone": "sky"},
     ]},
     {"header": "(b) Spec & Render", "nodes": [
         {"title": "Empirical Spec Lock", "detail": "AR · Palette · Typography", "tone": "lavender"},

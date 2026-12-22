@@ -1,0 +1,587 @@
+{
+  "status": "ok",
+  "release_tag": "v0.2-corpus",
+  "gpu": "NVIDIA L4",
+  "model": "Qwen/Qwen3-VL-4B-Instruct + guanxuyu/visual-jev-4b-answer-sft",
+  "n_evaluated": 96,
+  "mean_latency_sec_per_8q_figure": 0.45,
+  "p50_latency_sec_per_8q_figure": 0.356,
+  "roc_auc_composite_score": 0.9819,
+  "roc_auc_editorial_accept": 0.8958,
+  "roc_auc_real_mpl_only": 1.0,
+  "real_matplotlib_pairwise_win_rate": 1.0,
+  "real_matplotlib_pairwise_wins": "32/32",
+  "mean_score_ccby_topjournal": 88.46,
+  "mean_score_real_mpl_clean": 90.41,
+  "mean_score_real_mpl_flawed": 71.04,
+  "flawed_score_by_defect_family": {
+    "default_spines_rainbow": 76.09,
+    "legend_data_collision": 85.28,
+    "margin_clipped_labels": 72.55,
+    "sparse_toy_plot": 74.8,
+    "stretched_schematic_boxes": 50.2,
+    "text_overlap_collision": 66.33,
+    "tinted_canvas_wash": 63.4,
+    "tiny_font_dejavu": 79.68
+  },
+  "per_question_discrimination": {
+    "canvas_cleanliness": {
+      "clean_mpl_mean": 0.9704,
+      "flawed_mpl_mean": 0.8478,
+      "delta": 0.1226
+    },
+    "text_label_overlap": {
+      "clean_mpl_mean": 0.9667,
+      "flawed_mpl_mean": 0.8049,
+      "delta": 0.1618
+    },
+    "margin_clipping": {
+      "clean_mpl_mean": 0.9747,
+      "flawed_mpl_mean": 0.9023,
+      "delta": 0.0724
+    },
+    "color_restraint": {
+      "clean_mpl_mean": 0.9902,
+      "flawed_mpl_mean": 0.7681,
+      "delta": 0.2221
+    },
+    "resolution_crispness": {
+      "clean_mpl_mean": 0.982,
+      "flawed_mpl_mean": 0.9442,
+      "delta": 0.0378
+    },
+    "geometry_proportion": {
+      "clean_mpl_mean": 0.9762,
+      "flawed_mpl_mean": 0.9424,
+      "delta": 0.0338
+    },
+    "publication_density": {
+      "clean_mpl_mean": 0.7919,
+      "flawed_mpl_mean": 0.2417,
+      "delta": 0.5502
+    },
+    "editorial_verdict": {
+      "clean_mpl_mean": 0.5807,
+      "flawed_mpl_mean": 0.2318,
+      "delta": 0.3489
+    }
+  },
+  "sample_outputs": [
+    {
+      "sample_id": "nature_computational_10_1038_s43588_026_00956_4_fig_1_3ae9f2",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 84.13,
+      "p_accept": 0.3486,
+      "latency_sec": 7.285,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9627,
+          "tinted_or_dark_defect": 0.0373
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.7549,
+          "overlapping_clutter": 0.2451
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9149,
+          "clipped_border": 0.0851
+        },
+        "color_restraint": {
+          "publication_palette": 0.9627,
+          "neon_or_rainbow_defect": 0.0373
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.867,
+          "blurry_or_washed_out": 0.133
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9399,
+          "stretched_distorted": 0.0601
+        },
+        "publication_density": {
+          "top_journal_grade": 0.9797,
+          "amateur_default_plot": 0.0203
+        },
+        "editorial_verdict": {
+          "accept": 0.3486,
+          "reject_revise": 0.6514
+        }
+      }
+    },
+    {
+      "sample_id": "nature_computational_10_1038_s43588_026_00956_4_fig_2_c7c345",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 92.75,
+      "p_accept": 0.7773,
+      "latency_sec": 0.388,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9526,
+          "tinted_or_dark_defect": 0.0474
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.8933,
+          "overlapping_clutter": 0.1067
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9241,
+          "clipped_border": 0.0759
+        },
+        "color_restraint": {
+          "publication_palette": 0.974,
+          "neon_or_rainbow_defect": 0.026
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.9669,
+          "blurry_or_washed_out": 0.0331
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9579,
+          "stretched_distorted": 0.0421
+        },
+        "publication_density": {
+          "top_journal_grade": 0.974,
+          "amateur_default_plot": 0.026
+        },
+        "editorial_verdict": {
+          "accept": 0.7773,
+          "reject_revise": 0.2227
+        }
+      }
+    },
+    {
+      "sample_id": "nature_computational_10_1038_s43588_026_00956_4_fig_3_73d679",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 91.33,
+      "p_accept": 0.6514,
+      "latency_sec": 0.379,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9526,
+          "tinted_or_dark_defect": 0.0474
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.8808,
+          "overlapping_clutter": 0.1192
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9241,
+          "clipped_border": 0.0759
+        },
+        "color_restraint": {
+          "publication_palette": 0.9859,
+          "neon_or_rainbow_defect": 0.0141
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.974,
+          "blurry_or_washed_out": 0.026
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9707,
+          "stretched_distorted": 0.0293
+        },
+        "publication_density": {
+          "top_journal_grade": 0.9669,
+          "amateur_default_plot": 0.0331
+        },
+        "editorial_verdict": {
+          "accept": 0.6514,
+          "reject_revise": 0.3486
+        }
+      }
+    },
+    {
+      "sample_id": "nature_computational_10_1038_s43588_026_01039_0_fig_2_b385c2",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 92.79,
+      "p_accept": 0.7058,
+      "latency_sec": 0.334,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.974,
+          "tinted_or_dark_defect": 0.026
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.9149,
+          "overlapping_clutter": 0.0851
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9526,
+          "clipped_border": 0.0474
+        },
+        "color_restraint": {
+          "publication_palette": 0.9876,
+          "neon_or_rainbow_defect": 0.0124
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.9841,
+          "blurry_or_washed_out": 0.0159
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9797,
+          "stretched_distorted": 0.0203
+        },
+        "publication_density": {
+          "top_journal_grade": 0.9241,
+          "amateur_default_plot": 0.0759
+        },
+        "editorial_verdict": {
+          "accept": 0.7058,
+          "reject_revise": 0.2942
+        }
+      }
+    },
+    {
+      "sample_id": "communications_chemi_10_1038_s42004_026_02164_7_fig_1_22ff68",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 89.55,
+      "p_accept": 0.4073,
+      "latency_sec": 0.337,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9841,
+          "tinted_or_dark_defect": 0.0159
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.9466,
+          "overlapping_clutter": 0.0534
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9627,
+          "clipped_border": 0.0373
+        },
+        "color_restraint": {
+          "publication_palette": 0.982,
+          "neon_or_rainbow_defect": 0.018
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.9466,
+          "blurry_or_washed_out": 0.0534
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9579,
+          "stretched_distorted": 0.0421
+        },
+        "publication_density": {
+          "top_journal_grade": 0.977,
+          "amateur_default_plot": 0.023
+        },
+        "editorial_verdict": {
+          "accept": 0.4073,
+          "reject_revise": 0.5927
+        }
+      }
+    },
+    {
+      "sample_id": "communications_chemi_10_1038_s42004_026_02164_7_fig_2_29f9e6",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 87.64,
+      "p_accept": 0.5312,
+      "latency_sec": 0.463,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9399,
+          "tinted_or_dark_defect": 0.0601
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.8355,
+          "overlapping_clutter": 0.1645
+        },
+        "margin_clipping": {
+          "intact_margins": 0.8933,
+          "clipped_border": 0.1067
+        },
+        "color_restraint": {
+          "publication_palette": 0.9669,
+          "neon_or_rainbow_defect": 0.0331
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.9466,
+          "blurry_or_washed_out": 0.0534
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9579,
+          "stretched_distorted": 0.0421
+        },
+        "publication_density": {
+          "top_journal_grade": 0.9399,
+          "amateur_default_plot": 0.0601
+        },
+        "editorial_verdict": {
+          "accept": 0.5312,
+          "reject_revise": 0.4688
+        }
+      }
+    },
+    {
+      "sample_id": "communications_chemi_10_1038_s42004_026_02164_7_fig_3_6c9adb",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 84.56,
+      "p_accept": 0.4688,
+      "latency_sec": 0.436,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9526,
+          "tinted_or_dark_defect": 0.0474
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.6792,
+          "overlapping_clutter": 0.3208
+        },
+        "margin_clipping": {
+          "intact_margins": 0.867,
+          "clipped_border": 0.133
+        },
+        "color_restraint": {
+          "publication_palette": 0.9526,
+          "neon_or_rainbow_defect": 0.0474
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.9399,
+          "blurry_or_washed_out": 0.0601
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9466,
+          "stretched_distorted": 0.0534
+        },
+        "publication_density": {
+          "top_journal_grade": 0.9579,
+          "amateur_default_plot": 0.0421
+        },
+        "editorial_verdict": {
+          "accept": 0.4688,
+          "reject_revise": 0.5312
+        }
+      }
+    },
+    {
+      "sample_id": "communications_chemi_10_1038_s42004_026_02177_2_fig_1_3ccbe0",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 89.13,
+      "p_accept": 0.7058,
+      "latency_sec": 0.426,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9325,
+          "tinted_or_dark_defect": 0.0675
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.7549,
+          "overlapping_clutter": 0.2451
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9149,
+          "clipped_border": 0.0851
+        },
+        "color_restraint": {
+          "publication_palette": 0.9669,
+          "neon_or_rainbow_defect": 0.0331
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.9579,
+          "blurry_or_washed_out": 0.0421
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9399,
+          "stretched_distorted": 0.0601
+        },
+        "publication_density": {
+          "top_journal_grade": 0.9579,
+          "amateur_default_plot": 0.0421
+        },
+        "editorial_verdict": {
+          "accept": 0.7058,
+          "reject_revise": 0.2942
+        }
+      }
+    },
+    {
+      "sample_id": "atmospheric_chemistr_10_5194_acp_26_18067_2026_figure_3_a22f24",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 85.05,
+      "p_accept": 0.3486,
+      "latency_sec": 0.335,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9149,
+          "tinted_or_dark_defect": 0.0851
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.9047,
+          "overlapping_clutter": 0.0953
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9047,
+          "clipped_border": 0.0953
+        },
+        "color_restraint": {
+          "publication_palette": 0.9903,
+          "neon_or_rainbow_defect": 0.0097
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.9707,
+          "blurry_or_washed_out": 0.0293
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9526,
+          "stretched_distorted": 0.0474
+        },
+        "publication_density": {
+          "top_journal_grade": 0.8176,
+          "amateur_default_plot": 0.1824
+        },
+        "editorial_verdict": {
+          "accept": 0.3486,
+          "reject_revise": 0.6514
+        }
+      }
+    },
+    {
+      "sample_id": "atmospheric_chemistr_10_5194_acp_22_10919_2022_figure_1_17dcb3",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 89.6,
+      "p_accept": 0.7058,
+      "latency_sec": 0.474,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9579,
+          "tinted_or_dark_defect": 0.0421
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.8355,
+          "overlapping_clutter": 0.1645
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9526,
+          "clipped_border": 0.0474
+        },
+        "color_restraint": {
+          "publication_palette": 0.977,
+          "neon_or_rainbow_defect": 0.023
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.974,
+          "blurry_or_washed_out": 0.026
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9669,
+          "stretched_distorted": 0.0331
+        },
+        "publication_density": {
+          "top_journal_grade": 0.7982,
+          "amateur_default_plot": 0.2018
+        },
+        "editorial_verdict": {
+          "accept": 0.7058,
+          "reject_revise": 0.2942
+        }
+      }
+    },
+    {
+      "sample_id": "atmospheric_chemistr_10_5194_acp_22_10919_2022_figure_2_5d1ebb",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 94.63,
+      "p_accept": 0.7982,
+      "latency_sec": 0.472,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.977,
+          "tinted_or_dark_defect": 0.023
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.9627,
+          "overlapping_clutter": 0.0373
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9669,
+          "clipped_border": 0.0331
+        },
+        "color_restraint": {
+          "publication_palette": 0.982,
+          "neon_or_rainbow_defect": 0.018
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.9914,
+          "blurry_or_washed_out": 0.0086
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.977,
+          "stretched_distorted": 0.023
+        },
+        "publication_density": {
+          "top_journal_grade": 0.9149,
+          "amateur_default_plot": 0.0851
+        },
+        "editorial_verdict": {
+          "accept": 0.7982,
+          "reject_revise": 0.2018
+        }
+      }
+    },
+    {
+      "sample_id": "atmospheric_chemistr_10_5194_acp_22_2173_2022_figure_1_782b94",
+      "source_group": "ccby_topjournal",
+      "defect_family": "clean_publication",
+      "is_positive": 1,
+      "jev_score": 81.81,
+      "p_accept": 0.4378,
+      "latency_sec": 0.436,
+      "questions": {
+        "canvas_cleanliness": {
+          "clean_white": 0.9466,
+          "tinted_or_dark_defect": 0.0534
+        },
+        "text_label_overlap": {
+          "clean_no_overlap": 0.4378,
+          "overlapping_clutter": 0.5622
+        },
+        "margin_clipping": {
+          "intact_margins": 0.9241,
+          "clipped_border": 0.0759
+        },
+        "color_restraint": {
+          "publication_palette": 0.9669,
+          "neon_or_rainbow_defect": 0.0331
+        },
+        "resolution_crispness": {
+          "crisp_print_ready": 0.9859,
+          "blurry_or_washed_out": 0.0141
+        },
+        "geometry_proportion": {
+          "well_proportioned": 0.9526,
+          "stretched_distorted": 0.0474
+        },
+        "publication_density": {
+          "top_journal_grade": 0.8933,
+          "amateur_default_plot": 0.1067
+        },
+        "editorial_verdict": {
+          "accept": 0.4378,
+          "reject_revise": 0.5622
+        }
+      }
+    }
+  ]
+}

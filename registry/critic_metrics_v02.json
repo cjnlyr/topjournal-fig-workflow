@@ -25,8 +25,72 @@
     "val_defect_f1": 0.9425
   },
   "tier3_visual_jev_4b": {
-    "status": "error",
-    "error": "Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported",
-    "traceback": "^^\n  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py\", line 978, in inject_adapter\n    self._create_and_replace(\n    ~~~~~~~~~~~~~~~~~~~~~~~~^\n        peft_config, adapter_name, target, target_name, parent, current_key=key\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 298, in _create_and_replace\n    new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 447, in _create_new_module\n    new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py\", line 160, in dispatch_torchao\n    if not is_torchao_available():\n           ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py\", line 153, in is_torchao_available\n    raise ImportError(\n    ...<2 lines>...\n    )\nImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported\n"
+    "status": "ok",
+    "release_tag": "v0.2-corpus",
+    "gpu": "NVIDIA L4",
+    "model": "Qwen/Qwen3-VL-4B-Instruct + guanxuyu/visual-jev-4b-answer-sft",
+    "n_evaluated": 96,
+    "mean_latency_sec_per_8q_figure": 0.45,
+    "p50_latency_sec_per_8q_figure": 0.356,
+    "roc_auc_composite_score": 0.9819,
+    "roc_auc_editorial_accept": 0.8958,
+    "roc_auc_real_mpl_only": 1.0,
+    "real_matplotlib_pairwise_win_rate": 1.0,
+    "real_matplotlib_pairwise_wins": "32/32",
+    "mean_score_ccby_topjournal": 88.46,
+    "mean_score_real_mpl_clean": 90.41,
+    "mean_score_real_mpl_flawed": 71.04,
+    "flawed_score_by_defect_family": {
+      "default_spines_rainbow": 76.09,
+      "legend_data_collision": 85.28,
+      "margin_clipped_labels": 72.55,
+      "sparse_toy_plot": 74.8,
+      "stretched_schematic_boxes": 50.2,
+      "text_overlap_collision": 66.33,
+      "tinted_canvas_wash": 63.4,
+      "tiny_font_dejavu": 79.68
+    },
+    "per_question_discrimination": {
+      "canvas_cleanliness": {
+        "clean_mpl_mean": 0.9704,
+        "flawed_mpl_mean": 0.8478,
+        "delta": 0.1226
+      },
+      "text_label_overlap": {
+        "clean_mpl_mean": 0.9667,
+        "flawed_mpl_mean": 0.8049,
+        "delta": 0.1618
+      },
+      "margin_clipping": {
+        "clean_mpl_mean": 0.9747,
+        "flawed_mpl_mean": 0.9023,
+        "delta": 0.0724
+      },
+      "color_restraint": {
+        "clean_mpl_mean": 0.9902,
+        "flawed_mpl_mean": 0.7681,
+        "delta": 0.2221
+      },
+      "resolution_crispness": {
+        "clean_mpl_mean": 0.982,
+        "flawed_mpl_mean": 0.9442,
+        "delta": 0.0378
+      },
+      "geometry_proportion": {
+        "clean_mpl_mean": 0.9762,
+        "flawed_mpl_mean": 0.9424,
+        "delta": 0.0338
+      },
+      "publication_density": {
+        "clean_mpl_mean": 0.7919,
+        "flawed_mpl_mean": 0.2417,
+        "delta": 0.5502
+      },
+      "editorial_verdict": {
+        "clean_mpl_mean": 0.5807,
+        "flawed_mpl_mean": 0.2318,
+        "delta": 0.3489
+      }
+    }
   }
 }

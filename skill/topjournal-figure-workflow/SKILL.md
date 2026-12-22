@@ -1,29 +1,35 @@
 ---
 name: topjournal-figure-workflow
 description: >-
-  Modex-style evidence-grounded scientific figure workflow backed by 3,200 verified
-  CC-BY/CC0 top-journal figures across 8 disciplines (53 journals), a Colab-computed
-  ViT-SO400M-14-SigLIP-384 visual index (103 canonical centroid exemplars), and a
-  trained PyTorch multi-task style/discipline classifier. Use whenever planning,
-  designing, coding, or critically auditing publication-ready figures.
+  Modex-style anti-convergence scientific figure workflow backed by 4,000 verified
+  CC-BY/CC0 top-journal figures across 8 disciplines (53 journals, 1,530 DOIs), a
+  ViT-SO400M-14-SigLIP-384 visual index (103 canonical centroids), 6 curated/invented
+  composite styles, an anti-convergence rotation engine, and a 3-Tier Hybrid Critic
+  (5ms PyMuPDF vector linter + <40ms local V2 Pixel Critic AUC 0.9682 + 0.45s Visual
+  Jev 4B AUC 0.9819). Use whenever planning, designing, coding, or auditing
+  publication-ready scientific figures.
 ---
 
-# Top-Journal Scientific Figure Workflow (Modex-Style Dual-Agent Skill · V1.1)
+# Top-Journal Scientific Figure Workflow (Modex-Style Dual-Agent Skill · V2.0)
 
-This skill replaces ad-hoc generic plotting with a deterministic, exemplar-grounded 5-stage pipeline modeled after **Modex** (Real Data Intake → Real Top-Journal Exemplar Retrieval → Locked Empirical Spec → Deterministic Local 300 DPI Rendering → Adversarial Critic Loop).
+This skill replaces ad-hoc generic plotting with an anti-convergence, exemplar-grounded 6-stage closed loop modeled after **Modex** (Anti-Convergence Guard → Real Data Intake → Top-Journal Exemplar & Template Retrieval → Locked Empirical Spec → Deterministic Local 300 DPI Rendering → 3-Tier Hybrid Critic Loop).
 
-## Corpus & Cloud-Trained Assets
-- **3,200 verified CC-BY/CC0 top-journal figures** (400 per discipline × 8 disciplines, 1,182 unique articles, 53 journals/preprints) stored in GitHub Release `v0.1-corpus` (`registry/enriched_metadata.parquet`, `registry/canonical_exemplars.csv`, `registry/discipline_visual_dna.json`).
-- **Flagship Visual Index**: `visual_index_so400m_v0.1.npz` (`3200 × 1152` float16 `ViT-SO400M-14-SigLIP-384` embeddings, 103 canonical `discipline × chart_type` centroid exemplars).
-- **Trained Multi-Task Classifier/Scorer**: `topjournal_classifier_v0.1.pt` (NVIDIA L4 GPU, 80/20 stratified holdout: `val_disc_acc 68.13%`, `val_arch_acc 78.59%`, `val_multi_acc 81.56%`, `val_white_acc 88.75%`).
-- **Complementary Template Code**: Combine the real visual exemplars retrieved here with existing local plotting templates (e.g., `scientific-figures` 1,219 generators / `pubstyle`) rather than starting from bare matplotlib defaults.
+## Corpus & Cloud-Trained Assets (`v0.2-corpus`)
+- **4,000 verified CC-BY/CC0 top-journal figures** (`500 × 8` disciplines, `1,530` unique articles/DOIs, 53 journals, 0 audit errors) stored in GitHub Release `v0.2-corpus` (`registry/figures_metadata.parquet`, `registry/canonical_exemplars.csv`, `registry/discipline_visual_dna.json`).
+- **Flagship Visual Index**: `visual_index_so400m_v0.2-corpus.npz` (`4,000 × 1152` float16 `ViT-SO400M-14-SigLIP-384` embeddings, 103 canonical `discipline × chart_type` centroid exemplars).
+- **3-Tier Hybrid Critic**:
+  - **Tier-1 (`critic/deterministic_audit.py`, ~15 ms CPU)**: `PyMuPDF` 5ms exact 2D vector PDF text-bbox collision detection (`IoA >= 0.18`), embedded font check (catches `DejaVu`, `<6 pt`, ASCII minus), pure `#FFFFFF` canvas & edge clipping.
+  - **Tier-2 Local (`critic/weights/topjournal_pixel_critic_v1.pt`, <40 ms CPU)**: V2 48-dim OpenCV neural critic trained on 8,960 samples (`val_auc = 0.9682`, `journal_pair = 99.50%`, `real_mpl_pair = 100.0%`, `defect_f1 = 0.8925`).
+  - **Tier-2 Cloud (`topjournal_siglip_critic_v1.pt`)**: `SigLIP-SO400M + OpenCV` fusion critic (`val_auc = 0.9870`, `journal_pair = 99.50%`, `real_mpl_pair = 100.0%`, `defect_f1 = 0.9425`).
+  - **Tier-3 Cloud (`Visual Jev 4B`, `guanxuyu/visual-jev-4b-answer-sft` on `Qwen3-VL-4B-Instruct`)**: Shared-Visual-Prefix 8-question semantic critic (`0.450 s/fig`, p50 `0.356 s`, zero-shot `ROC-AUC = 0.9819`, `32/32 = 100%` real Matplotlib pairwise win rate).
+- **Curated & Invented Composite Styles + Local Template Bridge**: Combines `templates/topjournal_styles.py` (6 verified PASS styles including invented `polar_dna_reference_ring`) with `workflow/template_matcher.py` (1,219 local `scientific-figures` templates).
 
 ---
 
 ## Stage 0 · Anti-Convergence & Anti-Path-Dependence Guard (Mandatory!)
 Never let consecutive figures collapse into a single "AI monoculture" template (same Okabe–Ito blue/vermilion, same 2-panel horizontal bar, same layout grid every time):
 1. Always invoke `python -m workflow.modex_loop plan --record-ledger ...`, which uses **MMR exemplar reranking** + `workflow/diversity_engine.py` (`used_styles_ledger.json`) to apply cooldown penalties on recently used palettes, layout topologies, chart encodings, and exemplar DOIs.
-2. Rotate purposefully across **6 restrained, colorblind-safe top-journal palette families** (`okabe_ito_classic`, `nature_npg_muted`, `science_aaas_crisp`, `lancet_clinical_slate`, `copernicus_earth_terracotta`, `editorial_monochrome_accent`), **5 canvas topologies**, and **8 encoding grammars** (including novel composite designs in `templates/topjournal_styles.py` such as `polar_dna_reference_ring`, `split_triangle_dual_matrix`, `raincloud_paired_delta`, `pareto_efficiency_frontier`, `forest_waterfall_attribution`).
+2. Rotate purposefully across **6 restrained, colorblind-safe top-journal palette families** (`okabe_ito_classic`, `nature_npg_muted`, `science_aaas_crisp`, `lancet_clinical_slate`, `copernicus_earth_terracotta`, `editorial_monochrome_accent`), **5 canvas topologies**, and **8 encoding grammars** (including novel composite designs in `templates/topjournal_styles.py`: `polar_dna_reference_ring`, `split_triangle_dual_matrix`, `raincloud_paired_delta`, `pareto_efficiency_frontier`, `forest_waterfall_attribution`, `nature_stage_architecture`).
 3. Always inspect the **3 divergent visual options (`Option_A / B / C`)** generated by `plan` and explicitly justify why the chosen encoding best serves the data — never repeat the previous figure's exact layout/palette out of habit!
 
 ---
@@ -32,22 +38,14 @@ Never let consecutive figures collapse into a single "AI monoculture" template (
 1. Collect the user's real data file (`.csv`, `.xlsx`, `.json`, `.parquet`) or verified metrics table, target journal/column width (single-column ~89 mm / 3.5 in, double-column ~183 mm / 7.2 in), and the **single headline scientific claim** the figure must establish.
 2. Never fabricate data points, error bars, or baseline numbers. Explicitly record sample size (`n`) and uncertainty semantics (SD, SEM, 95% CI, IQR).
 
-## Stage 2 · Retrieve Real Top-Journal Exemplars
-Query the enriched 3,200-figure corpus before writing any plotting code:
-
+## Stage 2 · Retrieve Real Top-Journal Exemplars & Matched Code Templates
 ```bash
-# Fast canonical exemplar lookup (103 SigLIP-SO400M centroid templates)
-python skill/topjournal-figure-workflow/scripts/retrieve_exemplars.py \
-  "<chart type and scientific variables>" \
+python -m workflow.modex_loop plan \
+  --query "<chart type and scientific variables>" \
   --discipline <multidisciplinary|life_medicine|ai_cs|physics_astronomy|chemistry_materials|earth_climate|engineering_agriculture|econ_social> \
-  --canonical-only --white-bg-only --top-k 5
-
-# Full 3,200-figure search for fine-grained domain layout inspiration
-python skill/topjournal-figure-workflow/scripts/retrieve_exemplars.py \
-  "<chart type and scientific variables>" \
-  --discipline <discipline> --chart-tag <archetype> --white-bg-only --top-k 5
+  --chart-type <architecture_workflow|distribution_violin_box|heatmap_matrix|survival_forest_clinical|pareto_scatter|radar_polar_circos|ternary_contour_phase> \
+  --record-ledger
 ```
-
 Consult [`references/discipline_style_guide.md`](references/discipline_style_guide.md) to anchor target **aspect ratio**, **whitespace ratio (`62%–76%`)**, **muted saturation (`0.11–0.17`)**, and **multi-panel structure** to the target discipline's measured top-journal norms.
 
 ## Stage 3 · Lock the Figure Spec (Before Coding)
@@ -55,16 +53,20 @@ Write a concise spec block before generating code:
 - **Dimensions**: exact `(width_in, height_in)` matching target discipline AR & column width, DPI `>= 300`.
 - **Layout Grid**: `GridSpec` rows/cols, uniform `(a)`–`(f)` panel labels at equal inch offsets.
 - **Visual Encoding**: exact variable → channel mapping (x, y, hue, shape, uncertainty band, raw-point layer).
-- **Palette & Typography**: pure `#FFFFFF` canvas, Okabe–Ito or muted Nature-family palette, uniform journal typeface (`Arial/Helvetica` or `Times New Roman/Tinos` + CJK `SimSun/SimHei` fallback), body 7–9 pt, hard floor 6.0 pt, true Unicode minus `−`.
+- **Palette & Typography**: pure `#FFFFFF` canvas, rotated colorblind-safe palette from Stage 0, uniform journal typeface (`Arial/Helvetica` or `Times New Roman/Tinos` + CJK `SimSun/SimHei` fallback), body 7–9 pt, hard floor 6.0 pt, true Unicode minus `−`.
 - **Schematic/Workflow Guard**: for any architecture/flowchart/block diagram, enforce `ax.set_aspect("equal")` with `figsize_w / x_span == figsize_h / y_span`, micro-rounded boxes (`FancyBboxPatch(..., boxstyle="round,pad=0.0,rounding_size=0.055~0.075", joinstyle="round")`), uniform dark charcoal borders (`#232B33`, `0.95–1.25 pt`, never colored box borders), flat semantic pastel fills, and a single crisp framed legend.
 
 ## Stage 4 · Deterministic Local Rendering
-- Render locally via Python (`matplotlib` / `seaborn` / `SciencePlots` / `pubstyle`) — **never** use AI image generation models for statistical charts or engineering architectures.
+- Render locally via Python (`matplotlib` / `seaborn` / `templates/topjournal_styles.py`) — **never** use AI image generation models for statistical charts or engineering architectures.
 - Save **both** 300+ DPI PNG (`bbox_inches="tight"`, `facecolor="#FFFFFF"`) and vector PDF (`pdf.fonttype = 42`).
 
-## Stage 5 · Adversarial Critic Loop (Mandatory, Max 5 Rounds)
-Never deliver the first draft directly. Visually inspect the rendered image and run [`references/critic_rubric.md`](references/critic_rubric.md):
-- **Round 1 (Correctness)**: verify every plotted metric, axis unit, error bar definition, panel letter order, and caption match against the real data.
-- **Round 2 (Clarity & Anti-Clutter)**: eliminate label collisions, legend overlaps, top/right spines, decorative gradients, or floating clutter.
-- **Round 3 (Top-Journal Alignment)**: compare side-by-side against Stage-2 retrieved CC-BY exemplars and empirical discipline benchmarks; upgrade weak chart encodings.
+## Stage 5 · 3-Tier Adversarial Critic Loop (Mandatory, Max 5 Rounds)
+Never deliver the first draft directly. Run automated scoring on every round:
+```bash
+python -m critic.score_figure out.png --pdf out.pdf --discipline <discipline>
+```
+- **Gate**: Must reach `PASS` (`final_score >= 85.0`, `high_severity_defects == 0`, `text_collision_count == 0`, `has_dejavu_fallback == False`, `neural_overall_score >= 75.0`).
+- **Round 1 (Correctness & Exact Vector Hygiene)**: fix any `PyMuPDF` text collisions, clipped margins, DejaVu fallbacks, or data/axis discrepancies.
+- **Round 2 (Clarity & Anti-Clutter)**: eliminate redundant legends, top/right spines, excessive saturation, or sparse toy layouts.
+- **Round 3 (Top-Journal Alignment & Semantic Review)**: visually inspect via `read_file` (and optionally run Tier-3 `Visual Jev 4B` on Colab for complex high-stakes multi-panel submissions); compare side-by-side against Stage-2 CC-BY exemplars.
 - Stop only when a full pass finds **zero** remaining defects, and report what each round fixed.
