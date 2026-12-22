@@ -152,15 +152,17 @@ Running `python -m battle_test.run_battle_test` on empirical corpus summary data
 
 ---
 
-## 4. Hardening & Multi-Cycle 400-Round Adversarial Audit
+## 4. Hardening & Multi-Cycle 560-Round Adversarial Audit
 
 The repository ships full reproducible stress-test harnesses in [`tests/`](tests/):
 - [`tests/stress_audit_100.py`](tests/stress_audit_100.py) — Batches 1–4 (`R001–R120`): adverse distributions, Linux fonts, CJK bilingual figures, extended templates, Critic false-positive & false-negative torture.
 - [`tests/stress_audit_320.py`](tests/stress_audit_320.py) — Batches 5–8 (`R121–R320`): degenerate `N=1` inputs, Monte-Carlo fuzzing, 10 extra domain chart templates, hostile CSV/GB18030/0-byte/Inf/JSON data files, 24-figure continuous rotation, special RGBA/P/L/450 DPI/0-text PDF modes, rotated OBB collisions.
 - [`tests/stress_audit_400.py`](tests/stress_audit_400.py) — Batch 9 (`R321–R400`): real-world field regressions (nested heterogeneous multi-table JSON, 4,000-row zero-warning merge, 4-figure 100.0 diversity rotation, high-pastel dark-ink contrast, ultra-HD `>2500 px` width, box & narrow-bar overflow defects) + 70 unseen multi-palette/multi-seed sweeps.
+- [`tests/stress_audit_wave3.py`](tests/stress_audit_wave3.py) — Batches 10–12 (`R401–R560`): real CLI subprocesses, non-ASCII/space paths, corrupted ledger JSON, unknown disciplines, XLSX/Parquet/JSONL/TSV/semicolon CSV, standalone skill portability, exotic raster/PDF modes (`I;16`, CMYK, WebP, TIFF, corrupt PDF), 13 complex chart FP hunts, extreme template fuzz, and 50-figure mega-manuscript rotation.
 
 ```bash
 python -u tests/stress_audit_400.py --batch all
+python -u tests/stress_audit_wave3.py --batch all
 ```
 
 | Audit Cycle | Scope | Passed Expectations | Crashes | Unexpected Tofu | Key Bugs Found & Eliminated |
@@ -168,7 +170,9 @@ python -u tests/stress_audit_400.py --batch all
 | **Cycle 0 (Baseline)** | 120 rounds (`B1–B4`) | `84 / 120` (`70.0%`) | 3 | 10 | Zero-variance/`NaN` KDE crashes, Pareto annotation collisions, Polar `[0,100]` clipping, PDF off-page blindness |
 | **Cycle 2 (Discovery)** | 320 rounds (`B1–B8`) | `246 / 320` (`76.9%`) | 1 | 20 | `"ci"` substring trap in `"scientific"`, single-font PDF CJK binding, rotated AABB false collisions, `3,200`-row corpus truncation, GB18030/0-byte/`NaN`-JSON intake |
 | **Cycle 3 (+Field Suite)** | 400 rounds (`B1–B9`) | `386 / 400` (`96.5%`) | 0 | 1 | Added nested multi-table JSON, `ink_p05_full`, `box_text_overflow_count`, `2280 px` scale saturation, 70 unseen multi-palette seeds; exposed `U+207B` in YaHei, Raincloud edge clip, narrow bar height cap, CJK intent ties |
-| **Cycle 4/5 (Final)** | **400 rounds (`B1–B9`)** | **`400 / 400` (`100.0%`)** | **0** | **0** | **`stixsans` script fallback, `Raincloud` AR & wrapped label, tall narrow bar overflow check, weighted chart-type intent, tightened `4%` rotated OBB** |
+| **Cycle 4/5 (Waves 1–2)** | 400 rounds (`B1–B9`) | **`400 / 400` (`100.0%`)** | **0** | **0** | `stixsans` script fallback, `Raincloud` AR & wrapped label, tall narrow bar overflow check, weighted chart-type intent, tightened `4%` rotated OBB |
+| **Wave 3 Discovery** | 160 new (`B10–B12`) | `152 / 160` (`95.0%`) | 0 | 2 | Exposed corrupted ledger JSON crashes (`{}`, `null`, non-dict items), unhandled corrupt-PDF `FileDataError`, `I;16` 16-bit PNG bleaching, 100-char `(a)` title collision into `(b)` |
+| **Wave 3 Verified** | **160 new (`B10–B12`)** | **`160 / 160` (`100.0%`)** | **0** | **0** | **Strict ledger dict filtering, graceful corrupt-PDF catch, `I;16`/`I`/`F` dynamic-range scaling, 2-line auto-wrapped panel titles (`560 / 560 = 100.0%` combined!)** |
 
 ---
 
@@ -249,7 +253,7 @@ topjournal-fig-workflow/
 │   ├── template_matcher.py                       # Optional local template bridge (SCIENTIFIC_FIGURES_ROOT)
 │   └── modex_loop.py                             # Resilient data intake (incl. nested JSON) + plan/run CLI
 ├── battle_test/                                  # Reproducible 3-round real-data battle test
-├── tests/                                        # 400-round multi-cycle adversarial & regression suite
+├── tests/                                        # 560-round (12-batch) multi-cycle adversarial suite
 ├── registry/                                     # Metadata Parquet/JSONL, stats, DNA & evaluation reports
 └── skill/topjournal-figure-workflow/             # Portable English-only Skill + references + 3 runnable examples
 ```

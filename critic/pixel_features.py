@@ -46,6 +46,17 @@ def extract_pixel_48d(img: Image.Image) -> np.ndarray:
         bg = Image.new("RGB", rgba.size, (255, 255, 255))
         bg.paste(rgba, mask=rgba.split()[-1])
         rgb = bg
+    elif img.mode.startswith("I;16") or img.mode == "I":
+        arr_i = np.asarray(img, dtype=np.float32)
+        mx = float(arr_i.max()) if arr_i.size else 1.0
+        scale_i = 65535.0 if mx > 255.0 else 255.0
+        u8 = np.clip(arr_i * (255.0 / max(scale_i, 1.0)), 0, 255).astype(np.uint8)
+        rgb = Image.fromarray(u8, mode="L").convert("RGB")
+    elif img.mode == "F":
+        arr_f = np.nan_to_num(np.asarray(img, dtype=np.float32), nan=0.0)
+        lo_f, hi_f = float(arr_f.min()), float(arr_f.max())
+        u8 = np.clip((arr_f - lo_f) / max(1e-6, hi_f - lo_f) * 255.0, 0, 255).astype(np.uint8)
+        rgb = Image.fromarray(u8, mode="L").convert("RGB")
     else:
         rgb = img.convert("RGB")
 

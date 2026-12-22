@@ -85,7 +85,10 @@ def load_ledger(ledger_path: Path) -> List[Dict[str, Any]]:
     if not ledger_path.exists():
         return []
     try:
-        return json.loads(ledger_path.read_text(encoding="utf-8"))
+        data = json.loads(ledger_path.read_text(encoding="utf-8"))
+        if not isinstance(data, list):
+            return []
+        return [entry for entry in data if isinstance(entry, dict)]
     except Exception:
         return []
 

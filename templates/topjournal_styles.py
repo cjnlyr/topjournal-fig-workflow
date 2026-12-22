@@ -334,7 +334,8 @@ def plot_raincloud_paired_delta(
     else:
         ax1.set_xticklabels([str(g) for g in groups], fontsize=8.4)
     ax1.set_ylabel(ylabel, fontsize=8.8)
-    ax1.set_title(f"(a) {title}", fontsize=9.5, fontweight="bold", loc="left")
+    t_a_lbl = _wrap_label(f"(a) {title}", width=44, max_lines=2) if len(str(title)) > 40 else f"(a) {title}"
+    ax1.set_title(t_a_lbl, fontsize=8.4 if "\n" in t_a_lbl else 9.5, fontweight="bold", loc="left")
     ax1.spines[["top", "right"]].set_visible(False)
     ax1.grid(axis="y", color="#EAEAEA", lw=0.7)
 
@@ -538,7 +539,8 @@ def plot_pareto_efficiency_frontier(
 
     ax1.set_xlabel(xlabel, fontsize=8.8)
     ax1.set_ylabel(ylabel, fontsize=8.8)
-    ax1.set_title(f"(a) {title}", fontsize=9.5, fontweight="bold", loc="left")
+    t_a_lbl = _wrap_label(f"(a) {title}", width=44, max_lines=2) if len(str(title)) > 40 else f"(a) {title}"
+    ax1.set_title(t_a_lbl, fontsize=8.4 if "\n" in t_a_lbl else 9.5, fontweight="bold", loc="left")
     ax1.spines[["top", "right"]].set_visible(False)
     ax1.grid(color="#EAEAEA", lw=0.7)
     ax1.legend(loc="lower right", frameon=False, fontsize=7.4, ncol=1)
@@ -898,7 +900,8 @@ def plot_forest_waterfall_attribution(
     ax1.set_yticklabels([_wrap_label(str(f), width=22, max_lines=2) for f in factors], fontsize=7.5 if n_f >= 10 else 8.1)
     ax1.set_xlim(min(0.0, float(lo_arr.min())) - span_x * 0.14, float(hi_arr.max()) + span_x * 0.74)
     ax1.set_xlabel("Standardized Effect β (95% CI)", fontsize=8.5)
-    ax1.set_title(f"(a) {title}", fontsize=9.3, fontweight="bold", loc="left")
+    t_a_fw = _wrap_label(f"(a) {title}", width=44, max_lines=2) if len(str(title)) > 40 else f"(a) {title}"
+    ax1.set_title(t_a_fw, fontsize=8.3 if "\n" in t_a_fw else 9.3, fontweight="bold", loc="left")
     ax1.spines[["top", "right"]].set_visible(False)
     ax1.grid(axis="x", color="#EAEAEA", lw=0.7)
 
