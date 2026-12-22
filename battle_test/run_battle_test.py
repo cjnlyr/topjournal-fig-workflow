@@ -66,7 +66,7 @@ ax.bar(x + w/2, df["multi_panel_pct"], width=w, color="lime", label="Multi-Panel
 ax.set_xticks(x)
 ax.set_xticklabels(df["discipline"], fontsize=9)  # long horizontal names collide!
 for xi, val in zip(x, df["white_bg_pct"]):
-    ax.text(xi - w/2, val + 1.0, f"{{val:.1f}}% (n=400)", ha="center", fontsize=8)
+    ax.text(xi - w/2, val + 1.0, f"{{val:.1f}}% (n=700)", ha="center", fontsize=8)
 ax.set_ylabel("Percentage (%)")
 ax.set_title("Comparison of 8 Disciplines Visual Characteristics Across Top Journals", color="blue")
 ax.legend(loc="center", frameon=True, framealpha=1.0, edgecolor="black")
@@ -242,43 +242,57 @@ ax2.set_title("(b) Canvas Aspect-Ratio Profile", fontsize=9.0, fontweight="bold"
 ax2.spines[["top", "right"]].set_visible(False)
 ax2.grid(axis="x", color="#EEEEEE", lw=0.6)
 
-# (c) Saturation Restraint vs Whitespace Trade-off Across Disciplines (zero colliding annotations)
+# (c) Saturation Restraint vs Whitespace Trade-off Across Disciplines (dynamic non-overlapping leader labels)
 sc = ax3.scatter(df["white_bg_pct"], df["median_saturation"], s=df["unique_journals"] * 12 + 30,
                  facecolors="#C6E0F5", edgecolors="#1A2026", lw=1.1, zorder=3)
-custom_offsets = {{
-    "AI & CS": (6, 4),
-    "Eng & Agri": (6, 4),
-    "Nature / Multi": (-58, -11),
-    "Earth & Clim": (-58, 7),
-    "Life & Med": (7, 6),
-    "Phys & Astro": (-56, -11),
-    "Chem & Mat": (7, 6),
-    "Econ & Soc": (-44, 6),
+label_coords = {{
+    "Eng & Agri": (60.2, 0.175, "left"),
+    "Earth & Clim": (59.8, 0.159, "left"),
+    "Nature / Multi": (59.8, 0.138, "left"),
+    "AI & CS": (66.2, 0.120, "center"),
+    "Phys & Astro": (70.8, 0.173, "left"),
+    "Chem & Mat": (72.6, 0.152, "left"),
+    "Life & Med": (72.0, 0.133, "left"),
+    "Econ & Soc": (75.2, 0.119, "center"),
 }}
 for i, row in df.iterrows():
-    dx, dy = custom_offsets.get(row["label"], (5, 5))
-    ax3.annotate(row["label"], (row["white_bg_pct"], row["median_saturation"]),
-                 xytext=(dx, dy), textcoords="offset points", fontsize=6.9, color="#1A2026")
-ax3.set_xlim(59.0, 80.5); ax3.set_ylim(0.10, 0.19)
+    tx, ty, ha = label_coords.get(row["label"], (row["white_bg_pct"] + 0.8, row["median_saturation"] + 0.005, "left"))
+    ax3.annotate(
+        row["label"],
+        (row["white_bg_pct"], row["median_saturation"]),
+        xytext=(tx, ty),
+        textcoords="data",
+        ha=ha, va="center",
+        fontsize=6.9, color="#1A2026",
+        arrowprops=dict(arrowstyle="-", color="#7A8694", lw=0.65, shrinkA=2, shrinkB=5),
+    )
+ax3.set_xlim(59.0, 80.5); ax3.set_ylim(0.098, 0.188)
 ax3.set_xlabel("Median White Canvas (%)", fontsize=8.3)
 ax3.set_ylabel("Median Saturation (HSV)", fontsize=8.3)
 ax3.set_title("(c) Color Restraint vs. Whitespace", fontsize=9.0, fontweight="bold", loc="left")
 ax3.spines[["top", "right"]].set_visible(False)
 ax3.grid(color="#EEEEEE", lw=0.6)
 
-# (d) Invented Style: Polar DNA Dot-Lollipop + Empirical IQR Band
+# (d) Invented Style: Polar DNA Dot-Lollipop + Empirical IQR Band (live from v0.3-corpus CSV!)
 m_lbl = ["White", "AR", "Multi", "Restr.", "Clean"]
 angles = np.linspace(0, 2 * np.pi, len(m_lbl), endpoint=False)
 ang_c = np.concatenate([angles, [angles[0]]])
-q25_r = np.array([0.62, 0.45, 0.22, 0.80, 0.99]); q75_r = np.array([0.73, 0.72, 0.48, 0.88, 1.00])
+df_idx = df.set_index("discipline")
+def _dna_vec(dkey):
+    r = df_idx.loc[dkey]
+    return [float(r["white_bg_pct"]) / 100.0, min(1.0, float(r["median_ar"]) / 2.2), float(r["multi_panel_pct"]) / 100.0, 1.0 - float(r["median_saturation"]), 0.995]
+mat_all = np.vstack([_dna_vec(k) for k in df_idx.index])
+q25_r = np.quantile(mat_all, 0.25, axis=0)
+q75_r = np.quantile(mat_all, 0.75, axis=0)
 ax4.set_theta_offset(np.pi / 2); ax4.set_theta_direction(-1); ax4.set_ylim(0, 1.15)
 ax4.set_yticks([0.5, 1.0]); ax4.set_yticklabels(["50%", "100%"], fontsize=6.5, color="#555555")
 ax4.fill_between(ang_c, np.concatenate([q25_r, [q25_r[0]]]), np.concatenate([q75_r, [q75_r[0]]]), color="#C6E0F5", alpha=0.55)
-for s_i, (nm, vals, col, mk) in enumerate([
-    ("Nature", [0.67, 0.46, 0.44, 0.86, 1.00], "#0072B2", "o"),
-    ("AI/CS", [0.62, 0.70, 0.19, 0.85, 1.00], "#D55E00", "s"),
-    ("Econ", [0.76, 0.59, 0.15, 0.89, 1.00], "#009E73", "^"),
+for s_i, (nm, dkey, col, mk) in enumerate([
+    ("Nature", "multidisciplinary", "#0072B2", "o"),
+    ("AI/CS", "ai_cs", "#D55E00", "s"),
+    ("Econ", "econ_social", "#009E73", "^"),
 ]):
+    vals = _dna_vec(dkey)
     off = (s_i - 1) * 0.08
     for a, v in zip(angles + off, vals):
         ax4.plot([a, a], [0, v], color=col, lw=1.3)

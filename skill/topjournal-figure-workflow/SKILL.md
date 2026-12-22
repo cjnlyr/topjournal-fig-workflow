@@ -2,14 +2,14 @@
 name: topjournal-figure-workflow
 description: >-
   Self-contained, anti-convergence scientific figure workflow for researchers and AI
-  agents. Grounded in 4,000 verified CC-BY/CC0 top-journal figures across 8 disciplines
-  (53 journals, 1,530 DOIs), 6 curated/invented composite figure generators, an
+  agents. Grounded in 5,600 verified CC-BY/CC0 top-journal figures across 8 disciplines
+  (54 journals, 2,212 DOIs), 6 curated/invented composite figure generators, an
   anti-convergence rotation engine, and a local zero-account CPU Critic (PyMuPDF vector
-  OBB collision, box-overflow, glyph-tofu linter + <40 ms NumPy V2 Pixel Critic). Use
-  whenever planning, designing, coding, or auditing publication-ready scientific figures.
+  OBB collision, box-overflow, glyph-tofu linter + <10 ms NumPy V3 multi-scale Pixel Critic).
+  Use whenever planning, designing, coding, or auditing publication-ready scientific figures.
 ---
 
-# Top-Journal Scientific Figure Workflow (Self-Contained · V2.1)
+# Top-Journal Scientific Figure Workflow (Self-Contained · V3.0)
 
 This skill replaces ad-hoc generic plotting with a **self-contained, user-facing, anti-convergence 6-stage closed loop**:
 **Anti-Convergence Guard → Data Intake → Exemplar Retrieval → Spec Lock → Local 300 DPI Rendering → Adversarial Critic & Self-Check**.
@@ -19,14 +19,14 @@ No external accounts, API keys, freelance order templates, or cloud GPUs are req
 ---
 
 ## Included Self-Contained Package Contents
-- **4,000 verified CC-BY/CC0 top-journal figure records (`v0.2-corpus`)**: `500 × 8` disciplines, `1,530` unique articles/DOIs, `53` journals/collections (`registry/figures_metadata.parquet`, `registry/canonical_exemplars.csv`, `registry/discipline_visual_dna.json`).
-- **Flagship Visual Index Metadata**: `103` canonical `discipline × chart_type` centroid exemplars indexed via `ViT-SO400M-14-SigLIP-384` (optional full `visual_index_so400m_v0.2-corpus.npz` hosted on GitHub Releases).
+- **5,600 verified CC-BY/CC0 top-journal figure records (`v0.3-corpus`)**: `700 × 8` disciplines, `2,212` unique articles/DOIs, `54` journals/collections (`registry/figures_metadata.parquet`, `registry/enriched_metadata.parquet` — 100% enriched, zero unindexed gap — `registry/canonical_exemplars.csv`, `registry/discipline_visual_dna.json`).
+- **Full Visual Index Metadata**: `110` canonical `discipline × chart_type` centroid exemplars indexed across all **5,600** figures via `ViT-SO400M-14-SigLIP-384` (optional full `visual_index_so400m_v0.3-corpus.npz`, `(5600, 1152)` float16, hosted on GitHub Releases).
 - **Local Zero-Account Critic**:
   - **Tier-1 (`critic/deterministic_audit.py`, ~15 ms CPU)**: `PyMuPDF` exact 2D oriented-bounding-box (OBB) vector text-collision detection, closed-box/bar text-overflow detection (`box_text_overflow_count`), TTF `cmap` missing-glyph/tofu check, `DejaVu` / `<6 pt` / ASCII minus checks, pure `#FFFFFF` canvas, full-resolution dark-ink contrast (`ink_p05_full`), and edge clipping.
-  - **Tier-2 Local (`critic/weights/topjournal_pixel_critic_v1.npz`, <10 ms CPU, pure NumPy/SciPy)**: V2 48-dim OpenCV neural critic trained on 8,960 samples (`val_auc = 0.9682`, `journal_pair = 99.50%`, `real_mpl_pair = 100.0%`, `defect_f1 = 0.8925`). Requires **zero PyTorch install**.
-  - **Optional Vision Review**: If you have access to any vision-capable model (e.g., an image-reading tool or a self-hosted GPU critic such as `Visual Jev 4B`), run one extra qualitative review pass on the rendered PNG; if unavailable, skip it cleanly and rely on Tier-1 + Tier-2.
+  - **Tier-2 Local (`critic/weights/topjournal_pixel_critic_v1.npz`, <10 ms CPU, pure NumPy/SciPy)**: **V3 multi-scale** 48-dim OpenCV neural critic trained on **12,800 samples** (`5,600` CC-BY + `5,600` 6-axis defects + `640` symmetric dual-scale Matplotlib pairs + `160` native 300-DPI width-matched wide pairs at `2,280–2,760 px`): **`val_auc = 0.9718`**, **`journal_pair = 98.59%`**, **`real_mpl_pair = 100.0%`**, **`wide_mpl_pair = 100.0%`** (`100.0` clean vs `43.7` flawed), **`defect_acc = 91.92%`**, **`defect_f1 = 0.9097`**. Bit-exact NumPy export (`max_diff = 1.51e-05`); requires **zero PyTorch install**.
+  - **Optional Cloud Tier-2B / Vision Review**: `topjournal_siglip_critic_v1.pt` (`SigLIP-SO400M` + OpenCV Fusion V3: `val_auc = 0.9879`, `defect_acc = 96.06%`, `defect_f1 = 0.9587`, `wide_mpl_pair = 100.0%`) is hosted on GitHub Releases. If you have access to any vision-capable model (e.g., an image-reading tool or a self-hosted GPU critic such as `Visual Jev 4B`), run one extra qualitative review pass on the rendered PNG; if unavailable, skip it cleanly and rely on Tier-1 + Tier-2.
 - **6 Built-In Publication Generators (`templates/topjournal_styles.py`)**: Self-contained 300 DPI PNG + Type-42 vector PDF builders (with optional bridge to an external template folder via `SCIENTIFIC_FIGURES_ROOT` if installed locally).
-- **Runnable Examples (`examples/`)**: 3 self-contained scripts using clearly labeled **synthetic demonstration data** + pre-rendered sample PNG/PDF pairs:
+- **Runnable Examples (`examples/`)**: 3 self-contained scripts using clearly labeled **synthetic demonstration data** + pre-rendered sample PNG/PDF pairs (all **100.0 / 100 `PASS`** on V3 Critic):
   - [`examples/01_raincloud_paired_delta.py`](examples/01_raincloud_paired_delta.py)
   - [`examples/02_polar_dna_ring.py`](examples/02_polar_dna_ring.py)
   - [`examples/03_stage_architecture.py`](examples/03_stage_architecture.py)
@@ -53,7 +53,7 @@ python -m workflow.modex_loop plan \
   --record-ledger \
   --out figure_spec.json
 ```
-Consult [`references/discipline_style_guide.md`](references/discipline_style_guide.md) to align target **aspect ratio**, **whitespace (`62%–76%`)**, **saturation (`0.11–0.17`)**, and **multi-panel structure**.
+Consult [`references/discipline_style_guide.md`](references/discipline_style_guide.md) to align target **aspect ratio**, **whitespace (`64.7%–75.5%`)**, **saturation (`0.107–0.158`)**, and **multi-panel structure**.
 
 ## Stage 3 · Lock the Figure Spec (Before Coding)
 - **Dimensions**: `(width_in, height_in)` matched to discipline AR & column width, `DPI >= 300`.

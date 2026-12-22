@@ -31,83 +31,83 @@
     "numeric_summary": {
       "n_figures": {
         "count": 8.0,
-        "mean": 400.0,
+        "mean": 700.0,
         "std": 0.0,
-        "min": 400.0,
-        "25%": 400.0,
-        "50%": 400.0,
-        "75%": 400.0,
-        "max": 400.0
+        "min": 700.0,
+        "25%": 700.0,
+        "50%": 700.0,
+        "75%": 700.0,
+        "max": 700.0
       },
       "unique_journals": {
         "count": 8.0,
-        "mean": 6.625,
-        "std": 2.5036,
+        "mean": 6.875,
+        "std": 2.4165,
         "min": 2.0,
-        "25%": 5.75,
-        "50%": 6.5,
+        "25%": 6.0,
+        "50%": 7.0,
         "75%": 8.25,
         "max": 10.0
       },
       "median_ar": {
         "count": 8.0,
-        "mean": 1.3841,
-        "std": 0.1912,
-        "min": 1.147,
-        "25%": 1.3055,
-        "50%": 1.3705,
-        "75%": 1.4595,
-        "max": 1.745
+        "mean": 1.326,
+        "std": 0.1553,
+        "min": 1.068,
+        "25%": 1.2765,
+        "50%": 1.372,
+        "75%": 1.411,
+        "max": 1.502
       },
       "q25_ar": {
         "count": 8.0,
-        "mean": 1.0305,
-        "std": 0.1002,
-        "min": 0.856,
-        "25%": 0.989,
-        "50%": 1.038,
-        "75%": 1.0915,
-        "max": 1.174
+        "mean": 0.9959,
+        "std": 0.0887,
+        "min": 0.834,
+        "25%": 0.9763,
+        "50%": 1.0125,
+        "75%": 1.0465,
+        "max": 1.111
       },
       "q75_ar": {
         "count": 8.0,
-        "mean": 1.8602,
-        "std": 0.2087,
-        "min": 1.48,
-        "25%": 1.7717,
-        "50%": 1.879,
-        "75%": 1.9583,
-        "max": 2.164
+        "mean": 1.8014,
+        "std": 0.2024,
+        "min": 1.467,
+        "25%": 1.7263,
+        "50%": 1.8555,
+        "75%": 1.9245,
+        "max": 2.026
       },
       "white_bg_pct": {
         "count": 8.0,
-        "mean": 68.45,
-        "std": 4.3481,
-        "min": 62.0,
-        "25%": 66.675,
-        "50%": 68.05,
-        "75%": 70.025,
-        "max": 76.1
+        "mean": 67.8375,
+        "std": 3.4748,
+        "min": 64.7,
+        "25%": 65.575,
+        "50%": 66.95,
+        "75%": 68.375,
+        "max": 75.5
       },
       "multi_panel_pct": {
         "count": 8.0,
-        "mean": 33.7125,
-        "std": 14.1563,
-        "min": 14.5,
-        "25%": 26.275,
-        "50%": 31.35,
-        "75%": 43.1,
-        "max": 58.0
+        "mean": 26.625,
+        "std": 12.1458,
+        "min": 16.4,
+        "25%": 18.125,
+        "50%": 23.65,
+        "75%": 29.275,
+        "max": 53.7
       },
       "median_saturation": {
         "count": 8.0,
-        "mean": 0.1495,
-        "std": 0.0167,
-        "min": 0.113,
-        "25%": 0.1475,
-        "50%": 0.1525,
-        "75%": 0.158,
-        "max": 0.17
+        "mean": 0.1445,
+        "std": 0.0171,
+        "min": 0.107,
+        "25%": 0.1425,
+        "50%": 0.148,
+        "75%": 0.1573,
+        "max": 0.158
       }
     }
   },
@@ -142,10 +142,10 @@
         "encoding_id": "raincloud_effect_delta",
         "encoding_desc": "Half-violin KDE + inner quantile strip + companion bootstrap Gardner–Altman Δ panel",
         "anchored_exemplar": {
-          "journal": "Nature Communications",
+          "journal": "Nature",
           "year": 2022,
-          "doi": "10.1038/s41467-022-28865-w",
-          "chart_type_siglip": "multi_panel_statistical"
+          "doi": "10.1038/s41586-022-04738-6",
+          "chart_type_siglip": "violin_box_raincloud"
         },
         "cooldown_avoided": {
           "palette_fresh": true,
@@ -179,10 +179,10 @@
         "encoding_id": "open_markers_over_raw",
         "encoding_desc": "White-filled open markers (○/□/△) + error bars layered over faint raw replicate dots",
         "anchored_exemplar": {
-          "journal": "Nature",
-          "year": 2024,
-          "doi": "10.1038/s41586-024-07441-w",
-          "chart_type_siglip": "bar_benchmark"
+          "journal": "Nature Communications",
+          "year": 2022,
+          "doi": "10.1038/s41467-022-28865-w",
+          "chart_type_siglip": "multi_panel_statistical"
         },
         "cooldown_avoided": {
           "palette_fresh": true,
@@ -218,8 +218,8 @@
         "anchored_exemplar": {
           "journal": "Nature Communications",
           "year": 2022,
-          "doi": "10.1038/s41467-022-28020-5",
-          "chart_type_siglip": "omics_umap_volcano"
+          "doi": "10.1038/s41467-022-29521-z",
+          "chart_type_siglip": "bar_benchmark"
         },
         "cooldown_avoided": {
           "palette_fresh": true,
@@ -241,11 +241,11 @@
       "pdf"
     ],
     "pdf_fonttype": 42,
-    "target_white_bg_ratio": 0.674,
+    "target_white_bg_ratio": 0.655,
     "target_saturation_ceiling": 0.35,
     "empirical_discipline_ar_iqr": [
-      0.935,
-      1.48
+      0.899,
+      1.467
     ],
     "selected_palette_family": "okabe_ito_classic",
     "selected_palette_accents": [
@@ -262,16 +262,46 @@
       "#FCCCCC",
       "#B4CCE4",
       "#FCE4CC",
+      "#FCB4B4",
       "#E4B4B4",
-      "#FC9C9C",
-      "#9CB4CC"
+      "#0C240C"
     ],
     "spines": "hide top & right; left/bottom #232B33 0.9pt",
     "typography": "Arial/Helvetica (or Times New Roman/Tinos) + SimSun/SimHei CJK fallback; body 7-9pt; floor >=6.0pt; true Unicode minus"
   },
   "retrieved_top_journal_exemplars": [
     {
-      "score": 0.0916,
+      "score": 0.0986,
+      "figure_id": "nature_10_1038_s41586_022_04738_6_fig_2_c48395",
+      "discipline": "multidisciplinary",
+      "journal": "Nature",
+      "year": 2022,
+      "doi": "10.1038/s41586-022-04738-6",
+      "license_spdx": "CC-BY-4.0",
+      "fig_label": "Fig. 2",
+      "width_x_height": "1200x731",
+      "aspect_ratio": 1.6416,
+      "white_bg_ratio": 0.6812,
+      "dominant_hex_palette": [
+        "#FCFCB4",
+        "#FCCCB4",
+        "#B49C84",
+        "#E43C3C",
+        "#E46C54",
+        "#FC9C84"
+      ],
+      "chart_tags": [
+        "distribution_violin_box"
+      ],
+      "chart_type_siglip": "violin_box_raincloud",
+      "is_canonical_exemplar": true,
+      "caption_preview": "Distribution of copy number signatures across human cancers.Attributions of the 21 signatures (y axis) split by tumour type (x axis). The size of each dot represents the proportion of samples of each tumour type that shows the signature and the colour reflects the median attribut",
+      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-022-04738-6/MediaObjects/41586_2022_4738_Fig2_HTML.png",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.3-corpus/shard_multidisciplinary.tar.gz",
+      "member_path": "multidisciplinary/nature_10_1038_s41586_022_04738_6_fig_2_c48395.webp"
+    },
+    {
+      "score": 0.0949,
       "figure_id": "nature_communication_10_1038_s41467_022_28865_w_fig_3_b635af",
       "discipline": "multidisciplinary",
       "journal": "Nature Communications",
@@ -297,125 +327,99 @@
       "is_canonical_exemplar": false,
       "caption_preview": "DockQ distributions for test dataset (n = 1481) tertiles.a Distribution of DockQ scores for three sets of interfaces with the majority of Helix, Sheet and Coil secondary structures. b Distribution of DockQ scores for tertiles derived from the distribution of contact counts in doc",
       "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-28865-w/MediaObjects/41467_2022_28865_Fig3_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.3-corpus/shard_multidisciplinary.tar.gz",
       "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_28865_w_fig_3_b635af.webp"
     },
     {
-      "score": 0.0854,
-      "figure_id": "nature_10_1038_s41586_024_07441_w_fig_3_dc77e4",
-      "discipline": "multidisciplinary",
-      "journal": "Nature",
-      "year": 2024,
-      "doi": "10.1038/s41586-024-07441-w",
-      "license_spdx": "CC-BY-4.0",
-      "fig_label": "Fig. 3",
-      "width_x_height": "1200x839",
-      "aspect_ratio": 1.4303,
-      "white_bg_ratio": 0.6008,
-      "dominant_hex_palette": [
-        "#B49CB4",
-        "#242454",
-        "#E4CCB4",
-        "#84849C",
-        "#54546C",
-        "#B49C84"
-      ],
-      "chart_tags": [
-        "survival_forest_clinical"
-      ],
-      "chart_type_siglip": "bar_benchmark",
-      "is_canonical_exemplar": true,
-      "caption_preview": "Comparison on cancer subtyping.a–f, Bar plots comparing cancer subtyping performance in terms of AUROC (a,c,e) and balanced accuracy (b,d,f) on nine cancer types. Data are mean ± s.e.m. across n = 10 independent experiments. The listed P value indicates the significance for Prov-",
-      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-024-07441-w/MediaObjects/41586_2024_7441_Fig3_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
-      "member_path": "multidisciplinary/nature_10_1038_s41586_024_07441_w_fig_3_dc77e4.webp"
-    },
-    {
-      "score": 0.076,
-      "figure_id": "nature_communication_10_1038_s41467_022_28020_5_fig_2_bd071d",
+      "score": 0.0853,
+      "figure_id": "nature_communication_10_1038_s41467_022_29521_z_fig_3_4d4dd0",
       "discipline": "multidisciplinary",
       "journal": "Nature Communications",
       "year": 2022,
-      "doi": "10.1038/s41467-022-28020-5",
-      "license_spdx": "CC-BY-4.0",
-      "fig_label": "Fig. 2",
-      "width_x_height": "1200x915",
-      "aspect_ratio": 1.3115,
-      "white_bg_ratio": 0.8316,
-      "dominant_hex_palette": [
-        "#9C9CCC",
-        "#6C6CB4",
-        "#24249C"
-      ],
-      "chart_tags": [
-        "scatter_regression"
-      ],
-      "chart_type_siglip": "omics_umap_volcano",
-      "is_canonical_exemplar": true,
-      "caption_preview": "Comparison of deconvolution algorithms in mixtures of two cell lines.The cell lines HEK293T and CCRF-CEM were mixed in varying proportions and profiled with the GeoMx platform. a True mixing proportions plotted against estimates from four deconvolution algorithms: non-negative le",
-      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-28020-5/MediaObjects/41467_2022_28020_Fig2_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
-      "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_28020_5_fig_2_bd071d.webp"
-    },
-    {
-      "score": 0.065,
-      "figure_id": "nature_10_1038_s41586_024_07487_w_fig_3_afbbda",
-      "discipline": "multidisciplinary",
-      "journal": "Nature",
-      "year": 2024,
-      "doi": "10.1038/s41586-024-07487-w",
+      "doi": "10.1038/s41467-022-29521-z",
       "license_spdx": "CC-BY-4.0",
       "fig_label": "Fig. 3",
-      "width_x_height": "1200x662",
-      "aspect_ratio": 1.8127,
-      "white_bg_ratio": 0.6071,
-      "dominant_hex_palette": [
-        "#B4CCE4",
-        "#849CB4",
-        "#54849C",
-        "#84CCB4",
-        "#B49C6C",
-        "#E4CCB4"
-      ],
-      "chart_tags": [
-        "general_scientific"
-      ],
-      "chart_type_siglip": "molecular_crystal_structure",
-      "is_canonical_exemplar": true,
-      "caption_preview": "Examples of predicted complexes.Selected structure predictions from AF3. Predicted protein chains are shown in blue (predicted antibody in green), predicted ligands and glycans in orange, predicted RNA in purple and the ground truth is shown in grey. a, Human 40S small ribosomal ",
-      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_Fig3_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
-      "member_path": "multidisciplinary/nature_10_1038_s41586_024_07487_w_fig_3_afbbda.webp"
-    },
-    {
-      "score": 0.065,
-      "figure_id": "nature_10_1038_s41586_023_05812_3_fig_2_8a8eff",
-      "discipline": "multidisciplinary",
-      "journal": "Nature",
-      "year": 2023,
-      "doi": "10.1038/s41586-023-05812-3",
-      "license_spdx": "CC-BY-4.0",
-      "fig_label": "Fig. 2",
-      "width_x_height": "1200x1350",
-      "aspect_ratio": 0.8889,
-      "white_bg_ratio": 0.8103,
+      "width_x_height": "1200x1522",
+      "aspect_ratio": 0.7884,
+      "white_bg_ratio": 0.817,
       "dominant_hex_palette": [
         "#3C9C9C",
-        "#84B4CC",
-        "#CC3C6C",
-        "#B4CCE4",
-        "#E46C84",
-        "#CCB4B4"
+        "#0CB4CC",
+        "#6CB4CC",
+        "#9CCCCC",
+        "#CC3C0C",
+        "#3CB4CC"
       ],
       "chart_tags": [
         "general_scientific"
       ],
-      "chart_type_siglip": "survival_forest_roc",
+      "chart_type_siglip": "bar_benchmark",
+      "is_canonical_exemplar": false,
+      "caption_preview": "Symptom prevalence in September 2020–February 2021, and in May 2021.Prevalence of 37 symptoms surveyed across rounds 3–6 of REACT-2. Top panel shows symptoms that were surveyed in all rounds (n = 606,434 observations); middle panel shows symptoms surveyed in rounds 3–5 only (n = ",
+      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-29521-z/MediaObjects/41467_2022_29521_Fig3_HTML.png",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.3-corpus/shard_multidisciplinary.tar.gz",
+      "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_29521_z_fig_3_4d4dd0.webp"
+    },
+    {
+      "score": 0.0792,
+      "figure_id": "nature_10_1038_s41586_026_11199_8_fig_2_6bcb98",
+      "discipline": "multidisciplinary",
+      "journal": "Nature",
+      "year": 2026,
+      "doi": "10.1038/s41586-026-11199-8",
+      "license_spdx": "CC-BY-4.0",
+      "fig_label": "Fig. 2",
+      "width_x_height": "1200x852",
+      "aspect_ratio": 1.4085,
+      "white_bg_ratio": 0.5487,
+      "dominant_hex_palette": [
+        "#B4FC54",
+        "#CCFC84",
+        "#E4FCB4",
+        "#9CCC54",
+        "#B4CC9C",
+        "#6CCC54"
+      ],
+      "chart_tags": [
+        "distribution_violin_box"
+      ],
+      "chart_type_siglip": "geospatial_map",
       "is_canonical_exemplar": true,
-      "caption_preview": "Characterization of remissions with the menin inhibitor revumenib in susceptible relapsed or refractory acute leukaemia subtypes.a, Time to response, duration of treatment (censored at time of HSCT) and patient status by the cutoff date. *Other reasons for treatment discontinuati",
-      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-023-05812-3/MediaObjects/41586_2023_5812_Fig2_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
-      "member_path": "multidisciplinary/nature_10_1038_s41586_023_05812_3_fig_2_8a8eff.webp"
+      "caption_preview": "Fig. 2 : Municipal WD for Africa in 2020. a – c , Piped water access WD. Spatial distribution of WD (1,000 m 3 yr −1 in different grid cell classes) ( a ); population (million) and number of grid cells (1,000) for the different grid cell classes ( b ); relationship between popula",
+      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-026-11199-8/MediaObjects/41586_2026_11199_Fig2_HTML.png",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.3-corpus/shard_multidisciplinary.tar.gz",
+      "member_path": "multidisciplinary/nature_10_1038_s41586_026_11199_8_fig_2_6bcb98.webp"
+    },
+    {
+      "score": 0.08,
+      "figure_id": "nature_communication_10_1038_s41467_026_76809_5_fig_1_67362e",
+      "discipline": "multidisciplinary",
+      "journal": "Nature Communications",
+      "year": 2026,
+      "doi": "10.1038/s41467-026-76809-5",
+      "license_spdx": "CC-BY-4.0",
+      "fig_label": "Fig. 1",
+      "width_x_height": "1200x666",
+      "aspect_ratio": 1.8018,
+      "white_bg_ratio": 0.685,
+      "dominant_hex_palette": [
+        "#FCE4CC",
+        "#FCCC9C",
+        "#FCB454",
+        "#FC8424",
+        "#CCE4FC",
+        "#CC9C6C"
+      ],
+      "chart_tags": [
+        "distribution_violin_box",
+        "geospatial_map"
+      ],
+      "chart_type_siglip": "omics_umap_volcano",
+      "is_canonical_exemplar": false,
+      "caption_preview": "Fig. 1 : Recently observed heatwaves and future heatwave projections according to SSP1-2.6. Each panel shows regional CMIP6 SSP1-2.6 multi-model ensemble (MME) projections of four combined heatwave characteristics for each event in the ensemble between 2020 and 2100. Each dot rep",
+      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-026-76809-5/MediaObjects/41467_2026_76809_Fig1_HTML.png",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.3-corpus/shard_multidisciplinary.tar.gz",
+      "member_path": "multidisciplinary/nature_communication_10_1038_s41467_026_76809_5_fig_1_67362e.webp"
     }
   ],
   "matched_local_code_templates": [

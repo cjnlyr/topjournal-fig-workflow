@@ -1,9 +1,9 @@
 discipline,n_figures,unique_journals,median_ar,q25_ar,q75_ar,white_bg_pct,multi_panel_pct,median_saturation
-ai_cs,400,5,1.745,1.174,2.164,62.0,19.0,0.149
-chemistry_materials,400,7,1.38,1.041,1.887,72.2,30.2,0.152
-earth_climate,400,10,1.361,1.007,1.871,67.6,28.7,0.158
-econ_social,400,6,1.479,1.111,1.928,76.1,14.5,0.113
-engineering_agriculture,400,8,1.357,1.035,1.792,64.5,32.5,0.17
-life_medicine,400,9,1.151,0.856,1.711,68.5,58.0,0.158
-multidisciplinary,400,2,1.147,0.935,1.48,67.4,44.0,0.143
-physics_astronomy,400,6,1.453,1.085,2.049,69.3,42.8,0.153
+ai_cs,700,6,1.502,1.002,2.026,66.2,28.7,0.135
+chemistry_materials,700,7,1.387,1.045,1.906,69.5,17.6,0.148
+earth_climate,700,10,1.331,1.002,1.792,65.6,18.3,0.157
+econ_social,700,6,1.397,1.051,1.884,75.5,16.4,0.107
+engineering_agriculture,700,8,1.357,1.023,1.827,64.7,22.4,0.158
+life_medicine,700,9,1.068,0.834,1.529,67.7,53.7,0.145
+multidisciplinary,700,2,1.113,0.899,1.467,65.5,31.0,0.148
+physics_astronomy,700,7,1.453,1.111,1.98,68.0,24.9,0.158

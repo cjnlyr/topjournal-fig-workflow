@@ -41,12 +41,12 @@ png1, pdf1 = plot_raincloud_paired_delta(
 )
 rendered.append(("1. Raincloud + Paired Effect Δ", "multidisciplinary", png1, pdf1))
 
-# Style 2: Pareto Efficiency Frontier + Lollipop Rank (100% real measured V2 Critic models & latencies)
-models = ["L1 OpenCV+PDF", "L2 Pixel-48d", "L1+L2 Fused", "SigLIP+OpenCV", "Visual-Jev-4B"]
-costs = [0.015, 0.035, 0.050, 0.120, 0.450]     # measured sec/figure (CPU for L1/L2, L4 GPU for SigLIP/Jev)
-scores = [88.5, 96.82, 97.60, 98.70, 98.19]     # real holdout ROC-AUC (%)
-sizes = [1.0, 1.3, 1.8, 8.0, 14.0]
-fams = ["Local CPU", "Local CPU", "Local CPU", "Colab L4 GPU", "System-1 VLM (L4)"]
+# Style 2: Pareto Efficiency Frontier + Lollipop Rank (real measured V3 Critic models & latencies)
+models = ["L1 OpenCV+PDF", "L2 Pixel-48d V3", "SigLIP+OpenCV V3", "Visual-Jev-4B"]
+costs = [0.015, 0.010, 0.120, 0.450]     # measured sec/figure (CPU NumPy for L1/L2, L4 GPU for SigLIP/Jev)
+scores = [88.5, 97.18, 98.79, 98.19]     # real V3 holdout ROC-AUC (%)
+sizes = [1.0, 1.3, 8.0, 14.0]
+fams = ["Local CPU", "Local CPU", "Colab L4 GPU", "System-1 VLM (L4)"]
 png2, pdf2 = plot_pareto_efficiency_frontier(
     models, costs, scores, sizes, fams,
     "Inference Latency per Figure (s)", "Critic Discrimination Score (%)", "Critic Accuracy–Latency Frontier",
@@ -70,7 +70,7 @@ png3, pdf3 = plot_polar_dna_reference_ring(
 )
 rendered.append(("3. [NEW] Polar DNA IQR Ring", "econ_social", png3, pdf3))
 
-# Style 4: Split-Triangle Dual-Encoding Correlation Matrix (real empirical feature correlations from 3,200 corpus)
+# Style 4: Split-Triangle Dual-Encoding Correlation Matrix (real empirical feature correlations from full corpus)
 import pandas as pd
 df_meta = pd.read_parquet(ROOT / "registry" / "enriched_metadata.parquet")
 cols_corr = ["aspect_ratio", "white_bg_ratio", "mean_saturation", "edge_density", "width", "chart_type_conf"]
@@ -78,7 +78,7 @@ short_c = ["AR", "WhiteBG", "Sat", "EdgeDen", "Width", "SigLIP"]
 cmat = df_meta[cols_corr].corr().to_numpy()
 pmat = np.where(np.abs(cmat) > 0.15, 0.0005, np.where(np.abs(cmat) > 0.07, 0.008, 0.12))
 png4, pdf4 = plot_split_triangle_dual_matrix(
-    short_c, cmat, pmat, "Split-Triangle Empirical Visual Feature Correlation (N = 3,200)",
+    short_c, cmat, pmat, f"Split-Triangle Empirical Visual Feature Correlation (N = {len(df_meta):,})",
     OUT_TMP / "04_split_triangle_dual_matrix",
 )
 rendered.append(("4. Split-Triangle Dual Matrix", "chemistry_materials", png4, pdf4))
@@ -87,7 +87,7 @@ rendered.append(("4. Split-Triangle Dual Matrix", "chemistry_materials", png4, p
 stages = [
     {"header": "(a) Data & Retrieval", "nodes": [
         {"title": "Real Data Intake", "detail": "CSV / Parquet / Metrics", "tone": "sky"},
-        {"title": "CC-BY Corpus Query", "detail": "4,000 Figs · 103 Centroids", "tone": "sky"},
+        {"title": "CC-BY Corpus Query", "detail": "5,600 Figs · 110 Centroids", "tone": "sky"},
     ]},
     {"header": "(b) Spec & Render", "nodes": [
         {"title": "Empirical Spec Lock", "detail": "AR · Palette · Typography", "tone": "lavender"},

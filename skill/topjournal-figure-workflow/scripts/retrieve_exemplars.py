@@ -122,7 +122,7 @@ def expand_bilingual_query(query: str) -> str:
 
 
 def load_corpus() -> pd.DataFrame:
-    """Load the full 4,000-figure v0.2 corpus, left-joining SigLIP enrichment columns when available."""
+    """Load the full 5,600-figure v0.3 corpus, left-joining SigLIP enrichment columns when available."""
     if PARQUET_PATH.exists() and ENRICHED_PATH.exists():
         base_df = pd.read_parquet(PARQUET_PATH)
         enr_df = pd.read_parquet(ENRICHED_PATH)
