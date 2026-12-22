@@ -1,6 +1,7 @@
 # Top-Journal Scientific Figure Workflow (`topjournal-fig-workflow` · V3.0)
 
 [![Release v0.3-corpus](https://img.shields.io/badge/GitHub%20Release-v0.3--corpus%20(5%2C600%20CC--BY%20Figs)-0072B2)](https://github.com/cjnlyr/topjournal-fig-workflow/releases/tag/v0.3-corpus)
+[![Cross-Platform CI](https://github.com/cjnlyr/topjournal-fig-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/cjnlyr/topjournal-fig-workflow/actions/workflows/ci.yml)
 [![Colab 01 Visual Index](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cjnlyr/topjournal-fig-workflow/blob/main/colab/01_visual_index_and_skill_distill.ipynb)
 [![Colab 04 Critic V3](https://img.shields.io/badge/Colab-04%20Critic%20V3%20Multi--Scale-F9AB00?logo=googlecolab)](https://colab.research.google.com/github/cjnlyr/topjournal-fig-workflow/blob/main/colab/04_retrain_critic_v3_multiscale.ipynb)
 [![Colab 03 Visual Jev 4B](https://img.shields.io/badge/Colab-03%20Visual%20Jev%204B%20Bench-F9AB00?logo=googlecolab)](https://colab.research.google.com/github/cjnlyr/topjournal-fig-workflow/blob/main/colab/03_visual_jev_4b_benchmark.ipynb)
@@ -73,7 +74,14 @@ All **5,600 figures** (`700 × 8` balanced disciplines, `2,212` unique articles/
 | **Total** | **5,600** | **639.51 MB (8 shards) + 5 V3 Model Assets** | **`1.33` mean** | **`99.3%–100%` light/white bg** | **`2,212` unique DOIs** | **`CC-BY-4.0`: 5,585 · `CC-BY-3.0`: 7 · `CC-BY-2.0`: 3 · `CC0-1.0`: 5** |
 
 - **Heuristic Chart Coverage (`v0.3-corpus`)**: `architecture_workflow` (**1,800**), `distribution_violin_box` (**1,479**), `scatter_regression` (**743**), `spectra_phase_3d` (**625**), `network_graph_sankey` (**615**), `microscopy_imaging` (**513**), `timeseries_trajectory` (**468**), `omics_volcano_umap` (**404**), `heatmap_matrix` (**357**), `survival_forest_clinical` (**202**), `bar_grouped_stacked` (**171**), `geospatial_map` (**150**), `ternary_contour_phase` (**128**), `radar_polar_circos` (**90**).
-- **100% Visual Index Enrichment (Zero Gap)**: `enriched_metadata.parquet`, `discipline_visual_dna.json`, and `visual_index_so400m_v0.3-corpus.npz` (`(5600, 1152)` float16) now cover **all 5,600 / 5,600** figures with **0 unindexed rows** and **`110` canonical centroid exemplars**. `retrieve_exemplars.py` also ships a bilingual CJK-to-English scientific query expansion lexicon.
+- **100% Visual Index Enrichment & Categorized Template Library (`corpus_library/`)**: `enriched_metadata.parquet`, `discipline_visual_dna.json`, and `visual_index_so400m_v0.3-corpus.npz` (`(5600, 1152)` float16) cover **all 5,600 / 5,600** figures with **0 unindexed rows** and **`110` canonical centroid exemplars**. Browse all **5,600 figures** directly in Git under [`corpus_library/`](corpus_library/README.md) (`8` discipline catalogs + `16` `SigLIP-SO400M` visual archetype catalogs) and pull any category on demand:
+  ```bash
+  python -m corpus_library.fetch_library --list
+  python -m corpus_library.fetch_library --discipline econ_social --archetype violin_box_raincloud --limit 20 --out corpus_library/downloaded
+  python -m corpus_library.fetch_library --canonical-only --out corpus_library/downloaded
+  ```
+
+> **Scope & Limitations (Transparency)**: Because every figure in `v0.3-corpus` must carry a verified open `CC-BY` / `CC0` license, the corpus is skewed toward open-access Nature Portfolio, Springer Nature, Copernicus EGU, PLOS, and CC-BY arXiv papers (*Nature Communications* = 10%, 2026 = 35.6%) and does not include closed-access journals (*Science/AAAS*, *Cell*, *PNAS*, *NEJM*, *Lancet*, *IEEE*, *ACM*). Likewise, Tier-2A/2B scores reflect visual quality against corpus distributions and synthetic/scripted degradations — they do **not** replace human peer review for scientific correctness (axis zero-baseline integrity, dual-axis bias, SD vs. SEM labeling, or statistical validity).
 
 ![Top-Journal CC-BY Corpus Contact Sheet](docs/samples/corpus_contact_sheet.jpg)
 
@@ -146,7 +154,7 @@ Upgraded on **Google Colab Pro+ NVIDIA L4 (`1.47` compute units)** using a **str
 
 Running `python -m battle_test.run_battle_test` on live `v0.3-corpus` summary data (`battle_test/real_discipline_dna.csv`, `n = 700 × 8` disciplines):
 - **Round 0 (Naive Default Matplotlib)**: **`55.5/100 [FAIL]`** — catches gray canvas wash, `DejaVu Sans`, colliding horizontal tick labels, clipped title, low DPI (`L2 = 48.3`).
-- **Round 1 (Repaired Single-Row Draft)**: **`91.2/100 [PASS]`** — all 6 Tier-1 physical & PDF axes hit **`100.0/100`** (`0` collisions, `0` `DejaVu`).
+- **Round 1 (Repaired Single-Row Draft)**: **`91.2/100 [PASS]`** — all 6 Tier-1 physical & PDF axes hit **`100.0/100`** (`0` collisions, `0` `DejaVu`). Raw L2 was `57.0` (`aspect_stretched_distortion` at `AR = 2.08` for `multidisciplinary`), transparently flagged via `l2_floor_applied=true` (`effective=78.0`).
 - **Round 2 (Nature `2×2` Multi-Panel Synthesis + Polar DNA IQR Ring)**: **`99.9/100 [PASS]`** — all 6 Tier-1 axes **`100.0/100`**, `L2 Neural Critic` jumps to **`99.8/100`** *(note: upgrading `v0.2 → v0.3` real data shifted two dots close enough to trigger a real IoA=0.181 collision in Tier-1 OBB, which we caught and resolved with leader-line labels)*.
 
 ![Modex Closed-Loop Before After](docs/samples/modex_closed_loop_before_after.jpg)
@@ -174,7 +182,7 @@ python -u tests/stress_audit_wave3.py --batch all
 | **Cycle 4/5 (Waves 1–2)** | 400 rounds (`B1–B9`) | **`400 / 400` (`100.0%`)** | **0** | **0** | `stixsans` script fallback, `Raincloud` AR & wrapped label, tall narrow bar overflow check, weighted chart-type intent, tightened `4%` rotated OBB |
 | **Wave 3 Discovery** | 160 new (`B10–B12`) | `152 / 160` (`95.0%`) | 0 | 2 | Exposed corrupted ledger JSON crashes (`{}`, `null`, non-dict items), unhandled corrupt-PDF `FileDataError`, `I;16` 16-bit PNG bleaching, 100-char `(a)` title collision into `(b)` |
 | **Wave 3 Verified** | **160 new (`B10–B12`)** | **`160 / 160` (`100.0%`)** | **0** | **0** | **Strict ledger dict filtering, graceful corrupt-PDF catch, `I;16`/`I`/`F` dynamic-range scaling, 2-line auto-wrapped panel titles (`560 / 560 = 100.0%` combined!)** |
-| **V3 Weight Regression** | `B9` (`R321–R400`) + A/B | **`80 / 80` (`100.0%`)** | **0** | **0** | **Symmetric dual-scale + 160 native 300-DPI wide pairs cure `log_width` bias directly inside V3 weights; `0` width shortcut (`40.2` stretched wide oval)** |
+| **V3 Weight Full Rerun** | **All 12 (`B1–B12`)** | **`560 / 560` (`100.0%`)** | **0** | **0** | **Full `B1–B12` re-verified on V3 weights + `v0.3-corpus` (`5,600` figs); `0` regressions, `0` width shortcut (`40.2` stretched oval)** |
 
 ---
 
@@ -240,6 +248,13 @@ topjournal-fig-workflow/
 │   ├── 02_train_critic_and_visual_jev.ipynb      # V2 Tier-2A/2B training (v0.2-corpus)
 │   ├── 03_visual_jev_4b_benchmark.ipynb          # Optional standalone L4 Visual Jev 4B 8-Q benchmark
 │   └── 04_retrain_critic_v3_multiscale.ipynb     # V3 full 5,600-fig SigLIP index + leakage-free multi-scale Critics
+├── corpus_library/                               # Browsable 5,600-fig catalog (8 disc x 16 arch) + on-demand fetcher
+│   ├── README.md                                 # Full 8 x 16 matrix & quick pull commands
+│   ├── by_discipline/                            # 8 Markdown catalogs (700 figs each)
+│   ├── by_archetype/                             # 16 SigLIP-SO400M visual archetype catalogs
+│   ├── catalog_index.json                        # Compact 5,600-record Release shard pointer index
+│   ├── build_catalog.py                          # Deterministic catalog generator
+│   └── fetch_library.py                          # Pull real WebPs by discipline/archetype/query/centroid
 ├── crawler/                                      # CC-BY/CC0 harvesters, dual-layer license guard & auditor
 ├── critic/
 │   ├── deterministic_audit.py                    # OBB collisions, box/bar overflow, glyph tofu, ink_p05_full

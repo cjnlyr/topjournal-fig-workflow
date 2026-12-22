@@ -185,7 +185,9 @@ def evaluate_figure(
         # When vector PDF is explicitly verified clean (0 collisions, 0 clipped text, 0 DejaVu/tofu, L1 >= 94)
         # and aspect ratio is within standard multi-panel journal bounds [0.65, 2.75], guard against L2 wide-plot
         # aspect_stretched_distortion over-penalization on scattered/2-panel layouts (while keeping Round-1 wide draft sensitive when L1 < 95 or AR >= 2.0 without multi-panel density).
-        n_score = float(neural["neural_overall_score"])
+        n_raw = float(neural["neural_overall_score"])
+        n_score = n_raw
+        l2_floor_applied = False
         ar = float(det.get("features", {}).get("aspect_ratio", 1.4))
         high_cnt = sum(1 for d in det["defects"] if d["severity"] == "high")
         dna_disc = _load_dna().get(discipline, {})
@@ -199,7 +201,13 @@ def evaluate_figure(
             and neural.get("predicted_class") == "aspect_stretched_distortion"
             and float(det.get("features", {}).get("laplacian_sharpness", 0.0)) >= 0.004
         ):
-            n_score = max(n_score, 78.0)
+            if n_raw < 78.0:
+                n_score = 78.0
+                l2_floor_applied = True
+
+        neural["neural_overall_score_raw"] = round(n_raw, 1)
+        neural["neural_overall_score_effective"] = round(n_score, 1)
+        neural["l2_floor_applied"] = l2_floor_applied
 
         fused = 0.60 * det["overall_score"] + 0.40 * n_score
         if high_cnt > 0:
@@ -249,7 +257,10 @@ def main() -> None:
     print(f"  Tier-1 Deterministic+PDF : {res['deterministic']['overall_score']}/100 (PDF checked={res['deterministic']['pdf_checked']})")
     if res["neural_pixel_critic"]:
         nc = res["neural_pixel_critic"]
-        print(f"  Tier-2 OpenCV Neural Net : {nc['neural_overall_score']}/100 | class={nc['predicted_class']} (p_clean={nc['clean_probability']:.3f})")
+        floor_note = ""
+        if nc.get("l2_floor_applied"):
+            floor_note = f" [effective={nc['neural_overall_score_effective']}/100 after clean-PDF AR guard]"
+        print(f"  Tier-2 OpenCV Neural Net : {nc['neural_overall_score']}/100{floor_note} | class={nc['predicted_class']} (p_clean={nc['clean_probability']:.3f})")
     else:
         print("  Tier-2 OpenCV Neural Net : (weights not synced yet; using Tier-1 deterministic score)")
     if res["actionable_fixes"]:

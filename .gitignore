@@ -1,6 +1,7 @@
 # Local crawl caches and raw binary shards (stored in GitHub Releases, never in .git)
 .raw_cache/
 data_shards/
+corpus_library/downloaded/
 *.tar.gz
 *.tar
 *.zip
