@@ -58,7 +58,7 @@
     .prov-dot { display: inline-block; width: 9px; height: 9px; border: 1px solid var(--border); border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 
     /* Galleries */
-    .gallery-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .gallery-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 14px; }
     .gal-card { border: 1px solid var(--border); border-radius: 6px; background: var(--bg); cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 7px 9px; }
     .gal-card:hover { background: var(--surface); }
     .gal-card img { width: 108px; height: 64px; object-fit: cover; border: 1px solid var(--border-soft); border-radius: 3px; flex-shrink: 0; background: #fff; }
@@ -74,7 +74,7 @@
 
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
     .chip-row-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--ink-muted); margin-right: 4px; }
-    .chip { border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 4px; padding: 3px 8px; font-size: 11.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; user-select: none; }
+    .chip { border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 4px; padding: 2.5px 7px; font-size: 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; user-select: none; }
     .chip:hover { background: var(--slate); }
     .chip.active { background: var(--border); color: #FFFFFF; }
     .chip .cnt { font-family: var(--mono); font-size: 10px; opacity: 0.8; }
@@ -226,11 +226,18 @@
         <div class="g-sub">KM Survival, Heatmap, Volcano, UMAP, DID, ROC/PR, Sankey, Ternary, Ridgeline, XPS.</div>
       </div>
     </div>
-    <div class="gal-card" data-img="../docs/samples/v4b_extended_templates_gallery.jpg" data-title="12 New V4.1 Templates (#19–#30 · 30 Total)">
+    <div class="gal-card" data-img="../docs/samples/v4b_extended_templates_gallery.jpg" data-title="12 New V4.1 Templates (#19–#30)">
       <img src="../docs/samples/v4b_extended_templates_gallery.jpg" alt="V4.1 12" loading="lazy" onerror="this.closest('.gal-card').style.display='none'" />
       <div>
-        <div class="g-title">12 New Templates (#19–#30)</div>
-        <div class="g-sub">Confusion, Radar, Stacked Area, Ashby, UpSet, Bland-Altman, SHAP, ECDF/QQ, Phylo, Taylor.</div>
+        <div class="g-title">Domain V4.1 (#19–#30)</div>
+        <div class="g-sub">Confusion, Radar, Area, Ashby, UpSet, Bland-Altman, SHAP, ECDF/QQ, Phylo, Taylor.</div>
+      </div>
+    </div>
+    <div class="gal-card" data-img="../docs/samples/v5_extended_templates_gallery.jpg" data-title="20 Orthogonal V5.0 Templates (#31–#50 · 50 Total + Panel Composer)">
+      <img src="../docs/samples/v5_extended_templates_gallery.jpg" alt="V5 20" loading="lazy" onerror="this.closest('.gal-card').style.display='none'" />
+      <div>
+        <div class="g-title">V5.0 Orthogonal (#31–#50)</div>
+        <div class="g-sub">GO, GWAS, IC50, scRNA, Spec Curve, RDD, Gini, Scaling, Attention, Wind Rose, Gantt, Forest.</div>
       </div>
     </div>
   </section>
@@ -280,6 +287,9 @@
             <option value="">All</option>
             <option value="seed_caption_siglip">Caption + SigLIP seed</option>
             <option value="siglip_prototype">SigLIP visual prototype</option>
+            <option value="seed_caption_clean_refill">Caption seed (clean refill)</option>
+            <option value="heuristic_clean_refill">Heuristic (clean refill)</option>
+            <option value="composite_dashboard">Composite fallback</option>
           </select>
         </label>
         <label>AR:
@@ -344,6 +354,10 @@
 
   <div id="resultsHost"></div>
   <div class="pager" id="pager"></div>
+  <footer style="margin-top:26px;padding-top:12px;border-top:1px solid var(--border-soft);font-size:11px;color:var(--ink-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+    <span><b>CC-BY-4.0 &sect;3 Modification Notice:</b> Preview thumbnails are resized (&le;300&times;225 px) WebP derivatives created for visual browsing only. Original figures, authors, and license terms reside at each linked DOI.</span>
+    <span><a href="../NOTICE.md">NOTICE &amp; Attribution</a> &middot; <a href="../DATA_CARD.md">Data Card</a> &middot; <a href="https://github.com/cjnlyr/topjournal-fig-workflow/issues" target="_blank" rel="noopener">Takedown / Corrections</a></span>
+  </footer>
 </div>
 
 <div class="cart-bar" id="cartBar">
@@ -393,7 +407,11 @@
   };
 
   function humanArchetype(fa) {
-    return String(fa || "").replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    const map = {
+      umap: "UMAP", tsne: "t-SNE", did: "DID", roc: "ROC", pr: "PR",
+      xrd: "XRD", ftir: "FTIR", ecdf: "ECDF", ols: "OLS", "3d": "3D",
+    };
+    return String(fa || "").split("_").map(w => map[w.toLowerCase()] || (w.charAt(0).toUpperCase() + w.slice(1))).join(" ");
   }
 
   const state = {
@@ -465,21 +483,23 @@
 
   const seedPct = ((m.n_seed_caption / Math.max(m.total_figures, 1)) * 100).toFixed(1);
   const protoPct = ((m.n_siglip_proto / Math.max(m.total_figures, 1)) * 100).toFixed(1);
+  const refillN = m.n_clean_refill || 0;
   const pNodes = [
     { step: "STEP 1", cls: "bg-slate", name: "OA Discovery", metric: `${m.n_journals} journals`, sub: `${m.n_dois.toLocaleString()} unique DOIs` },
     { step: "STEP 2", cls: "bg-mint", name: "License Guard", metric: "100% CC-BY/CC0", sub: "Article + caption check" },
-    { step: "STEP 3", cls: "bg-white", name: "QC & Dedup", metric: "dHash-64 <= 4", sub: "0 exact duplicates" },
+    { step: "STEP 3", cls: "bg-white", name: "QC & Dedup", metric: "dHash-64 <= 4", sub: "0 flagged sub-assets" },
     { step: "STEP 4", cls: "bg-sky", name: "SigLIP-SO400M", metric: "1,152-d Embed", sub: `${m.n_coarse_archetypes} coarse classes` },
     { step: "STEP 5", cls: "bg-lav", name: "Fine Indexing", metric: `${m.n_fine_archetypes} archetypes`, sub: `${m.n_seed_caption} seed / ${m.n_siglip_proto} proto` },
     { step: "STEP 6", cls: "bg-amber", name: "Centroids", metric: `${m.n_fine_canonical} ★ exemplars`, sub: `${m.n_coarse_canonical} coarse retained` },
-    { step: "STEP 7", cls: "bg-coral", name: "Template Map", metric: `${m.n_builtin_templates} Py builders`, sub: `Pull from ${m.release_tag}` },
+    { step: "STEP 7", cls: "bg-coral", name: "Template Map", metric: `${m.n_builtin_templates} Py builders`, sub: `v0.3 shard + OA URL` },
   ];
   document.getElementById("pipelineNodes").innerHTML = pNodes.map(n =>
     `<div class="p-node ${n.cls}"><div class="step">${esc(n.step)}</div><div class="name">${esc(n.name)}</div><div class="metric">${esc(n.metric)}</div><div class="sub">${esc(n.sub)}</div></div>`
   ).join("");
   document.getElementById("provStrip").innerHTML =
-    `<span><span class="prov-dot" style="background:var(--mint)"></span><b>seed_caption_siglip</b>: ${m.n_seed_caption.toLocaleString()} (${seedPct}%) — matched by caption + SigLIP prior</span>` +
+    `<span><span class="prov-dot" style="background:var(--mint)"></span><b>seed_caption_siglip</b>: ${m.n_seed_caption.toLocaleString()} (${seedPct}%) — caption + SigLIP prior</span>` +
     `<span><span class="prov-dot" style="background:var(--lav)"></span><b>siglip_prototype</b>: ${m.n_siglip_proto.toLocaleString()} (${protoPct}%) — visual cosine similarity</span>` +
+    (refillN ? `<span><span class="prov-dot" style="background:var(--sky)"></span><b>clean_refill</b>: ${refillN.toLocaleString()} — freshly audited OA replacements (caption/heuristic)</span>` : "") +
     `<span><span class="prov-dot" style="background:var(--amber)"></span><b>&#9733; Fine Centroid</b>: closest prototype per (discipline &times; fine archetype)</span>`;
 
   // Populate selects
@@ -596,10 +616,10 @@
     const bar = document.getElementById("cartBar"), n = state.selected.size;
     bar.classList.toggle("open", n > 0);
     if (!n) return;
-    const shards = new Set();
-    for (const id of state.selected) { const r = byId.get(id); if (r) shards.add(r.sh); }
+    const shards = new Set(); let oaCnt = 0;
+    for (const id of state.selected) { const r = byId.get(id); if (r) { if (r.sr) shards.add(r.sh); else oaCnt++; } }
     document.getElementById("cartInfo").textContent =
-      `${n} figure${n === 1 ? "" : "s"} selected across ${shards.size} Release shard${shards.size === 1 ? "" : "s"}` +
+      `${n} figure${n === 1 ? "" : "s"} selected (${shards.size} Release shard${shards.size === 1 ? "" : "s"}${oaCnt ? ` + ${oaCnt} direct OA` : ""})` +
       (n > 15 ? " (download selected_ids.txt)" : "");
   }
 
@@ -629,9 +649,10 @@
     const slice = currentFiltered.slice(start, start + state.perPage);
 
     document.getElementById("filterCli").textContent = buildFilterCli();
-    const shards = new Set(currentFiltered.map(r => r.sh));
+    const shards = new Set(currentFiltered.filter(r => r.sr).map(r => r.sh));
+    const nOa = currentFiltered.filter(r => !r.sr).length;
     document.getElementById("shardHint").textContent =
-      `Matches ${total.toLocaleString()} figure(s) across ${shards.size} shard(s): ${Array.from(shards).sort().join(", ") || "none"}`;
+      `Matches ${total.toLocaleString()} figure(s) (${shards.size} v0.3 Release shard(s) + ${nOa.toLocaleString()} direct OA URL(s))`;
 
     const faCount = new Map();
     for (const r of currentFiltered) faCount.set(r.fa, (faCount.get(r.fa) || 0) + 1);
@@ -651,10 +672,14 @@
         const sel = state.selected.has(r.id);
         const di = DISC_INFO[r.d] || { label: r.d, color: "var(--slate)" };
         const am = archMeta[r.fa] || {};
-        const srcCls = r.fsrc === "seed_caption_siglip" ? "tag-src-seed" : "tag-src-proto";
-        const srcShort = r.fsrc === "seed_caption_siglip" ? "seed" : "proto";
+        const isSeed = r.fsrc === "seed_caption_siglip" || r.fsrc === "seed_caption_clean_refill";
+        const srcCls = isSeed ? "tag-src-seed" : "tag-src-proto";
+        const srcShort = r.fsrc === "seed_caption_siglip" ? "seed" : (r.fsrc === "seed_caption_clean_refill" ? "refill" : (r.fsrc === "heuristic_clean_refill" ? "heur" : (r.fsrc === "composite_dashboard" ? "comp" : "proto")));
         const sw = (r.pal || []).slice(0, 5).map(h => `<span class="swatch" style="background:${esc(h)}" title="${esc(h)}"></span>`).join("");
-        const dlUrl = `https://github.com/${esc(m.repo_slug)}/releases/download/${esc(m.release_tag)}/${esc(r.sh)}`;
+        const dlUrl = r.sr
+          ? `https://github.com/${esc(m.repo_slug)}/releases/download/${esc(r.sr)}/${esc(r.sh)}`
+          : esc(r.url || `https://doi.org/${r.doi}`);
+        const dlLbl = r.sr ? esc(r.sh.replace("shard_","").replace(".tar.gz","")) : "OA image";
         const thumbPrimary = `thumbs/${esc(r.d)}/${esc(r.id)}.webp`;
         const thumbFallback = esc(r.turl || r.url || "");
         const capClean = r.cap ? (r.cap.length >= 118 ? r.cap.replace(/\s+\S*$/, "") + "..." : r.cap) : "";
@@ -688,7 +713,7 @@
                 <span class="swatches">${sw}</span>
                 <span style="display:inline-flex;align-items:center;gap:5px;">
                   <button class="btn-mini" data-copy-one="${esc(r.id)}" title="Copy CLI to pull only this figure">pull CLI</button>
-                  <a href="${dlUrl}" target="_blank" rel="noopener" class="mono" style="font-size:9.5px;">${esc(r.sh.replace("shard_","").replace(".tar.gz",""))}</a>
+                  <a href="${dlUrl}" target="_blank" rel="noopener" class="mono" style="font-size:9.5px;">${dlLbl}</a>
                 </span>
               </div>
             </div>
@@ -710,7 +735,7 @@
             <td><b>${esc(di.label)}</b></td>
             <td style="font-size:10.5px;">${r.fcanon ? "&#9733; " : ""}${esc(humanArchetype(r.fa))}</td>
             <td class="mono" style="font-size:10px;">${esc(r.tpl)}</td>
-            <td style="font-size:10px;">${r.fsrc === "seed_caption_siglip" ? "seed" : "proto"} ${Number(r.fconf).toFixed(2)}</td>
+            <td style="font-size:10px;">${r.fsrc === "seed_caption_siglip" ? "seed" : (r.fsrc === "seed_caption_clean_refill" ? "refill" : (r.fsrc === "heuristic_clean_refill" ? "heur" : "proto"))} ${Number(r.fconf).toFixed(2)}</td>
             <td>${esc(r.j)} (${r.y})</td>
             <td class="mono" style="font-size:10px;">${r.w}&times;${r.h} (${Number(r.ar).toFixed(2)})</td>
             <td class="mono" style="font-size:10px;">${(r.wb * 100).toFixed(0)}%</td>
