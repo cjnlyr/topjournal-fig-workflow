@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tarfile
 from collections import Counter
@@ -14,7 +15,7 @@ from .license_guard import ALLOWED_SPDX, caption_has_third_party_restriction
 ROOT = Path(__file__).resolve().parents[1]
 JSONL_PATH = ROOT / "registry" / "figures_metadata.jsonl"
 PARQUET_PATH = ROOT / "registry" / "figures_metadata.parquet"
-SHARDS_DIR = ROOT / ".raw_cache" / "shards"
+SHARDS_DIR = Path(os.environ.get("TOPJOURNAL_CACHE_DIR", str(ROOT / ".raw_cache"))) / "shards"
 
 
 def run_audit(check_local_shards: bool = True) -> int:

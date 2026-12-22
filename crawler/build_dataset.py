@@ -29,7 +29,7 @@ from .nature_openalex_harvester import iter_nature_openalex_candidates
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX_PATH = ROOT / "registry" / "journal_matrix.json"
-CACHE_DIR = ROOT / ".raw_cache"
+CACHE_DIR = Path(os.environ.get("TOPJOURNAL_CACHE_DIR", str(ROOT / ".raw_cache")))
 SHARDS_DIR = CACHE_DIR / "shards"
 IMG_DIR = CACHE_DIR / "images"
 REGISTRY_DIR = ROOT / "registry"

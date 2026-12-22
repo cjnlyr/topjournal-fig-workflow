@@ -69,53 +69,53 @@ TARGET_DIVERSE_TAGS = {
 # Verified CC-BY Nature Portfolio & Copernicus journals per discipline (all verified HTTP 200)
 EXPANSION_PLANS: Dict[str, List[Dict[str, Any]]] = {
     "multidisciplinary": [
-        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "Sankey OR alluvial OR radar OR circos OR ternary OR Pareto", "quota": 50},
-        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "violin OR raincloud OR forest OR heatmap OR workflow", "quota": 40},
-        {"mode": "epmc_nature", "journal": "Nature", "kw": "violin OR heatmap OR Sankey OR workflow OR forest", "quota": 30},
-        {"mode": "crossref_nature", "journal": "Nature Communications", "issn": "2041-1723", "quota": 40},
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "Sankey OR alluvial OR radar OR circos OR ternary OR Pareto", "quota": 80},
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "violin OR raincloud OR forest OR heatmap OR workflow", "quota": 75},
+        {"mode": "epmc_nature", "journal": "Nature", "kw": "violin OR heatmap OR Sankey OR workflow OR forest OR Pareto", "quota": 60},
+        {"mode": "crossref_nature", "journal": "Nature Communications", "issn": "2041-1723", "quota": 70},
     ],
     "life_medicine": [
-        {"mode": "epmc_nature", "journal": "Nature Methods", "kw": "workflow OR pipeline OR violin OR benchmark OR radar", "quota": 35},
-        {"mode": "epmc_nature", "journal": "Nature Medicine", "kw": "Kaplan-Meier OR forest OR ROC OR heatmap OR Sankey", "quota": 35},
-        {"mode": "epmc_nature", "journal": "Communications Biology", "kw": "violin OR heatmap OR circos OR network OR workflow", "quota": 40},
-        {"mode": "crossref_nature", "journal": "Communications Medicine", "issn": "2730-664X", "quota": 40},
+        {"mode": "epmc_nature", "journal": "Nature Methods", "kw": "workflow OR pipeline OR violin OR benchmark OR radar OR heatmap", "quota": 65},
+        {"mode": "epmc_nature", "journal": "Nature Medicine", "kw": "Kaplan-Meier OR forest OR ROC OR heatmap OR Sankey OR violin", "quota": 65},
+        {"mode": "epmc_nature", "journal": "Communications Biology", "kw": "violin OR heatmap OR circos OR network OR workflow OR volcano", "quota": 70},
+        {"mode": "crossref_nature", "journal": "Communications Medicine", "issn": "2730-664X", "quota": 70},
     ],
     "ai_cs": [
-        {"mode": "epmc_nature", "journal": "npj Digital Medicine", "kw": "ROC OR forest OR heatmap OR workflow OR calibration OR Sankey", "quota": 40},
-        {"mode": "epmc_nature", "journal": "Nature Machine Intelligence", "kw": "ablation OR workflow OR heatmap OR Pareto OR benchmark OR radar", "quota": 30},
-        {"mode": "epmc_nature", "journal": "Nature Computational Science", "kw": "workflow OR benchmark OR heatmap OR Pareto OR violin", "quota": 30},
-        {"mode": "crossref_nature", "journal": "Scientific Data", "issn": "2052-4463", "quota": 50},
+        {"mode": "epmc_nature", "journal": "npj Digital Medicine", "kw": "ROC OR forest OR heatmap OR workflow OR calibration OR Sankey", "quota": 70},
+        {"mode": "epmc_nature", "journal": "Nature Machine Intelligence", "kw": "ablation OR workflow OR heatmap OR Pareto OR benchmark OR radar", "quota": 60},
+        {"mode": "epmc_nature", "journal": "Nature Computational Science", "kw": "workflow OR benchmark OR heatmap OR Pareto OR violin OR scatter", "quota": 55},
+        {"mode": "crossref_nature", "journal": "Scientific Data", "issn": "2052-4463", "quota": 85},
     ],
     "physics_astronomy": [
-        {"mode": "epmc_nature", "journal": "Communications Physics", "kw": "schematic OR phase OR contour OR heatmap OR radar OR polar", "quota": 45},
-        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "(quantum OR photonics OR topological) AND (phase diagram OR contour OR schematic OR heatmap)", "quota": 40},
-        {"mode": "crossref_nature", "journal": "Communications Physics", "issn": "2399-3650", "quota": 45},
-        {"mode": "crossref_nature", "journal": "npj Quantum Information", "issn": "2056-6387", "quota": 30},
+        {"mode": "epmc_nature", "journal": "Communications Physics", "kw": "schematic OR phase OR contour OR heatmap OR radar OR polar", "quota": 75},
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "(quantum OR photonics OR topological) AND (phase diagram OR contour OR schematic OR heatmap)", "quota": 75},
+        {"mode": "crossref_nature", "journal": "Communications Physics", "issn": "2399-3650", "quota": 75},
+        {"mode": "crossref_nature", "journal": "npj Quantum Information", "issn": "2056-6387", "quota": 55},
     ],
     "chemistry_materials": [
-        {"mode": "epmc_nature", "journal": "Communications Chemistry", "kw": "ternary OR heatmap OR workflow OR scatter OR benchmark OR contour", "quota": 40},
-        {"mode": "epmc_nature", "journal": "Communications Materials", "kw": "ternary OR phase OR heatmap OR workflow OR Pareto OR ashby", "quota": 40},
-        {"mode": "crossref_nature", "journal": "npj Computational Materials", "issn": "2057-3960", "quota": 40},
-        {"mode": "crossref_nature", "journal": "Communications Chemistry", "issn": "2399-3669", "quota": 40},
+        {"mode": "epmc_nature", "journal": "Communications Chemistry", "kw": "ternary OR heatmap OR workflow OR scatter OR benchmark OR contour", "quota": 75},
+        {"mode": "epmc_nature", "journal": "Communications Materials", "kw": "ternary OR phase OR heatmap OR workflow OR Pareto OR ashby", "quota": 75},
+        {"mode": "crossref_nature", "journal": "npj Computational Materials", "issn": "2057-3960", "quota": 70},
+        {"mode": "crossref_nature", "journal": "Communications Chemistry", "issn": "2399-3669", "quota": 70},
     ],
     "earth_climate": [
-        {"mode": "epmc_nature", "journal": "Communications Earth & Environment", "kw": "Sankey OR ternary OR violin OR heatmap OR regression OR radar", "quota": 45},
-        {"mode": "crossref_nature", "journal": "Communications Earth & Environment", "issn": "2662-4435", "quota": 40},
-        {"mode": "crossref_nature", "journal": "npj Climate and Atmospheric Science", "issn": "2397-3722", "quota": 35},
-        {"mode": "crossref_copernicus", "journal": "Atmospheric Chemistry and Physics", "issn": "1680-7324", "quota": 30},
+        {"mode": "epmc_nature", "journal": "Communications Earth & Environment", "kw": "Sankey OR ternary OR violin OR heatmap OR regression OR radar", "quota": 80},
+        {"mode": "crossref_nature", "journal": "Communications Earth & Environment", "issn": "2662-4435", "quota": 75},
+        {"mode": "crossref_nature", "journal": "npj Climate and Atmospheric Science", "issn": "2397-3722", "quota": 65},
+        {"mode": "crossref_copernicus", "journal": "Atmospheric Chemistry and Physics", "issn": "1680-7324", "quota": 60},
     ],
     "engineering_agriculture": [
-        {"mode": "epmc_nature", "journal": "Communications Engineering", "kw": "Pareto OR radar OR workflow OR heatmap OR benchmark OR contour", "quota": 45},
-        {"mode": "crossref_nature", "journal": "Communications Engineering", "issn": "2731-3395", "quota": 45},
-        {"mode": "epmc_nature", "journal": "Nature Food", "kw": "Sankey OR violin OR heatmap OR radar OR regression OR waterfall", "quota": 30},
-        {"mode": "crossref_nature", "journal": "npj Clean Water", "issn": "2059-7037", "quota": 35},
-        {"mode": "crossref_nature", "journal": "npj Sustainable Agriculture", "issn": "2731-9202", "quota": 35},
+        {"mode": "epmc_nature", "journal": "Communications Engineering", "kw": "Pareto OR radar OR workflow OR heatmap OR benchmark OR contour", "quota": 80},
+        {"mode": "crossref_nature", "journal": "Communications Engineering", "issn": "2731-3395", "quota": 75},
+        {"mode": "epmc_nature", "journal": "Nature Food", "kw": "Sankey OR violin OR heatmap OR radar OR regression OR waterfall", "quota": 55},
+        {"mode": "crossref_nature", "journal": "npj Clean Water", "issn": "2059-7037", "quota": 60},
+        {"mode": "crossref_nature", "journal": "npj Sustainable Agriculture", "issn": "2731-9202", "quota": 60},
     ],
     "econ_social": [
-        {"mode": "crossref_nature", "journal": "Humanities and Social Sciences Communications", "issn": "2662-9992", "quota": 45},
-        {"mode": "crossref_nature", "journal": "Communications Psychology", "issn": "2731-9121", "quota": 40},
-        {"mode": "epmc_nature", "journal": "Nature Human Behaviour", "kw": "forest OR violin OR network OR heatmap OR regression OR Sankey", "quota": 35},
-        {"mode": "crossref_nature", "journal": "Nature Cities", "issn": "2731-9997", "quota": 35},
+        {"mode": "crossref_nature", "journal": "Humanities and Social Sciences Communications", "issn": "2662-9992", "quota": 80},
+        {"mode": "crossref_nature", "journal": "Communications Psychology", "issn": "2731-9121", "quota": 75},
+        {"mode": "epmc_nature", "journal": "Nature Human Behaviour", "kw": "forest OR violin OR network OR heatmap OR regression OR Sankey", "quota": 60},
+        {"mode": "crossref_nature", "journal": "Nature Cities", "issn": "2731-9997", "quota": 60},
     ],
 }
 
@@ -190,7 +190,7 @@ def _discover_crossref_dois(
     """Fast Crossref journal listing returning recent 2024-2026 article DOIs."""
     found: List[Dict[str, Any]] = []
     offset = 0
-    for _ in range(3):
+    for _ in range(5):
         if len(found) >= max_dois:
             break
         try:
@@ -198,7 +198,7 @@ def _discover_crossref_dois(
                 r = session.get(
                     f"https://api.crossref.org/journals/{issn}/works",
                     params={
-                        "filter": "from-pub-date:2024-01-01,type:journal-article",
+                        "filter": "from-pub-date:2022-01-01,type:journal-article",
                         "sort": "published",
                         "order": "desc",
                         "rows": 100,
@@ -491,8 +491,8 @@ def expand_discipline(
             need = min(src["quota"], target_new - len(added)) if pass_idx == 1 else (target_new - len(added))
             if need <= 0:
                 continue
-            max_dois = max(45, int(need * 1.8) + 15)
-            print(f"[v0.2:{discipline}] P{pass_idx} | {src['mode']} | {src['journal']} | target +{need} (have +{len(added)}/{target_new})", flush=True)
+            max_dois = max(90, int(need * 2.4) + 25)
+            print(f"[{release_tag}:{discipline}] P{pass_idx} | {src['mode']} | {src['journal']} | target +{need} (have +{len(added)}/{target_new})", flush=True)
 
             # Snapshot existing DOIs for fast discovery filtering
             with doi_lock:

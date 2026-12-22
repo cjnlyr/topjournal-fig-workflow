@@ -1,50 +1,50 @@
 {
-  "release_tag": "v0.2-corpus",
-  "total_figures": 4000,
-  "unique_articles": 1530,
+  "release_tag": "v0.3-corpus",
+  "total_figures": 5600,
+  "unique_articles": 2212,
   "by_discipline": {
-    "ai_cs": 500,
-    "chemistry_materials": 500,
-    "earth_climate": 500,
-    "econ_social": 500,
-    "engineering_agriculture": 500,
-    "life_medicine": 500,
-    "multidisciplinary": 500,
-    "physics_astronomy": 500
+    "ai_cs": 700,
+    "chemistry_materials": 700,
+    "earth_climate": 700,
+    "econ_social": 700,
+    "engineering_agriculture": 700,
+    "life_medicine": 700,
+    "multidisciplinary": 700,
+    "physics_astronomy": 700
   },
   "by_journal": {
-    "Nature Communications": 330,
-    "Nature": 210,
+    "Nature Communications": 560,
+    "Communications Engineering": 305,
+    "Communications Earth & Environment": 290,
+    "Nature": 255,
+    "Communications Psychology": 253,
+    "Communications Physics": 245,
+    "npj Digital Medicine": 190,
+    "Nature Human Behaviour": 183,
+    "Communications Chemistry": 175,
+    "Communications Materials": 165,
     "Nature Physics": 164,
-    "Communications Engineering": 150,
-    "Communications Earth & Environment": 135,
-    "Nature Human Behaviour": 123,
+    "Nature Methods": 160,
+    "Nature Machine Intelligence": 157,
+    "npj Computational Materials": 150,
+    "Nature Medicine": 150,
+    "Communications Biology": 140,
+    "Nature Computational Science": 128,
     "arXiv (AI/CS CC-BY)": 120,
-    "npj Digital Medicine": 120,
-    "Communications Physics": 120,
-    "Communications Psychology": 118,
-    "Humanities and Social Sciences Communications": 110,
-    "Communications Materials": 105,
-    "Communications Chemistry": 100,
-    "Nature Machine Intelligence": 97,
-    "Nature Methods": 95,
+    "Humanities and Social Sciences Communications": 115,
+    "npj Climate and Atmospheric Science": 100,
+    "Nature Food": 95,
     "arXiv (Multimodal/Agents CC-BY)": 90,
-    "npj Computational Materials": 85,
-    "Nature Medicine": 85,
     "Nature Energy": 80,
-    "Nature Computational Science": 73,
-    "Communications Biology": 70,
     "Nature Cities": 69,
     "Nature Chemistry": 67,
     "Nature Astronomy": 60,
     "Nature Photonics": 60,
     "Nature Ecology & Evolution": 55,
     "Nature Geoscience": 55,
-    "npj Climate and Atmospheric Science": 55,
     "Nature Materials": 53,
     "Nature Climate Change": 50,
     "Nature Electronics": 50,
-    "Nature Food": 50,
     "npj Clean Water": 50,
     "PLOS Biology": 50,
     "Nature Catalysis": 45,
@@ -65,89 +65,90 @@
     "Hydrology and Earth System Sciences": 30,
     "Geoscientific Model Development": 25,
     "Biogeosciences": 20,
-    "arXiv (Physics/Astro CC-BY)": 16
+    "arXiv (Physics/Astro CC-BY)": 16,
+    "Scientific Data": 15
   },
   "by_license": {
-    "CC-BY-4.0": 3989,
-    "CC-BY-3.0": 3,
+    "CC-BY-4.0": 5585,
+    "CC-BY-3.0": 7,
     "CC-BY-2.0": 3,
     "CC0-1.0": 5
   },
   "by_year": {
     "2022": 1018,
-    "2023": 918,
-    "2024": 831,
-    "2025": 355,
-    "2026": 878
+    "2023": 961,
+    "2024": 925,
+    "2025": 702,
+    "2026": 1994
   },
   "by_source_api": {
-    "epmc_nature": 600,
+    "epmc_nature": 1735,
     "openalex_springer": 1914,
+    "crossref_nature": 650,
     "openalex_arxiv_html": 306,
     "epmc_springer": 760,
-    "crossref_nature": 185,
     "crossref_copernicus": 15,
     "openalex_copernicus": 135,
     "epmc_plos": 85
   },
   "top_chart_tags_heuristic": {
+    "architecture_workflow": 1800,
+    "distribution_violin_box": 1479,
     "general_scientific": 1152,
-    "architecture_workflow": 1099,
-    "distribution_violin_box": 913,
-    "spectra_phase_3d": 440,
-    "scatter_regression": 419,
-    "network_graph_sankey": 394,
-    "microscopy_imaging": 354,
-    "omics_volcano_umap": 298,
-    "timeseries_trajectory": 294,
-    "heatmap_matrix": 222,
-    "survival_forest_clinical": 117,
-    "bar_grouped_stacked": 111,
-    "geospatial_map": 111,
-    "ternary_contour_phase": 74,
-    "radar_polar_circos": 42
+    "scatter_regression": 743,
+    "spectra_phase_3d": 625,
+    "network_graph_sankey": 615,
+    "microscopy_imaging": 513,
+    "timeseries_trajectory": 468,
+    "omics_volcano_umap": 404,
+    "heatmap_matrix": 357,
+    "survival_forest_clinical": 202,
+    "bar_grouped_stacked": 171,
+    "geospatial_map": 150,
+    "ternary_contour_phase": 128,
+    "radar_polar_circos": 90
   },
   "shards": {
     "shard_ai_cs.tar.gz": {
       "discipline": "ai_cs",
-      "file_count": 500,
-      "size_mb": 52.46
+      "file_count": 700,
+      "size_mb": 73.77
     },
     "shard_chemistry_materials.tar.gz": {
       "discipline": "chemistry_materials",
-      "file_count": 500,
-      "size_mb": 51.46
+      "file_count": 700,
+      "size_mb": 71.67
     },
     "shard_earth_climate.tar.gz": {
       "discipline": "earth_climate",
-      "file_count": 500,
-      "size_mb": 63.02
+      "file_count": 700,
+      "size_mb": 89.54
     },
     "shard_econ_social.tar.gz": {
       "discipline": "econ_social",
-      "file_count": 500,
-      "size_mb": 38.78
+      "file_count": 700,
+      "size_mb": 55.76
     },
     "shard_engineering_agriculture.tar.gz": {
       "discipline": "engineering_agriculture",
-      "file_count": 500,
-      "size_mb": 55.22
+      "file_count": 700,
+      "size_mb": 77.58
     },
     "shard_life_medicine.tar.gz": {
       "discipline": "life_medicine",
-      "file_count": 500,
-      "size_mb": 68.49
+      "file_count": 700,
+      "size_mb": 99.62
     },
     "shard_multidisciplinary.tar.gz": {
       "discipline": "multidisciplinary",
-      "file_count": 500,
-      "size_mb": 73.28
+      "file_count": 700,
+      "size_mb": 105.04
     },
     "shard_physics_astronomy.tar.gz": {
       "discipline": "physics_astronomy",
-      "file_count": 500,
-      "size_mb": 45.47
+      "file_count": 700,
+      "size_mb": 66.53
     }
   },
-  "total_shards_mb": 448.18
+  "total_shards_mb": 639.51
 }
