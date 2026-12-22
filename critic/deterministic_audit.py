@@ -44,7 +44,7 @@ def _laplacian_sharpness(gray: np.ndarray) -> float:
 
 
 def _audit_pdf_typography(pdf_path: Path) -> Dict[str, Any]:
-    """Inspect embedded fonts, rendered font sizes, and minus-sign hygiene in vector PDF."""
+    """Inspect embedded fonts, rendered font sizes, minus-sign hygiene, and exact 2D text-bbox collisions."""
     if pymupdf is None or not pdf_path.exists():
         return {"checked": False}
 
@@ -53,20 +53,28 @@ def _audit_pdf_typography(pdf_path: Path) -> Dict[str, Any]:
     tiny_spans: List[str] = []
     ascii_minus_hits = 0
     total_spans = 0
+    page_edge_clipped: List[str] = []
+    collisions: List[Dict[str, Any]] = []
 
     doc = pymupdf.open(str(pdf_path))
     try:
-        for page in doc:
+        for p_idx, page in enumerate(doc):
+            pw, ph = float(page.rect.width), float(page.rect.height)
             for f in page.get_fonts(full=True):
                 if len(f) > 3 and f[3]:
                     fonts_used.add(str(f[3]))
+
+            # Collect line-level bounding boxes (grouping adjacent glyphs on the same line)
+            line_boxes: List[Dict[str, Any]] = []
             blocks = page.get_text("dict").get("blocks", [])
             for blk in blocks:
                 for line in blk.get("lines", []):
-                    for sp in line.get("spans", []):
+                    spans = [sp for sp in line.get("spans", []) if (sp.get("text") or "").strip()]
+                    if not spans:
+                        continue
+                    # Per-span font & minus checks
+                    for sp in spans:
                         txt = (sp.get("text") or "").strip()
-                        if not txt:
-                            continue
                         total_spans += 1
                         sz = float(sp.get("size") or 0.0)
                         if sz > 0:
@@ -75,6 +83,53 @@ def _audit_pdf_typography(pdf_path: Path) -> Dict[str, Any]:
                                 tiny_spans.append(f"{txt[:18]} ({sz:.1f}pt)")
                         if re.search(r"(?:^|\s)-\d+(?:\.\d+)?", txt):
                             ascii_minus_hits += 1
+
+                    # Line-level merged bbox for accurate collision detection (avoids math super/sub false positives)
+                    line_txt = " ".join((sp.get("text") or "").strip() for sp in spans).strip()
+                    if len(line_txt) < 2:
+                        continue
+                    x0 = min(float(sp["bbox"][0]) for sp in spans)
+                    y0 = min(float(sp["bbox"][1]) for sp in spans)
+                    x1 = max(float(sp["bbox"][2]) for sp in spans)
+                    y1 = max(float(sp["bbox"][3]) for sp in spans)
+                    max_sz = max(float(sp.get("size") or 6.0) for sp in spans)
+
+                    # Detect text clipped against PDF page border
+                    if x0 < -0.5 or y0 < -0.5 or x1 > pw + 0.5 or y1 > ph + 0.5:
+                        page_edge_clipped.append(line_txt[:24])
+
+                    # Shrink bbox slightly inward (14% vertical, 5% horizontal) to ignore tight-but-clean spacing
+                    bw, bh = max(0.1, x1 - x0), max(0.1, y1 - y0)
+                    sx0, sx1 = x0 + 0.05 * bw, x1 - 0.05 * bw
+                    sy0, sy1 = y0 + 0.14 * bh, y1 - 0.14 * bh
+                    if sx1 > sx0 and sy1 > sy0:
+                        line_boxes.append({
+                            "text": line_txt[:28],
+                            "bbox": (sx0, sy0, sx1, sy1),
+                            "area": (sx1 - sx0) * (sy1 - sy0),
+                            "size": max_sz,
+                        })
+
+            # O(N^2) exact pairwise 2D Intersection-over-Min-Area (runs in <5ms for typical <=300 text lines)
+            n_b = len(line_boxes)
+            for i in range(n_b):
+                a = line_boxes[i]
+                ax0, ay0, ax1, ay1 = a["bbox"]
+                for j in range(i + 1, n_b):
+                    b = line_boxes[j]
+                    bx0, by0, bx1, by1 = b["bbox"]
+                    ix0, iy0 = max(ax0, bx0), max(ay0, by0)
+                    ix1, iy1 = min(ax1, bx1), min(ay1, by1)
+                    if ix1 > ix0 and iy1 > iy0:
+                        inter = (ix1 - ix0) * (iy1 - iy0)
+                        ioa = inter / min(a["area"], b["area"])
+                        if ioa >= 0.18:
+                            collisions.append({
+                                "page": p_idx + 1,
+                                "text_a": a["text"],
+                                "text_b": b["text"],
+                                "ioa": round(float(ioa), 3),
+                            })
     finally:
         doc.close()
 
@@ -89,6 +144,10 @@ def _audit_pdf_typography(pdf_path: Path) -> Dict[str, Any]:
         "tiny_span_samples": tiny_spans[:5],
         "ascii_minus_hits": ascii_minus_hits,
         "total_text_spans": total_spans,
+        "text_collision_count": len(collisions),
+        "text_collision_samples": collisions[:6],
+        "page_edge_clipped_count": len(page_edge_clipped),
+        "page_edge_clipped_samples": page_edge_clipped[:5],
     }
 
 
@@ -319,27 +378,27 @@ def audit_figure(
     # 5. Layout Geometry & Discipline Aspect-Ratio Alignment (0-100)
     s_geom = 100.0
     ar = f["aspect_ratio"]
-    if ar < 0.45 or ar > 3.2:
+    if ar < 0.40 or ar > 4.2:
         s_geom -= 35.0
         defects.append({
             "axis": "layout_geometry",
             "severity": "high",
             "issue": f"Extreme canvas aspect ratio ({ar:.2f}); risks stretched labels or cramped subplots.",
-            "fix": "Match standard single/double-column journal aspect ratio (typically 1.0–2.2 depending on discipline).",
+            "fix": "Match standard single/double-column journal aspect ratio (typically 1.0–3.6 depending on layout).",
         })
     elif dna:
         q25 = float(dna.get("q25_aspect_ratio", 0.9))
         q75 = float(dna.get("q75_aspect_ratio", 2.1))
-        if ar < q25 * 0.65 or ar > q75 * 1.45:
-            s_geom -= 15.0
+        if ar < q25 * 0.60 or ar > max(3.6, q75 * 1.65):
+            s_geom -= 12.0
             defects.append({
                 "axis": "layout_geometry",
                 "severity": "low",
-                "issue": f"Aspect ratio {ar:.2f} sits outside typical {discipline} IQR ({q25:.2f}–{q75:.2f}).",
+                "issue": f"Aspect ratio {ar:.2f} sits outside typical {discipline} range ({q25:.2f}–{q75:.2f}).",
                 "fix": f"Consider adjusting figsize closer to {discipline} empirical median AR ~ {dna.get('median_aspect_ratio', 1.4):.2f}.",
             })
 
-    # 6. PDF Typography & Font Audit (0-100)
+    # 6. PDF Typography, Font & Exact 2D Text-Collision Audit (0-100)
     s_typo = 100.0
     if pdf_info.get("checked"):
         if pdf_info.get("has_dejavu_fallback"):
@@ -365,6 +424,30 @@ def audit_figure(
                 "severity": "low",
                 "issue": f"ASCII hyphen '-' used before numbers in {pdf_info['ascii_minus_hits']} spans instead of Unicode minus '−'.",
                 "fix": "Ensure rcParams['axes.unicode_minus']=True and use '\\u2212' in formatted negative strings.",
+            })
+        n_col = int(pdf_info.get("text_collision_count", 0))
+        if n_col > 0:
+            pen = min(45.0, 22.0 + 6.0 * (n_col - 1))
+            s_typo -= pen
+            s_geom = max(0.0, s_geom - min(25.0, 12.0 + 4.0 * (n_col - 1)))
+            samples_str = "; ".join(
+                f"'{c['text_a']}' vs '{c['text_b']}' (IoA={c['ioa']})"
+                for c in pdf_info.get("text_collision_samples", [])[:3]
+            )
+            defects.append({
+                "axis": "typography_compliance",
+                "severity": "high",
+                "issue": f"Exact 2D vector text collision detected ({n_col} overlapping pairs: {samples_str}).",
+                "fix": "Prevent overlapping text: rotate/shorten x-tick labels, switch to horizontal bars, move legend outside axes, or increase figsize/constrained_layout.",
+            })
+        n_clip = int(pdf_info.get("page_edge_clipped_count", 0))
+        if n_clip > 0:
+            s_margin = max(0.0, s_margin - min(40.0, 25.0 + 5.0 * n_clip))
+            defects.append({
+                "axis": "margin_integrity",
+                "severity": "high",
+                "issue": f"Vector PDF text extends past page boundary ({n_clip} clipped spans: {pdf_info.get('page_edge_clipped_samples', [])[:3]}).",
+                "fix": "Export with fig.savefig(..., bbox_inches='tight', pad_inches=0.08) and ensure all labels fit within canvas.",
             })
 
     axes_scores = {

@@ -170,8 +170,11 @@ def extract_pixel_48d(img: Image.Image) -> np.ndarray:
 
     # 8x8 JPEG blockiness artifact indicator
     if nh >= 24 and nw >= 24:
-        dh_b = np.abs(gray_f[7::8, :] - gray_f[8::8, :][:gray_f[7::8, :].shape[0], :]).mean() if gray_f[8::8, :].shape[0] else 0.0
-        dh_all = np.abs(np.diff(gray_f, axis=0)).mean() + 1e-6
+        a_b = gray_f[7:-1:8, :]
+        b_b = gray_f[8::8, :]
+        n_b = min(a_b.shape[0], b_b.shape[0])
+        dh_b = float(np.abs(a_b[:n_b, :] - b_b[:n_b, :]).mean()) if n_b > 0 else 0.0
+        dh_all = float(np.abs(np.diff(gray_f, axis=0)).mean()) + 1e-6
         jpeg_block = float(min(3.0, dh_b / dh_all))
     else:
         jpeg_block = 1.0
