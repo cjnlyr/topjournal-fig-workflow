@@ -1,1 +1,40 @@
-# Local crawl caches and raw binary shards (stored in GitHub Releases, never in .git).raw_cache/data_shards/*.tar.gz*.tar*.zip*.webp*.png*.jpg*.jpeg*.tif*.tiff!docs/samples/*.png!docs/samples/*.jpg# Auth & secrets (never commit).gh_*/.env.env.**.pem*.key# Python & IDE__pycache__/*.py[cod]*$py.class.pytest_cache/.mypy_cache/.ipynb_checkpoints/.vscode/.idea/*.logtmp_*# Ephemeral local battle-test outputs & per-project style cooldown ledgersbattle_test/round*.pybattle_test/fig_round*.*battle_test/report_round*.json**/used_styles_ledger.json
+# Local crawl caches and raw binary shards (stored in GitHub Releases, never in .git)
+.raw_cache/
+data_shards/
+*.tar.gz
+*.tar
+*.zip
+*.webp
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+!docs/samples/*.png
+!docs/samples/*.jpg
+!skill/topjournal-figure-workflow/examples/*.png
+
+# Auth & secrets (never commit)
+.gh_*/
+.env
+.env.*
+*.pem
+*.key
+
+# Python & IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.log
+tmp_*
+
+# Ephemeral local battle-test outputs & per-project style cooldown ledgers
+battle_test/round*.py
+battle_test/fig_round*.*
+battle_test/report_round*.json
+**/used_styles_ledger.json
