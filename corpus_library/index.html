@@ -407,6 +407,15 @@
   };
 
   function humanArchetype(fa) {
+    const exact = {
+      polar_radar_circos: "Polar / Radar / Rose Chart",
+      umap_tsne_embedding: "UMAP / t-SNE Embedding",
+      event_study_did_trajectory: "DID Event-Study Trajectory",
+      roc_pr_calibration_curve: "ROC / PR & Calibration Curve",
+      spectra_xrd_ftir_waveform: "XRD / FTIR / XPS Spectra",
+      ridgeline_density_ecdf: "Ridgeline / ECDF Distribution",
+    };
+    if (exact[fa]) return exact[fa];
     const map = {
       umap: "UMAP", tsne: "t-SNE", did: "DID", roc: "ROC", pr: "PR",
       xrd: "XRD", ftir: "FTIR", ecdf: "ECDF", ols: "OLS", "3d": "3D",
