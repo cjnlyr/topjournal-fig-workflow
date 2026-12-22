@@ -1,0 +1,32 @@
+{
+  "release_tag": "v0.2-corpus",
+  "n_corpus_figures": 4000,
+  "n_real_mpl_pairs": 480,
+  "n_total_critic_samples": 8960,
+  "n_train_samples": 7152,
+  "n_val_samples": 1808,
+  "gpu": "NVIDIA L4",
+  "tier2_pixel_critic_48d": {
+    "epoch": 13,
+    "train_loss": 0.444,
+    "val_auc": 0.9682,
+    "val_pair_acc_journal": 0.995,
+    "val_pair_acc_real_mpl": 1.0,
+    "val_defect_acc": 0.9032,
+    "val_defect_f1": 0.8925
+  },
+  "tier2_siglip_fusion_critic": {
+    "epoch": 18,
+    "train_loss": 0.1984,
+    "val_auc": 0.987,
+    "val_pair_acc_journal": 0.995,
+    "val_pair_acc_real_mpl": 1.0,
+    "val_defect_acc": 0.9452,
+    "val_defect_f1": 0.9425
+  },
+  "tier3_visual_jev_4b": {
+    "status": "error",
+    "error": "Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported",
+    "traceback": "^^\n  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/tuners_utils.py\", line 978, in inject_adapter\n    self._create_and_replace(\n    ~~~~~~~~~~~~~~~~~~~~~~~~^\n        peft_config, adapter_name, target, target_name, parent, current_key=key\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 298, in _create_and_replace\n    new_module = self._create_new_module(lora_config, adapter_name, target, device_map=device_map, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/model.py\", line 447, in _create_new_module\n    new_module = dispatcher(target, adapter_name, config=lora_config, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/peft/tuners/lora/torchao.py\", line 160, in dispatch_torchao\n    if not is_torchao_available():\n           ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/peft/import_utils.py\", line 153, in is_torchao_available\n    raise ImportError(\n    ...<2 lines>...\n    )\nImportError: Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported\n"
+  }
+}
