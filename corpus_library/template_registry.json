@@ -8,10 +8,10 @@
   "n_coarse_canonical_centroids": 109,
   "n_fine_canonical_centroids": 226,
   "assignment_sources": {
-    "seed_caption_siglip": 5796,
-    "siglip_prototype": 1956,
-    "seed_caption_clean_refill": 205,
-    "heuristic_clean_refill": 43
+    "seed_caption_siglip": 5788,
+    "siglip_prototype": 1953,
+    "seed_caption_clean_refill": 213,
+    "heuristic_clean_refill": 46
   },
   "builtin_templates": [
     "plot_attention_token_map",
@@ -183,7 +183,7 @@
       "description": "Normalized + raw-count confusion matrix with per-class precision & recall marginal bars."
     },
     "event_study_did_trajectory": {
-      "count": 34,
+      "count": 35,
       "fine_canonical_count": 3,
       "recommended_template": "plot_event_study_did",
       "match_quality": "exact",
@@ -207,7 +207,7 @@
       "description": "Pure-Matplotlib Bezier alluvial/Sankey multi-stage flow diagram with exact percentages."
     },
     "network_graph_chord": {
-      "count": 124,
+      "count": 123,
       "fine_canonical_count": 8,
       "recommended_template": "plot_sankey_alluvial_flow",
       "match_quality": "companion_composite",
@@ -255,7 +255,7 @@
       "description": "Multi-metric restrained radar comparison (pairs with novel Polar DNA IQR ring)."
     },
     "raincloud_violin_distribution": {
-      "count": 146,
+      "count": 147,
       "fine_canonical_count": 8,
       "recommended_template": "plot_raincloud_paired_delta",
       "match_quality": "exact",
@@ -263,7 +263,7 @@
       "description": "Half-violin raincloud + raw replicates + 800-bootstrap paired delta 95% CI."
     },
     "ridgeline_density_ecdf": {
-      "count": 235,
+      "count": 234,
       "fine_canonical_count": 8,
       "recommended_template": "plot_ecdf_qq_diagnostics",
       "match_quality": "exact",
@@ -271,7 +271,7 @@
       "description": "Two-panel ECDF (KS-test badge) + Normal Q-Q diagnostics (companion: ridgeline joyplot)."
     },
     "boxplot_jitter_swarm": {
-      "count": 282,
+      "count": 283,
       "fine_canonical_count": 8,
       "recommended_template": "plot_violin_beeswarm_compact",
       "match_quality": "exact",
@@ -287,7 +287,7 @@
       "description": "Ashby / quadrant trade-off bubble chart with optimal-zone highlight (companion: Pareto frontier)."
     },
     "scatter_ols_marginal": {
-      "count": 334,
+      "count": 336,
       "fine_canonical_count": 8,
       "recommended_template": "plot_pareto_efficiency_frontier",
       "match_quality": "companion_composite",
@@ -311,7 +311,7 @@
       "description": "Factor impact forest + cumulative ablation waterfall synthesis."
     },
     "grouped_stacked_benchmark_bar": {
-      "count": 287,
+      "count": 288,
       "fine_canonical_count": 8,
       "recommended_template": "plot_dumbbell_slope_paired",
       "match_quality": "companion_composite",
@@ -319,7 +319,7 @@
       "description": "Benchmark comparison chart (upgraded to paired lollipop/dumbbell + error bounds)."
     },
     "timeseries_ci_ribbon": {
-      "count": 474,
+      "count": 475,
       "fine_canonical_count": 8,
       "recommended_template": "plot_timeseries_ci_ribbon",
       "match_quality": "exact",
@@ -327,7 +327,7 @@
       "description": "Multi-series temporal curve + shaded 95% CI ribbon + inset zoom + event window."
     },
     "geospatial_choropleth_map": {
-      "count": 325,
+      "count": 322,
       "fine_canonical_count": 7,
       "recommended_template": "plot_clustered_heatmap_annotated",
       "match_quality": "companion_composite",
@@ -343,7 +343,7 @@
       "description": "3D molecular/crystal structure (render 3D atoms in PyMOL/VESTA; use spectra/peak template for companion curves)."
     },
     "microscopy_histology_imaging": {
-      "count": 382,
+      "count": 381,
       "fine_canonical_count": 8,
       "recommended_template": "plot_raincloud_paired_delta",
       "match_quality": "companion_composite",
@@ -359,7 +359,7 @@
       "description": "Strict 1:1 equal-aspect multi-stage architecture with #232B33 micro-rounded boxes."
     },
     "mechanism_pathway_diagram": {
-      "count": 524,
+      "count": 523,
       "fine_canonical_count": 8,
       "recommended_template": "plot_nature_stage_architecture",
       "match_quality": "exact",

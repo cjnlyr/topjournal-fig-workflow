@@ -14,11 +14,12 @@
 
 ## Audit & Compliance Cleanup History
 
-- **Initial `v0.4-corpus` (8,000 rows)** adversarial copyright audit identified:
-  - ~`31` confirmed third-party restricted sub-assets (stock photos, reprinted publisher panels, `Non Commercial` / `CC-BY-SA` silhouettes, `Chicago Face Database`, proprietary satellite basemaps);
-  - `189` `BioRender.com` gray-zone figures (excluded proactively because standalone dataset redistribution terms differ from journal-article publication).
-- **Remediation**: `crawler/license_guard.py` was expanded to block all listed third-party/stock/map/BioRender markers; all flagged items were purged from `registry/`, live `gh-pages` thumbnails, and replaced with freshly audited native scientific figures passing the strengthened guard (`audit_dataset.py`: `0` errors).
-- **Clinical/Portrait Privacy Scan**: `0` patient-photograph/facial-consent hits across all `8,000` captions.
+- **Initial `v0.4-corpus` (8,000 rows)** adversarial copyright audits identified and purged **`259` flagged items total** across two rounds:
+  - **Pass 1–2 (`248` purged)**: ~`31` confirmed third-party restricted sub-assets (stock photos, reprinted publisher panels, `Non Commercial` / `CC-BY-SA` silhouettes, `Chicago Face Database`, proprietary satellite basemaps) + `189` `BioRender.com` gray-zone figures + manual exclusions.
+  - **Pass 3 Post-Completion Re-Audit (`11` purged)**: Caught regex word-boundary (`\b`) bugs that had missed `Maxar Technologies`, `with permission from the Royal Society of Chemistry`, `Yale Face Database`, `Photo credit:` / `Illustration by` / `courtesy of` credits, and `Esri World Topographic / Powered by Esri` basemaps; fixed all regexes in `crawler/license_guard.py`, added a permanent CI zero-hit assertion, and replaced all `259` items with audited native scientific figures.
+- **Remediation**: All `259` flagged items were purged from `registry/`, `corpus_library/`, and live `gh-pages` thumbnails (`8,000/8,000` exact 1:1 bijection verified; `audit_dataset.py`: `0` errors).
+- **Clinical/Portrait Privacy Scan**: `0` patient-photograph, facial-database, or facial-consent hits across all `8,000` captions.
+- **Legacy Release Note**: `v0.3-corpus` Release tarballs remain on GitHub as historical archives; `fetch_library.py` never extracts purged IDs (strict `catalog_index.json` whitelist + dual-source direct OA fetch for newly added figures).
 
 ## Citation & Modification Notice
 

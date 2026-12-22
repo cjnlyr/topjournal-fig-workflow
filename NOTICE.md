@@ -17,8 +17,8 @@ Even inside CC-BY articles, individual figures occasionally embed third-party as
 
 - `BioRender` (`created with BioRender.com`)
 - Commercial/non-CC-BY stock platforms (`iStock`, `Shutterstock`, `Alamy`, `Getty Images`, `Dreamstime`, `Adobe Stock`, `123RF`, `Depositphotos`, `Freepik`, `Unsplash`, `Pexels`, `Pixabay`)
-- Third-party permissions, `CC-BY-NC`/`ND`/`SA` (incl. spaced `Non Commercial`), restricted datasets (`Chicago Face Database`), `UK Biobank©` reproduced imagery, and publisher copyrights (`Cell Press`, `Wiley`, `Elsevier`, `AAAS`, `IEEE`, etc.)
-- Proprietary satellite/map basemaps (`Google Earth/Maps/Satellite`, `Bing Satellite`, `CNES/Airbus`, `Maxar Technologies`, `Esri`)
+- Third-party permissions, `CC-BY-NC`/`ND`/`SA` (incl. spaced `Non Commercial`), restricted datasets (`Chicago Face Database`, `Yale Face Database`), `UK Biobank©` reproduced imagery, and publisher copyrights (`Cell Press`, `Wiley`, `Elsevier`, `AAAS`, `IEEE`, `RSC`, etc.)
+- Proprietary satellite/map basemaps (`Google Earth/Maps/Satellite`, `Bing Satellite`, `CNES/Airbus`, `Maxar Technologies`, `Esri World Imagery/Topographic`)
 
 ## 4. Known Schema Limitation
 
