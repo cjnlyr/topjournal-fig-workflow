@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `multi_panel_statistical` (5124 Figures)
+# Coarse Visual Archetype: `multi_panel_statistical` (5123 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype multi_panel_statistical --limit 30 --out corpus_library/downloaded
@@ -11,7 +11,7 @@ python -m corpus_library.fetch_library --archetype multi_panel_statistical --lim
 | [`life_medicine`](../by_discipline/life_medicine.md) | 739 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 659 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 574 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 544 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 543 |
 | [`econ_social`](../by_discipline/econ_social.md) | 536 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 494 |
 
@@ -318,4 +318,4 @@ python -m corpus_library.fetch_library --archetype multi_panel_statistical --lim
 |  | [`communications_engin_10_1038_s44172_026_00635_2_fig_4_6ca02e`](https://doi.org/10.1038/s44172-026-00635-2) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | Communications Engineering (2026) | 1200×632 (1.90) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02626_1_fig_1_b8c8f7`](https://doi.org/10.1038/s41746-026-02626-1) | `ai_cs` | `grouped_stacked_benchmark_bar` | npj Digital Medicine (2026) | 1200×1098 (1.09) |
 
-> Showing top 300 of 5124 figures here for fast GitHub rendering. All 5124 records are in `catalog_index.json` and pullable via `fetch_library.py`.
+> Showing top 300 of 5123 figures here for fast GitHub rendering. All 5123 records are in `catalog_index.json` and pullable via `fetch_library.py`.

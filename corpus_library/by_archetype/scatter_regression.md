@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `scatter_regression` (123 Figures)
+# Coarse Visual Archetype: `scatter_regression` (124 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype scatter_regression --limit 30 --out corpus_library/downloaded
@@ -6,7 +6,7 @@ python -m corpus_library.fetch_library --archetype scatter_regression --limit 30
 
 | Discipline | Count |
 | :--- | :---: |
-| [`econ_social`](../by_discipline/econ_social.md) | 29 |
+| [`econ_social`](../by_discipline/econ_social.md) | 30 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 21 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 19 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 19 |
@@ -25,6 +25,7 @@ python -m corpus_library.fetch_library --archetype scatter_regression --limit 30
 | ★ | [`earth_system_science_10_5194_essd_18_7861_2026_figure_10_088827`](https://doi.org/10.5194/essd-18-7861-2026) | `earth_climate` | `sankey_alluvial_flow` | Earth System Science Data (2026) | 1600×635 (2.52) |
 | ★ | [`scientific_reports_10_1038_s41598_026_68074_9_fig_3_3d6cd5`](https://doi.org/10.1038/s41598-026-68074-9) | `ai_cs` | `scatter_ols_marginal` | Scientific Reports (2026) | 1200×549 (2.19) |
 | ★ | [`nature_photonics_10_1038_s41566_022_01152_2_fig_3_d0cc2a`](https://doi.org/10.1038/s41566-022-01152-2) | `physics_astronomy` | `grouped_stacked_benchmark_bar` | Nature Photonics (2023) | 1051×543 (1.94) |
+|  | [`communications_psych_10_1038_s44271_025_00314_6_fig_4_ccf293`](https://doi.org/10.1038/s44271-025-00314-6) | `econ_social` | `scatter_ols_marginal` | Communications Psychology (2025) | 1200×682 (1.76) |
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2601_00675_figure_3_c8c33a`](https://doi.org/10.48550/arxiv.2601.00675) | `ai_cs` | `scatter_ols_marginal` | arXiv (Multimodal/Agents CC-BY) (2026) | 1600×1132 (1.41) |
 |  | [`communications_psych_10_1038_s44271_025_00375_7_fig_1_995d16`](https://doi.org/10.1038/s44271-025-00375-7) | `econ_social` | `scatter_ols_marginal` | Communications Psychology (2025) | 1200×957 (1.25) |
 |  | [`nature_climate_chang_10_1038_s41558_024_01925_3_fig_2_73a445`](https://doi.org/10.1038/s41558-024-01925-3) | `earth_climate` | `scatter_ols_marginal` | Nature Climate Change (2024) | 1200×423 (2.84) |

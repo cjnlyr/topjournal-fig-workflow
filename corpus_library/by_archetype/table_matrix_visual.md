@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `table_matrix_visual` (131 Figures)
+# Coarse Visual Archetype: `table_matrix_visual` (130 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype table_matrix_visual --limit 30 --out corpus_library/downloaded
@@ -6,7 +6,7 @@ python -m corpus_library.fetch_library --archetype table_matrix_visual --limit 3
 
 | Discipline | Count |
 | :--- | :---: |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 45 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 44 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 36 |
 | [`econ_social`](../by_discipline/econ_social.md) | 25 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 12 |
@@ -130,7 +130,6 @@ python -m corpus_library.fetch_library --archetype table_matrix_visual --limit 3
 |  | [`npj_digital_medicine_10_1038_s41746_026_03233_w_fig_1_2b0de1`](https://doi.org/10.1038/s41746-026-03233-w) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1000×872 (1.15) |
 |  | [`nature_medicine_10_1038_s41591_025_03880_8_fig_1_a95d34`](https://doi.org/10.1038/s41591-025-03880-8) | `life_medicine` | `spectra_xrd_ftir_waveform` | Nature Medicine (2025) | 1200×1373 (0.87) |
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2503_21460_fig_4_820071`](https://doi.org/10.48550/arxiv.2503.21460) | `ai_cs` | `pipeline_architecture_schematic` | arXiv (Multimodal/Agents CC-BY) (2025) | 1588×787 (2.02) |
-|  | [`arxiv_multimodal_age_10_48550_arxiv_2511_00062_figure_8_231e4a`](https://doi.org/10.48550/arxiv.2511.00062) | `ai_cs` | `pipeline_architecture_schematic` | arXiv (Multimodal/Agents CC-BY) (2025) | 1280×704 (1.82) |
 |  | [`communications_physi_10_1038_s42005_025_02035_y_fig_1_f2aad8`](https://doi.org/10.1038/s42005-025-02035-y) | `physics_astronomy` | `mechanism_pathway_diagram` | Communications Physics (2025) | 950×649 (1.46) |
 |  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2504_13074_figure_4_3c7ab4`](https://doi.org/10.48550/arxiv.2504.13074) | `ai_cs` | `pipeline_architecture_schematic` | arXiv (AI/CS CC-BY) (2025) | 1554×642 (2.42) |
 |  | [`communications_mater_10_1038_s43246_026_01214_w_fig_4_d10f1f`](https://doi.org/10.1038/s43246-026-01214-w) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | Communications Materials (2026) | 1200×654 (1.83) |

@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 
-from templates.topjournal_styles import CHARCOAL, apply_topjournal_rc
+from templates.topjournal_styles import CHARCOAL, _ensure_glyph_font, _sanitize_scripts_for_active_font, apply_topjournal_rc
 
 LAYOUT_PRESETS = {
     "1x2": (1, 2, (7.8, 3.6)),
@@ -50,6 +50,12 @@ def compose_multipanel(
     apply_topjournal_rc()
     rows, cols, default_sz = LAYOUT_PRESETS[layout]
     fw, fh = figsize or default_sz
+    all_texts = [t for t in ([suptitle, footnote] + [s for s, _ in panels]) if t]
+    _ensure_glyph_font(*all_texts)
+    if suptitle:
+        (suptitle,) = _sanitize_scripts_for_active_font(suptitle)
+    if footnote:
+        (footnote,) = _sanitize_scripts_for_active_font(footnote)
 
     fig = plt.figure(figsize=(fw, fh), dpi=dpi, facecolor="#FFFFFF")
     gs = fig.add_gridspec(rows, cols, wspace=0.06, hspace=0.14)
@@ -63,6 +69,11 @@ def compose_multipanel(
         for r in range(rows):
             for c in range(cols):
                 axes_slots.append(fig.add_subplot(gs[r, c]))
+    if len(panels) > len(axes_slots):
+        plt.close(fig)
+        raise ValueError(
+            f"Too many panels ({len(panels)}) for layout '{layout}' (max {len(axes_slots)} slots)."
+        )
 
     letters = "abcdefghi"
     for idx, ax in enumerate(axes_slots):
@@ -70,7 +81,15 @@ def compose_multipanel(
             ax.axis("off")
             continue
         subtitle, png_p = panels[idx]
-        im = Image.open(png_p).convert("RGB")
+        if subtitle:
+            (subtitle,) = _sanitize_scripts_for_active_font(subtitle)
+        with Image.open(png_p) as raw_im:
+            if raw_im.mode in ("RGBA", "LA") or (raw_im.mode == "P" and "transparency" in raw_im.info):
+                rgba = raw_im.convert("RGBA")
+                bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+                im = Image.alpha_composite(bg, rgba).convert("RGB")
+            else:
+                im = raw_im.convert("RGB")
         ax.imshow(im, interpolation="lanczos")
         ax.set_xticks([]); ax.set_yticks([])
         for sp in ax.spines.values():

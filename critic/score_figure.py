@@ -191,7 +191,7 @@ def evaluate_figure(
     if a11y and a11y.get("checked"):
         for d in a11y.get("defects", []):
             (extra_high if d["severity"] == "high" else extra_warn).append(d)
-    if integrity and integrity.get("checked"):
+    if integrity:
         for d in integrity.get("defects", []):
             (extra_high if d["severity"] == "high" else extra_warn).append(d)
 
@@ -264,17 +264,26 @@ def main() -> None:
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
-    res = evaluate_figure(
-        args.image_path,
-        discipline=args.discipline,
-        pdf_path=args.pdf,
-        weights_path=Path(args.weights),
-        pass_threshold=args.pass_threshold,
-        script_path=args.script,
-        check_accessibility=not args.no_a11y,
-    )
+    import sys as _sys
+    try:
+        res = evaluate_figure(
+            args.image_path,
+            discipline=args.discipline,
+            pdf_path=args.pdf,
+            weights_path=Path(args.weights),
+            pass_threshold=args.pass_threshold,
+            script_path=args.script,
+            check_accessibility=not args.no_a11y,
+        )
+    except (FileNotFoundError, OSError, ValueError) as exc:
+        print(f"[ERROR] {exc}", file=_sys.stderr)
+        raise SystemExit(2)
+
     if args.json:
-        print(json.dumps(res, indent=2, ensure_ascii=False))
+        enc = (getattr(_sys.stdout, "encoding", "") or "").lower()
+        print(json.dumps(res, indent=2, ensure_ascii=("utf" not in enc), allow_nan=False))
+        if res["verdict"] == "FAIL":
+            raise SystemExit(1)
         return
 
     print(f"[{res['verdict']}] Unified Top-Journal Critic Score: {res['final_score']}/100 (threshold {res['pass_threshold']})")
@@ -306,6 +315,8 @@ def main() -> None:
         print("Advisory warnings (calibrated against 6,133 white-bg top-journal charts):")
         for w in res["advisory_warnings"]:
             print(f"  - [{w['rule']}] {w['message']}")
+    if res["verdict"] == "FAIL":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

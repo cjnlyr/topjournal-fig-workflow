@@ -9,7 +9,8 @@
   "n_fine_canonical_centroids": 223,
   "assignment_sources": {
     "seed_caption_siglip": 6008,
-    "siglip_prototype": 1992
+    "siglip_prototype": 1989,
+    "seed_caption_clean_refill": 3
   },
   "builtin_templates": [
     "plot_attention_token_map",
@@ -125,7 +126,7 @@
       "description": "Kaplan-Meier step survival curves with 95% CI ribbon, censored ticks, and aligned at-risk table."
     },
     "forest_effect_size": {
-      "count": 174,
+      "count": 175,
       "fine_canonical_count": 6,
       "recommended_template": "plot_forest_waterfall_attribution",
       "match_quality": "exact",
@@ -285,7 +286,7 @@
       "description": "Ashby / quadrant trade-off bubble chart with optimal-zone highlight (companion: Pareto frontier)."
     },
     "scatter_ols_marginal": {
-      "count": 331,
+      "count": 332,
       "fine_canonical_count": 8,
       "recommended_template": "plot_pareto_efficiency_frontier",
       "match_quality": "companion_composite",
@@ -349,7 +350,7 @@
       "description": "Experimental microscopy/clinical imaging (pair raw image panel with raincloud quantification)."
     },
     "pipeline_architecture_schematic": {
-      "count": 1247,
+      "count": 1245,
       "fine_canonical_count": 8,
       "recommended_template": "plot_nature_stage_architecture",
       "match_quality": "exact",

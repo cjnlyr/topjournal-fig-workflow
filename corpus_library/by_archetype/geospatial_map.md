@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `geospatial_map` (265 Figures)
+# Coarse Visual Archetype: `geospatial_map` (264 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --out corpus_library/downloaded
@@ -7,8 +7,8 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 | Discipline | Count |
 | :--- | :---: |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 144 |
-| [`econ_social`](../by_discipline/econ_social.md) | 45 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 45 |
+| [`econ_social`](../by_discipline/econ_social.md) | 44 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 12 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 11 |
 | [`ai_cs`](../by_discipline/ai_cs.md) | 7 |
@@ -279,5 +279,4 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`communications_engin_10_1038_s44172_026_00647_y_fig_2_33b543`](https://doi.org/10.1038/s44172-026-00647-y) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2026) | 1200×1105 (1.09) |
 |  | [`hydrology_and_earth__10_5194_hess_26_4345_2022_figure_1_0cc5eb`](https://doi.org/10.5194/hess-26-4345-2022) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2022) | 1600×424 (3.77) |
 |  | [`humanities_and_socia_10_1057_s41599_024_02639_9_fig_2_fca67a`](https://doi.org/10.1057/s41599-024-02639-9) | `econ_social` | `geospatial_choropleth_map` | Humanities and Social Sciences Communications (2024) | 1200×653 (1.84) |
-|  | [`arxiv_social_network_10_48550_arxiv_2609_17320_figure_2_2299dc`](https://doi.org/10.48550/arxiv.2609.17320) | `econ_social` | `pipeline_architecture_schematic` | arXiv (Social/Network CC-BY) (2026) | 1600×799 (2.00) |
 |  | [`scientific_reports_10_1038_s41598_026_48662_5_fig_3_fcc424`](https://doi.org/10.1038/s41598-026-48662-5) | `econ_social` | `geospatial_choropleth_map` | Scientific Reports (2026) | 1200×765 (1.57) |

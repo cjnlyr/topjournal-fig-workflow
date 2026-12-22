@@ -1,4 +1,4 @@
-# Fine Archetype: `scatter_ols_marginal` (331 Verified Figures)
+# Fine Archetype: `scatter_ols_marginal` (332 Verified Figures)
 
 - **Recommended Template**: [`plot_pareto_efficiency_frontier`](../by_template/plot_pareto_efficiency_frontier.md) (`templates.topjournal_styles`, match=`companion_composite`)
 - **Summary**: Scatter calibration / regression trade-off with direct non-overlapping labels.
@@ -9,7 +9,7 @@ python -m corpus_library.fetch_library --fine-archetype scatter_ols_marginal --l
 
 | Discipline | Count |
 | :--- | :---: |
-| [`econ_social`](../by_discipline/econ_social.md) | 99 |
+| [`econ_social`](../by_discipline/econ_social.md) | 100 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 56 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 41 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 40 |
@@ -271,4 +271,4 @@ python -m corpus_library.fetch_library --fine-archetype scatter_ols_marginal --l
 |  | [`scientific_reports_10_1038_s41598_023_48390_0_fig_3_61ea91`](https://doi.org/10.1038/s41598-023-48390-0) | `econ_social` | `seed_caption_siglip` | 0.88 | Scientific Reports (2023) | 1200×1115 (1.08) |
 |  | [`nature_food_10_1038_s43016_024_01070_2_fig_1_3bbd6e`](https://doi.org/10.1038/s43016-024-01070-2) | `engineering_agriculture` | `seed_caption_siglip` | 0.88 | Nature Food (2024) | 1200×1146 (1.05) |
 
-> Showing top 250 of 331 figures for fast web preview; all 331 are in `catalog_index.json`.
+> Showing top 250 of 332 figures for fast web preview; all 332 are in `catalog_index.json`.

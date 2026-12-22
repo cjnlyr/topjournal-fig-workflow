@@ -69,7 +69,7 @@ Note: Cross-OS GitHub Actions CI (`ubuntu-latest` + `windows-latest` × Python `
 
 See [`DATA_CARD.md`](../DATA_CARD.md) and [`NOTICE.md`](../NOTICE.md) for full details on:
 - Open-access publisher skew (Springer Nature / Nature Portfolio, Copernicus EGU, PLOS, CC-BY arXiv; no closed-access *Science*/*Cell*/*PNAS*/*NEJM*/*Lancet*/*IEEE*/*ACM*)
-- Per-figure third-party copyright & non-chart quality audit (`273` flagged/non-chart items purged across Passes 1–4: `259` copyright/privacy/BioRender/basemap + `14` AI demo/text-box images incl. `stop_sign.png` — and replaced with native statistical figures; `100.0%` SigLIP-SO400M re-indexed with `118` coarse / `223` fine centroids, `0/223` low-WB fine centroids; enforced in CI)
+- Per-figure third-party copyright & non-chart quality audit (`276` flagged/non-chart items purged across Passes 1–5: `259` copyright/privacy/BioRender/basemap + `14` AI demo/text-box images incl. `stop_sign.png` + `3` residual arXiv non-chart demos caught by V5.2 600-round audit — and replaced with native statistical figures; `7,997/8,000` SigLIP-SO400M indexed with `118` coarse / `223` fine centroids, `0/223` low-WB fine centroids; both license & arXiv non-chart filters enforced in CI)
 - Mandatory `CC-BY-4.0 §3` derivative thumbnail modification disclosure and takedown policy.
 
 ![Empirical Archetypes Across 8 Disciplines](samples/discipline_archetype_heatmap.png)
@@ -89,3 +89,15 @@ Before choosing thresholds for `critic/color_accessibility_audit.py`, we measure
 | **`hyper_sat_frac`** (`S >= 0.75, V >= 0.25`) | `0.00` | `0.00` | `0.00` | `0.016` | `0.191` | `0.310` | `warn > 0.35` (`4.1%` tail). |
 
 Verification (`tests/test_v51_integrity_a11y.py`): **`10/10` synthetic flaws/frauds caught**, **`4/4` clean controls passed (`0` high defects)**, **`50/50` built-in templates `PASS`**, Composer `2×2` `PASS 100.0`, and `battle_test` `R0=54.1 [FAIL] → R1=91.2 [PASS] → R2=100.0 [PASS]`.
+
+---
+
+## 6. V5.2 600-Round Adversarial Audit & Clean-Environment Check
+
+A fresh 600-round V5.0/V5.1 stress sweep (`R001–R600`) across all 50 templates (English + CJK + edge data), `panel_composer`, `origin_handoff`, `diversity_engine`, `scientific_integrity_audit` (AST + live Figure), `color_accessibility_audit`, `license_guard`, `8,000`-row corpus hygiene, and CLIs surfaced **19 distinct root causes**, all resolved in V5.2:
+- **Unicode Windows paths & color math** (`critic/color_accessibility_audit.py`): replaced `cv2.imread` with `np.fromfile` + `cv2.imdecode` (works on non-ASCII Windows paths), removed broken `vf <= 0.99` cap that dropped `#FF0000`, replaced quantized bin centers with exact pixel means, tuned `rainbow` yellow-green sweep (`0.05 → 0.035`), tuned red-green Machado-2009 threshold (`12.0 → 13.5`), and checked actual PDF background luminance before skipping pale text (`#E5E5E5` now caught!). Re-run: **`B4 100/100 PASS`**.
+- **AST & Live Figure integrity** (`critic/scientific_integrity_audit.py`): fixed empty-string `PermissionError: '.'`, per-axis `bar`/`barh`/log tracking, negative `barh` truncation, `plt.cm.jet` / `mpl.colormaps['jet']` / `get_cmap('turbo')`, `dropna(inplace=True)` / chained `.to_numpy()` / `fillna()`, tuple break markers, 3-axis disjoint checks, and non-existent `.py` handling. Re-run: **`B3 100/100 PASS`**.
+- **CLI & deterministic safety** (`critic/score_figure.py`, `critic/deterministic_audit.py`): non-zero exit code (`rc=1`) on `FAIL` (including `--script` `syntax_error`), clean `rc=2` on missing PNG (no Traceback), `cp1252`-safe `--json` (`ensure_ascii`), and `1×1` zero-`NaN` `edge_density`.
+- **Workflow & template fixes**: `workflow/panel_composer.py` (CJK glyph font selection, RGBA composited on `#FFFFFF`, strict slot overflow `ValueError`), `workflow/origin_handoff.py` (`;` delimiter sniff, reject `.json`/non-positive `figsize`, `allow_nan=False`), `templates/extended_templates.py` (`plot_volcano_differential` keeps extreme-x callouts inside spines: `12/12 V4 gallery ALL_PASS=True`, seed `777` `PASS 97.8 col=0`), `crawler/license_guard.py` (case-sensitive `(?-i:...)` proper-noun credits + expanded publisher permission list + hyphenated NC/ND/SA), and `retrieve_exemplars.py` mtime-keyed cache (`852 ms → 350 ms`).
+- **Residual arXiv cleanup**: purged `3` non-chart arXiv figures (`objaverse_banana.png`, dashcam frame, `Emergence World` 3D town) → replaced with `2` `npj Digital Medicine` + `1` `Communications Psychology` native charts (`8,000/8,000` bijection; enforced in CI).
+- **Zero-PyTorch clean `venv` check**: fresh isolated `venv` (`torch installed: False`, `pip install -r requirements.txt`) passed `render_styles_gallery` (`6/6`), `test_v51_integrity_a11y.py`, `score_figure` (`100.0/100`), `fetch_library --dry-run`, and standalone `examples/01_raincloud_paired_delta.py` (`100.0/100`).

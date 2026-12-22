@@ -1,6 +1,6 @@
 # Discipline Reference Library: `ai_cs` (1000 Verified Figures · V5.0)
 
-- **Dual-Source Pull**: `664` figures in [`v0.3-corpus/shard_ai_cs.tar.gz`](https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.3-corpus/shard_ai_cs.tar.gz) + `336` newly added clean figures pulled directly via verified OA `image_source_url` (zero 404s)
+- **Dual-Source Pull**: `662` figures in [`v0.3-corpus/shard_ai_cs.tar.gz`](https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.3-corpus/shard_ai_cs.tar.gz) + `338` newly added clean figures pulled directly via verified OA `image_source_url` (zero 404s)
 - **Fine Centroids ★**: `28` | **Coarse Centroids**: `16`
 ```bash
 python -m corpus_library.fetch_library --discipline ai_cs --out corpus_library/downloaded
@@ -10,14 +10,14 @@ python -m corpus_library.fetch_library --discipline ai_cs --out corpus_library/d
 
 | Fine Archetype | Count | Recommended Template |
 | :--- | :---: | :--- |
-| [`pipeline_architecture_schematic`](../by_fine_archetype/pipeline_architecture_schematic.md) | **382** | [`plot_nature_stage_architecture`](../by_template/plot_nature_stage_architecture.md) |
+| [`pipeline_architecture_schematic`](../by_fine_archetype/pipeline_architecture_schematic.md) | **381** | [`plot_nature_stage_architecture`](../by_template/plot_nature_stage_architecture.md) |
 | [`roc_pr_calibration_curve`](../by_fine_archetype/roc_pr_calibration_curve.md) | **90** | [`plot_roc_pr_calibration`](../by_template/plot_roc_pr_calibration.md) |
 | [`ablation_sensitivity_grid`](../by_fine_archetype/ablation_sensitivity_grid.md) | **59** | [`plot_forest_waterfall_attribution`](../by_template/plot_forest_waterfall_attribution.md) |
 | [`heatmap_correlation_matrix`](../by_fine_archetype/heatmap_correlation_matrix.md) | **53** | [`plot_split_triangle_dual_matrix`](../by_template/plot_split_triangle_dual_matrix.md) |
 | [`umap_tsne_embedding`](../by_fine_archetype/umap_tsne_embedding.md) | **39** | [`plot_umap_embedding_density`](../by_template/plot_umap_embedding_density.md) |
 | [`boxplot_jitter_swarm`](../by_fine_archetype/boxplot_jitter_swarm.md) | **31** | [`plot_violin_beeswarm_compact`](../by_template/plot_violin_beeswarm_compact.md) |
 | [`grouped_stacked_benchmark_bar`](../by_fine_archetype/grouped_stacked_benchmark_bar.md) | **26** | [`plot_dumbbell_slope_paired`](../by_template/plot_dumbbell_slope_paired.md) |
-| [`forest_effect_size`](../by_fine_archetype/forest_effect_size.md) | **24** | [`plot_forest_waterfall_attribution`](../by_template/plot_forest_waterfall_attribution.md) |
+| [`forest_effect_size`](../by_fine_archetype/forest_effect_size.md) | **25** | [`plot_forest_waterfall_attribution`](../by_template/plot_forest_waterfall_attribution.md) |
 | [`molecular_crystal_structure`](../by_fine_archetype/molecular_crystal_structure.md) | **24** | [`plot_spectra_peak_deconv`](../by_template/plot_spectra_peak_deconv.md) |
 | [`ridgeline_density_ecdf`](../by_fine_archetype/ridgeline_density_ecdf.md) | **22** | [`plot_ecdf_qq_diagnostics`](../by_template/plot_ecdf_qq_diagnostics.md) |
 | [`timeseries_ci_ribbon`](../by_fine_archetype/timeseries_ci_ribbon.md) | **22** | [`plot_timeseries_ci_ribbon`](../by_template/plot_timeseries_ci_ribbon.md) |
@@ -205,6 +205,7 @@ python -m corpus_library.fetch_library --discipline ai_cs --out corpus_library/d
 |  | [`npj_digital_medicine_10_1038_s41746_026_03165_5_fig_4_07fb0b`](https://doi.org/10.1038/s41746-026-03165-5) | `forest_effect_size` | `plot_forest_waterfall_attribution` | npj Digital Medicine (2026) | 1200×916 (1.31) | 91% | `#B4CCE4` `#5484B4` |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00896_7_fig_2_fb11c4`](https://doi.org/10.1038/s41746-023-00896-7) | `forest_effect_size` | `plot_forest_waterfall_attribution` | npj Digital Medicine (2023) | 1200×1210 (0.99) | 68% | `#0C843C` `#9CE49C` |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00819_6_fig_3_f3cc9e`](https://doi.org/10.1038/s41746-023-00819-6) | `forest_effect_size` | `plot_forest_waterfall_attribution` | npj Digital Medicine (2023) | 1200×1302 (0.92) | 92% | `#FCE4CC` `#FCB46C` |
+|  | [`npj_digital_medicine_10_1038_s41746_026_03703_1_fig_3_787ccd`](https://doi.org/10.1038/s41746-026-03703-1) | `forest_effect_size` | `plot_forest_waterfall_attribution` | npj Digital Medicine (2026) | 1200×560 (2.14) | 80% | `#FCCCCC` `#FCCCFC` |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02634_1_fig_2_787507`](https://doi.org/10.1038/s41746-026-02634-1) | `forest_effect_size` | `plot_forest_waterfall_attribution` | npj Digital Medicine (2026) | 1200×880 (1.36) | 84% | `#84E4E4` `#3CCCCC` |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00773_3_fig_1_60a682`](https://doi.org/10.1038/s41746-023-00773-3) | `forest_effect_size` | `plot_forest_waterfall_attribution` | npj Digital Medicine (2023) | 1200×440 (2.73) | 72% |  |
 |  | [`scientific_data_10_1038_s41597_026_08381_y_fig_1_036a41`](https://doi.org/10.1038/s41597-026-08381-y) | `geospatial_choropleth_map` | `plot_clustered_heatmap_annotated` | Scientific Data (2026) | 1200×1532 (0.78) | 76% | `#0C0C9C` `#CCFCB4` |
@@ -649,6 +650,7 @@ python -m corpus_library.fetch_library --discipline ai_cs --out corpus_library/d
 |  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2504_13074_figure_4_3c7ab4`](https://doi.org/10.48550/arxiv.2504.13074) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (AI/CS CC-BY) (2025) | 1554×642 (2.42) | 58% | `#3C3C24` `#6C6C54` |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03527_z_fig_1_212ca9`](https://doi.org/10.1038/s41746-026-03527-z) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | npj Digital Medicine (2026) | 1200×338 (3.55) | 51% | `#54B4E4` `#84CCFC` |
 |  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2404_00578_figure_3_08fa1e`](https://doi.org/10.48550/arxiv.2404.00578) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (AI/CS CC-BY) (2024) | 1434×854 (1.68) | 50% | `#FCE4CC` `#CCCCFC` |
+|  | [`npj_digital_medicine_10_1038_s41746_026_03703_1_fig_2_ded148`](https://doi.org/10.1038/s41746-026-03703-1) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | npj Digital Medicine (2026) | 1200×566 (2.12) | 58% | `#549CCC` `#B4CCE4` |
 |  | [`nature_machine_intel_10_1038_s42256_023_00714_5_fig_1_140158`](https://doi.org/10.1038/s42256-023-00714-5) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | Nature Machine Intelligence (2023) | 1056×759 (1.39) | 67% | `#0C9C9C` `#FCB424` |
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2508_00795_figure_2_588bc3`](https://doi.org/10.48550/arxiv.2508.00795) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (Multimodal/Agents CC-BY) (2025) | 1600×694 (2.31) | 45% | `#B4CCE4` `#FCCC0C` |
 |  | [`npj_digital_medicine_10_1038_s41746_024_01221_6_fig_3_300bf2`](https://doi.org/10.1038/s41746-024-01221-6) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | npj Digital Medicine (2024) | 1200×1104 (1.09) | 32% | `#54B4CC` `#843C9C` |
@@ -759,8 +761,6 @@ python -m corpus_library.fetch_library --discipline ai_cs --out corpus_library/d
 |  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2606_03748_figure_6_c4c3c2`](https://doi.org/10.48550/arxiv.2606.03748) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (AI/CS CC-BY) (2026) | 682×682 (1.00) | 0% | `#3C3C3C` `#9C846C` |
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2607_08448_figure_3_2cd370`](https://doi.org/10.48550/arxiv.2607.08448) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (Multimodal/Agents CC-BY) (2026) | 1399×1400 (1.00) | 0% | `#846C6C` `#54543C` |
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2406_12793_figure_2_f2f008`](https://doi.org/10.48550/arxiv.2406.12793) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (Multimodal/Agents CC-BY) (2024) | 1600×777 (2.06) | 52% | `#3C54FC` `#3C3C54` |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2407_07726_figure_15_789121`](https://doi.org/10.48550/arxiv.2407.07726) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (AI/CS CC-BY) (2024) | 1600×960 (1.67) | 89% | `#846C3C` `#543C24` |
-|  | [`arxiv_multimodal_age_10_48550_arxiv_2511_00062_figure_8_231e4a`](https://doi.org/10.48550/arxiv.2511.00062) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (Multimodal/Agents CC-BY) (2025) | 1280×704 (1.82) | 0% | `#242424` `#54543C` |
 |  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2409_18869_figure_4_09ab28`](https://doi.org/10.48550/arxiv.2409.18869) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (AI/CS CC-BY) (2024) | 1600×1531 (1.04) | 10% | `#242424` `#6C543C` |
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2503_21614_figure_4_620c1d`](https://doi.org/10.48550/arxiv.2503.21614) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (Multimodal/Agents CC-BY) (2025) | 556×426 (1.30) | 28% | `#546C6C` `#E4CCB4` |
 |  | [`scientific_data_10_1038_s41597_026_09152_5_fig_12_ada6cd`](https://doi.org/10.1038/s41597-026-09152-5) | `polar_radar_circos` | `plot_radar_spider_comparison` | Scientific Data (2026) | 1200×621 (1.93) | 33% | `#9C5454` `#6C84B4` |

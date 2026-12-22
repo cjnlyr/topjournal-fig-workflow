@@ -1,4 +1,4 @@
-# Fine Archetype: `forest_effect_size` (174 Verified Figures)
+# Fine Archetype: `forest_effect_size` (175 Verified Figures)
 
 - **Recommended Template**: [`plot_forest_waterfall_attribution`](../by_template/plot_forest_waterfall_attribution.md) (`templates.topjournal_styles`, match=`exact`)
 - **Summary**: Forest plot with aligned [95% CI] tabular readout paired with attribution waterfall.
@@ -12,7 +12,7 @@ python -m corpus_library.fetch_library --fine-archetype forest_effect_size --lim
 | [`econ_social`](../by_discipline/econ_social.md) | 70 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 30 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 29 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 24 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 25 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 13 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 5 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 2 |
@@ -178,6 +178,7 @@ python -m corpus_library.fetch_library --fine-archetype forest_effect_size --lim
 |  | [`nature_medicine_10_1038_s41591_022_01909_w_fig_1_91a40e`](https://doi.org/10.1038/s41591-022-01909-w) | `life_medicine` | `siglip_prototype` | 0.80 | Nature Medicine (2022) | 632×1600 (0.40) |
 |  | [`nature_human_behavio_10_1038_s41562_026_02471_y_fig_2_454359`](https://doi.org/10.1038/s41562-026-02471-y) | `econ_social` | `siglip_prototype` | 0.79 | Nature Human Behaviour (2026) | 1200×939 (1.28) |
 |  | [`humanities_and_socia_10_1057_s41599_022_01174_9_fig_1_6daa3d`](https://doi.org/10.1057/s41599-022-01174-9) | `econ_social` | `siglip_prototype` | 0.79 | Humanities and Social Sciences Communications (2022) | 1200×859 (1.40) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_03703_1_fig_3_787ccd`](https://doi.org/10.1038/s41746-026-03703-1) | `ai_cs` | `seed_caption_clean_refill` | 0.78 | npj Digital Medicine (2026) | 1200×560 (2.14) |
 |  | [`communications_psych_10_1038_s44271_024_00146_w_fig_3_2e230f`](https://doi.org/10.1038/s44271-024-00146-w) | `econ_social` | `siglip_prototype` | 0.78 | Communications Psychology (2024) | 1200×693 (1.73) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02634_1_fig_2_787507`](https://doi.org/10.1038/s41746-026-02634-1) | `ai_cs` | `siglip_prototype` | 0.78 | npj Digital Medicine (2026) | 1200×880 (1.36) |
 |  | [`communications_psych_10_1038_s44271_026_00515_7_fig_1_27c906`](https://doi.org/10.1038/s44271-026-00515-7) | `econ_social` | `siglip_prototype` | 0.78 | Communications Psychology (2026) | 1200×1468 (0.82) |

@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `violin_box_raincloud` (174 Figures)
+# Coarse Visual Archetype: `violin_box_raincloud` (175 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype violin_box_raincloud --limit 30 --out corpus_library/downloaded
@@ -8,7 +8,7 @@ python -m corpus_library.fetch_library --archetype violin_box_raincloud --limit 
 | :--- | :---: |
 | [`econ_social`](../by_discipline/econ_social.md) | 60 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 40 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 22 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 23 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 15 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 14 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 9 |
@@ -25,6 +25,7 @@ python -m corpus_library.fetch_library --archetype violin_box_raincloud --limit 
 | ★ | [`hydrology_and_earth__10_5194_hess_30_7007_2026_figure_1_207c5d`](https://doi.org/10.5194/hess-30-7007-2026) | `earth_climate` | `ridgeline_density_ecdf` | Hydrology and Earth System Sciences (2026) | 1196×1600 (0.75) |
 | ★ | [`nature_food_10_1038_s43016_023_00795_w_fig_3_05bf74`](https://doi.org/10.1038/s43016-023-00795-w) | `engineering_agriculture` | `forest_effect_size` | Nature Food (2023) | 1061×1261 (0.84) |
 | ★ | [`nature_medicine_10_1038_s41591_022_02051_3_fig_2_cbbb5d`](https://doi.org/10.1038/s41591-022-02051-3) | `life_medicine` | `grouped_stacked_benchmark_bar` | Nature Medicine (2022) | 1200×1224 (0.98) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_03703_1_fig_2_ded148`](https://doi.org/10.1038/s41746-026-03703-1) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1200×566 (2.12) |
 |  | [`communications_psych_10_1038_s44271_025_00356_w_fig_1_b7d3bb`](https://doi.org/10.1038/s44271-025-00356-w) | `econ_social` | `raincloud_violin_distribution` | Communications Psychology (2025) | 1200×1245 (0.96) |
 |  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2512_11150_figure_4_9f2163`](https://doi.org/10.48550/arxiv.2512.11150) | `econ_social` | `confusion_table_matrix` | arXiv (Econ/Stat CC-BY) (2025) | 1600×627 (2.55) |
 |  | [`nature_human_behavio_10_1038_s41562_026_02522_4_fig_1_c6803c`](https://doi.org/10.1038/s41562-026-02522-4) | `econ_social` | `boxplot_jitter_swarm` | Nature Human Behaviour (2026) | 1200×664 (1.81) |

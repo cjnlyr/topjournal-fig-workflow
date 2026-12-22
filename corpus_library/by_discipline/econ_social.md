@@ -1,6 +1,6 @@
 # Discipline Reference Library: `econ_social` (1000 Verified Figures · V5.0)
 
-- **Dual-Source Pull**: `687` figures in [`v0.3-corpus/shard_econ_social.tar.gz`](https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.3-corpus/shard_econ_social.tar.gz) + `313` newly added clean figures pulled directly via verified OA `image_source_url` (zero 404s)
+- **Dual-Source Pull**: `686` figures in [`v0.3-corpus/shard_econ_social.tar.gz`](https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.3-corpus/shard_econ_social.tar.gz) + `314` newly added clean figures pulled directly via verified OA `image_source_url` (zero 404s)
 - **Fine Centroids ★**: `29` | **Coarse Centroids**: `15`
 ```bash
 python -m corpus_library.fetch_library --discipline econ_social --out corpus_library/downloaded
@@ -10,8 +10,8 @@ python -m corpus_library.fetch_library --discipline econ_social --out corpus_lib
 
 | Fine Archetype | Count | Recommended Template |
 | :--- | :---: | :--- |
-| [`pipeline_architecture_schematic`](../by_fine_archetype/pipeline_architecture_schematic.md) | **167** | [`plot_nature_stage_architecture`](../by_template/plot_nature_stage_architecture.md) |
-| [`scatter_ols_marginal`](../by_fine_archetype/scatter_ols_marginal.md) | **99** | [`plot_pareto_efficiency_frontier`](../by_template/plot_pareto_efficiency_frontier.md) |
+| [`pipeline_architecture_schematic`](../by_fine_archetype/pipeline_architecture_schematic.md) | **166** | [`plot_nature_stage_architecture`](../by_template/plot_nature_stage_architecture.md) |
+| [`scatter_ols_marginal`](../by_fine_archetype/scatter_ols_marginal.md) | **100** | [`plot_pareto_efficiency_frontier`](../by_template/plot_pareto_efficiency_frontier.md) |
 | [`forest_effect_size`](../by_fine_archetype/forest_effect_size.md) | **70** | [`plot_forest_waterfall_attribution`](../by_template/plot_forest_waterfall_attribution.md) |
 | [`timeseries_ci_ribbon`](../by_fine_archetype/timeseries_ci_ribbon.md) | **66** | [`plot_timeseries_ci_ribbon`](../by_template/plot_timeseries_ci_ribbon.md) |
 | [`heatmap_correlation_matrix`](../by_fine_archetype/heatmap_correlation_matrix.md) | **64** | [`plot_split_triangle_dual_matrix`](../by_template/plot_split_triangle_dual_matrix.md) |
@@ -695,7 +695,6 @@ python -m corpus_library.fetch_library --discipline econ_social --out corpus_lib
 |  | [`humanities_and_socia_10_1057_s41599_023_01914_5_fig_2_da6515`](https://doi.org/10.1057/s41599-023-01914-5) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | Humanities and Social Sciences Communications (2023) | 1200×677 (1.77) | 21% | `#849C84` `#CCCC84` |
 |  | [`humanities_and_socia_10_1057_s41599_024_02778_z_fig_1_c2a741`](https://doi.org/10.1057/s41599-024-02778-z) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | Humanities and Social Sciences Communications (2024) | 1200×500 (2.40) | 86% |  |
 |  | [`communications_psych_10_1038_s44271_026_00402_1_fig_1_76706f`](https://doi.org/10.1038/s44271-026-00402-1) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | Communications Psychology (2026) | 1200×670 (1.79) | 0% | `#243C6C` `#546C84` |
-|  | [`arxiv_social_network_10_48550_arxiv_2609_17320_figure_2_2299dc`](https://doi.org/10.48550/arxiv.2609.17320) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | arXiv (Social/Network CC-BY) (2026) | 1600×799 (2.00) | 0% | `#3C6C24` `#243C24` |
 |  | [`humanities_and_socia_10_1057_s41599_022_01289_z_fig_1_00af5d`](https://doi.org/10.1057/s41599-022-01289-z) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | Humanities and Social Sciences Communications (2022) | 1200×481 (2.50) | 89% |  |
 |  | [`nature_cities_10_1038_s44284_025_00239_5_fig_2_aa1050`](https://doi.org/10.1038/s44284-025-00239-5) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | Nature Cities (2025) | 1053×1600 (0.66) | 75% | `#24240C` `#FCFCCC` |
 |  | [`communications_psych_10_1038_s44271_024_00102_8_fig_1_24d0e1`](https://doi.org/10.1038/s44271-024-00102-8) | `pipeline_architecture_schematic` | `plot_nature_stage_architecture` | Communications Psychology (2024) | 1000×478 (2.09) | 92% |  |
@@ -883,6 +882,7 @@ python -m corpus_library.fetch_library --discipline econ_social --out corpus_lib
 |  | [`communications_psych_10_1038_s44271_024_00091_8_fig_3_54b024`](https://doi.org/10.1038/s44271-024-00091-8) | `scatter_ols_marginal` | `plot_pareto_efficiency_frontier` | Communications Psychology (2024) | 1200×925 (1.30) | 79% | `#E4B4CC` `#9CCCCC` |
 |  | [`nature_human_behavio_10_1038_s41562_024_01882_z_fig_2_2e8c61`](https://doi.org/10.1038/s41562-024-01882-z) | `scatter_ols_marginal` | `plot_pareto_efficiency_frontier` | Nature Human Behaviour (2024) | 1200×552 (2.17) | 80% | `#E4B4CC` `#B4E4E4` |
 |  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2512_11150_figure_3_0bbc25`](https://doi.org/10.48550/arxiv.2512.11150) | `scatter_ols_marginal` | `plot_pareto_efficiency_frontier` | arXiv (Econ/Stat CC-BY) (2025) | 1600×710 (2.25) | 84% | `#E48454` `#FCCCB4` |
+|  | [`communications_psych_10_1038_s44271_025_00314_6_fig_4_ccf293`](https://doi.org/10.1038/s44271-025-00314-6) | `scatter_ols_marginal` | `plot_pareto_efficiency_frontier` | Communications Psychology (2025) | 1200×682 (1.76) | 75% | `#9C9CCC` `#6CB4CC` |
 |  | [`nature_human_behavio_10_1038_s41562_025_02308_0_fig_2_097bc0`](https://doi.org/10.1038/s41562-025-02308-0) | `scatter_ols_marginal` | `plot_pareto_efficiency_frontier` | Nature Human Behaviour (2026) | 1055×512 (2.06) | 73% | `#E4B4B4` `#B4CCE4` |
 |  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2502_07641_figure_2_2ec9a3`](https://doi.org/10.48550/arxiv.2502.07641) | `scatter_ols_marginal` | `plot_pareto_efficiency_frontier` | arXiv (Econ/Stat CC-BY) (2025) | 1600×1127 (1.42) | 68% | `#FCCC6C` `#54CCFC` |
 |  | [`scientific_reports_10_1038_s41598_025_23341_z_fig_15_f66f3e`](https://doi.org/10.1038/s41598-025-23341-z) | `scatter_ols_marginal` | `plot_pareto_efficiency_frontier` | Scientific Reports (2025) | 1200×887 (1.35) | 81% | `#CC2424` `#FC2424` |

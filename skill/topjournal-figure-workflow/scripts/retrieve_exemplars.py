@@ -9,7 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -121,8 +121,17 @@ def expand_bilingual_query(query: str) -> str:
     return f"{q} {' '.join(extras)}"
 
 
+_CORPUS_CACHE: Dict[tuple, pd.DataFrame] = {}
+
+
 def load_corpus() -> pd.DataFrame:
-    """Load the full 5,600-figure v0.3 corpus, left-joining SigLIP enrichment columns when available."""
+    """Load the full 8,000-figure v0.4-clean corpus (cached by file mtime), left-joining SigLIP enrichment columns."""
+    p_mt = PARQUET_PATH.stat().st_mtime_ns if PARQUET_PATH.exists() else None
+    e_mt = ENRICHED_PATH.stat().st_mtime_ns if ENRICHED_PATH.exists() else None
+    cache_key = (p_mt, e_mt)
+    if cache_key in _CORPUS_CACHE:
+        return _CORPUS_CACHE[cache_key]
+
     if PARQUET_PATH.exists() and ENRICHED_PATH.exists():
         base_df = pd.read_parquet(PARQUET_PATH)
         enr_df = pd.read_parquet(ENRICHED_PATH)
@@ -137,13 +146,19 @@ def load_corpus() -> pd.DataFrame:
                 merged["is_canonical_exemplar"] = merged["is_canonical_exemplar"].where(
                     merged["is_canonical_exemplar"].notna(), False
                 ).astype(bool)
-            return merged
-        return base_df if len(base_df) >= len(enr_df) else enr_df
-    if PARQUET_PATH.exists():
-        return pd.read_parquet(PARQUET_PATH)
-    if ENRICHED_PATH.exists():
-        return pd.read_parquet(ENRICHED_PATH)
-    raise FileNotFoundError(f"Corpus metadata not found at {PARQUET_PATH}")
+            out_df = merged
+        else:
+            out_df = base_df if len(base_df) >= len(enr_df) else enr_df
+    elif PARQUET_PATH.exists():
+        out_df = pd.read_parquet(PARQUET_PATH)
+    elif ENRICHED_PATH.exists():
+        out_df = pd.read_parquet(ENRICHED_PATH)
+    else:
+        raise FileNotFoundError(f"Corpus metadata not found at {PARQUET_PATH}")
+
+    _CORPUS_CACHE.clear()
+    _CORPUS_CACHE[cache_key] = out_df
+    return out_df
 
 
 def retrieve(

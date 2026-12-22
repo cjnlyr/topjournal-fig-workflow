@@ -1,6 +1,6 @@
 # Empirical Discipline Style Guide (Distilled from N = 8,000 Clean CC-BY/CC0 Top-Journal Figures)
 
-Every benchmark below is measured directly on **`v0.4-clean` (`8,000` audited clean CC-BY/CC0 top-journal figures — `1,000` per discipline across `55` journals/collections, `3,558` unique DOIs, 2022–2026)** stored in `registry/figures_metadata.parquet`, with **100.0% (`8,000 / 8,000`) visual archetype indexing** via **`ViT-SO400M-14-SigLIP-384`**.
+Every benchmark below is measured directly on **`v0.4-clean` (`8,000` audited clean CC-BY/CC0 top-journal figures — `1,000` per discipline across `55` journals/collections, `3,559` unique DOIs, 2022–2026)** stored in `registry/figures_metadata.parquet`, with **`7,997/8,000` (99.96%) visual archetype indexing** via **`ViT-SO400M-14-SigLIP-384`** (`3` V5.2 clean refills caption-seeded).
 
 ---
 
@@ -24,7 +24,7 @@ Every benchmark below is measured directly on **`v0.4-clean` (`8,000` audited cl
 ## 2. Five Empirical Laws Distilled from Top Journals
 
 1. **Light/White Canvas Is Universal (`99.5%–100.0%`)**: Never put tinted background washes, dark UI themes, or decorative shadow cards behind statistical plots. Median whitespace is `64.5%–74.7%` of total area.
-2. **Restrained Saturation (`0.118–0.167`) Beats Neon Defaults**: Dominant journal swatches cluster around muted slate-blues (`#B4CCE4`, `#9CCCE4`, `#9CB4CC`, `#CCE4FC`), warm sand/peach (`#FCE4CC`, `#FCCCB4`), and soft coral/rose (`#FCCCCC`, `#E4B4B4`) paired with dark charcoal typography (`#232B33`) and Okabe–Ito colorblind-safe accents (`#0072B2`, `#D55E00`, `#009E73`, `#7F7F7F`).
+2. **Restrained Saturation (`0.117–0.167`) Beats Neon Defaults**: Dominant journal swatches cluster around muted slate-blues (`#B4CCE4`, `#9CCCE4`, `#9CB4CC`, `#CCE4FC`), warm sand/peach (`#FCE4CC`, `#FCCCB4`), and soft coral/rose (`#FCCCCC`, `#E4B4B4`) paired with dark charcoal typography (`#232B33`) and Okabe–Ito colorblind-safe accents (`#0072B2`, `#D55E00`, `#009E73`, `#7F7F7F`).
 3. **Match Aspect Ratio to Discipline**:
    - **AI/CS**: wide (`AR ~1.43–1.95` IQR upper half) for left-to-right pipelines, qualitative grids, and Pareto/ablation rows.
    - **Multidisciplinary & Life/Medicine**: compact (`AR ~1.04–1.46`) for high-density 4–6 panel `(a)–(f)` syntheses.

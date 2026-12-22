@@ -1,17 +1,17 @@
-# Fine Archetype: `pipeline_architecture_schematic` (1247 Verified Figures)
+# Fine Archetype: `pipeline_architecture_schematic` (1245 Verified Figures)
 
 - **Recommended Template**: [`plot_nature_stage_architecture`](../by_template/plot_nature_stage_architecture.md) (`templates.topjournal_styles`, match=`exact`)
 - **Summary**: Strict 1:1 equal-aspect multi-stage architecture with #232B33 micro-rounded boxes.
-- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `975` / `272`
+- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `975` / `269`
 ```bash
 python -m corpus_library.fetch_library --fine-archetype pipeline_architecture_schematic --limit 25 --out corpus_library/downloaded
 ```
 
 | Discipline | Count |
 | :--- | :---: |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 382 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 381 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 204 |
-| [`econ_social`](../by_discipline/econ_social.md) | 167 |
+| [`econ_social`](../by_discipline/econ_social.md) | 166 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 142 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 120 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 95 |
@@ -271,4 +271,4 @@ python -m corpus_library.fetch_library --fine-archetype pipeline_architecture_sc
 |  | [`nature_machine_intel_10_1038_s42256_026_01350_5_fig_2_781b36`](https://doi.org/10.1038/s42256-026-01350-5) | `ai_cs` | `seed_caption_siglip` | 0.96 | Nature Machine Intelligence (2026) | 1200×1451 (0.83) |
 |  | [`communications_biolo_10_1038_s42003_026_11264_y_fig_1_9a210b`](https://doi.org/10.1038/s42003-026-11264-y) | `life_medicine` | `seed_caption_siglip` | 0.96 | Communications Biology (2026) | 1200×1395 (0.86) |
 
-> Showing top 250 of 1247 figures for fast web preview; all 1247 are in `catalog_index.json`.
+> Showing top 250 of 1245 figures for fast web preview; all 1245 are in `catalog_index.json`.

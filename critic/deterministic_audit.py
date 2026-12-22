@@ -513,10 +513,12 @@ def extract_feature_vector(img: Image.Image, discipline: Optional[str] = None) -
     luma_std = float(gray.std())
     sharpness = _laplacian_sharpness(gray)
 
-    # Edge density
+    # Edge density (safe on 1x1 or degenerate 1-row/1-col images)
     gx = np.abs(np.diff(gray, axis=1))
     gy = np.abs(np.diff(gray, axis=0))
-    edge_density = float(0.5 * (gx.mean() + gy.mean()))
+    mx = float(gx.mean()) if gx.size else 0.0
+    my = float(gy.mean()) if gy.size else 0.0
+    edge_density = float(0.5 * (mx + my))
 
     return {
         "width": w,

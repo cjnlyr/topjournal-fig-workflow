@@ -1,4 +1,4 @@
-"""Zero-training WCAG 2.1 contrast, grayscale luminance (|dL*|), CVD (Vienot 1999), and rainbow-pixel auditor.
+"""Zero-training WCAG 2.1 contrast, grayscale luminance (|dL*|), CVD (Machado et al. 2009), and rainbow-pixel auditor.
 
 All raster thresholds are empirically calibrated against 8,000 clean CC-BY top-journal figures
 (6,133 white-background statistical charts; see `registry/v51_empirical_calibration.json`) to avoid
@@ -46,7 +46,7 @@ DEFAULT_THRESHOLDS = {
     "pdf_text_wcag_fail": 2.0,            # severely unreadable text on white
     "raster_gray_dl_warn": 0.8,           # p10 of 6,133 stat charts
     "raster_cvd_de_warn": 5.5,            # p10 of 6,133 stat charts (Machado 2009)
-    "raster_cvd_redgreen_fail": 12.0,     # only when BOTH saturated red & green collide under Machado 2009
+    "raster_cvd_redgreen_fail": 13.5,     # catches #FF0000/#008000 (13.3) & ColorBrewer Set1 (12.8) under Machado 2009
 }
 
 
@@ -131,6 +131,22 @@ def audit_pdf_text_wcag(pdf_path: str | Path, warn_ratio: float = 3.0, fail_rati
     low_spans: List[str] = []
     severe_spans: List[str] = []
     # Only flag dark-on-light text spans (skip white text intentionally rendered inside dark heatmap cells/bars)
+    def _span_on_dark_bg(page, bbox) -> bool:
+        try:
+            r = fitz.Rect(bbox)
+            if r.is_empty or r.width < 0.5 or r.height < 0.5:
+                return False
+            pix = page.get_pixmap(clip=r, dpi=36, colorspace=fitz.csGRAY, alpha=False)
+            if pix.width < 1 or pix.height < 1:
+                return False
+            buf = np.frombuffer(pix.samples, dtype=np.uint8)
+            if buf.size == 0:
+                return False
+            # Dark filled cells/bars have low median luminance; white canvas stays ~255
+            return float(np.percentile(buf, 25)) < 140.0
+        except Exception:
+            return False
+
     try:
         doc = fitz.open(str(p))
         try:
@@ -147,9 +163,10 @@ def audit_pdf_text_wcag(pdf_path: str | Path, warn_ratio: float = 3.0, fail_rati
                                 ((c_int >> 8) & 255) / 255.0,
                                 (c_int & 255) / 255.0,
                             ], dtype=np.float32)
-                            # Skip pure/near-white inverted text used on dark bars/cells
-                            if rgb.min() >= 0.88:
-                                continue
+                            # Skip inverted white text strictly when it sits on an actually dark background
+                            if rgb.min() >= 0.80:
+                                if rgb.min() >= 0.96 or _span_on_dark_bg(page, sp.get("bbox")):
+                                    continue
                             ratio = wcag_contrast_ratio(rgb, white)
                             if ratio < min_wcag:
                                 min_wcag = ratio
@@ -195,7 +212,25 @@ def audit_image_color_accessibility(
     """Compute empirically calibrated WCAG, grayscale |dL*|, CVD (Machado 2009), and rainbow-pixel diagnostics."""
     thr = load_calibrated_thresholds()
     p = Path(image_path)
-    bgr = cv2.imread(str(p), cv2.IMREAD_COLOR)
+    bgr = None
+    if p.exists() and p.is_file():
+        try:
+            raw = np.fromfile(str(p), dtype=np.uint8)
+            if raw.size > 0:
+                img_any = cv2.imdecode(raw, cv2.IMREAD_UNCHANGED)
+                if img_any is not None:
+                    if img_any.ndim == 2:
+                        if img_any.dtype != np.uint8:
+                            mx = float(img_any.max())
+                            img_any = (img_any / (mx / 255.0) if mx > 0 else img_any).astype(np.uint8)
+                        bgr = cv2.cvtColor(img_any, cv2.COLOR_GRAY2BGR)
+                    elif img_any.shape[2] == 4:
+                        alpha = img_any[:, :, 3:4].astype(np.float32) / 255.0
+                        bgr = np.clip(img_any[:, :, :3].astype(np.float32) * alpha + 255.0 * (1.0 - alpha), 0, 255).astype(np.uint8)
+                    else:
+                        bgr = img_any[:, :, :3]
+        except Exception:
+            bgr = None
     if bgr is None:
         return {"checked": False, "error": f"Could not read image: {p}", "defects": []}
 
@@ -212,7 +247,7 @@ def audit_image_color_accessibility(
 
     non_white = ~((sf < 0.08) & (vf > 0.94))
     n_nw = int(non_white.sum())
-    chroma_mask = (sf >= 0.22) & (vf >= 0.16) & (vf <= 0.99)
+    chroma_mask = (sf >= 0.22) & (vf >= 0.16)
     n_ch = int(chroma_mask.sum())
     hyper_sat_frac = float(((sf >= 0.75) & (vf >= 0.25))[non_white].mean()) if n_nw >= 20 else 0.0
 
@@ -233,7 +268,7 @@ def audit_image_color_accessibility(
         f_yg = float(((h_sat >= 50.0) & (h_sat <= 155.0)).mean())
         f_cyan = float(((h_sat >= 165.0) & (h_sat <= 205.0)).mean())
         f_blue = float(((h_sat >= 210.0) & (h_sat <= 260.0)).mean())
-        has_full_spectral_sweep = (f_red >= 0.03) and (f_yg >= 0.05) and (f_cyan >= 0.04) and (f_blue >= 0.05)
+        has_full_spectral_sweep = (f_red >= 0.03) and (f_yg >= 0.035) and (f_cyan >= 0.04) and (f_blue >= 0.05)
 
     # Dominant chromatic categorical colors (4-bit quantization + Lab merge DeltaE >= 12)
     palette: List[np.ndarray] = []
@@ -248,7 +283,7 @@ def audit_image_color_accessibility(
             if cnts[idx] / float(n_ch) < 0.025 and len(palette) >= 2:
                 break
             k = int(uniq[idx])
-            c_rgb = np.array([((k >> 8) & 15) + 0.5, ((k >> 4) & 15) + 0.5, (k & 15) + 0.5], dtype=np.float32) / 16.0
+            c_rgb = ch_rgb[keys == k].mean(axis=0).astype(np.float32)
             c_lab = _rgb_to_lab(c_rgb[None, :])[0]
             if all(float(np.linalg.norm(c_lab - prev)) >= 12.0 for prev in pal_labs):
                 palette.append(c_rgb)

@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_pareto_efficiency_frontier` (331 Matched Corpus Figures)
+# Built-In Python Template: `plot_pareto_efficiency_frontier` (332 Matched Corpus Figures)
 
 - **Import**: `from templates.topjournal_styles import plot_pareto_efficiency_frontier`
-- **Mapped Fine Archetypes**: `scatter_ols_marginal` (331)
+- **Mapped Fine Archetypes**: `scatter_ols_marginal` (332)
 ```bash
 python -m corpus_library.fetch_library --template plot_pareto_efficiency_frontier --limit 20 --out corpus_library/downloaded
 ```
@@ -209,4 +209,4 @@ python -m corpus_library.fetch_library --template plot_pareto_efficiency_frontie
 |  | [`communications_earth_10_1038_s43247_026_04047_0_fig_2_443f9b`](https://doi.org/10.1038/s43247-026-04047-0) | `earth_climate` | `scatter_ols_marginal` | `companion_composite` | Communications Earth & Environment (2026) | 3.36 |
 |  | [`communications_psych_10_1038_s44271_026_00423_w_fig_3_bda8b9`](https://doi.org/10.1038/s44271-026-00423-w) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Communications Psychology (2026) | 1.31 |
 
-> Showing top 200 of 331 figures; all 331 are indexed in `catalog_index.json`.
+> Showing top 200 of 332 figures; all 332 are indexed in `catalog_index.json`.

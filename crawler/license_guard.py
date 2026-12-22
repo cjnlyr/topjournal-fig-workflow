@@ -20,7 +20,7 @@ CANONICAL_URLS = {
 
 # Explicit reject markers (checked BEFORE allowlist)
 _REJECT_RE = re.compile(
-    r"(?:by-nc|by-nd|by-sa|nc-nd|nc-sa|noncommercial|noderiv|sharealike|"
+    r"(?:by[\s\-]*nc|by[\s\-]*nd|by[\s\-]*sa|nc[\s\-]*nd|nc[\s\-]*sa|non[\s\-]*commercial|no[\s\-]*deriv|share[\s\-]*alike|"
     r"arxiv\.org/licenses/nonexclusive|all\s+rights\s+reserved|copyright\s+only)",
     re.IGNORECASE,
 )
@@ -32,16 +32,16 @@ _CAPTION_RESTRICT_RE = re.compile(
     r"reprint(?:ed)?\s+(?:with|by)\s+(?:kind\s+)?permission|"
     r"reproduced\s+(?:with|by)\s+(?:kind\s+)?permission|"
     r"adapted\s+(?:with|by)\s+(?:kind\s+)?permission|"
-    r"permission\s+(?:from|of)\s+(?:elsevier|springer|wiley|ieee|aaas|acs|rsc|royal\s+society|cell\s*press|nature|uk\s*biobank|publication|the\s+publisher|the\s+author)|"
+    r"permission\s+(?:from|of)\s+(?:the\s+)?(?:elsevier|springer|wiley|ieee|aaas|acs|rsc|royal\s+society|oxford\s+university\s+press|cambridge\s+university\s+press|taylor\s*&\s*francis|sage\s+public|bmj|lancet|jama|mit\s+press|pnas|cell\s*press|nature|uk\s*biobank|publication|publisher|author)|"
     r"with\s+(?:kind\s+)?permission\s+from\b|"
     r"reproduced\s+from\s+ref\.?\s*\d+\s*,\s*(?:wiley|cell|elsevier|aaas|ieee|pnas)|"
     r"copyright\s+(?:19|20)\d\d\s+(?:cell|elsevier|wiley|aaas|ieee|acs|rsc|springer|nature)|"
-    r"copyright\s+[A-Z][a-z]+|"
+    r"(?-i:[Cc]opyright\s+[A-Z][a-z]+)|"
     r"reprinted\s+courtesy\s+of|courtesy\s+of\s*\[|all\s+rights\s+reserved|"
     r"\bbioren(?:der)?\b|"
     r"\b(?:istock|shutterstock|alamy|getty\s*images|dreamstime|adobe\s+stock|123rf|depositphotos|freepik|freekpik|unsplash|pexels|pixabay|flaticon|vecteezy|thenounproject|noun\s+project|servier\s+medical|smart\.servier|canva(?:\s+pro)?|iconscout|pngtree|vectormine|stockcake)\b|"
     r"\b(?:chicago|yale)\s+face\s+database\b|\bcourtesy\s+of\s+the\s+patient\b|\bwritten\s+(?:informed\s+)?consent\s+for\s+publication\b|"
-    r"\bphoto\s+credit\s*:|\billustration\s+by\s+[A-Z][a-z]+|\bcourtesy\s+of\s+[A-Z][a-z]+\s+[A-Z][a-z]+|"
+    r"\bphoto\s+credit\s*:|(?-i:\b[Ii]llustration\s+by\s+[A-Z][a-z]+)|(?-i:\bcourtesy\s+of\s+[A-Z][a-z]+\s+[A-Z][a-z]+)|"
     r"\buk\s+biobank\s*©|\bgoogle\s+(?:earth|maps|satellite)\b|\bbing\s+satellite\b|\bcnes/airbus\b|\bmaxar\s+technolog\w*\b|"
     r"\b(?:basemap\s*©\s*esri|©\s*esri|esri\s+world\s+(?:imagery|topographic)|powered\s+by\s+esri|basemap\s+sources?:\s*esri)\b)",
     re.IGNORECASE,

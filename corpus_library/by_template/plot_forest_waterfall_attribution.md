@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_forest_waterfall_attribution` (361 Matched Corpus Figures)
+# Built-In Python Template: `plot_forest_waterfall_attribution` (362 Matched Corpus Figures)
 
 - **Import**: `from templates.topjournal_styles import plot_forest_waterfall_attribution`
-- **Mapped Fine Archetypes**: `ablation_sensitivity_grid` (187), `forest_effect_size` (174)
+- **Mapped Fine Archetypes**: `ablation_sensitivity_grid` (187), `forest_effect_size` (175)
 ```bash
 python -m corpus_library.fetch_library --template plot_forest_waterfall_attribution --limit 20 --out corpus_library/downloaded
 ```
@@ -209,4 +209,4 @@ python -m corpus_library.fetch_library --template plot_forest_waterfall_attribut
 |  | [`nature_machine_intel_10_1038_s42256_023_00626_4_fig_1_4000f7`](https://doi.org/10.1038/s42256-023-00626-4) | `ai_cs` | `ablation_sensitivity_grid` | `exact` | Nature Machine Intelligence (2023) | 0.78 |
 |  | [`communications_psych_10_1038_s44271_026_00523_7_fig_5_86d028`](https://doi.org/10.1038/s44271-026-00523-7) | `econ_social` | `forest_effect_size` | `exact` | Communications Psychology (2026) | 1.58 |
 
-> Showing top 200 of 361 figures; all 361 are indexed in `catalog_index.json`.
+> Showing top 200 of 362 figures; all 362 are indexed in `catalog_index.json`.

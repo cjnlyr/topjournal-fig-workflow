@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_nature_stage_architecture` (1774 Matched Corpus Figures)
+# Built-In Python Template: `plot_nature_stage_architecture` (1772 Matched Corpus Figures)
 
 - **Import**: `from templates.topjournal_styles import plot_nature_stage_architecture`
-- **Mapped Fine Archetypes**: `pipeline_architecture_schematic` (1247), `mechanism_pathway_diagram` (527)
+- **Mapped Fine Archetypes**: `pipeline_architecture_schematic` (1245), `mechanism_pathway_diagram` (527)
 ```bash
 python -m corpus_library.fetch_library --template plot_nature_stage_architecture --limit 20 --out corpus_library/downloaded
 ```
@@ -209,4 +209,4 @@ python -m corpus_library.fetch_library --template plot_nature_stage_architecture
 |  | [`nature_physics_10_1038_s41567_024_02400_8_fig_2_6df5dd`](https://doi.org/10.1038/s41567-024-02400-8) | `physics_astronomy` | `mechanism_pathway_diagram` | `exact` | Nature Physics (2024) | 1.69 |
 |  | [`nature_photonics_10_1038_s41566_023_01280_3_fig_1_84945a`](https://doi.org/10.1038/s41566-023-01280-3) | `physics_astronomy` | `mechanism_pathway_diagram` | `exact` | Nature Photonics (2023) | 1.69 |
 
-> Showing top 200 of 1774 figures; all 1774 are indexed in `catalog_index.json`.
+> Showing top 200 of 1772 figures; all 1772 are indexed in `catalog_index.json`.

@@ -30,19 +30,31 @@ def export_origin_handoff_pack(
     from pathlib import Path as _P
     src = _P(data_path)
     out = _P(out_dir)
+    if float(target_figsize_in[0]) <= 0 or float(target_figsize_in[1]) <= 0:
+        raise ValueError(f"target_figsize_in must be positive, got {target_figsize_in}.")
+    sfx = src.suffix.lower()
+    if sfx in {".json", ".jsonl"}:
+        raise ValueError(f"Origin handoff requires tabular input (.csv/.tsv/.parquet/.xlsx), not {sfx}.")
     out.mkdir(parents=True, exist_ok=True)
 
-    if src.suffix.lower() in {".parquet"}:
+    if sfx in {".parquet"}:
         df = pd.read_parquet(src)
-    elif src.suffix.lower() in {".xlsx", ".xls"}:
+    elif sfx in {".xlsx", ".xls"}:
         df = pd.read_excel(src)
-    elif src.suffix.lower() in {".tsv"}:
+    elif sfx in {".tsv"}:
         df = pd.read_csv(src, sep="\t")
     else:
+        def _read_delimited(enc: str) -> pd.DataFrame:
+            df_i = pd.read_csv(src, encoding=enc)
+            if len(df_i.columns) == 1 and any(d in str(df_i.columns[0]) for d in (";", "\t")):
+                sep = ";" if ";" in str(df_i.columns[0]) else "\t"
+                df_i = pd.read_csv(src, encoding=enc, sep=sep)
+            return df_i
+
         try:
-            df = pd.read_csv(src, encoding="utf-8-sig")
+            df = _read_delimited("utf-8-sig")
         except Exception:
-            df = pd.read_csv(src, encoding="gb18030")
+            df = _read_delimited("gb18030")
 
     csv_out = out / "origin_data.csv"
     df.to_csv(csv_out, index=False, encoding="utf-8-sig")
@@ -80,5 +92,5 @@ def export_origin_handoff_pack(
         ),
     }
     guide_out = out / "origin_style_guide.json"
-    guide_out.write_text(json.dumps(guide, indent=2, ensure_ascii=False), encoding="utf-8")
+    guide_out.write_text(json.dumps(guide, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
     return guide

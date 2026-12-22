@@ -277,32 +277,41 @@ def plot_volcano_differential(
         top_idx = sig_idx[np.argsort(-score)[:top_n_labels]]
         placed: List[Tuple[float, float, float, float]] = []
         cand_offsets = [
-            (0.05, 0.06), (-0.05, 0.06), (0.09, 0.11), (-0.09, 0.11),
-            (0.11, -0.07), (-0.11, -0.07), (0.0, 0.14), (0.15, 0.01), (-0.15, 0.01),
-            (0.06, -0.12), (-0.06, -0.12),
+            (0.05, 0.06), (-0.05, 0.06), (0.09, 0.12), (-0.09, 0.12),
+            (0.11, -0.09), (-0.11, -0.09), (0.04, 0.16), (-0.04, 0.16),
+            (0.16, 0.02), (-0.16, 0.02), (0.06, -0.15), (-0.06, -0.15),
+            (0.19, 0.14), (-0.19, 0.14), (0.19, -0.15), (-0.19, -0.15),
+            (0.08, 0.24), (-0.08, 0.24), (0.12, -0.23), (-0.12, -0.23),
         ]
         for idx_i in top_idx:
             nx = (fc[idx_i] + x_lim) / (2.0 * x_lim)
             ny = nlp[idx_i] / y_lim
             lbl = _short_label(str(features[idx_i]), 14)
-            tw, th = 0.017 * len(lbl) + 0.04, 0.068
-            best = (0.05, 0.05)
+            # Conservative rendered text footprint (pad slightly to avoid near-touching OBB collisions)
+            tw, th = 0.022 * len(lbl) + 0.055, 0.082
+            best = (0.05, 0.06)
             best_c = 1e9
             best_b = (nx, ny, nx + tw, ny + th)
             for ox, oy in cand_offsets:
-                ox_adj = abs(ox) if fc[idx_i] >= 0 else -abs(ox)
+                # Never shoot labels left off the y-axis spine into '−log10(Adjusted p-value)'!
+                if nx < 0.22:
+                    ox_adj = abs(ox)
+                elif nx > 0.78:
+                    ox_adj = -abs(ox)
+                else:
+                    ox_adj = abs(ox) if fc[idx_i] >= 0 else -abs(ox)
                 cx0 = nx + ox_adj - (0.0 if ox_adj >= 0 else tw)
                 cx1 = cx0 + tw
                 cy0 = ny + oy - th / 2
                 cy1 = cy0 + th
                 cost = 0.0
-                if cx0 < 0.02 or cx1 > 0.98 or cy0 < 0.04 or cy1 > 0.96:
-                    cost += 200.0
+                if cx0 < 0.05 or cx1 > 0.96 or cy0 < 0.05 or cy1 > 0.95:
+                    cost += 220.0
                 for b0, b1, b2, b3 in placed:
                     ix = min(cx1, b2) - max(cx0, b0)
                     iy = min(cy1, b3) - max(cy0, b1)
-                    if ix > 0 and iy > 0:
-                        cost += 120.0 + ix * iy * 2500.0
+                    if ix > -0.015 and iy > -0.012:
+                        cost += 140.0 + max(0.0, ix + 0.015) * max(0.0, iy + 0.012) * 3000.0
                 cost += 0.5 * (abs(ox) + abs(oy))
                 if cost < best_c:
                     best_c = cost; best = (ox_adj, oy); best_b = (cx0, cy0, cx1, cy1)

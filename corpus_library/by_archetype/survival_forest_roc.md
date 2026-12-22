@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `survival_forest_roc` (223 Figures)
+# Coarse Visual Archetype: `survival_forest_roc` (224 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype survival_forest_roc --limit 30 --out corpus_library/downloaded
@@ -7,7 +7,7 @@ python -m corpus_library.fetch_library --archetype survival_forest_roc --limit 3
 | Discipline | Count |
 | :--- | :---: |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 82 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 53 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 54 |
 | [`econ_social`](../by_discipline/econ_social.md) | 20 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 18 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 17 |
@@ -25,6 +25,7 @@ python -m corpus_library.fetch_library --archetype survival_forest_roc --limit 3
 | ★ | [`npj_climate_and_atmo_10_1038_s41612_023_00512_1_fig_1_e68874`](https://doi.org/10.1038/s41612-023-00512-1) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2023) | 1200×1162 (1.03) |
 | ★ | [`npj_computational_ma_10_1038_s41524_026_02300_w_fig_2_0a9f8b`](https://doi.org/10.1038/s41524-026-02300-w) | `chemistry_materials` | `pipeline_architecture_schematic` | npj Computational Materials (2026) | 750×440 (1.70) |
 | ★ | [`nature_physics_10_1038_s41567_023_02089_1_fig_3_26aa5c`](https://doi.org/10.1038/s41567-023-02089-1) | `physics_astronomy` | `phase_diagram_3d_surface` | Nature Physics (2023) | 1052×1154 (0.91) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_03703_1_fig_3_787ccd`](https://doi.org/10.1038/s41746-026-03703-1) | `ai_cs` | `forest_effect_size` | npj Digital Medicine (2026) | 1200×560 (2.14) |
 |  | [`nature_medicine_10_1038_s41591_026_04395_6_fig_3_43e478`](https://doi.org/10.1038/s41591-026-04395-6) | `life_medicine` | `survival_kaplan_meier` | Nature Medicine (2026) | 1200×876 (1.37) |
 |  | [`nature_medicine_10_1038_s41591_025_04141_4_fig_2_c2bcaf`](https://doi.org/10.1038/s41591-025-04141-4) | `life_medicine` | `survival_kaplan_meier` | Nature Medicine (2026) | 1025×1600 (0.64) |
 |  | [`scientific_reports_10_1038_s41598_026_37804_4_fig_2_d67eca`](https://doi.org/10.1038/s41598-026-37804-4) | `econ_social` | `survival_kaplan_meier` | Scientific Reports (2026) | 1200×1444 (0.83) |
