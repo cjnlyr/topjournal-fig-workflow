@@ -1,11 +1,18 @@
-"""Targeted rare & novel chart-style CC-BY expansion via free Europe PMC full-text JATS XML API.
+"""Fast targeted diverse-style CC-BY corpus expansion (v0.1 3,200 -> v0.2 4,000 figures).
 
-Avoids OpenAlex paid `search=` 429 limits completely by querying Europe PMC's free full-text
-index across verified CC-BY Springer Nature / Nature Portfolio / PLOS journals for specific
-under-represented & diverse chart styles:
-  Sankey / alluvial, Circos / radar / polar, ternary / contour / Pareto, violin / raincloud /
-  boxplot, forest plot / Kaplan-Meier / ROC, heatmap / clustermap, workflow / architecture,
-  and ablation / benchmark comparisons.
+Uses zero OpenAlex calls and zero slow EPMC fullTextXML calls:
+  1. Europe PMC JSON `lite` search (full-text style keywords: Sankey, violin, radar, ternary,
+     Pareto, forest, Kaplan-Meier, heatmap, workflow) -> returns 100 fresh CC-BY DOIs/call
+     -> direct fast `nature.com/articles/{slug}` HTML scraping + HTML CC-BY verification.
+  2. Crossref API (`api.crossref.org/journals/{issn}/works`, recent 2024-2026) -> direct
+     `nature.com/articles/{slug}` HTML or Copernicus EGU JATS XML for 100% Gold OA journals
+     not heavily indexed in Europe PMC (e.g. HSSC, Communications Psychology/Engineering/Earth).
+
+Every accepted figure passes:
+  - Direct publisher-page CC-BY/CC0 license verification (strictly rejects NC/ND/SA)
+  - Caption-level third-party rights restriction screening
+  - Perceptual dHash-64 + canonical URL + DOI-level dedup against the 3,200 v0.1 base corpus
+  - Image QC (min size, aspect ratio, non-blank, crisp WebP encoding)
 """
 from __future__ import annotations
 
@@ -15,14 +22,16 @@ import os
 import re
 import shutil
 import tarfile
+import threading
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import requests
+from bs4 import BeautifulSoup
 
 from .build_dataset import (
     CACHE_DIR,
@@ -30,7 +39,6 @@ from .build_dataset import (
     REGISTRY_DIR,
     REPO_SLUG,
     SAMPLES_DIR,
-    USER_AGENT,
     DedupIndex,
     _download_first_valid,
     _make_figure_id,
@@ -39,10 +47,13 @@ from .build_dataset import (
     upload_release_shards,
     write_registry,
 )
-from .epmc_harvester import _clean_text, _extract_xml_license
 from .image_qc import infer_caption_tags
 from .license_guard import caption_has_third_party_restriction, normalize_open_license
+from .nature_openalex_harvester import _upgrade_springer_url, _verify_nature_page_license
 
+USER_AGENT = "TopJournalFigWorkflow/0.2 (CC-BY corpus builder; mailto:research@topjournal-fig-workflow.org)"
+
+# Under-represented & diverse top-journal visual archetypes prioritized in Pass 1
 TARGET_DIVERSE_TAGS = {
     "architecture_workflow",
     "distribution_violin_box",
@@ -55,180 +66,378 @@ TARGET_DIVERSE_TAGS = {
     "scatter_regression",
 }
 
-# Verified CC-BY journals in Europe PMC + style-specific full-text queries per discipline
-EPMC_STYLE_PLANS: Dict[str, List[Dict[str, Any]]] = {
+# Verified CC-BY Nature Portfolio & Copernicus journals per discipline (all verified HTTP 200)
+EXPANSION_PLANS: Dict[str, List[Dict[str, Any]]] = {
     "multidisciplinary": [
-        {"journal": "Nature Communications", "mode": "epmc_springer", "kw": "Sankey OR alluvial OR radar OR circos", "quota": 45},
-        {"journal": "Nature Communications", "mode": "epmc_springer", "kw": "violin OR raincloud OR heatmap OR workflow", "quota": 45},
-        {"journal": "Nature", "mode": "epmc_springer", "kw": "heatmap OR violin OR workflow OR forest", "quota": 35},
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "Sankey OR alluvial OR radar OR circos OR ternary OR Pareto", "quota": 50},
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "violin OR raincloud OR forest OR heatmap OR workflow", "quota": 40},
+        {"mode": "epmc_nature", "journal": "Nature", "kw": "violin OR heatmap OR Sankey OR workflow OR forest", "quota": 30},
+        {"mode": "crossref_nature", "journal": "Nature Communications", "issn": "2041-1723", "quota": 40},
     ],
     "life_medicine": [
-        {"journal": "Nature Methods", "mode": "epmc_springer", "kw": "workflow OR pipeline OR violin OR benchmark", "quota": 45},
-        {"journal": "Nature Medicine", "mode": "epmc_springer", "kw": "Kaplan-Meier OR forest OR ROC OR heatmap", "quota": 45},
-        {"journal": "PLOS Biology", "mode": "epmc_plos", "plos_slug": "plosbiology", "kw": "violin OR heatmap OR network OR workflow", "quota": 35},
+        {"mode": "epmc_nature", "journal": "Nature Methods", "kw": "workflow OR pipeline OR violin OR benchmark OR radar", "quota": 35},
+        {"mode": "epmc_nature", "journal": "Nature Medicine", "kw": "Kaplan-Meier OR forest OR ROC OR heatmap OR Sankey", "quota": 35},
+        {"mode": "epmc_nature", "journal": "Communications Biology", "kw": "violin OR heatmap OR circos OR network OR workflow", "quota": 40},
+        {"mode": "crossref_nature", "journal": "Communications Medicine", "issn": "2730-664X", "quota": 40},
     ],
     "ai_cs": [
-        {"journal": "Nature Machine Intelligence", "mode": "epmc_springer", "kw": "ablation OR workflow OR heatmap OR Pareto OR benchmark", "quota": 35},
-        {"journal": "npj Digital Medicine", "mode": "epmc_springer", "kw": "ROC OR calibration OR forest OR heatmap OR workflow", "quota": 50},
-        {"journal": "Nature Communications", "mode": "epmc_springer", "kw": "(ablation OR transformer OR neural) AND (heatmap OR workflow OR radar)", "quota": 40},
+        {"mode": "epmc_nature", "journal": "npj Digital Medicine", "kw": "ROC OR forest OR heatmap OR workflow OR calibration OR Sankey", "quota": 40},
+        {"mode": "epmc_nature", "journal": "Nature Machine Intelligence", "kw": "ablation OR workflow OR heatmap OR Pareto OR benchmark OR radar", "quota": 30},
+        {"mode": "epmc_nature", "journal": "Nature Computational Science", "kw": "workflow OR benchmark OR heatmap OR Pareto OR violin", "quota": 30},
+        {"mode": "crossref_nature", "journal": "Scientific Data", "issn": "2052-4463", "quota": 50},
     ],
     "physics_astronomy": [
-        {"journal": "Communications Physics", "mode": "epmc_springer", "kw": "schematic OR workflow OR phase OR contour OR heatmap", "quota": 45},
-        {"journal": "Nature Communications", "mode": "epmc_springer", "kw": "(quantum OR photonics OR topological) AND (phase diagram OR contour OR schematic)", "quota": 50},
-        {"journal": "Scientific Reports", "mode": "epmc_springer", "kw": "(quantum OR optics OR astrophysics) AND (ternary OR radar OR polar)", "quota": 30},
+        {"mode": "epmc_nature", "journal": "Communications Physics", "kw": "schematic OR phase OR contour OR heatmap OR radar OR polar", "quota": 45},
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "(quantum OR photonics OR topological) AND (phase diagram OR contour OR schematic OR heatmap)", "quota": 40},
+        {"mode": "crossref_nature", "journal": "Communications Physics", "issn": "2399-3650", "quota": 45},
+        {"mode": "crossref_nature", "journal": "npj Quantum Information", "issn": "2056-6387", "quota": 30},
     ],
     "chemistry_materials": [
-        {"journal": "Communications Chemistry", "mode": "epmc_springer", "kw": "ternary OR heatmap OR workflow OR scatter OR benchmark", "quota": 55},
-        {"journal": "Communications Materials", "mode": "epmc_springer", "kw": "ashby OR ternary OR phase OR heatmap OR workflow", "quota": 35},
-        {"journal": "Nature Communications", "mode": "epmc_springer", "kw": "(catalyst OR alloy OR battery) AND (ternary OR Pareto OR heatmap)", "quota": 35},
+        {"mode": "epmc_nature", "journal": "Communications Chemistry", "kw": "ternary OR heatmap OR workflow OR scatter OR benchmark OR contour", "quota": 40},
+        {"mode": "epmc_nature", "journal": "Communications Materials", "kw": "ternary OR phase OR heatmap OR workflow OR Pareto OR ashby", "quota": 40},
+        {"mode": "crossref_nature", "journal": "npj Computational Materials", "issn": "2057-3960", "quota": 40},
+        {"mode": "crossref_nature", "journal": "Communications Chemistry", "issn": "2399-3669", "quota": 40},
     ],
     "earth_climate": [
-        {"journal": "Communications Earth & Environment", "mode": "epmc_springer", "kw": "Sankey OR ternary OR violin OR heatmap OR regression", "quota": 60},
-        {"journal": "Nature Communications", "mode": "epmc_springer", "kw": "(climate OR hydrology OR carbon) AND (Sankey OR radar OR ternary OR violin)", "quota": 65},
+        {"mode": "epmc_nature", "journal": "Communications Earth & Environment", "kw": "Sankey OR ternary OR violin OR heatmap OR regression OR radar", "quota": 45},
+        {"mode": "crossref_nature", "journal": "Communications Earth & Environment", "issn": "2662-4435", "quota": 40},
+        {"mode": "crossref_nature", "journal": "npj Climate and Atmospheric Science", "issn": "2397-3722", "quota": 35},
+        {"mode": "crossref_copernicus", "journal": "Atmospheric Chemistry and Physics", "issn": "1680-7324", "quota": 30},
     ],
     "engineering_agriculture": [
-        {"journal": "Communications Engineering", "mode": "epmc_springer", "kw": "Pareto OR radar OR workflow OR heatmap OR benchmark", "quota": 55},
-        {"journal": "Nature Food", "mode": "epmc_springer", "kw": "Sankey OR violin OR heatmap OR radar OR regression", "quota": 35},
-        {"journal": "Nature Communications", "mode": "epmc_springer", "kw": "(agriculture OR crop OR energy OR grid) AND (Sankey OR Pareto OR waterfall)", "quota": 35},
+        {"mode": "epmc_nature", "journal": "Communications Engineering", "kw": "Pareto OR radar OR workflow OR heatmap OR benchmark OR contour", "quota": 45},
+        {"mode": "crossref_nature", "journal": "Communications Engineering", "issn": "2731-3395", "quota": 45},
+        {"mode": "epmc_nature", "journal": "Nature Food", "kw": "Sankey OR violin OR heatmap OR radar OR regression OR waterfall", "quota": 30},
+        {"mode": "crossref_nature", "journal": "npj Clean Water", "issn": "2059-7037", "quota": 35},
+        {"mode": "crossref_nature", "journal": "npj Sustainable Agriculture", "issn": "2731-9202", "quota": 35},
     ],
     "econ_social": [
-        {"journal": "Nature Human Behaviour", "mode": "epmc_springer", "kw": "forest OR violin OR network OR heatmap OR regression", "quota": 45},
-        {"journal": "PLOS ONE", "mode": "epmc_plos", "plos_slug": "plosone", "kw": "(econometrics OR policy OR inequality) AND (Sankey OR forest plot OR violin OR radar)", "quota": 45},
-        {"journal": "Nature Communications", "mode": "epmc_springer", "kw": "(economic OR social OR policy) AND (Sankey OR forest OR network OR radar)", "quota": 35},
+        {"mode": "crossref_nature", "journal": "Humanities and Social Sciences Communications", "issn": "2662-9992", "quota": 45},
+        {"mode": "crossref_nature", "journal": "Communications Psychology", "issn": "2731-9121", "quota": 40},
+        {"mode": "epmc_nature", "journal": "Nature Human Behaviour", "kw": "forest OR violin OR network OR heatmap OR regression OR Sankey", "quota": 35},
+        {"mode": "crossref_nature", "journal": "Nature Cities", "issn": "2731-9997", "quota": 35},
     ],
 }
 
+_EPMC_LOCK = threading.Semaphore(3)
+_CROSSREF_LOCK = threading.Semaphore(4)
 
-def iter_epmc_style_candidates(
+
+def _discover_epmc_dois(
+    session: requests.Session,
     journal: str,
     kw_query: str,
-    discipline: str,
     existing_dois: set,
-    mode: str = "epmc_springer",
-    plos_slug: str = "plosbiology",
-    max_articles: int = 120,
-    s: Optional[requests.Session] = None,
-) -> Iterator[Dict[str, Any]]:
-    sess = s or requests.Session()
-    sess.headers.setdefault("User-Agent", USER_AGENT)
-
+    max_dois: int = 80,
+) -> List[Dict[str, Any]]:
+    """Fast EPMC JSON-lite search returning fresh CC-BY Nature Portfolio DOIs."""
     query = f'JOURNAL:"{journal}" AND ({kw_query}) AND OPEN_ACCESS:y AND LICENSE:"cc by" AND PUB_YEAR:[2023 TO 2026]'
     cursor = "*"
-    fetched = 0
-
-    while fetched < max_articles:
+    found: List[Dict[str, Any]] = []
+    pages = 0
+    while len(found) < max_dois and pages < 4:
+        pages += 1
         try:
-            r = sess.get(
-                "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
-                params={
-                    "query": query,
-                    "format": "json",
-                    "pageSize": 50,
-                    "cursorMark": cursor,
-                    "resultType": "core",
-                    "sort": "P_PDATE_D desc",
-                },
-                timeout=20,
-            )
-            r.raise_for_status()
+            with _EPMC_LOCK:
+                r = session.get(
+                    "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+                    params={
+                        "query": query,
+                        "format": "json",
+                        "pageSize": 100,
+                        "cursorMark": cursor,
+                        "resultType": "lite",
+                        "sort": "P_PDATE_D desc",
+                    },
+                    timeout=20,
+                )
+            if r.status_code != 200:
+                break
             payload = r.json()
         except Exception:
             break
         results = payload.get("resultList", {}).get("result", [])
         if not results:
             break
-
         for item in results:
-            if fetched >= max_articles:
-                break
-            pmcid = item.get("pmcid")
             doi = (item.get("doi") or "").strip()
-            if not pmcid or not doi or doi in existing_dois:
+            if not doi or doi in existing_dois or not (doi.startswith("10.1038/") or doi.startswith("10.1057/")):
                 continue
             existing_dois.add(doi)
-            fetched += 1
-            try:
-                xr = sess.get(f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML", timeout=20)
-                if xr.status_code != 200 or not xr.text.strip():
-                    continue
-                root = ET.fromstring(xr.text)
-            except Exception:
-                continue
-
-            lic = _extract_xml_license(root)
-            if lic is None:
-                continue
-            spdx, lic_url = lic
-            title = (item.get("title") or "").strip().rstrip(".")
-            year = int(item.get("pubYear") or 2025)
-            pub = "PLOS" if mode == "epmc_plos" else "Springer Nature"
-
-            figs_got = 0
-            for fig in root.iter("fig"):
-                if figs_got >= 3:
-                    break
-                label = _clean_text(fig.find("label")) or fig.attrib.get("id", "") or f"Fig{figs_got+1}"
-                if re.search(r"(extended\s+data|supplementary|supp\.)", label, re.I):
-                    continue
-                caption = _clean_text(fig.find("caption"))
-                if len(caption) < 25:
-                    continue
-                tags, _ = infer_caption_tags(caption)
-                # Keep only figures whose caption actually exhibits our diverse target styles
-                if not (set(tags) & TARGET_DIVERSE_TAGS):
-                    continue
-                graphic = fig.find(".//graphic")
-                if graphic is None:
-                    continue
-                href = (graphic.attrib.get("{http://www.w3.org/1999/xlink}href") or "").strip()
-                if not href:
-                    continue
-                if mode == "epmc_springer":
-                    stem = re.sub(r"\.(webp|png|jpg|jpeg|tif|tiff)$", "", href, flags=re.I)
-                    doi_enc = urllib.parse.quote(doi, safe="")
-                    cand_urls = [
-                        f"https://media.springernature.com/lw1200/springer-static/image/art%3A{doi_enc}/MediaObjects/{stem}.png",
-                        f"https://media.springernature.com/lw1200/springer-static/image/art%3A{doi_enc}/MediaObjects/{stem}.jpg",
-                    ]
-                else:
-                    m = re.search(r"(g\d+)", href)
-                    if not m:
-                        continue
-                    cand_urls = [f"https://journals.plos.org/{plos_slug}/article/figure/image?size=large&id={doi}.{m.group(1)}"]
-
-                figs_got += 1
-                yield {
-                    "source_api": mode,
-                    "doi": doi,
-                    "pmcid": pmcid,
-                    "arxiv_id": None,
-                    "article_url": f"https://doi.org/{doi}",
-                    "candidate_urls": cand_urls,
-                    "journal": journal,
-                    "publisher": pub,
-                    "year": year,
-                    "discipline": discipline,
-                    "article_title": title,
-                    "license_spdx": spdx,
-                    "license_url": lic_url,
-                    "license_verified_from": f"europepmc_jats_xml:{pmcid}",
-                    "fig_label": label,
-                    "caption": caption,
-                }
+            found.append({
+                "doi": doi,
+                "pmcid": item.get("pmcid"),
+                "title": (item.get("title") or "").strip().rstrip("."),
+                "year": int(item.get("pubYear") or 2025),
+            })
+            if len(found) >= max_dois:
+                break
         nxt = payload.get("nextCursorMark")
         if not nxt or nxt == cursor:
             break
         cursor = nxt
+        time.sleep(0.1)
+    return found
+
+
+def _discover_crossref_dois(
+    session: requests.Session,
+    issn: str,
+    existing_dois: set,
+    max_dois: int = 80,
+    doi_prefixes: Tuple[str, ...] = ("10.1038/", "10.1057/"),
+) -> List[Dict[str, Any]]:
+    """Fast Crossref journal listing returning recent 2024-2026 article DOIs."""
+    found: List[Dict[str, Any]] = []
+    offset = 0
+    for _ in range(3):
+        if len(found) >= max_dois:
+            break
+        try:
+            with _CROSSREF_LOCK:
+                r = session.get(
+                    f"https://api.crossref.org/journals/{issn}/works",
+                    params={
+                        "filter": "from-pub-date:2024-01-01,type:journal-article",
+                        "sort": "published",
+                        "order": "desc",
+                        "rows": 100,
+                        "offset": offset,
+                        "select": "DOI,title,published,license",
+                    },
+                    timeout=25,
+                )
+            if r.status_code != 200:
+                break
+            items = r.json().get("message", {}).get("items", [])
+        except Exception:
+            break
+        if not items:
+            break
+        for item in items:
+            doi = (item.get("DOI") or "").strip()
+            if not doi or doi in existing_dois or not doi.startswith(doi_prefixes):
+                continue
+            # Quick Crossref license screen if present (skip explicit NC/ND)
+            lics = item.get("license") or []
+            if lics:
+                urls = " ".join(str(x.get("URL", "")) for x in lics)
+                if re.search(r"by-nc|by-nd|by-sa", urls, re.I) and "licenses/by/" not in urls.lower():
+                    continue
+            existing_dois.add(doi)
+            title_list = item.get("title") or [""]
+            pub_parts = ((item.get("published") or {}).get("date-parts") or [[2025]])[0]
+            year = int(pub_parts[0]) if pub_parts else 2025
+            found.append({
+                "doi": doi,
+                "pmcid": None,
+                "title": str(title_list[0]).strip().rstrip("."),
+                "year": year,
+            })
+            if len(found) >= max_dois:
+                break
+        offset += 100
         time.sleep(0.12)
+    return found
 
 
-def ensure_base_hydrated(base_release: str, base_records: List[Dict[str, Any]], stats: Dict[str, Any]) -> None:
-    """Hydrate base v0.1 images only if missing locally in .raw_cache/images/."""
+def _scrape_nature_article(
+    item: Dict[str, Any],
+    journal: str,
+    discipline: str,
+    source_api: str,
+    strict_diverse: bool,
+) -> List[Dict[str, Any]]:
+    """Fetch a single nature.com article HTML, verify CC-BY on-page, return candidate figures."""
+    doi = item["doi"]
+    slug = doi.split("/")[-1]
+    art_url = f"https://www.nature.com/articles/{slug}"
+    s = requests.Session()
+    s.headers["User-Agent"] = USER_AGENT
+    try:
+        ar = s.get(art_url, timeout=18)
+        if ar.status_code == 429:
+            time.sleep(1.5)
+            ar = s.get(art_url, timeout=18)
+        if ar.status_code != 200:
+            return []
+        soup = BeautifulSoup(ar.text, "lxml")
+    except Exception:
+        return []
+
+    lic = _verify_nature_page_license(soup)
+    if lic is None:
+        return []
+    spdx, lic_url = lic
+
+    cands: List[Dict[str, Any]] = []
+    for fig in soup.select("figure"):
+        if len(cands) >= 3:
+            break
+        img = fig.find("img")
+        if img is None:
+            continue
+        src = (img.get("src") or img.get("data-src") or "").strip()
+        if "media.springernature.com" not in src or "MediaObjects" not in src:
+            continue
+        if re.search(r"MOESM|ESM|InlineEquation|Extended", src, re.I):
+            continue
+
+        cap_el = fig.find("figcaption")
+        caption = " ".join(cap_el.get_text(" ", strip=True).split()) if cap_el else ""
+        desc_el = fig.select_one(".c-article-section__figure-description, p")
+        if desc_el:
+            extra = " ".join(desc_el.get_text(" ", strip=True).split())
+            if extra and extra not in caption:
+                caption = (caption + " " + extra).strip()
+        if len(caption) < 25:
+            alt = (img.get("alt") or "").strip()
+            if len(alt) >= 25:
+                caption = alt
+            else:
+                continue
+
+        if re.search(r"extended\s+data|supplementary", caption[:60], re.I):
+            continue
+        if caption_has_third_party_restriction(caption):
+            continue
+
+        tags, _ = infer_caption_tags(caption)
+        if strict_diverse:
+            if not (set(tags) & TARGET_DIVERSE_TAGS):
+                continue
+        else:
+            if tags == ["general_scientific"]:
+                continue
+
+        m_lbl = re.match(r"^(Fig\.?\s*\d+[a-z]?)", caption, re.I)
+        label = m_lbl.group(1) if m_lbl else f"Fig. {len(cands) + 1}"
+        cands.append({
+            "source_api": source_api,
+            "doi": doi,
+            "pmcid": item.get("pmcid"),
+            "arxiv_id": None,
+            "article_url": art_url,
+            "candidate_urls": _upgrade_springer_url(src),
+            "journal": journal,
+            "publisher": "Springer Nature",
+            "year": item["year"],
+            "discipline": discipline,
+            "article_title": item["title"],
+            "license_spdx": spdx,
+            "license_url": lic_url,
+            "license_verified_from": f"{source_api}+nature_html:{doi}",
+            "fig_label": label,
+            "caption": caption,
+        })
+    return cands
+
+
+def _clean_xml_text(el: Optional[ET.Element]) -> str:
+    if el is None:
+        return ""
+    return " ".join("".join(el.itertext()).split()).strip()
+
+
+def _scrape_copernicus_article(
+    item: Dict[str, Any],
+    journal: str,
+    discipline: str,
+    strict_diverse: bool,
+) -> List[Dict[str, Any]]:
+    doi = item["doi"]
+    s = requests.Session()
+    s.headers["User-Agent"] = USER_AGENT
+    try:
+        pr = s.get(f"https://doi.org/{doi}", timeout=18, allow_redirects=True)
+        if pr.status_code != 200:
+            return []
+        base_url = pr.url
+        xml_links = re.findall(r'href="([^"]+\.xml)"', pr.text)
+        if not xml_links:
+            return []
+        xml_url = urllib.parse.urljoin(base_url, xml_links[0])
+        xr = s.get(xml_url, timeout=18)
+        if xr.status_code != 200:
+            return []
+        root = ET.fromstring(xr.text)
+    except Exception:
+        return []
+
+    lic = None
+    for l_el in root.iter("license"):
+        parts = [
+            l_el.attrib.get("license-type", ""),
+            l_el.attrib.get("{http://www.w3.org/1999/xlink}href", ""),
+            _clean_xml_text(l_el),
+        ]
+        for c in l_el.iter():
+            if c.attrib.get("{http://www.w3.org/1999/xlink}href"):
+                parts.append(c.attrib["{http://www.w3.org/1999/xlink}href"])
+        lic = normalize_open_license(" ".join(parts))
+        if lic is not None:
+            break
+    if lic is None:
+        return []
+    spdx, lic_url = lic
+    xml_dir = xml_url.rsplit("/", 1)[0] + "/"
+
+    cands: List[Dict[str, Any]] = []
+    for fig in root.iter("fig"):
+        if len(cands) >= 3:
+            break
+        label = _clean_xml_text(fig.find("label")) or f"Figure {len(cands) + 1}"
+        caption = _clean_xml_text(fig.find("caption"))
+        if len(caption) < 25 or caption_has_third_party_restriction(caption):
+            continue
+        tags, _ = infer_caption_tags(caption)
+        if strict_diverse and not (set(tags) & TARGET_DIVERSE_TAGS):
+            continue
+        g = fig.find(".//graphic")
+        if g is None:
+            continue
+        href = (g.attrib.get("{http://www.w3.org/1999/xlink}href") or "").strip()
+        if not href:
+            continue
+        img_url = urllib.parse.urljoin(xml_dir, href)
+        cand_urls = [re.sub(r"\.pdf$", ".png", img_url, flags=re.I)] if img_url.lower().endswith(".pdf") else [img_url]
+        cands.append({
+            "source_api": "crossref_copernicus",
+            "doi": doi,
+            "pmcid": None,
+            "arxiv_id": None,
+            "article_url": base_url,
+            "candidate_urls": cand_urls,
+            "journal": journal,
+            "publisher": "Copernicus (EGU)",
+            "year": item["year"],
+            "discipline": discipline,
+            "article_title": item["title"],
+            "license_spdx": spdx,
+            "license_url": lic_url,
+            "license_verified_from": f"copernicus_jats_xml:{doi}",
+            "fig_label": label,
+            "caption": caption,
+        })
+    return cands
+
+
+def ensure_base_hydrated_and_clean(base_release: str, base_records: List[Dict[str, Any]]) -> None:
+    """Ensure all base v0.1 images exist and purge any stray orphan webp files."""
     IMG_DIR.mkdir(parents=True, exist_ok=True)
+    valid_rel = {r["member_path"].replace("/", os.sep) for r in base_records}
+    orphans = 0
+    for p in list(IMG_DIR.rglob("*.webp")):
+        if str(p.relative_to(IMG_DIR)) not in valid_rel:
+            p.unlink(missing_ok=True)
+            orphans += 1
+    if orphans:
+        print(f"[CLEAN] Purged {orphans} stray orphan webp files from .raw_cache/images/")
+
     missing = [r["shard_name"] for r in base_records if not (IMG_DIR / r["member_path"]).exists()]
     shards_needed = sorted(set(missing))
     if not shards_needed:
-        print(f"[HYDRATE] All {len(base_records)} base images already present in .raw_cache/images/ — skipping download.")
+        print(f"[HYDRATE] All {len(base_records)} base images verified in .raw_cache/images/.")
         return
     s = requests.Session()
     s.headers["User-Agent"] = USER_AGENT
@@ -252,7 +461,8 @@ def expand_discipline(
     target_new: int,
     release_tag: str,
     dedup: DedupIndex,
-    existing_dois: set,
+    shared_dois: set,
+    doi_lock: threading.Lock,
 ) -> List[Dict[str, Any]]:
     s = requests.Session()
     s.headers["User-Agent"] = USER_AGENT
@@ -262,76 +472,129 @@ def expand_discipline(
     release_dl = f"https://github.com/{REPO_SLUG}/releases/download/{release_tag}/{shard_name}"
 
     added: List[Dict[str, Any]] = []
-    local_dois = set(existing_dois)
-    for pass_idx in (1, 2):
+
+    def _claim_new_dois(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        out = []
+        with doi_lock:
+            for it in items:
+                if it["doi"] not in shared_dois:
+                    shared_dois.add(it["doi"])
+                    out.append(it)
+        return out
+
+    for pass_idx, strict_diverse in ((1, True), (2, False)):
         if len(added) >= target_new:
             break
         for src in sources:
             if len(added) >= target_new:
                 break
-            need = src["quota"] if pass_idx == 1 else (target_new - len(added))
-            max_art = max(60, int(need * 2.2) + 30)
-            got = 0
-            print(f"[v0.2:{discipline}] Pass {pass_idx} | {src['journal']} ({src['kw'][:28]}) | target +{need} (have +{len(added)}/{target_new})", flush=True)
-            for cand in iter_epmc_style_candidates(
-                src["journal"], src["kw"], discipline,
-                existing_dois=local_dois,
-                mode=src.get("mode", "epmc_springer"),
-                plos_slug=src.get("plos_slug", "plosbiology"),
-                max_articles=max_art, s=s,
-            ):
-                if got >= need or len(added) >= target_new:
-                    break
-                lic = normalize_open_license(cand["license_spdx"])
-                if lic is None or caption_has_third_party_restriction(cand.get("caption")):
-                    continue
-                dl = _download_first_valid(s, cand["candidate_urls"])
-                if dl is None:
-                    continue
-                final_url, webp_bytes, img_meta = dl
-                fig_id = _make_figure_id(cand)
-                if not dedup.reserve_if_unique(fig_id, final_url, img_meta["dhash_64"]):
-                    continue
-                member_path = f"{discipline}/{fig_id}.webp"
-                (disc_dir / f"{fig_id}.webp").write_bytes(webp_bytes)
-                tags, panels = infer_caption_tags(cand["caption"])
-                rec = {
-                    "figure_id": fig_id,
-                    "source_api": cand["source_api"],
-                    "doi": cand["doi"],
-                    "pmcid": cand["pmcid"],
-                    "arxiv_id": cand["arxiv_id"],
-                    "article_url": cand["article_url"],
-                    "image_source_url": final_url,
-                    "journal": cand["journal"],
-                    "publisher": cand["publisher"],
-                    "year": int(cand["year"]),
-                    "discipline": discipline,
-                    "article_title": cand["article_title"],
-                    "license_spdx": lic[0],
-                    "license_url": lic[1],
-                    "license_verified_from": cand["license_verified_from"],
-                    "fig_label": cand["fig_label"],
-                    "caption": cand["caption"],
-                    "chart_tags_heuristic": tags,
-                    "panel_labels_detected": panels,
-                    **img_meta,
-                    "release_tag": release_tag,
-                    "shard_name": shard_name,
-                    "member_path": member_path,
-                    "release_download_url": release_dl,
-                }
-                added.append(rec)
-                got += 1
-                if len(added) % 25 == 0:
-                    print(f"   [v0.2:{discipline}] targeted progress: +{len(added)}/{target_new}", flush=True)
+            need = min(src["quota"], target_new - len(added)) if pass_idx == 1 else (target_new - len(added))
+            if need <= 0:
+                continue
+            max_dois = max(45, int(need * 1.8) + 15)
+            print(f"[v0.2:{discipline}] P{pass_idx} | {src['mode']} | {src['journal']} | target +{need} (have +{len(added)}/{target_new})", flush=True)
+
+            # Snapshot existing DOIs for fast discovery filtering
+            with doi_lock:
+                seen_snap = set(shared_dois)
+
+            mode = src["mode"]
+            if mode == "epmc_nature":
+                raw_items = _discover_epmc_dois(s, src["journal"], src["kw"], seen_snap, max_dois=max_dois)
+            elif mode == "crossref_nature":
+                raw_items = _discover_crossref_dois(s, src["issn"], seen_snap, max_dois=max_dois, doi_prefixes=("10.1038/", "10.1057/"))
+            elif mode == "crossref_copernicus":
+                raw_items = _discover_crossref_dois(s, src["issn"], seen_snap, max_dois=max_dois, doi_prefixes=("10.5194/",))
+            else:
+                raw_items = []
+
+            art_items = _claim_new_dois(raw_items)
+            if not art_items:
+                continue
+
+            got_src = 0
+            # Parallel article fetch inside each discipline (3 workers x 8 disciplines = 24 concurrent)
+            with ThreadPoolExecutor(max_workers=3) as aex:
+                def _process_one(it):
+                    if mode == "crossref_copernicus":
+                        cands = _scrape_copernicus_article(it, src["journal"], discipline, strict_diverse)
+                    else:
+                        cands = _scrape_nature_article(it, src["journal"], discipline, mode, strict_diverse)
+                    if not cands:
+                        return []
+                    local_s = requests.Session()
+                    local_s.headers["User-Agent"] = USER_AGENT
+                    ok_list = []
+                    for c in cands:
+                        lic = normalize_open_license(c["license_spdx"])
+                        if lic is None or caption_has_third_party_restriction(c.get("caption")):
+                            continue
+                        dl = _download_first_valid(local_s, c["candidate_urls"])
+                        if dl is None:
+                            continue
+                        ok_list.append((c, lic, dl))
+                    return ok_list
+
+                # Submit in small waves so we stop immediately once quota is satisfied
+                wave_size = 12
+                for w_start in range(0, len(art_items), wave_size):
+                    if got_src >= need or len(added) >= target_new:
+                        break
+                    wave = art_items[w_start : w_start + wave_size]
+                    futs = [aex.submit(_process_one, it) for it in wave]
+                    for fut in as_completed(futs):
+                        try:
+                            results = fut.result()
+                        except Exception:
+                            results = []
+                        for cand, lic, dl in results:
+                            if got_src >= need or len(added) >= target_new:
+                                break
+                            final_url, webp_bytes, img_meta = dl
+                            fig_id = _make_figure_id(cand)
+                            if not dedup.reserve_if_unique(fig_id, final_url, img_meta["dhash_64"]):
+                                continue
+                            member_path = f"{discipline}/{fig_id}.webp"
+                            (disc_dir / f"{fig_id}.webp").write_bytes(webp_bytes)
+                            tags, panels = infer_caption_tags(cand["caption"])
+                            rec = {
+                                "figure_id": fig_id,
+                                "source_api": cand["source_api"],
+                                "doi": cand["doi"],
+                                "pmcid": cand["pmcid"],
+                                "arxiv_id": cand["arxiv_id"],
+                                "article_url": cand["article_url"],
+                                "image_source_url": final_url,
+                                "journal": cand["journal"],
+                                "publisher": cand["publisher"],
+                                "year": int(cand["year"]),
+                                "discipline": discipline,
+                                "article_title": cand["article_title"],
+                                "license_spdx": lic[0],
+                                "license_url": lic[1],
+                                "license_verified_from": cand["license_verified_from"],
+                                "fig_label": cand["fig_label"],
+                                "caption": cand["caption"],
+                                "chart_tags_heuristic": tags,
+                                "panel_labels_detected": panels,
+                                **img_meta,
+                                "release_tag": release_tag,
+                                "shard_name": shard_name,
+                                "member_path": member_path,
+                                "release_download_url": release_dl,
+                            }
+                            added.append(rec)
+                            got_src += 1
+                            if len(added) % 25 == 0:
+                                print(f"   [v0.2:{discipline}] progress: +{len(added)}/{target_new}", flush=True)
+
     print(f"[v0.2:{discipline}] DONE: +{len(added)}/{target_new} diverse-style CC-BY figures.", flush=True)
     return added
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Targeted rare & novel chart-style CC-BY expansion via free Europe PMC API.")
-    ap.add_argument("--per-disc", type=int, default=125)
+    ap = argparse.ArgumentParser(description="Fast targeted diverse-style CC-BY expansion (v0.1 -> v0.2).")
+    ap.add_argument("--per-disc", type=int, default=100)
     ap.add_argument("--base-release", type=str, default="v0.1-corpus")
     ap.add_argument("--new-release", type=str, default="v0.2-corpus")
     ap.add_argument("--upload-release", action="store_true")
@@ -345,13 +608,12 @@ def main() -> None:
         for line in (REGISTRY_DIR / "figures_metadata.jsonl").read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    base_stats = json.loads((REGISTRY_DIR / "dataset_stats.json").read_text(encoding="utf-8"))
     print(f"[BASE] Loaded {len(base_records)} existing records.")
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    ensure_base_hydrated(args.base_release, base_records, base_stats)
+    ensure_base_hydrated_and_clean(args.base_release, base_records)
 
-    # Re-tag base records with updated taxonomy rules (radar_polar_circos, ternary_contour_phase) and update release pointer
+    # Re-tag base records with expanded taxonomy rules and point to v0.2-corpus release
     for r in base_records:
         tags, panels = infer_caption_tags(r.get("caption", ""))
         r["chart_tags_heuristic"] = tags
@@ -361,13 +623,14 @@ def main() -> None:
 
     dedup = DedupIndex(hamming_threshold=4)
     dedup.preload(base_records)
-    existing_dois = {r["doi"] for r in base_records}
+    shared_dois = {r["doi"] for r in base_records}
+    doi_lock = threading.Lock()
 
     new_records: List[Dict[str, Any]] = []
     with ThreadPoolExecutor(max_workers=8) as ex:
         futs = {
-            ex.submit(expand_discipline, disc, srcs, args.per_disc, args.new_release, dedup, existing_dois): disc
-            for disc, srcs in EPMC_STYLE_PLANS.items()
+            ex.submit(expand_discipline, disc, srcs, args.per_disc, args.new_release, dedup, shared_dois, doi_lock): disc
+            for disc, srcs in EXPANSION_PLANS.items()
         }
         for fut in as_completed(futs):
             disc = futs[fut]
