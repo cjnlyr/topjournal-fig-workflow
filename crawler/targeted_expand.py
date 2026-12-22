@@ -119,6 +119,79 @@ EXPANSION_PLANS: Dict[str, List[Dict[str, Any]]] = {
     ],
 }
 
+# Sparse fine-archetype queries specifically prioritized for v0.4-corpus (5,600 -> 8,000)
+V04_SPARSE_TAGS = {
+    "heatmap_matrix",
+    "survival_forest_clinical",
+    "bar_grouped_stacked",
+    "network_graph_sankey",
+    "radar_polar_circos",
+    "ternary_contour_phase",
+    "omics_volcano_umap",
+}
+
+V04_SPARSE_PLANS: Dict[str, List[Dict[str, Any]]] = {
+    "multidisciplinary": [
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "\"confusion matrix\" OR \"clustermap\" OR \"dendrogram\" OR \"waterfall\" OR \"SHAP\" OR \"radar plot\"", "quota": 110},
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "\"difference-in-differences\" OR \"event study\" OR \"ternary\" OR \"circos\" OR \"alluvial\" OR \"Sankey\"", "quota": 100},
+        {"mode": "epmc_nature", "journal": "Nature", "kw": "\"Kaplan-Meier\" OR \"waterfall\" OR \"phylogenetic\" OR \"Pareto\" OR \"ternary\" OR \"forest plot\"", "quota": 90},
+        {"mode": "epmc_nature", "journal": "Scientific Reports", "kw": "\"event study\" OR \"difference-in-differences\" OR \"Sankey\" OR \"circos\" OR \"ternary\" OR \"radar plot\"", "quota": 120},
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "heatmap OR violin OR Pareto OR \"lollipop\" OR \"dumbbell\" OR network", "quota": 120},
+    ],
+    "life_medicine": [
+        {"mode": "epmc_nature", "journal": "Nature Medicine", "kw": "\"Kaplan-Meier\" OR \"survival\" OR \"waterfall\" OR \"calibration curve\" OR \"decision curve\" OR \"forest plot\"", "quota": 110},
+        {"mode": "epmc_nature", "journal": "Communications Biology", "kw": "\"clustermap\" OR \"dendrogram\" OR \"phylogenetic\" OR \"circos\" OR \"volcano plot\" OR \"chord diagram\"", "quota": 110},
+        {"mode": "epmc_nature", "journal": "Nature Methods", "kw": "\"confusion matrix\" OR \"radar\" OR \"Pareto\" OR \"alluvial\" OR \"Sankey\" OR \"dumbbell\"", "quota": 95},
+        {"mode": "epmc_nature", "journal": "Communications Medicine", "kw": "\"Kaplan-Meier\" OR \"forest plot\" OR \"ROC\" OR \"calibration\" OR \"Sankey\" OR \"heatmap\"", "quota": 100},
+        {"mode": "epmc_nature", "journal": "Scientific Reports", "kw": "\"Kaplan-Meier\" OR \"nomogram\" OR \"decision curve\" OR \"clustermap\" OR \"circos\" OR \"chord diagram\"", "quota": 110},
+    ],
+    "ai_cs": [
+        {"mode": "epmc_nature", "journal": "npj Digital Medicine", "kw": "\"confusion matrix\" OR \"calibration\" OR \"decision curve\" OR \"SHAP\" OR \"waterfall\" OR \"Kaplan-Meier\"", "quota": 120},
+        {"mode": "epmc_nature", "journal": "Nature Machine Intelligence", "kw": "\"confusion matrix\" OR \"Pareto\" OR \"radar\" OR \"SHAP\" OR \"heatmap\" OR \"Sankey\"", "quota": 105},
+        {"mode": "epmc_nature", "journal": "Nature Computational Science", "kw": "\"Pareto\" OR \"confusion matrix\" OR \"clustermap\" OR \"radar\" OR \"network\" OR \"waterfall\"", "quota": 95},
+        {"mode": "epmc_nature", "journal": "Scientific Reports", "kw": "\"confusion matrix\" OR \"SHAP\" OR \"Pareto frontier\" OR \"ablation\" OR \"ROC curve\" OR \"t-SNE\"", "quota": 120},
+        {"mode": "crossref_nature", "journal": "Scientific Data", "issn": "2052-4463", "quota": 100},
+    ],
+    "physics_astronomy": [
+        {"mode": "epmc_nature", "journal": "Communications Physics", "kw": "\"phase diagram\" OR \"ternary\" OR \"polar plot\" OR \"contour\" OR \"heatmap\" OR \"network\"", "quota": 115},
+        {"mode": "epmc_nature", "journal": "npj Quantum Information", "kw": "\"confusion matrix\" OR \"heatmap\" OR \"Pareto\" OR \"radar\" OR \"polar\" OR \"circuit\"", "quota": 90},
+        {"mode": "epmc_nature", "journal": "Nature Communications", "kw": "(quantum OR photonics OR condensed) AND (\"phase diagram\" OR \"ternary\" OR \"polar\" OR \"Sankey\" OR \"heatmap\")", "quota": 115},
+        {"mode": "epmc_nature", "journal": "Scientific Reports", "kw": "(optics OR quantum OR magnetic OR plasma) AND (\"phase diagram\" OR \"polar plot\" OR \"contour\" OR \"heatmap\")", "quota": 120},
+        {"mode": "crossref_nature", "journal": "Communications Physics", "issn": "2399-3650", "quota": 100},
+    ],
+    "chemistry_materials": [
+        {"mode": "epmc_nature", "journal": "Communications Materials", "kw": "\"ternary\" OR \"phase diagram\" OR \"Ashby\" OR \"Pareto\" OR \"SHAP\" OR \"radar\"", "quota": 115},
+        {"mode": "epmc_nature", "journal": "Communications Chemistry", "kw": "\"ternary\" OR \"heatmap\" OR \"dendrogram\" OR \"clustermap\" OR \"network\" OR \"Sankey\"", "quota": 110},
+        {"mode": "epmc_nature", "journal": "npj Computational Materials", "kw": "\"SHAP\" OR \"Pareto\" OR \"ternary\" OR \"confusion matrix\" OR \"heatmap\" OR \"UMAP\"", "quota": 105},
+        {"mode": "epmc_nature", "journal": "Scientific Reports", "kw": "(catalyst OR alloy OR perovskite OR battery) AND (\"ternary\" OR \"phase diagram\" OR \"XPS\" OR \"radar\")", "quota": 115},
+        {"mode": "crossref_nature", "journal": "npj Computational Materials", "issn": "2057-3960", "quota": 95},
+    ],
+    "earth_climate": [
+        {"mode": "epmc_nature", "journal": "Communications Earth & Environment", "kw": "\"Sankey\" OR \"alluvial\" OR \"ternary\" OR \"waterfall\" OR \"radar\" OR \"taylor diagram\"", "quota": 115},
+        {"mode": "epmc_nature", "journal": "npj Climate and Atmospheric Science", "kw": "\"heatmap\" OR \"ternary\" OR \"taylor\" OR \"event study\" OR \"network\" OR \"violin\"", "quota": 95},
+        {"mode": "epmc_nature", "journal": "Scientific Reports", "kw": "(climate OR hydrology OR basin OR emissions) AND (\"Sankey\" OR \"ternary\" OR \"chord diagram\" OR \"taylor diagram\")", "quota": 115},
+        {"mode": "crossref_copernicus", "journal": "Earth System Science Data", "issn": "1866-3516", "quota": 90},
+        {"mode": "crossref_copernicus", "journal": "Hydrology and Earth System Sciences", "issn": "1607-7938", "quota": 80},
+        {"mode": "crossref_copernicus", "journal": "Geoscientific Model Development", "issn": "1991-9603", "quota": 70},
+    ],
+    "engineering_agriculture": [
+        {"mode": "epmc_nature", "journal": "Communications Engineering", "kw": "\"Pareto\" OR \"radar\" OR \"Sankey\" OR \"confusion matrix\" OR \"SHAP\" OR \"waterfall\"", "quota": 120},
+        {"mode": "epmc_nature", "journal": "Nature Food", "kw": "\"Sankey\" OR \"alluvial\" OR \"waterfall\" OR \"ternary\" OR \"radar\" OR \"forest plot\"", "quota": 95},
+        {"mode": "epmc_nature", "journal": "npj Clean Water", "kw": "\"ternary\" OR \"heatmap\" OR \"radar\" OR \"Pareto\" OR \"Sankey\" OR \"SHAP\"", "quota": 90},
+        {"mode": "epmc_nature", "journal": "npj Sustainable Agriculture", "kw": "\"heatmap\" OR \"network\" OR \"forest\" OR \"radar\" OR \"Sankey\" OR \"ternary\"", "quota": 85},
+        {"mode": "epmc_nature", "journal": "Scientific Reports", "kw": "(energy OR grid OR crop OR robotics) AND (\"Pareto frontier\" OR \"Sankey\" OR \"radar plot\" OR \"waterfall\" OR \"confusion matrix\")", "quota": 120},
+        {"mode": "crossref_nature", "journal": "Communications Engineering", "issn": "2731-3395", "quota": 90},
+    ],
+    "econ_social": [
+        {"mode": "epmc_nature", "journal": "Nature Human Behaviour", "kw": "\"event study\" OR \"difference-in-differences\" OR \"forest plot\" OR \"coefficient\" OR \"Sankey\" OR \"alluvial\"", "quota": 115},
+        {"mode": "epmc_nature", "journal": "Humanities and Social Sciences Communications", "kw": "\"difference-in-differences\" OR \"event study\" OR \"parallel trend\" OR \"network\" OR \"Sankey\" OR \"heatmap\"", "quota": 125},
+        {"mode": "epmc_nature", "journal": "Communications Psychology", "kw": "\"forest plot\" OR \"raincloud\" OR \"network\" OR \"violin\" OR \"correlation matrix\" OR \"dumbbell\"", "quota": 105},
+        {"mode": "epmc_nature", "journal": "Nature Cities", "kw": "\"event study\" OR \"difference-in-differences\" OR \"Sankey\" OR \"choropleth\" OR \"heatmap\" OR \"forest plot\"", "quota": 95},
+        {"mode": "epmc_nature", "journal": "Scientific Reports", "kw": "(\"difference-in-differences\" OR \"event study\" OR \"policy shock\" OR \"staggered\" OR \"DID estimate\")", "quota": 110},
+        {"mode": "crossref_nature", "journal": "Humanities and Social Sciences Communications", "issn": "2662-9992", "quota": 100},
+    ],
+}
+
 _EPMC_LOCK = threading.Semaphore(3)
 _CROSSREF_LOCK = threading.Semaphore(4)
 
@@ -131,11 +204,11 @@ def _discover_epmc_dois(
     max_dois: int = 80,
 ) -> List[Dict[str, Any]]:
     """Fast EPMC JSON-lite search returning fresh CC-BY Nature Portfolio DOIs."""
-    query = f'JOURNAL:"{journal}" AND ({kw_query}) AND OPEN_ACCESS:y AND LICENSE:"cc by" AND PUB_YEAR:[2023 TO 2026]'
+    query = f'JOURNAL:"{journal}" AND ({kw_query}) AND OPEN_ACCESS:y AND LICENSE:"cc by" AND PUB_YEAR:[2020 TO 2026]'
     cursor = "*"
     found: List[Dict[str, Any]] = []
     pages = 0
-    while len(found) < max_dois and pages < 4:
+    while len(found) < max_dois and pages < 12:
         pages += 1
         try:
             with _EPMC_LOCK:
@@ -190,7 +263,7 @@ def _discover_crossref_dois(
     """Fast Crossref journal listing returning recent 2024-2026 article DOIs."""
     found: List[Dict[str, Any]] = []
     offset = 0
-    for _ in range(5):
+    for _ in range(10):
         if len(found) >= max_dois:
             break
         try:
@@ -198,7 +271,7 @@ def _discover_crossref_dois(
                 r = session.get(
                     f"https://api.crossref.org/journals/{issn}/works",
                     params={
-                        "filter": "from-pub-date:2022-01-01,type:journal-article",
+                        "filter": "from-pub-date:2020-01-01,type:journal-article",
                         "sort": "published",
                         "order": "desc",
                         "rows": 100,
@@ -586,21 +659,27 @@ def expand_discipline(
                             added.append(rec)
                             got_src += 1
                             if len(added) % 25 == 0:
-                                print(f"   [v0.2:{discipline}] progress: +{len(added)}/{target_new}", flush=True)
+                                print(f"   [{release_tag}:{discipline}] progress: +{len(added)}/{target_new}", flush=True)
 
-    print(f"[v0.2:{discipline}] DONE: +{len(added)}/{target_new} diverse-style CC-BY figures.", flush=True)
+    print(f"[{release_tag}:{discipline}] DONE: +{len(added)}/{target_new} diverse-style CC-BY figures.", flush=True)
     return added
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Fast targeted diverse-style CC-BY expansion (v0.1 -> v0.2).")
+    ap = argparse.ArgumentParser(description="Fast targeted diverse-style CC-BY expansion (v0.1 -> v0.4).")
     ap.add_argument("--per-disc", type=int, default=100)
     ap.add_argument("--base-release", type=str, default="v0.1-corpus")
     ap.add_argument("--new-release", type=str, default="v0.2-corpus")
+    ap.add_argument("--plan-set", type=str, default="v02", choices=["v02", "v04"])
     ap.add_argument("--upload-release", action="store_true")
     ap.add_argument("--gh-config-dir", type=str, default=os.environ.get("GH_CONFIG_DIR", ""))
     ap.add_argument("--cleanup-cache", action="store_true")
     args = ap.parse_args()
+
+    global TARGET_DIVERSE_TAGS
+    plans = V04_SPARSE_PLANS if args.plan_set == "v04" else EXPANSION_PLANS
+    if args.plan_set == "v04":
+        TARGET_DIVERSE_TAGS = V04_SPARSE_TAGS
 
     t0 = time.time()
     base_records = [
@@ -630,14 +709,14 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=8) as ex:
         futs = {
             ex.submit(expand_discipline, disc, srcs, args.per_disc, args.new_release, dedup, shared_dois, doi_lock): disc
-            for disc, srcs in EXPANSION_PLANS.items()
+            for disc, srcs in plans.items()
         }
         for fut in as_completed(futs):
             disc = futs[fut]
             try:
                 new_records.extend(fut.result())
             except Exception as e:
-                print(f"[v0.2:{disc}] ERR: {e}")
+                print(f"[{args.new_release}:{disc}] ERR: {e}")
 
     all_records = base_records + new_records
     all_records.sort(key=lambda r: (r["discipline"], r["journal"], -int(r["year"]), r["figure_id"]))
@@ -653,7 +732,7 @@ def main() -> None:
         shutil.rmtree(CACHE_DIR, ignore_errors=True)
         print("[CLEANUP] Removed .raw_cache/ — zero raw binaries left locally.")
 
-    print(f"[v0.2 COMPLETE] {len(base_records)} base + {len(new_records)} targeted = {len(all_records)} total CC-BY figures in {time.time()-t0:.1f}s.")
+    print(f"[{args.new_release} COMPLETE] {len(base_records)} base + {len(new_records)} targeted = {len(all_records)} total CC-BY figures in {time.time()-t0:.1f}s.")
 
 
 if __name__ == "__main__":

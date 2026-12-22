@@ -80,9 +80,9 @@ FINE_TAXONOMY: Dict[str, Tuple[str, List[str], str, str, str]] = {
     "confusion_table_matrix": (
         r"\b(confusion matrix|summary table|benchmark table|classification matrix|visual table|contingency table|error matrix|performance matrix)\b",
         ["table_matrix_visual"],
-        "plot_split_triangle_dual_matrix",
-        "companion_composite",
-        "Structured matrix grid / normalized confusion matrix (pairs cleanly with split-triangle template).",
+        "plot_confusion_matrix_annotated",
+        "exact",
+        "Normalized + raw-count confusion matrix with per-class precision & recall marginal bars.",
     ),
     "event_study_did_trajectory": (
         r"\b(event[- ]?study|difference[- ]in[- ]differences|did estimate|pre[- ]?trend|parallel trend|treatment effect over time|dynamic effect|policy shock|staggered adoption|leads? and lags?)\b",
@@ -94,9 +94,9 @@ FINE_TAXONOMY: Dict[str, Tuple[str, List[str], str, str, str]] = {
     "waterfall_attribution_bridge": (
         r"\b(waterfall|shap value|feature attribution|variance decomposition|decomposition of|contribution analysis|cumulative gain|bridge chart|shapley|additive breakdown)\b",
         ["bar_benchmark"],
-        "plot_forest_waterfall_attribution",
+        "plot_waterfall_shap_bridge",
         "exact",
-        "Cumulative waterfall bridge / SHAP attribution chart with signed delta callouts.",
+        "Standalone cumulative SHAP / variance-decomposition waterfall bridge with signed delta callouts.",
     ),
     "sankey_alluvial_flow": (
         r"\b(sankey|alluvial|riverplot|flow diagram|transition flow|mass flow|energy flow|material flow|carbon flow|budget flow|flux transfer)\b",
@@ -115,9 +115,9 @@ FINE_TAXONOMY: Dict[str, Tuple[str, List[str], str, str, str]] = {
     "phylogenetic_hierarchical_tree": (
         r"\b(phylogen|cladogram|evolutionary tree|decision tree|hierarchical tree|lineage tree|taxonomy tree|gene tree|tree diagram)\b",
         ["network_sankey_tree"],
-        "plot_nature_stage_architecture",
-        "companion_composite",
-        "Hierarchical tree / lineage schematic (use 1:1 equal-aspect stage template).",
+        "plot_phylogenetic_cladogram",
+        "exact",
+        "Rooted phylogenetic cladogram paired with an aligned z-score trait heatmap strip.",
     ),
     "ternary_simplex_contour": (
         r"\b(ternary|simplex|gibbs triangle|composition triangle|phase triangle|barycentric|ternary diagram|ternary plot)\b",
@@ -143,9 +143,9 @@ FINE_TAXONOMY: Dict[str, Tuple[str, List[str], str, str, str]] = {
     "polar_radar_circos": (
         r"\b(polar plot|radar chart|spider chart|circos|circular plot|rose diagram|wind rose|radial chart|azimuthal|circular bar|radial profile)\b",
         ["radar_polar_circos"],
-        "plot_polar_dna_reference_ring",
+        "plot_radar_spider_comparison",
         "exact",
-        "Invented clutter-free Polar DNA IQR reference band + staggered dot-lollipops.",
+        "Multi-metric restrained radar comparison (pairs with novel Polar DNA IQR ring).",
     ),
     "raincloud_violin_distribution": (
         r"\b(raincloud|violin plot|violin|half[- ]violin|kernel density|kde|density distribution|gardner[- ]altman|paired effect|estimation plot)\b",
@@ -157,23 +157,23 @@ FINE_TAXONOMY: Dict[str, Tuple[str, List[str], str, str, str]] = {
     "ridgeline_density_ecdf": (
         r"\b(ridgeline|joyplot|ecdf|empirical cumulative|cumulative distribution|cdf curve|stacked density|distribution shift|probability density|histogram[s]?)\b",
         ["violin_box_raincloud"],
-        "plot_ridgeline_joyplot",
+        "plot_ecdf_qq_diagnostics",
         "exact",
-        "Stacked cohort/temporal KDE ridgelines with mean/median ticks and quantile shading.",
+        "Two-panel ECDF (KS-test badge) + Normal Q-Q diagnostics (companion: ridgeline joyplot).",
     ),
     "boxplot_jitter_swarm": (
         r"\b(box ?plot|box[- ]and[- ]whisker|whisker|interquartile|iqr|beeswarm|strip ?plot|jitter|sina plot|quartile)\b",
         ["violin_box_raincloud"],
-        "plot_raincloud_paired_delta",
+        "plot_violin_beeswarm_compact",
         "exact",
-        "Quartile distribution + raw individual replicate dots (upgraded to raincloud+delta).",
+        "Compact violin + median/IQR + jittered beeswarm with pairwise p-value bracket.",
     ),
     "bubble_pareto_frontier": (
         r"\b(pareto|efficiency frontier|trade[- ]?off|cost[- ]accuracy|accuracy[- ]latency|ashby|bubble plot|bubble chart|speed[- ]accuracy|compute[- ]optimal)\b",
         ["scatter_regression"],
-        "plot_pareto_efficiency_frontier",
+        "plot_bubble_ashby_quadrant",
         "exact",
-        "Stepped Pareto efficiency frontier + open proportional bubbles + lollipop rank.",
+        "Ashby / quadrant trade-off bubble chart with optimal-zone highlight (companion: Pareto frontier).",
     ),
     "scatter_ols_marginal": (
         r"\b(scatter ?plot|regression|linear fit|ols|calibration plot|parity plot|observed vs|predicted vs|bland[- ]?altman|correlation between|r2 =|r\^2|pearson r)\b",

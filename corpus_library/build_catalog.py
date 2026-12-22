@@ -242,11 +242,23 @@ def build_catalog() -> Dict[str, Any]:
     for tpl_n in tpls:
         rows_t = sorted(by_tpl[tpl_n], key=lambda r: (not r["fcanon"], r["mq"] != "exact", -r["fconf"], r["d"]))
         fa_cnt = Counter(r["fa"] for r in rows_t)
-        mod_n = "templates.topjournal_styles" if tpl_n in {
+        _CORE6 = {
             "plot_raincloud_paired_delta", "plot_pareto_efficiency_frontier",
             "plot_polar_dna_reference_ring", "plot_split_triangle_dual_matrix",
             "plot_nature_stage_architecture", "plot_forest_waterfall_attribution",
-        } else "templates.extended_templates"
+        }
+        _V4B12 = {
+            "plot_confusion_matrix_annotated", "plot_radar_spider_comparison",
+            "plot_stacked_area_composition", "plot_bubble_ashby_quadrant",
+            "plot_upset_intersection", "plot_bland_altman_agreement",
+            "plot_waterfall_shap_bridge", "plot_ecdf_qq_diagnostics",
+            "plot_violin_beeswarm_compact", "plot_dual_axis_lag_ccf",
+            "plot_phylogenetic_cladogram", "plot_taylor_diagram_skill",
+        }
+        mod_n = (
+            "templates.topjournal_styles" if tpl_n in _CORE6
+            else ("templates.extended_templates_v4b" if tpl_n in _V4B12 else "templates.extended_templates")
+        )
         lines = [
             f"# Built-In Python Template: `{tpl_n}` ({len(rows_t)} Matched Corpus Figures)",
             "",
