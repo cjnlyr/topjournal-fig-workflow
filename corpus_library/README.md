@@ -2,7 +2,7 @@
 
 Categorized browse & on-demand fetch index covering **all `8,000` clean CC-BY/CC0 top-journal figures** across **`8` disciplines × `31` active fine-grained archetypes** (`16` coarse SigLIP classes, **`223` fine canonical centroids**), alongside **`50` built-in pure-Python templates** (`23` directly mapped to corpus archetypes).
 
-> **Zero-Bloat Git & Zero-404 Dual-Source Fetching**: Raw `.webp` images stay outside Git. `fetch_library.py` pulls `5,429` surviving clean figures from [GitHub Release `v0.3-corpus`](https://github.com/cjnlyr/topjournal-fig-workflow/releases/tag/v0.3-corpus) (only extracting whitelisted clean IDs) and fetches the `2,571` newly added `v0.4-clean` figures directly from their verified open-access `image_source_url` into `<out>/<discipline>/<fine_archetype>/<figure_id>.webp` plus a `manifest.json`. *(Bulk `v0.4-clean` tarballs are not yet mirrored to Releases.)*
+> **Zero-Bloat Git & Zero-404 Dual-Source Fetching**: Raw `.webp` images stay outside Git. `fetch_library.py` pulls `5,426` surviving clean figures from [GitHub Release `v0.3-corpus`](https://github.com/cjnlyr/topjournal-fig-workflow/releases/tag/v0.3-corpus) (only extracting whitelisted clean IDs) and fetches the `2,574` newly added `v0.4-clean` figures directly from their verified open-access `image_source_url` into `<out>/<discipline>/<fine_archetype>/<figure_id>.webp` plus a `manifest.json`. *(Bulk `v0.4-clean` tarballs are not yet mirrored to Releases.)*
 
 > **Interactive HTML Explorer**: Open [`corpus_library/index.html`](index.html) directly in any browser (zero server, zero CDN, works offline via `file://` or GitHub Pages) to browse thumbnails first, filter live across discipline × fine archetype × template × provenance × aspect ratio × white canvas %, check figures into a **Selection Cart**, and copy exact `--ids` / `--ids-file` pull commands.
 
@@ -29,16 +29,16 @@ python -m corpus_library.fetch_library --query "volcano differential expression"
 
 | Built-In Python Function | Matched Figs | Fine Centroids ★ | Catalog |
 | :--- | :---: | :---: | :--- |
-| **`plot_nature_stage_architecture`** | 1774 | 16 | [`by_template/plot_nature_stage_architecture.md`](by_template/plot_nature_stage_architecture.md) |
+| **`plot_nature_stage_architecture`** | 1772 | 16 | [`by_template/plot_nature_stage_architecture.md`](by_template/plot_nature_stage_architecture.md) |
 | **`plot_spectra_peak_deconv`** | 815 | 15 | [`by_template/plot_spectra_peak_deconv.md`](by_template/plot_spectra_peak_deconv.md) |
 | **`plot_raincloud_paired_delta`** | 523 | 16 | [`by_template/plot_raincloud_paired_delta.md`](by_template/plot_raincloud_paired_delta.md) |
 | **`plot_timeseries_ci_ribbon`** | 483 | 8 | [`by_template/plot_timeseries_ci_ribbon.md`](by_template/plot_timeseries_ci_ribbon.md) |
 | **`plot_split_triangle_dual_matrix`** | 441 | 8 | [`by_template/plot_split_triangle_dual_matrix.md`](by_template/plot_split_triangle_dual_matrix.md) |
 | **`plot_ternary_phase_simplex`** | 431 | 14 | [`by_template/plot_ternary_phase_simplex.md`](by_template/plot_ternary_phase_simplex.md) |
 | **`plot_clustered_heatmap_annotated`** | 371 | 12 | [`by_template/plot_clustered_heatmap_annotated.md`](by_template/plot_clustered_heatmap_annotated.md) |
-| **`plot_forest_waterfall_attribution`** | 361 | 13 | [`by_template/plot_forest_waterfall_attribution.md`](by_template/plot_forest_waterfall_attribution.md) |
+| **`plot_forest_waterfall_attribution`** | 362 | 13 | [`by_template/plot_forest_waterfall_attribution.md`](by_template/plot_forest_waterfall_attribution.md) |
 | **`plot_dumbbell_slope_paired`** | 360 | 16 | [`by_template/plot_dumbbell_slope_paired.md`](by_template/plot_dumbbell_slope_paired.md) |
-| **`plot_pareto_efficiency_frontier`** | 331 | 8 | [`by_template/plot_pareto_efficiency_frontier.md`](by_template/plot_pareto_efficiency_frontier.md) |
+| **`plot_pareto_efficiency_frontier`** | 332 | 8 | [`by_template/plot_pareto_efficiency_frontier.md`](by_template/plot_pareto_efficiency_frontier.md) |
 | **`plot_umap_embedding_density`** | 327 | 8 | [`by_template/plot_umap_embedding_density.md`](by_template/plot_umap_embedding_density.md) |
 | **`plot_volcano_differential`** | 314 | 7 | [`by_template/plot_volcano_differential.md`](by_template/plot_volcano_differential.md) |
 | **`plot_violin_beeswarm_compact`** | 285 | 8 | [`by_template/plot_violin_beeswarm_compact.md`](by_template/plot_violin_beeswarm_compact.md) |
@@ -57,13 +57,13 @@ python -m corpus_library.fetch_library --query "volcano differential expression"
 
 | Fine Archetype | Figures | Fine ★ | Seed / SigLIP-Proto | Built-In Template | Catalog |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| `pipeline_architecture_schematic` | 1247 | 8 | 975 / 272 | `plot_nature_stage_architecture` | [`by_fine_archetype/pipeline_architecture_schematic.md`](by_fine_archetype/pipeline_architecture_schematic.md) |
+| `pipeline_architecture_schematic` | 1245 | 8 | 975 / 269 | `plot_nature_stage_architecture` | [`by_fine_archetype/pipeline_architecture_schematic.md`](by_fine_archetype/pipeline_architecture_schematic.md) |
 | `spectra_xrd_ftir_waveform` | 596 | 8 | 503 / 93 | `plot_spectra_peak_deconv` | [`by_fine_archetype/spectra_xrd_ftir_waveform.md`](by_fine_archetype/spectra_xrd_ftir_waveform.md) |
 | `mechanism_pathway_diagram` | 527 | 8 | 419 / 108 | `plot_nature_stage_architecture` | [`by_fine_archetype/mechanism_pathway_diagram.md`](by_fine_archetype/mechanism_pathway_diagram.md) |
 | `timeseries_ci_ribbon` | 483 | 8 | 379 / 104 | `plot_timeseries_ci_ribbon` | [`by_fine_archetype/timeseries_ci_ribbon.md`](by_fine_archetype/timeseries_ci_ribbon.md) |
 | `heatmap_correlation_matrix` | 441 | 8 | 407 / 34 | `plot_split_triangle_dual_matrix` | [`by_fine_archetype/heatmap_correlation_matrix.md`](by_fine_archetype/heatmap_correlation_matrix.md) |
 | `microscopy_histology_imaging` | 383 | 8 | 327 / 56 | `plot_raincloud_paired_delta` | [`by_fine_archetype/microscopy_histology_imaging.md`](by_fine_archetype/microscopy_histology_imaging.md) |
-| `scatter_ols_marginal` | 331 | 8 | 278 / 53 | `plot_pareto_efficiency_frontier` | [`by_fine_archetype/scatter_ols_marginal.md`](by_fine_archetype/scatter_ols_marginal.md) |
+| `scatter_ols_marginal` | 332 | 8 | 278 / 53 | `plot_pareto_efficiency_frontier` | [`by_fine_archetype/scatter_ols_marginal.md`](by_fine_archetype/scatter_ols_marginal.md) |
 | `geospatial_choropleth_map` | 329 | 7 | 133 / 196 | `plot_clustered_heatmap_annotated` | [`by_fine_archetype/geospatial_choropleth_map.md`](by_fine_archetype/geospatial_choropleth_map.md) |
 | `umap_tsne_embedding` | 327 | 8 | 291 / 36 | `plot_umap_embedding_density` | [`by_fine_archetype/umap_tsne_embedding.md`](by_fine_archetype/umap_tsne_embedding.md) |
 | `volcano_manhattan_differential` | 314 | 7 | 259 / 55 | `plot_volcano_differential` | [`by_fine_archetype/volcano_manhattan_differential.md`](by_fine_archetype/volcano_manhattan_differential.md) |
@@ -74,7 +74,7 @@ python -m corpus_library.fetch_library --query "volcano differential expression"
 | `molecular_crystal_structure` | 219 | 7 | 124 / 95 | `plot_spectra_peak_deconv` | [`by_fine_archetype/molecular_crystal_structure.md`](by_fine_archetype/molecular_crystal_structure.md) |
 | `ablation_sensitivity_grid` | 187 | 7 | 59 / 128 | `plot_forest_waterfall_attribution` | [`by_fine_archetype/ablation_sensitivity_grid.md`](by_fine_archetype/ablation_sensitivity_grid.md) |
 | `roc_pr_calibration_curve` | 177 | 8 | 155 / 22 | `plot_roc_pr_calibration` | [`by_fine_archetype/roc_pr_calibration_curve.md`](by_fine_archetype/roc_pr_calibration_curve.md) |
-| `forest_effect_size` | 174 | 6 | 140 / 34 | `plot_forest_waterfall_attribution` | [`by_fine_archetype/forest_effect_size.md`](by_fine_archetype/forest_effect_size.md) |
+| `forest_effect_size` | 175 | 6 | 140 / 34 | `plot_forest_waterfall_attribution` | [`by_fine_archetype/forest_effect_size.md`](by_fine_archetype/forest_effect_size.md) |
 | `raincloud_violin_distribution` | 140 | 8 | 123 / 17 | `plot_raincloud_paired_delta` | [`by_fine_archetype/raincloud_violin_distribution.md`](by_fine_archetype/raincloud_violin_distribution.md) |
 | `survival_kaplan_meier` | 139 | 6 | 107 / 32 | `plot_kaplan_meier_survival` | [`by_fine_archetype/survival_kaplan_meier.md`](by_fine_archetype/survival_kaplan_meier.md) |
 | `ternary_simplex_contour` | 134 | 7 | 100 / 34 | `plot_ternary_phase_simplex` | [`by_fine_archetype/ternary_simplex_contour.md`](by_fine_archetype/ternary_simplex_contour.md) |
