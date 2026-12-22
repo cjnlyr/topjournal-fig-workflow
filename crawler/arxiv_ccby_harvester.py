@@ -13,9 +13,19 @@ from typing import Dict, Iterator, List, Optional
 import requests
 from bs4 import BeautifulSoup
 
-from .license_guard import normalize_open_license
+from .license_guard import caption_has_third_party_restriction, normalize_open_license
 
 USER_AGENT = "TopJournalFigWorkflow/0.1 (CC-BY scientific figure corpus; https://github.com/cjnlyr/topjournal-fig-workflow)"
+
+# Reject pure AI-generated demo art, photo showcases, code diffs, and non-chart screenshots from arXiv HTML
+_NONCHART_ARXIV_RE = re.compile(
+    r"\b(?:sample\s+generation|sample\s+\w+\s+outputs?|showcases?\s+of|gallery\s+of\s+3d|file\s+diff|"
+    r"janus\s+artifacts|interactive\s+generation\s+results|prediction\s+samples|"
+    r"qualitative\s+comparison[s]?\s+(?:for|between).*(?:localization|object|portrait|video)|"
+    r"aerial\s+view\s+of\s+the\s+.*town|photo[- ]?realistic\s+image\s+generation)\b",
+    re.IGNORECASE,
+)
+_NONCHART_ARXIV_SRC_RE = re.compile(r"(?:stop_sign|banana|portrait|minecraft|game_frame|demo_video)", re.IGNORECASE)
 
 
 def _verify_arxiv_abs_license(s: requests.Session, arxiv_id: str) -> Optional[tuple[str, str]]:
@@ -121,13 +131,17 @@ def iter_arxiv_ccby_candidates(
                     continue
                 if re.match(r"^\s*Table\s+\d+", caption, re.I):
                     continue
+                if caption_has_third_party_restriction(caption) or _NONCHART_ARXIV_RE.search(caption):
+                    continue
 
-                # Pick main raster image inside figure (skip icons/logos/data URIs)
+                # Pick main raster image inside figure (skip icons/logos/data URIs/AI photo assets)
                 imgs = fig.find_all("img")
                 chosen_src = None
                 for img in imgs:
                     src = (img.get("src") or "").strip()
                     if not src or src.startswith("data:") or "static.arxiv.org" in src or src.lower().endswith(".svg"):
+                        continue
+                    if _NONCHART_ARXIV_SRC_RE.search(src):
                         continue
                     chosen_src = src
                     break

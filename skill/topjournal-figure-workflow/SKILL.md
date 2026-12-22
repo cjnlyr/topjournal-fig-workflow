@@ -78,8 +78,9 @@ Consult [`references/discipline_style_guide.md`](references/discipline_style_gui
 ## Stage 5 · Adversarial Critic Loop & Final Self-Check (Max 5 Rounds)
 Never deliver the first draft directly:
 ```bash
-python -m critic.score_figure out.png --pdf out.pdf --discipline <discipline>
+python -m critic.score_figure out.png --pdf out.pdf --script plot.py --discipline <discipline>
 ```
+*(V5.1 adds optional `--script` AST static integrity checks — non-zero bar baselines, `jet`/`rainbow` colormaps, `twinx()` dual axes, `dropna()` silent line bridges, unmarked broken axes — plus calibrated WCAG/grayscale/Machado-2009 CVD pixel checks; pass `--no-a11y` to skip.)*
 - **Hard Pass Gate**: `PASS` (`final_score >= 85.0`, `high_severity_defects == 0`, `text_collision_count == 0`, `box_text_overflow_count == 0`, `missing_glyph_count == 0`, `has_dejavu_fallback == False`, `neural_overall_score >= 75.0`).
 - **Round 1 (Correctness & Geometry)**: fix any OBB text collisions, box/bar overflows, missing glyphs, clipped edges, or unit/data mismatches.
 - **Round 2 (Clarity & Anti-Clutter)**: strip redundant borders/legends, lower excessive saturation, tighten sparse panels.

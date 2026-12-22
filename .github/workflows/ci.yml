@@ -117,11 +117,13 @@ jobs:
           grep -q "R2=" "${RUNNER_TEMP}/bt.log"
           grep -q "\[PASS\]$" "${RUNNER_TEMP}/bt.log"
 
-      - name: Run core adversarial regression (Batch 9 + Batch 10 + V4 24-round audit)
+      - name: Run core adversarial regression (V5.1 Integrity/A11y + Batch 9 + Batch 10 + V4 24-round audit)
         shell: bash
         env:
           PYTHONIOENCODING: "utf-8"
         run: |
+          python -u tests/test_v51_integrity_a11y.py | tee "${RUNNER_TEMP}/v51.log"
+          grep -q "V5.1 SUITE RESULT: ALL PASS" "${RUNNER_TEMP}/v51.log"
           python -u tests/stress_audit_400.py --batch 9 --out "${RUNNER_TEMP}/b9.json" | tee "${RUNNER_TEMP}/b9.log"
           grep -q "80/80 (100.0%)" "${RUNNER_TEMP}/b9.log"
           python -u tests/stress_audit_wave3.py --batch 10 --out "${RUNNER_TEMP}/b10.json" | tee "${RUNNER_TEMP}/b10.log"

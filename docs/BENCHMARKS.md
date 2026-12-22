@@ -71,3 +71,19 @@ See [`DATA_CARD.md`](../DATA_CARD.md) and [`NOTICE.md`](../NOTICE.md) for full d
 - Mandatory `CC-BY-4.0 §3` derivative thumbnail modification disclosure and takedown policy.
 
 ![Empirical Archetypes Across 8 Disciplines](samples/discipline_archetype_heatmap.png)
+
+---
+
+## 5. V5.1 Empirical Color-Accessibility Calibration (`N = 8,000` / `6,133` Stat Subset)
+
+Before choosing thresholds for `critic/color_accessibility_audit.py`, we measured all `8,000` clean CC-BY/CC0 figures (`6,133` white-background statistical charts excluding microscopy, geospatial, and 3D molecular images) using **Machado, Oliveira & Fernandes (2009)** linear-sRGB CVD simulation and WCAG 2.1 contrast (`registry/v51_empirical_calibration.json`):
+
+| Metric (stat subset `N = 6,133`) | `p01` | `p05` | `p10` | `p50` | `p90` | `p95` | V5.1 Threshold & Why |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **`wcag_min` vs `#FFFFFF`** (fills/lines) | `1.12` | `1.23` | `1.32` | `1.78` | `3.66` | `4.87` | `warn < 1.23` (`p05`); *pastel fills legitimately sit at 1.3–2.3, so textbook `3.0:1` would flag `81.7%` of Nature/OA charts!* (PDF **text** stays strict: `warn < 3.0`, `fail < 2.0`.) |
+| **`gray_dl_min`** (pairwise `\|dL*\|`) | `0.00` | `0.39` | `0.78` | `4.31` | `18.04` | `27.45` | `warn < 0.8` (`p10`); *textbook `15` would flag `83.3%`.* |
+| **`cvd_de_min`** (Machado 2009 `dE76`) | `1.34` | `4.19` | `5.48` | `12.14` | `40.90` | `60.82` | `warn < 5.5` (`p10`); `fail < 12.0` **only** when both saturated red & green collide. |
+| **`rainbow_bins_strong`** (`>= 5%` share) | `0` | `0` | `0` | `3` | `5` | `6` | `warn >= 6` & `fail >= 7` **plus** full red+yellow/green+cyan+blue sweep (eliminates `viridis` false positives). |
+| **`hyper_sat_frac`** (`S >= 0.75, V >= 0.25`) | `0.00` | `0.00` | `0.00` | `0.016` | `0.191` | `0.310` | `warn > 0.35` (`4.1%` tail). |
+
+Verification (`tests/test_v51_integrity_a11y.py`): **`10/10` synthetic flaws/frauds caught**, **`4/4` clean controls passed (`0` high defects)**, **`50/50` built-in templates `PASS`**, and `battle_test` `R0=53.8 [FAIL] → R1=91.2 [PASS] → R2=100.0 [PASS]`.

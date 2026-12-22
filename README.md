@@ -50,14 +50,15 @@ png_path, pdf_path = plot_kaplan_meier_survival(
 ### 2. Check any PNG + PDF for layout issues locally
 
 ```bash
-python -m critic.score_figure my_survival.png --pdf my_survival.pdf --discipline life_medicine
+python -m critic.score_figure my_survival.png --pdf my_survival.pdf --script my_plot.py --discipline life_medicine
 ```
 
-What the checker catches deterministically on CPU (`PyMuPDF` + `OpenCV` + `118 KB` NumPy net):
+What the checker catches deterministically on CPU (`PyMuPDF` + `OpenCV` + `118 KB` NumPy net + optional AST `--script`):
 - 2D oriented-bounding-box **text collisions** (including rotated labels)
 - Text **overflowing rounded schematic boxes or narrow bars**
 - Missing glyphs / **tofu boxes** (`□`) and `DejaVu Sans` fallbacks
 - Non-white/tinted backgrounds, harsh contrast, clipped edges, tiny `<6 pt` text, ASCII hyphens used as minus signs
+- **V5.1 static integrity & accessibility** (`critic/scientific_integrity_audit.py` + `critic/color_accessibility_audit.py`, calibrated on `6,133` white-bg CC-BY statistical charts): truncated non-zero bar baselines, `jet`/`rainbow` colormaps (AST + spectral pixel sweep, zero false positives on `viridis`), `twinx()` dual-axis warnings, `dropna()` silent line bridges, unmarked broken axes, PDF text WCAG `< 2.0:1`, grayscale `|dL*|`, and Machado (2009) red-green CVD collisions
 
 ### 3. Combine panels into a `(a)–(d)` figure (Optional)
 

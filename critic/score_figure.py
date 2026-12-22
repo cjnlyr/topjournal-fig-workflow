@@ -17,8 +17,10 @@ import numpy as np
 from PIL import Image
 from scipy.special import erf
 
+from .color_accessibility_audit import audit_image_color_accessibility
 from .deterministic_audit import _load_dna, audit_figure
 from .pixel_features import DISCIPLINES_ORDER, extract_pixel_48d, discipline_onehot
+from .scientific_integrity_audit import audit_script_integrity
 
 try:
     import torch
@@ -174,11 +176,24 @@ def evaluate_figure(
     pdf_path: Optional[str | Path] = None,
     weights_path: Path = DEFAULT_WEIGHTS,
     pass_threshold: float = 85.0,
+    script_path: Optional[str | Path] = None,
+    check_accessibility: bool = True,
 ) -> Dict[str, Any]:
-    """Run unified Critic evaluation (Tier-1 Deterministic/PDF + Tier-2 Trained OpenCV Pixel Neural Critic)."""
+    """Run unified Critic evaluation (Tier-1 Deterministic/PDF + V5.1 Integrity/Accessibility + Tier-2 Neural Critic)."""
     img_p = Path(image_path)
     det = audit_figure(img_p, discipline=discipline, pdf_path=pdf_path, pass_threshold=pass_threshold)
     neural = score_with_neural_pixel_critic(img_p, discipline=discipline, weights_path=weights_path)
+    a11y = audit_image_color_accessibility(img_p, pdf_path=pdf_path) if check_accessibility else None
+    integrity = audit_script_integrity(script_path) if script_path else None
+
+    extra_high: List[Dict[str, Any]] = []
+    extra_warn: List[Dict[str, Any]] = []
+    if a11y and a11y.get("checked"):
+        for d in a11y.get("defects", []):
+            (extra_high if d["severity"] == "high" else extra_warn).append(d)
+    if integrity and integrity.get("checked"):
+        for d in integrity.get("defects", []):
+            (extra_high if d["severity"] == "high" else extra_warn).append(d)
 
     if neural is not None:
         # Fuse deterministic physical/PDF audit (60%) + trained neural pairwise quality score (40%)
@@ -210,16 +225,18 @@ def evaluate_figure(
         neural["l2_floor_applied"] = l2_floor_applied
 
         fused = 0.60 * det["overall_score"] + 0.40 * n_score
-        if high_cnt > 0:
+        if high_cnt > 0 or len(extra_high) > 0:
             fused = min(fused, 74.0)
         final_score = round(fused, 1)
-        verdict = "PASS" if (final_score >= pass_threshold and high_cnt == 0 and n_score >= 75.0) else (
-            "WARN" if final_score >= 72.0 and high_cnt == 0 else "FAIL"
+        all_high_zero = (high_cnt == 0 and len(extra_high) == 0)
+        verdict = "PASS" if (final_score >= pass_threshold and all_high_zero and n_score >= 75.0) else (
+            "WARN" if final_score >= 72.0 and all_high_zero else "FAIL"
         )
     else:
-        final_score = det["overall_score"]
-        verdict = det["verdict"]
+        final_score = min(det["overall_score"], 74.0) if extra_high else det["overall_score"]
+        verdict = "FAIL" if extra_high else det["verdict"]
 
+    all_fixes = [d["fix"] for d in det["defects"]] + [d["fix"] for d in extra_high]
     return {
         "image_path": str(img_p),
         "discipline": discipline,
@@ -228,7 +245,10 @@ def evaluate_figure(
         "pass_threshold": pass_threshold,
         "deterministic": det,
         "neural_pixel_critic": neural,
-        "actionable_fixes": [d["fix"] for d in det["defects"]],
+        "color_accessibility": a11y,
+        "scientific_integrity": integrity,
+        "actionable_fixes": all_fixes,
+        "advisory_warnings": extra_warn,
     }
 
 
@@ -237,6 +257,8 @@ def main() -> None:
     ap.add_argument("image_path", type=str)
     ap.add_argument("--discipline", type=str, default="multidisciplinary", choices=DISCIPLINES_ORDER)
     ap.add_argument("--pdf", type=str, default=None)
+    ap.add_argument("--script", type=str, default=None, help="Optional Python plotting script (.py) for V5.1 static integrity AST checks.")
+    ap.add_argument("--no-a11y", action="store_true", help="Disable V5.1 WCAG/grayscale/CVD/rainbow pixel checks.")
     ap.add_argument("--weights", type=str, default=str(DEFAULT_WEIGHTS))
     ap.add_argument("--pass-threshold", type=float, default=85.0)
     ap.add_argument("--json", action="store_true")
@@ -248,6 +270,8 @@ def main() -> None:
         pdf_path=args.pdf,
         weights_path=Path(args.weights),
         pass_threshold=args.pass_threshold,
+        script_path=args.script,
+        check_accessibility=not args.no_a11y,
     )
     if args.json:
         print(json.dumps(res, indent=2, ensure_ascii=False))
@@ -263,12 +287,25 @@ def main() -> None:
         print(f"  Tier-2 OpenCV Neural Net : {nc['neural_overall_score']}/100{floor_note} | class={nc['predicted_class']} (p_clean={nc['clean_probability']:.3f})")
     else:
         print("  Tier-2 OpenCV Neural Net : (weights not synced yet; using Tier-1 deterministic score)")
+    if res.get("color_accessibility") and res["color_accessibility"].get("checked"):
+        ac = res["color_accessibility"]
+        print(
+            f"  V5.1 Accessibility (cal) : WCAG_min={ac['wcag_min_vs_white']} | gray|dL*|={ac['gray_dl_min']} | "
+            f"CVD_dE={ac['cvd_de_min']} | rainbow_bins={ac['rainbow_bins_strong']} | high={ac['n_high']} warn={ac['n_warn']}"
+        )
+    if res.get("scientific_integrity") and res["scientific_integrity"].get("checked"):
+        si = res["scientific_integrity"]
+        print(f"  V5.1 Static Integrity    : high={si['n_high']} warn={si['n_warn']}")
     if res["actionable_fixes"]:
         print("Actionable fixes for next Executor round:")
         for i, fx in enumerate(res["actionable_fixes"], 1):
             print(f"  {i}. {fx}")
     else:
-        print("Zero defects detected — ready for publication!")
+        print("Zero high-severity defects detected — ready for publication!")
+    if res.get("advisory_warnings"):
+        print("Advisory warnings (calibrated against 6,133 white-bg top-journal charts):")
+        for w in res["advisory_warnings"]:
+            print(f"  - [{w['rule']}] {w['message']}")
 
 
 if __name__ == "__main__":
