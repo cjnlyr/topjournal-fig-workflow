@@ -383,6 +383,20 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
     # Stage B: Build real 1152-d SigLIP-SO400M visual prototypes for every fine class with >= 5 seeds
     proto_keys: List[str] = []
     proto_vecs: List[np.ndarray] = []
+    # Statistical / pure-chart classes where unseeded low-WB photos (e.g. WB=0% AI images) must never land
+    _CHART_NEED_WB_CLASSES = {
+        "polar_radar_circos", "confusion_table_matrix", "grouped_stacked_benchmark_bar",
+        "boxplot_jitter_swarm", "raincloud_violin_distribution", "survival_kaplan_meier",
+        "forest_effect_size", "roc_pr_calibration_curve", "event_study_did_trajectory",
+        "waterfall_attribution_bridge", "lollipop_dumbbell_slope", "ablation_sensitivity_grid",
+        "ridgeline_density_ecdf", "scatter_ols_marginal", "bubble_pareto_frontier",
+        "volcano_manhattan_differential", "heatmap_correlation_matrix", "clustermap_dendrogram",
+        "timeseries_ci_ribbon", "sankey_alluvial_flow", "umap_tsne_embedding",
+    }
+    _DARK_OK_CENTROID_CLASSES = {
+        "microscopy_histology_imaging", "geospatial_choropleth_map", "molecular_crystal_structure",
+        "microscopy_imaging", "geospatial_map",
+    }
     for fk in SPECIFICITY_ORDER:
         idxs = [i for i, s in enumerate(prim_seeds) if s == fk and has_emb[i]]
         if len(idxs) >= 5:
@@ -391,9 +405,9 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
             proto_keys.append(fk)
             proto_vecs.append(c)
     P = np.vstack(proto_vecs)  # (K, 1152)
-    sims = E_aligned @ P.T     # (5600, K)
+    sims = E_aligned @ P.T     # (N, K)
 
-    # Also compute coarse-prior consistency bias (tiny +0.025 if coarse SigLIP matches fine family)
+    # Also compute coarse-prior consistency bias (tiny +0.022 if coarse SigLIP matches fine family)
     key_to_col = {k: c for c, k in enumerate(proto_keys)}
     fine_prim: List[str] = []
     fine_sec: List[str] = []
@@ -404,10 +418,16 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
         s1 = prim_seeds[i]
         s2 = sec_seeds[i]
         coarse_ct = str(df.iloc[i]["chart_type_siglip"])
+        wb_i = float(df.iloc[i].get("white_bg_ratio", 0.0) or 0.0)
         row_sim = sims[i].copy()
         for pr_key in PRIOR_MAP.get(coarse_ct, []):
             if pr_key in key_to_col:
                 row_sim[key_to_col[pr_key]] += 0.022
+        if s1 is None and wb_i < 0.25:
+            # Block unseeded low-WB photos/dark renders from misclassifying into white-bg statistical charts
+            for ck in _CHART_NEED_WB_CLASSES:
+                if ck in key_to_col:
+                    row_sim[key_to_col[ck]] -= 1.0
         top_ord = np.argsort(-row_sim)
         vis_best_k = proto_keys[int(top_ord[0])]
         vis_best_s = float(sims[i, int(top_ord[0])])
@@ -418,14 +438,17 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
             fine_sec.append(s2 if s2 else (vis_best_k if (has_emb[i] and vis_best_k != s1) else vis_2nd_k))
             fine_conf.append(round(float(max(0.55, min(0.99, (vis_best_s + 0.15) if has_emb[i] else 0.78))), 4))
             fine_src.append("seed_caption_siglip" if has_emb[i] else "seed_caption_clean_refill")
-        elif has_emb[i] and vis_best_s >= 0.36:
+        elif has_emb[i] and vis_best_s >= 0.36 and (wb_i >= 0.25 or vis_best_k not in _CHART_NEED_WB_CLASSES):
             fine_prim.append(vis_best_k)
             fine_sec.append(vis_2nd_k)
             fine_conf.append(round(float(max(0.35, min(0.95, vis_best_s))), 4))
             fine_src.append("siglip_prototype")
         else:
-            # Map coarse fallback to a concrete statistical fine archetype for freshly refilled unembedded rows
-            fallback_fa = next((k for k, v in FINE_TAXONOMY.items() if coarse_ct in v[1]), "multi_panel_composite_dashboard")
+            # Map coarse fallback to a concrete statistical fine archetype (never polar/radar for low-WB unseeded images)
+            fallback_fa = next(
+                (k for k, v in FINE_TAXONOMY.items() if coarse_ct in v[1] and (wb_i >= 0.25 or k not in _CHART_NEED_WB_CLASSES)),
+                "microscopy_histology_imaging" if wb_i < 0.25 else "multi_panel_composite_dashboard",
+            )
             fine_prim.append(fallback_fa)
             fine_sec.append(vis_best_k if has_emb[i] else fallback_fa)
             fine_conf.append(round(float(max(0.20, vis_best_s if has_emb[i] else 0.60)), 4))
@@ -439,17 +462,44 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
     df["template_match_quality"] = [FINE_TAXONOMY[k][3] for k in fine_prim]
 
     # Stage C: Recompute canonical centroid exemplar per (discipline, fine_archetype) in 1152-d SigLIP space
+    # Guard against low-WB photos / unseeded outliers becoming top-ranked ★ centroids
+    def _pick_best_centroid(idxs_all: List[int], label_key: str, require_seed_pref: bool = True) -> Optional[int]:
+        if len(idxs_all) < 3:
+            return None
+        min_wb = 0.15 if label_key in _DARK_OK_CENTROID_CLASSES else 0.35
+        cand = [ix for ix in idxs_all if float(df.iloc[ix].get("white_bg_ratio", 0.0) or 0.0) >= min_wb]
+        if not cand:
+            cand = idxs_all
+        if require_seed_pref:
+            seeded_c = [ix for ix in cand if df.iloc[ix]["fine_archetype_source"] == "seed_caption_siglip"]
+            if len(seeded_c) >= 1:
+                cand = seeded_c
+        mat_all = E_aligned[idxs_all]
+        cent = mat_all.mean(axis=0)
+        cent /= (np.linalg.norm(cent) + 1e-9)
+        scores = E_aligned[cand] @ cent
+        return cand[int(np.argmax(scores))]
+
     fine_canon_set = set()
     for (disc_g, fa_g), grp in df.groupby(["discipline", "fine_archetype"]):
         idxs = [int(ix) for ix in grp.index.to_numpy() if has_emb[int(ix)]]
-        if len(idxs) < 3:
-            continue
-        mat = E_aligned[idxs]
-        cent = mat.mean(axis=0)
-        cent /= (np.linalg.norm(cent) + 1e-9)
-        best_local = int(np.argmax(mat @ cent))
-        fine_canon_set.add(str(df.iloc[int(idxs[best_local])]["figure_id"]))
+        best_ix = _pick_best_centroid(idxs, str(fa_g), require_seed_pref=True)
+        if best_ix is not None:
+            fine_canon_set.add(str(df.iloc[best_ix]["figure_id"]))
     df["is_fine_canonical"] = df["figure_id"].isin(fine_canon_set)
+
+    # Also enforce WB guard on coarse centroids so no low-WB photo/non-chart stays flagged as coarse ★
+    coarse_bad = df["is_canonical_exemplar"] & (df["white_bg_ratio"].fillna(0.0) < 0.35) & (~df["chart_type_siglip"].isin(_DARK_OK_CENTROID_CLASSES))
+    if coarse_bad.any():
+        bad_pairs = list(df.loc[coarse_bad, ["discipline", "chart_type_siglip", "figure_id"]].itertuples(index=False))
+        for disc_g, ct_g, old_fid in bad_pairs:
+            df.loc[df["figure_id"] == old_fid, "is_canonical_exemplar"] = False
+            grp_c = df[(df["discipline"] == disc_g) & (df["chart_type_siglip"] == ct_g)]
+            idxs_c = [int(ix) for ix in grp_c.index.to_numpy() if has_emb[int(ix)]]
+            rep_ix = _pick_best_centroid(idxs_c, str(ct_g), require_seed_pref=False)
+            if rep_ix is not None:
+                df.iloc[rep_ix, df.columns.get_loc("is_canonical_exemplar")] = True
+        print(f"[GUARD] Replaced {len(bad_pairs)} low-WB coarse centroid(s) with WB>=0.35 exemplars.")
     # Upgrade canonical flag union so existing 110 coarse centroids stay preserved in retrieve_exemplars if needed
     df.drop(columns=["_seed1", "_seed2"], inplace=True)
     df.to_parquet(ENRICHED_PATH, index=False)

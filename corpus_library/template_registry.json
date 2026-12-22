@@ -5,13 +5,13 @@
   "n_fine_archetypes": 32,
   "n_active_fine_archetypes": 31,
   "n_builtin_templates": 50,
-  "n_coarse_canonical_centroids": 109,
-  "n_fine_canonical_centroids": 226,
+  "n_coarse_canonical_centroids": 108,
+  "n_fine_canonical_centroids": 225,
   "assignment_sources": {
-    "seed_caption_siglip": 5788,
-    "siglip_prototype": 1953,
-    "seed_caption_clean_refill": 213,
-    "heuristic_clean_refill": 46
+    "seed_caption_siglip": 5785,
+    "siglip_prototype": 1942,
+    "seed_caption_clean_refill": 223,
+    "heuristic_clean_refill": 50
   },
   "builtin_templates": [
     "plot_attention_token_map",
@@ -127,7 +127,7 @@
       "description": "Kaplan-Meier step survival curves with 95% CI ribbon, censored ticks, and aligned at-risk table."
     },
     "forest_effect_size": {
-      "count": 173,
+      "count": 176,
       "fine_canonical_count": 6,
       "recommended_template": "plot_forest_waterfall_attribution",
       "match_quality": "exact",
@@ -159,7 +159,7 @@
       "description": "2D embedding scatter with soft KDE contours, centroid labels, and cluster share strip."
     },
     "clustermap_dendrogram": {
-      "count": 40,
+      "count": 39,
       "fine_canonical_count": 5,
       "recommended_template": "plot_clustered_heatmap_annotated",
       "match_quality": "exact",
@@ -167,7 +167,7 @@
       "description": "Hierarchically clustered z-score heatmap with row/col dendrograms and group annotation strip."
     },
     "heatmap_correlation_matrix": {
-      "count": 443,
+      "count": 439,
       "fine_canonical_count": 8,
       "recommended_template": "plot_split_triangle_dual_matrix",
       "match_quality": "exact",
@@ -175,7 +175,7 @@
       "description": "Split-triangle dual matrix: shaded lower values + |r|-scaled upper significance bubbles."
     },
     "confusion_table_matrix": {
-      "count": 124,
+      "count": 116,
       "fine_canonical_count": 8,
       "recommended_template": "plot_confusion_matrix_annotated",
       "match_quality": "exact",
@@ -199,7 +199,7 @@
       "description": "Standalone cumulative SHAP / variance-decomposition waterfall bridge with signed delta callouts."
     },
     "sankey_alluvial_flow": {
-      "count": 135,
+      "count": 136,
       "fine_canonical_count": 8,
       "recommended_template": "plot_sankey_alluvial_flow",
       "match_quality": "exact",
@@ -207,7 +207,7 @@
       "description": "Pure-Matplotlib Bezier alluvial/Sankey multi-stage flow diagram with exact percentages."
     },
     "network_graph_chord": {
-      "count": 123,
+      "count": 124,
       "fine_canonical_count": 8,
       "recommended_template": "plot_sankey_alluvial_flow",
       "match_quality": "companion_composite",
@@ -215,7 +215,7 @@
       "description": "Relational flow / network topology (use Sankey/alluvial for staged flows)."
     },
     "phylogenetic_hierarchical_tree": {
-      "count": 49,
+      "count": 50,
       "fine_canonical_count": 8,
       "recommended_template": "plot_phylogenetic_cladogram",
       "match_quality": "exact",
@@ -223,7 +223,7 @@
       "description": "Rooted phylogenetic cladogram paired with an aligned z-score trait heatmap strip."
     },
     "ternary_simplex_contour": {
-      "count": 135,
+      "count": 137,
       "fine_canonical_count": 7,
       "recommended_template": "plot_ternary_phase_simplex",
       "match_quality": "exact",
@@ -239,7 +239,7 @@
       "description": "Materials/chem spectroscopy curve with stacked peak deconvolution + residual strip."
     },
     "phase_diagram_3d_surface": {
-      "count": 295,
+      "count": 298,
       "fine_canonical_count": 7,
       "recommended_template": "plot_ternary_phase_simplex",
       "match_quality": "companion_composite",
@@ -247,7 +247,7 @@
       "description": "Phase boundary / 2D contour landscape (companion to ternary/heatmap renderers)."
     },
     "polar_radar_circos": {
-      "count": 94,
+      "count": 79,
       "fine_canonical_count": 8,
       "recommended_template": "plot_radar_spider_comparison",
       "match_quality": "exact",
@@ -263,7 +263,7 @@
       "description": "Half-violin raincloud + raw replicates + 800-bootstrap paired delta 95% CI."
     },
     "ridgeline_density_ecdf": {
-      "count": 234,
+      "count": 235,
       "fine_canonical_count": 8,
       "recommended_template": "plot_ecdf_qq_diagnostics",
       "match_quality": "exact",
@@ -279,15 +279,15 @@
       "description": "Compact violin + median/IQR + jittered beeswarm with pairwise p-value bracket."
     },
     "bubble_pareto_frontier": {
-      "count": 52,
-      "fine_canonical_count": 7,
+      "count": 53,
+      "fine_canonical_count": 6,
       "recommended_template": "plot_bubble_ashby_quadrant",
       "match_quality": "exact",
       "module": "templates.extended_templates_v4b",
       "description": "Ashby / quadrant trade-off bubble chart with optimal-zone highlight (companion: Pareto frontier)."
     },
     "scatter_ols_marginal": {
-      "count": 336,
+      "count": 335,
       "fine_canonical_count": 8,
       "recommended_template": "plot_pareto_efficiency_frontier",
       "match_quality": "companion_composite",
@@ -295,7 +295,7 @@
       "description": "Scatter calibration / regression trade-off with direct non-overlapping labels."
     },
     "lollipop_dumbbell_slope": {
-      "count": 67,
+      "count": 66,
       "fine_canonical_count": 7,
       "recommended_template": "plot_dumbbell_slope_paired",
       "match_quality": "exact",
@@ -319,7 +319,7 @@
       "description": "Benchmark comparison chart (upgraded to paired lollipop/dumbbell + error bounds)."
     },
     "timeseries_ci_ribbon": {
-      "count": 475,
+      "count": 470,
       "fine_canonical_count": 8,
       "recommended_template": "plot_timeseries_ci_ribbon",
       "match_quality": "exact",
@@ -327,7 +327,7 @@
       "description": "Multi-series temporal curve + shaded 95% CI ribbon + inset zoom + event window."
     },
     "geospatial_choropleth_map": {
-      "count": 322,
+      "count": 330,
       "fine_canonical_count": 7,
       "recommended_template": "plot_clustered_heatmap_annotated",
       "match_quality": "companion_composite",
@@ -343,7 +343,7 @@
       "description": "3D molecular/crystal structure (render 3D atoms in PyMOL/VESTA; use spectra/peak template for companion curves)."
     },
     "microscopy_histology_imaging": {
-      "count": 381,
+      "count": 382,
       "fine_canonical_count": 8,
       "recommended_template": "plot_raincloud_paired_delta",
       "match_quality": "companion_composite",
@@ -351,7 +351,7 @@
       "description": "Experimental microscopy/clinical imaging (pair raw image panel with raincloud quantification)."
     },
     "pipeline_architecture_schematic": {
-      "count": 1240,
+      "count": 1249,
       "fine_canonical_count": 8,
       "recommended_template": "plot_nature_stage_architecture",
       "match_quality": "exact",
@@ -359,7 +359,7 @@
       "description": "Strict 1:1 equal-aspect multi-stage architecture with #232B33 micro-rounded boxes."
     },
     "mechanism_pathway_diagram": {
-      "count": 523,
+      "count": 527,
       "fine_canonical_count": 8,
       "recommended_template": "plot_nature_stage_architecture",
       "match_quality": "exact",

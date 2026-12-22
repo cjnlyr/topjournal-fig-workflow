@@ -1,16 +1,16 @@
-# Fine Archetype: `timeseries_ci_ribbon` (475 Verified Figures)
+# Fine Archetype: `timeseries_ci_ribbon` (470 Verified Figures)
 
 - **Recommended Template**: [`plot_timeseries_ci_ribbon`](../by_template/plot_timeseries_ci_ribbon.md) (`templates.extended_templates`, match=`exact`)
 - **Summary**: Multi-series temporal curve + shaded 95% CI ribbon + inset zoom + event window.
-- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `366` / `96`
+- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `366` / `91`
 ```bash
 python -m corpus_library.fetch_library --fine-archetype timeseries_ci_ribbon --limit 25 --out corpus_library/downloaded
 ```
 
 | Discipline | Count |
 | :--- | :---: |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 244 |
-| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 68 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 240 |
+| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 67 |
 | [`econ_social`](../by_discipline/econ_social.md) | 66 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 26 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 23 |
@@ -194,8 +194,8 @@ python -m corpus_library.fetch_library --fine-archetype timeseries_ci_ribbon --l
 |  | [`communications_earth_10_1038_s43247_026_03981_3_fig_4_70426c`](https://doi.org/10.1038/s43247-026-03981-3) | `earth_climate` | `seed_caption_siglip` | 0.95 | Communications Earth & Environment (2026) | 1200×759 (1.58) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00486_0_fig_1_b4f03a`](https://doi.org/10.1038/s41612-023-00486-0) | `earth_climate` | `seed_caption_siglip` | 0.95 | npj Climate and Atmospheric Science (2023) | 1200×1559 (0.77) |
 |  | [`atmospheric_chemistr_10_5194_acp_22_8935_2022_figure_1_bdeb1f`](https://doi.org/10.5194/acp-22-8935-2022) | `earth_climate` | `seed_caption_siglip` | 0.95 | Atmospheric Chemistry and Physics (2022) | 1600×534 (3.00) |
-|  | [`scientific_reports_10_1038_s41598_025_03917_5_fig_12_97be72`](https://doi.org/10.1038/s41598-025-03917-5) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | Scientific Reports (2025) | 1200×497 (2.41) |
 |  | [`hydrology_and_earth__10_5194_hess_30_7895_2026_figure_4_67bbb2`](https://doi.org/10.5194/hess-30-7895-2026) | `earth_climate` | `seed_caption_siglip` | 0.95 | Hydrology and Earth System Sciences (2026) | 1600×992 (1.61) |
+|  | [`scientific_reports_10_1038_s41598_025_03917_5_fig_12_97be72`](https://doi.org/10.1038/s41598-025-03917-5) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | Scientific Reports (2025) | 1200×497 (2.41) |
 |  | [`earth_system_science_10_5194_essd_18_9095_2026_figure_2_333992`](https://doi.org/10.5194/essd-18-9095-2026) | `earth_climate` | `seed_caption_siglip` | 0.95 | Earth System Science Data (2026) | 1587×1600 (0.99) |
 |  | [`communications_engin_10_1038_s44172_026_00770_w_fig_2_c90188`](https://doi.org/10.1038/s44172-026-00770-w) | `engineering_agriculture` | `seed_caption_siglip` | 0.95 | Communications Engineering (2026) | 1200×1166 (1.03) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_024_00578_5_fig_3_e84941`](https://doi.org/10.1038/s41612-024-00578-5) | `earth_climate` | `seed_caption_siglip` | 0.95 | npj Climate and Atmospheric Science (2024) | 1200×1160 (1.03) |
@@ -271,4 +271,4 @@ python -m corpus_library.fetch_library --fine-archetype timeseries_ci_ribbon --l
 |  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2411_00126_figure_1_45b792`](https://doi.org/10.48550/arxiv.2411.00126) | `econ_social` | `seed_caption_siglip` | 0.92 | arXiv (Econ/Stat CC-BY) (2024) | 911×578 (1.58) |
 |  | [`communications_psych_10_1038_s44271_026_00436_5_fig_3_b96862`](https://doi.org/10.1038/s44271-026-00436-5) | `econ_social` | `seed_caption_siglip` | 0.92 | Communications Psychology (2026) | 1200×674 (1.78) |
 
-> Showing top 250 of 475 figures for fast web preview; all 475 are in `catalog_index.json`.
+> Showing top 250 of 470 figures for fast web preview; all 470 are in `catalog_index.json`.

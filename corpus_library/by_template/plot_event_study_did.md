@@ -8,15 +8,15 @@ python -m corpus_library.fetch_library --template plot_event_study_did --limit 2
 
 | ★ | Figure ID | Discipline | Fine Archetype | Match | Journal (Year) | AR |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
-| ★ | [`nature_cities_10_1038_s44284_024_00180_z_fig_2_461a06`](https://doi.org/10.1038/s44284-024-00180-z) | `econ_social` | `event_study_did_trajectory` | `exact` | Nature Cities (2024) | 2.78 |
+| ★ | [`scientific_reports_10_1038_s41598_023_49725_7_fig_1_1e00ac`](https://doi.org/10.1038/s41598-023-49725-7) | `econ_social` | `event_study_did_trajectory` | `exact` | Scientific Reports (2023) | 1.77 |
 | ★ | [`communications_earth_10_1038_s43247_026_03396_0_fig_5_e2a40d`](https://doi.org/10.1038/s43247-026-03396-0) | `earth_climate` | `event_study_did_trajectory` | `exact` | Communications Earth & Environment (2026) | 0.59 |
 | ★ | [`npj_sustainable_agri_10_1038_s44264_025_00047_3_fig_2_0d82a7`](https://doi.org/10.1038/s44264-025-00047-3) | `engineering_agriculture` | `event_study_did_trajectory` | `exact` | npj Sustainable Agriculture (2025) | 1.70 |
 |  | [`nature_communication_10_1038_s41467_026_75625_1_fig_5_2055ab`](https://doi.org/10.1038/s41467-026-75625-1) | `multidisciplinary` | `event_study_did_trajectory` | `exact` | Nature Communications (2026) | 1.78 |
 |  | [`scientific_reports_10_1038_s41598_023_41675_4_fig_2_16bc3e`](https://doi.org/10.1038/s41598-023-41675-4) | `econ_social` | `event_study_did_trajectory` | `exact` | Scientific Reports (2023) | 0.89 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02512_6_fig_3_b4f62f`](https://doi.org/10.1038/s41562-026-02512-6) | `econ_social` | `event_study_did_trajectory` | `exact` | Nature Human Behaviour (2026) | 1.45 |
-|  | [`scientific_reports_10_1038_s41598_023_49725_7_fig_1_1e00ac`](https://doi.org/10.1038/s41598-023-49725-7) | `econ_social` | `event_study_did_trajectory` | `exact` | Scientific Reports (2023) | 1.77 |
 |  | [`scientific_reports_10_1038_s41598_023_48019_2_fig_3_4368a2`](https://doi.org/10.1038/s41598-023-48019-2) | `econ_social` | `event_study_did_trajectory` | `exact` | Scientific Reports (2023) | 1.54 |
 |  | [`scientific_reports_10_1038_s41598_023_49853_0_fig_1_18d6d1`](https://doi.org/10.1038/s41598-023-49853-0) | `econ_social` | `event_study_did_trajectory` | `exact` | Scientific Reports (2023) | 2.70 |
+|  | [`nature_cities_10_1038_s44284_024_00180_z_fig_2_461a06`](https://doi.org/10.1038/s44284-024-00180-z) | `econ_social` | `event_study_did_trajectory` | `exact` | Nature Cities (2024) | 2.78 |
 |  | [`nature_food_10_1038_s43016_023_00885_9_fig_3_a7bf6c`](https://doi.org/10.1038/s43016-023-00885-9) | `engineering_agriculture` | `event_study_did_trajectory` | `exact` | Nature Food (2023) | 1.09 |
 |  | [`nature_human_behavio_10_1038_s41562_022_01351_5_fig_3_1ebb19`](https://doi.org/10.1038/s41562-022-01351-5) | `econ_social` | `event_study_did_trajectory` | `exact` | Nature Human Behaviour (2022) | 1.86 |
 |  | [`nature_ecology_evolu_10_1038_s41559_022_01979_6_fig_2_0d7e21`](https://doi.org/10.1038/s41559-022-01979-6) | `earth_climate` | `event_study_did_trajectory` | `exact` | Nature Ecology & Evolution (2023) | 0.49 |

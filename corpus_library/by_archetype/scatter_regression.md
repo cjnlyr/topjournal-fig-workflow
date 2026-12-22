@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `scatter_regression` (296 Figures)
+# Coarse Visual Archetype: `scatter_regression` (301 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype scatter_regression --limit 30 --out corpus_library/downloaded
@@ -9,20 +9,20 @@ python -m corpus_library.fetch_library --archetype scatter_regression --limit 30
 | [`econ_social`](../by_discipline/econ_social.md) | 63 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 50 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 44 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 36 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 34 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 31 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 29 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 23 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 22 |
 
 | ★ | Figure ID | Discipline | Fine Sub-Type | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| ★ | [`communications_psych_10_1038_s44271_025_00375_7_fig_1_995d16`](https://doi.org/10.1038/s44271-025-00375-7) | `econ_social` | `scatter_ols_marginal` | Communications Psychology (2025) | 1200×957 (1.25) |
+| ★ | [`npj_digital_medicine_10_1038_s41746_026_02686_3_fig_2_28a31a`](https://doi.org/10.1038/s41746-026-02686-3) | `ai_cs` | `raincloud_violin_distribution` | npj Digital Medicine (2026) | 1200×924 (1.30) |
+| ★ | [`communications_psych_10_1038_s44271_025_00324_4_fig_4_4913d3`](https://doi.org/10.1038/s44271-025-00324-4) | `econ_social` | `scatter_ols_marginal` | Communications Psychology (2025) | 1200×537 (2.23) |
 | ★ | [`nature_communication_10_1038_s41467_026_79653_9_fig_5_401756`](https://doi.org/10.1038/s41467-026-79653-9) | `multidisciplinary` | `scatter_ols_marginal` | Nature Communications (2026) | 1200×1384 (0.87) |
 | ★ | [`hydrology_and_earth__10_5194_hess_27_139_2023_figure_3_79ba0b`](https://doi.org/10.5194/hess-27-139-2023) | `earth_climate` | `ablation_sensitivity_grid` | Hydrology and Earth System Sciences (2023) | 1600×488 (3.28) |
 | ★ | [`communications_biolo_10_1038_s42003_023_04927_7_fig_3_1e9010`](https://doi.org/10.1038/s42003-023-04927-7) | `life_medicine` | `scatter_ols_marginal` | Communications Biology (2023) | 1001×712 (1.41) |
 | ★ | [`communications_engin_10_1038_s44172_026_00684_7_fig_3_b676b0`](https://doi.org/10.1038/s44172-026-00684-7) | `engineering_agriculture` | `scatter_ols_marginal` | Communications Engineering (2026) | 1200×760 (1.58) |
-| ★ | [`npj_digital_medicine_10_1038_s41746_026_02946_2_fig_4_d9c438`](https://doi.org/10.1038/s41746-026-02946-2) | `ai_cs` | `scatter_ols_marginal` | npj Digital Medicine (2026) | 1200×576 (2.08) |
 | ★ | [`nature_photonics_10_1038_s41566_022_01152_2_fig_3_d0cc2a`](https://doi.org/10.1038/s41566-022-01152-2) | `physics_astronomy` | `grouped_stacked_benchmark_bar` | Nature Photonics (2023) | 1051×543 (1.94) |
 | ★ | [`npj_computational_ma_10_1038_s41524_025_01577_7_fig_2_aa38f8`](https://doi.org/10.1038/s41524-025-01577-7) | `chemistry_materials` | `phase_diagram_3d_surface` | npj Computational Materials (2025) | 952×1078 (0.88) |
 |  | [`nature_computational_10_1038_s43588_022_00352_8_fig_4_6f113c`](https://doi.org/10.1038/s43588-022-00352-8) | `ai_cs` | `umap_tsne_embedding` | Nature Computational Science (2022) | 1200×849 (1.41) |
@@ -36,11 +36,15 @@ python -m corpus_library.fetch_library --archetype scatter_regression --limit 30
 |  | [`nature_computational_10_1038_s43588_026_00972_4_fig_2_a4ff09`](https://doi.org/10.1038/s43588-026-00972-4) | `ai_cs` | `roc_pr_calibration_curve` | Nature Computational Science (2026) | 1200×1455 (0.82) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02658_7_fig_3_9e935b`](https://doi.org/10.1038/s41746-026-02658-7) | `ai_cs` | `waterfall_attribution_bridge` | npj Digital Medicine (2026) | 1200×929 (1.29) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02681_8_fig_2_b21a47`](https://doi.org/10.1038/s41746-026-02681-8) | `ai_cs` | `roc_pr_calibration_curve` | npj Digital Medicine (2026) | 1200×824 (1.46) |
-|  | [`npj_digital_medicine_10_1038_s41746_026_02686_3_fig_2_28a31a`](https://doi.org/10.1038/s41746-026-02686-3) | `ai_cs` | `raincloud_violin_distribution` | npj Digital Medicine (2026) | 1200×924 (1.30) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02722_2_fig_1_6cdbe5`](https://doi.org/10.1038/s41746-026-02722-2) | `ai_cs` | `roc_pr_calibration_curve` | npj Digital Medicine (2026) | 1200×739 (1.62) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02722_2_fig_2_2a5e28`](https://doi.org/10.1038/s41746-026-02722-2) | `ai_cs` | `roc_pr_calibration_curve` | npj Digital Medicine (2026) | 1200×430 (2.79) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02727_x_fig_3_31bcc0`](https://doi.org/10.1038/s41746-026-02727-x) | `ai_cs` | `ridgeline_density_ecdf` | npj Digital Medicine (2026) | 1200×709 (1.69) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02788_y_fig_1_f129f3`](https://doi.org/10.1038/s41746-026-02788-y) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1200×1200 (1.00) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02803_2_fig_3_5cce90`](https://doi.org/10.1038/s41746-026-02803-2) | `ai_cs` | `roc_pr_calibration_curve` | npj Digital Medicine (2026) | 1200×1077 (1.11) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02803_2_fig_5_dfba95`](https://doi.org/10.1038/s41746-026-02803-2) | `ai_cs` | `roc_pr_calibration_curve` | npj Digital Medicine (2026) | 1200×768 (1.56) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02808_x_fig_2_5977e9`](https://doi.org/10.1038/s41746-026-02808-x) | `ai_cs` | `bubble_pareto_frontier` | npj Digital Medicine (2026) | 1200×1136 (1.06) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02808_x_fig_3_8f3fbc`](https://doi.org/10.1038/s41746-026-02808-x) | `ai_cs` | `bubble_pareto_frontier` | npj Digital Medicine (2026) | 1200×1194 (1.00) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02886_x_fig_5_93eb93`](https://doi.org/10.1038/s41746-026-02886-x) | `ai_cs` | `forest_effect_size` | npj Digital Medicine (2026) | 1200×915 (1.31) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02898_7_fig_4_3179db`](https://doi.org/10.1038/s41746-026-02898-7) | `ai_cs` | `spectra_xrd_ftir_waveform` | npj Digital Medicine (2026) | 1200×750 (1.60) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02928_4_fig_2_13ae5c`](https://doi.org/10.1038/s41746-026-02928-4) | `ai_cs` | `heatmap_correlation_matrix` | npj Digital Medicine (2026) | 1200×938 (1.28) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02928_4_fig_4_684932`](https://doi.org/10.1038/s41746-026-02928-4) | `ai_cs` | `grouped_stacked_benchmark_bar` | npj Digital Medicine (2026) | 1200×325 (3.69) |
@@ -82,7 +86,6 @@ python -m corpus_library.fetch_library --archetype scatter_regression --limit 30
 |  | [`communications_psych_10_1038_s44271_025_00275_w_fig_4_b7bd60`](https://doi.org/10.1038/s44271-025-00275-w) | `econ_social` | `heatmap_correlation_matrix` | Communications Psychology (2025) | 1200×501 (2.40) |
 |  | [`communications_psych_10_1038_s44271_025_00307_5_fig_1_922be6`](https://doi.org/10.1038/s44271-025-00307-5) | `econ_social` | `scatter_ols_marginal` | Communications Psychology (2025) | 950×700 (1.36) |
 |  | [`communications_psych_10_1038_s44271_025_00307_5_fig_3_436dba`](https://doi.org/10.1038/s44271-025-00307-5) | `econ_social` | `network_graph_chord` | Communications Psychology (2025) | 1200×945 (1.27) |
-|  | [`communications_psych_10_1038_s44271_025_00324_4_fig_4_4913d3`](https://doi.org/10.1038/s44271-025-00324-4) | `econ_social` | `scatter_ols_marginal` | Communications Psychology (2025) | 1200×537 (2.23) |
 |  | [`communications_psych_10_1038_s44271_025_00325_3_fig_1_d597c8`](https://doi.org/10.1038/s44271-025-00325-3) | `econ_social` | `scatter_ols_marginal` | Communications Psychology (2025) | 1200×1098 (1.09) |
 |  | [`communications_psych_10_1038_s44271_025_00325_3_fig_2_54f581`](https://doi.org/10.1038/s44271-025-00325-3) | `econ_social` | `scatter_ols_marginal` | Communications Psychology (2025) | 1080×1600 (0.68) |
 |  | [`communications_psych_10_1038_s44271_025_00331_5_fig_2_7d394c`](https://doi.org/10.1038/s44271-025-00331-5) | `econ_social` | `ridgeline_density_ecdf` | Communications Psychology (2025) | 1200×804 (1.49) |
@@ -232,6 +235,7 @@ python -m corpus_library.fetch_library --archetype scatter_regression --limit 30
 |  | [`scientific_reports_10_1038_s41598_026_66403_6_fig_6_745531`](https://doi.org/10.1038/s41598-026-66403-6) | `physics_astronomy` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×1392 (0.86) |
 |  | [`scientific_reports_10_1038_s41598_026_70626_y_fig_1_f789c3`](https://doi.org/10.1038/s41598-026-70626-y) | `physics_astronomy` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×1550 (0.77) |
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2601_00675_figure_3_c8c33a`](https://doi.org/10.48550/arxiv.2601.00675) | `ai_cs` | `scatter_ols_marginal` | arXiv (Multimodal/Agents CC-BY) (2026) | 1600×1132 (1.41) |
+|  | [`communications_psych_10_1038_s44271_025_00375_7_fig_1_995d16`](https://doi.org/10.1038/s44271-025-00375-7) | `econ_social` | `scatter_ols_marginal` | Communications Psychology (2025) | 1200×957 (1.25) |
 |  | [`nature_climate_chang_10_1038_s41558_024_01925_3_fig_2_73a445`](https://doi.org/10.1038/s41558-024-01925-3) | `earth_climate` | `scatter_ols_marginal` | Nature Climate Change (2024) | 1200×423 (2.84) |
 |  | [`communications_biolo_10_1038_s42003_026_11340_3_fig_2_f34e75`](https://doi.org/10.1038/s42003-026-11340-3) | `life_medicine` | `heatmap_correlation_matrix` | Communications Biology (2026) | 1200×806 (1.49) |
 |  | [`humanities_and_socia_10_1057_s41599_024_02778_z_fig_3_6dc98f`](https://doi.org/10.1057/s41599-024-02778-z) | `econ_social` | `scatter_ols_marginal` | Humanities and Social Sciences Communications (2024) | 1200×828 (1.45) |
@@ -264,6 +268,7 @@ python -m corpus_library.fetch_library --archetype scatter_regression --limit 30
 |  | [`communications_earth_10_1038_s43247_026_03517_9_fig_2_0729e3`](https://doi.org/10.1038/s43247-026-03517-9) | `earth_climate` | `scatter_ols_marginal` | Communications Earth & Environment (2026) | 1200×854 (1.41) |
 |  | [`communications_earth_10_1038_s43247_025_02486_9_fig_2_aeb0b2`](https://doi.org/10.1038/s43247-025-02486-9) | `earth_climate` | `scatter_ols_marginal` | Communications Earth & Environment (2025) | 1200×646 (1.86) |
 |  | [`nature_food_10_1038_s43016_023_00816_8_fig_2_2331d1`](https://doi.org/10.1038/s43016-023-00816-8) | `engineering_agriculture` | `scatter_ols_marginal` | Nature Food (2023) | 1059×1181 (0.90) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02946_2_fig_4_d9c438`](https://doi.org/10.1038/s41746-026-02946-2) | `ai_cs` | `scatter_ols_marginal` | npj Digital Medicine (2026) | 1200×576 (2.08) |
 |  | [`nature_electronics_10_1038_s41928_023_01064_1_fig_3_673a4c`](https://doi.org/10.1038/s41928-023-01064-1) | `engineering_agriculture` | `timeseries_ci_ribbon` | Nature Electronics (2023) | 749×1480 (0.51) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02370_w_fig_4_d2e6a9`](https://doi.org/10.1038/s41524-026-02370-w) | `chemistry_materials` | `scatter_ols_marginal` | npj Computational Materials (2026) | 998×590 (1.69) |
 |  | [`nature_climate_chang_10_1038_s41558_023_01919_7_fig_3_dba7d0`](https://doi.org/10.1038/s41558-023-01919-7) | `earth_climate` | `scatter_ols_marginal` | Nature Climate Change (2024) | 1200×1159 (1.03) |
@@ -312,4 +317,5 @@ python -m corpus_library.fetch_library --archetype scatter_regression --limit 30
 |  | [`nature_physics_10_1038_s41567_024_02505_0_fig_2_b1d7ef`](https://doi.org/10.1038/s41567-024-02505-0) | `physics_astronomy` | `grouped_stacked_benchmark_bar` | Nature Physics (2024) | 751×1106 (0.68) |
 |  | [`npj_quantum_informat_10_1038_s41534_022_00666_5_fig_2_5652f8`](https://doi.org/10.1038/s41534-022-00666-5) | `physics_astronomy` | `phase_diagram_3d_surface` | npj Quantum Information (2022) | 950×715 (1.33) |
 |  | [`humanities_and_socia_10_1057_s41599_024_03309_6_fig_1_e3a5f4`](https://doi.org/10.1057/s41599-024-03309-6) | `econ_social` | `pipeline_architecture_schematic` | Humanities and Social Sciences Communications (2024) | 1200×605 (1.98) |
-|  | [`communications_engin_10_1038_s44172_025_00468_5_fig_1_b899b5`](https://doi.org/10.1038/s44172-025-00468-5) | `engineering_agriculture` | `scatter_ols_marginal` | Communications Engineering (2025) | 1000×901 (1.11) |
+
+> Showing top 300 of 301 figures here for fast GitHub rendering. All 301 records are in `catalog_index.json` and pullable via `fetch_library.py`.

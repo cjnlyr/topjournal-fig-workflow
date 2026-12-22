@@ -48,8 +48,8 @@ jobs:
         run: |
           python -m crawler.audit_dataset --no-local-shards
           python -m corpus_library.fetch_library --list
-          python -m corpus_library.fetch_library --canonical-only --dry-run | grep -q "Matched 109 figures"
-          PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --fine-canonical-only --dry-run | grep -q "Matched 226 figures"
+          python -m corpus_library.fetch_library --canonical-only --dry-run | grep -q "Matched 108 figures"
+          PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --fine-canonical-only --dry-run | grep -q "Matched 225 figures"
           PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --limit 5 --dry-run | grep -q "Matched"
           python -m corpus_library.build_explorer
           test -s corpus_library/index.html && test -s corpus_library/explorer_data.js
@@ -68,7 +68,7 @@ jobs:
           df = load_corpus()
           assert len(df) == 8000, len(df)
           assert int(df["chart_type_siglip"].isna().sum()) == 0
-          assert int(df["is_canonical_exemplar"].sum()) == 109
+          assert int(df["is_canonical_exemplar"].sum()) == 108
           for r in df.itertuples(index=False):
               hit = caption_has_third_party_restriction(str(getattr(r, "caption", "") or ""))
               assert not hit, f"License guard hit in {r.figure_id}: {hit}"
@@ -85,7 +85,7 @@ jobs:
                   continue
               hits = pat.findall(p.read_text(encoding="utf-8", errors="ignore"))
               assert not hits, f"PII/path hit in {p}: {hits[:3]}"
-          print("Corpus join (8000/8000, 109 coarse centroids, 0 license hits) & privacy scan PASSED!")
+          print("Corpus join (8000/8000, 108 coarse centroids, 0 license hits) & privacy scan PASSED!")
           EOF
 
       - name: Run 3 runnable skill examples & Critic gate

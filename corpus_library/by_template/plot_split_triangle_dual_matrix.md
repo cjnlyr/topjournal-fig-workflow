@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_split_triangle_dual_matrix` (443 Matched Corpus Figures)
+# Built-In Python Template: `plot_split_triangle_dual_matrix` (439 Matched Corpus Figures)
 
 - **Import**: `from templates.topjournal_styles import plot_split_triangle_dual_matrix`
-- **Mapped Fine Archetypes**: `heatmap_correlation_matrix` (443)
+- **Mapped Fine Archetypes**: `heatmap_correlation_matrix` (439)
 ```bash
 python -m corpus_library.fetch_library --template plot_split_triangle_dual_matrix --limit 20 --out corpus_library/downloaded
 ```
@@ -11,11 +11,11 @@ python -m corpus_library.fetch_library --template plot_split_triangle_dual_matri
 | ★ | [`npj_digital_medicine_10_1038_s41746_026_02884_z_fig_3_107124`](https://doi.org/10.1038/s41746-026-02884-z) | `ai_cs` | `heatmap_correlation_matrix` | `exact` | npj Digital Medicine (2026) | 0.84 |
 | ★ | [`npj_computational_ma_10_1038_s41524_026_02246_z_fig_2_b17270`](https://doi.org/10.1038/s41524-026-02246-z) | `chemistry_materials` | `heatmap_correlation_matrix` | `exact` | npj Computational Materials (2026) | 1.28 |
 | ★ | [`communications_earth_10_1038_s43247_022_00603_6_fig_3_b51339`](https://doi.org/10.1038/s43247-022-00603-6) | `earth_climate` | `heatmap_correlation_matrix` | `exact` | Communications Earth & Environment (2022) | 2.46 |
+| ★ | [`nature_human_behavio_10_1038_s41562_026_02548_8_fig_2_fddba2`](https://doi.org/10.1038/s41562-026-02548-8) | `econ_social` | `heatmap_correlation_matrix` | `exact` | Nature Human Behaviour (2026) | 1.71 |
 | ★ | [`communications_engin_10_1038_s44172_026_00675_8_fig_8_120e75`](https://doi.org/10.1038/s44172-026-00675-8) | `engineering_agriculture` | `heatmap_correlation_matrix` | `exact` | Communications Engineering (2026) | 1.92 |
 | ★ | [`nature_immunology_10_1038_s41590_022_01215_0_fig_3_7243b6`](https://doi.org/10.1038/s41590-022-01215-0) | `life_medicine` | `heatmap_correlation_matrix` | `exact` | Nature Immunology (2022) | 0.95 |
 | ★ | [`nature_communication_10_1038_s41467_026_77262_0_fig_3_55ff84`](https://doi.org/10.1038/s41467-026-77262-0) | `multidisciplinary` | `heatmap_correlation_matrix` | `exact` | Nature Communications (2026) | 0.68 |
 | ★ | [`scientific_reports_10_1038_s41598_026_59877_x_fig_11_4aee2c`](https://doi.org/10.1038/s41598-026-59877-x) | `physics_astronomy` | `heatmap_correlation_matrix` | `exact` | Scientific Reports (2026) | 1.49 |
-| ★ | [`communications_psych_10_1038_s44271_025_00334_2_fig_3_9ab673`](https://doi.org/10.1038/s44271-025-00334-2) | `econ_social` | `heatmap_correlation_matrix` | `exact` | Communications Psychology (2025) | 1.38 |
 |  | [`scientific_reports_10_1038_s41598_026_61831_w_fig_4_cfd441`](https://doi.org/10.1038/s41598-026-61831-w) | `ai_cs` | `heatmap_correlation_matrix` | `exact` | Scientific Reports (2026) | 1.99 |
 |  | [`scientific_reports_10_1038_s41598_026_67032_9_fig_3_c6abdc`](https://doi.org/10.1038/s41598-026-67032-9) | `ai_cs` | `heatmap_correlation_matrix` | `exact` | Scientific Reports (2026) | 1.02 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02738_8_fig_2_2039b1`](https://doi.org/10.1038/s41746-026-02738-8) | `ai_cs` | `heatmap_correlation_matrix` | `exact` | npj Digital Medicine (2026) | 1.02 |
@@ -52,7 +52,6 @@ python -m corpus_library.fetch_library --template plot_split_triangle_dual_matri
 |  | [`scientific_reports_10_1038_s41598_025_24036_1_fig_12_e3de21`](https://doi.org/10.1038/s41598-025-24036-1) | `earth_climate` | `heatmap_correlation_matrix` | `exact` | Scientific Reports (2025) | 1.85 |
 |  | [`nature_ecology_evolu_10_1038_s41559_023_02194_7_fig_2_4c581f`](https://doi.org/10.1038/s41559-023-02194-7) | `earth_climate` | `heatmap_correlation_matrix` | `exact` | Nature Ecology & Evolution (2023) | 1.26 |
 |  | [`communications_earth_10_1038_s43247_026_03364_8_fig_8_50d80d`](https://doi.org/10.1038/s43247-026-03364-8) | `earth_climate` | `heatmap_correlation_matrix` | `exact` | Communications Earth & Environment (2026) | 1.32 |
-|  | [`nature_human_behavio_10_1038_s41562_026_02548_8_fig_2_fddba2`](https://doi.org/10.1038/s41562-026-02548-8) | `econ_social` | `heatmap_correlation_matrix` | `exact` | Nature Human Behaviour (2026) | 1.71 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02548_8_fig_5_bf2e27`](https://doi.org/10.1038/s41562-026-02548-8) | `econ_social` | `heatmap_correlation_matrix` | `exact` | Nature Human Behaviour (2026) | 1.12 |
 |  | [`scientific_reports_10_1038_s41598_026_44946_y_fig_1_5a19c1`](https://doi.org/10.1038/s41598-026-44946-y) | `econ_social` | `heatmap_correlation_matrix` | `exact` | Scientific Reports (2026) | 0.70 |
 |  | [`scientific_reports_10_1038_s41598_026_46460_7_fig_3_0aa0bc`](https://doi.org/10.1038/s41598-026-46460-7) | `econ_social` | `heatmap_correlation_matrix` | `exact` | Scientific Reports (2026) | 1.39 |
@@ -203,10 +202,11 @@ python -m corpus_library.fetch_library --template plot_split_triangle_dual_matri
 |  | [`nature_physics_10_1038_s41567_021_01463_1_fig_2_116a7b`](https://doi.org/10.1038/s41567-021-01463-1) | `physics_astronomy` | `heatmap_correlation_matrix` | `exact` | Nature Physics (2022) | 0.54 |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01408_6_fig_5_438cde`](https://doi.org/10.1038/s41612-026-01408-6) | `earth_climate` | `heatmap_correlation_matrix` | `exact` | npj Climate and Atmospheric Science (2026) | 1.75 |
 |  | [`nature_medicine_10_1038_s41591_026_04376_9_fig_4_877446`](https://doi.org/10.1038/s41591-026-04376-9) | `life_medicine` | `heatmap_correlation_matrix` | `exact` | Nature Medicine (2026) | 0.99 |
-|  | [`nature_computational_10_1038_s43588_024_00746_w_fig_5_f2f742`](https://doi.org/10.1038/s43588-024-00746-w) | `ai_cs` | `heatmap_correlation_matrix` | `exact` | Nature Computational Science (2025) | 1.44 |
 |  | [`communications_psych_10_1038_s44271_026_00465_0_fig_4_98a074`](https://doi.org/10.1038/s44271-026-00465-0) | `econ_social` | `heatmap_correlation_matrix` | `exact` | Communications Psychology (2026) | 1.12 |
 |  | [`scientific_reports_10_1038_s41598_026_56029_z_fig_1_9c9e3d`](https://doi.org/10.1038/s41598-026-56029-z) | `physics_astronomy` | `heatmap_correlation_matrix` | `exact` | Scientific Reports (2026) | 0.79 |
+|  | [`nature_computational_10_1038_s43588_024_00746_w_fig_5_f2f742`](https://doi.org/10.1038/s43588-024-00746-w) | `ai_cs` | `heatmap_correlation_matrix` | `exact` | Nature Computational Science (2025) | 1.44 |
 |  | [`nature_communication_10_1038_s41467_026_77368_5_fig_6_022d9a`](https://doi.org/10.1038/s41467-026-77368-5) | `multidisciplinary` | `heatmap_correlation_matrix` | `exact` | Nature Communications (2026) | 0.98 |
 |  | [`npj_computational_ma_10_1038_s41524_026_02176_w_fig_1_dbabba`](https://doi.org/10.1038/s41524-026-02176-w) | `chemistry_materials` | `heatmap_correlation_matrix` | `exact` | npj Computational Materials (2026) | 1.03 |
+|  | [`communications_psych_10_1038_s44271_025_00373_9_fig_3_5b8189`](https://doi.org/10.1038/s44271-025-00373-9) | `econ_social` | `heatmap_correlation_matrix` | `exact` | Communications Psychology (2025) | 1.39 |
 
-> Showing top 200 of 443 figures; all 443 are indexed in `catalog_index.json`.
+> Showing top 200 of 439 figures; all 439 are indexed in `catalog_index.json`.

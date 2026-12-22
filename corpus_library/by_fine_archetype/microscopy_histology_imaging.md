@@ -1,8 +1,8 @@
-# Fine Archetype: `microscopy_histology_imaging` (381 Verified Figures)
+# Fine Archetype: `microscopy_histology_imaging` (382 Verified Figures)
 
 - **Recommended Template**: [`plot_raincloud_paired_delta`](../by_template/plot_raincloud_paired_delta.md) (`templates.topjournal_styles`, match=`companion_composite`)
 - **Summary**: Experimental microscopy/clinical imaging (pair raw image panel with raincloud quantification).
-- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `314` / `51`
+- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `314` / `52`
 ```bash
 python -m corpus_library.fetch_library --fine-archetype microscopy_histology_imaging --limit 25 --out corpus_library/downloaded
 ```
@@ -14,20 +14,20 @@ python -m corpus_library.fetch_library --fine-archetype microscopy_histology_ima
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 58 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 53 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 46 |
-| [`econ_social`](../by_discipline/econ_social.md) | 16 |
+| [`econ_social`](../by_discipline/econ_social.md) | 17 |
 | [`ai_cs`](../by_discipline/ai_cs.md) | 14 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 10 |
 
 | ★ | Figure ID | Discipline | Source | Conf | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
 | ★ | [`nature_chemistry_10_1038_s41557_023_01289_9_fig_2_ed2eb8`](https://doi.org/10.1038/s41557-023-01289-9) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | Nature Chemistry (2023) | 1200×718 (1.67) |
+| ★ | [`communications_earth_10_1038_s43247_024_01395_7_fig_2_25cfce`](https://doi.org/10.1038/s43247-024-01395-7) | `earth_climate` | `seed_caption_siglip` | 0.99 | Communications Earth & Environment (2024) | 1200×1587 (0.76) |
+| ★ | [`scientific_reports_10_1038_s41598_023_48884_x_fig_1_e7d019`](https://doi.org/10.1038/s41598-023-48884-x) | `econ_social` | `seed_caption_siglip` | 0.99 | Scientific Reports (2023) | 1200×1539 (0.78) |
 | ★ | [`nature_energy_10_1038_s41560_022_01078_7_fig_1_ba8183`](https://doi.org/10.1038/s41560-022-01078-7) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Nature Energy (2022) | 1200×1497 (0.80) |
 | ★ | [`nature_immunology_10_1038_s41590_022_01208_z_fig_1_ccc120`](https://doi.org/10.1038/s41590-022-01208-z) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Immunology (2022) | 1143×1600 (0.71) |
 | ★ | [`nature_communication_10_1038_s41467_026_79432_6_fig_1_ecda20`](https://doi.org/10.1038/s41467-026-79432-6) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1013×1600 (0.63) |
 | ★ | [`nature_physics_10_1038_s41567_021_01462_2_fig_1_becb97`](https://doi.org/10.1038/s41567-021-01462-2) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Nature Physics (2022) | 1200×515 (2.33) |
 | ★ | [`nature_computational_10_1038_s43588_023_00417_2_fig_1_0838fc`](https://doi.org/10.1038/s43588-023-00417-2) | `ai_cs` | `seed_caption_siglip` | 0.97 | Nature Computational Science (2023) | 1200×1257 (0.95) |
-| ★ | [`scientific_reports_10_1038_s41598_025_13887_3_fig_1_885659`](https://doi.org/10.1038/s41598-025-13887-3) | `econ_social` | `siglip_prototype` | 0.86 | Scientific Reports (2025) | 1200×715 (1.68) |
-| ★ | [`communications_earth_10_1038_s43247_025_02237_w_fig_3_c92e91`](https://doi.org/10.1038/s43247-025-02237-w) | `earth_climate` | `siglip_prototype` | 0.82 | Communications Earth & Environment (2025) | 1200×791 (1.52) |
 |  | [`nature_computational_10_1038_s43588_023_00568_2_fig_1_4c363a`](https://doi.org/10.1038/s43588-023-00568-2) | `ai_cs` | `seed_caption_siglip` | 0.99 | Nature Computational Science (2023) | 1200×1309 (0.92) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02823_y_fig_4_380a1a`](https://doi.org/10.1038/s41746-026-02823-y) | `ai_cs` | `seed_caption_siglip` | 0.99 | npj Digital Medicine (2026) | 1200×789 (1.52) |
 |  | [`communications_chemi_10_1038_s42004_023_00900_x_fig_1_2ccd78`](https://doi.org/10.1038/s42004-023-00900-x) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | Communications Chemistry (2023) | 1200×977 (1.23) |
@@ -51,8 +51,6 @@ python -m corpus_library.fetch_library --fine-archetype microscopy_histology_ima
 |  | [`nature_materials_10_1038_s41563_022_01251_z_fig_3_d4f157`](https://doi.org/10.1038/s41563-022-01251-z) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | Nature Materials (2022) | 1200×1558 (0.77) |
 |  | [`nature_materials_10_1038_s41563_023_01481_9_fig_2_50844c`](https://doi.org/10.1038/s41563-023-01481-9) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | Nature Materials (2023) | 1200×1298 (0.92) |
 |  | [`nature_materials_10_1038_s41563_025_02146_5_fig_3_5c7463`](https://doi.org/10.1038/s41563-025-02146-5) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | Nature Materials (2025) | 1200×660 (1.82) |
-|  | [`communications_earth_10_1038_s43247_024_01395_7_fig_2_25cfce`](https://doi.org/10.1038/s43247-024-01395-7) | `earth_climate` | `seed_caption_siglip` | 0.99 | Communications Earth & Environment (2024) | 1200×1587 (0.76) |
-|  | [`scientific_reports_10_1038_s41598_023_48884_x_fig_1_e7d019`](https://doi.org/10.1038/s41598-023-48884-x) | `econ_social` | `seed_caption_siglip` | 0.99 | Scientific Reports (2023) | 1200×1539 (0.78) |
 |  | [`communications_engin_10_1038_s44172_024_00205_4_fig_4_ef74cf`](https://doi.org/10.1038/s44172-024-00205-4) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Communications Engineering (2024) | 1079×1600 (0.67) |
 |  | [`communications_engin_10_1038_s44172_024_00247_8_fig_2_498557`](https://doi.org/10.1038/s44172-024-00247-8) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Communications Engineering (2024) | 1200×1050 (1.14) |
 |  | [`communications_engin_10_1038_s44172_024_00269_2_fig_3_835ca4`](https://doi.org/10.1038/s44172-024-00269-2) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Communications Engineering (2024) | 1200×1540 (0.78) |
@@ -213,10 +211,10 @@ python -m corpus_library.fetch_library --fine-archetype microscopy_histology_ima
 |  | [`communications_biolo_10_1038_s42003_026_10743_6_fig_5_6de268`](https://doi.org/10.1038/s42003-026-10743-6) | `life_medicine` | `seed_caption_siglip` | 0.98 | Communications Biology (2026) | 1200×1561 (0.77) |
 |  | [`nature_communication_10_1038_s41467_022_32015_7_fig_2_d9d120`](https://doi.org/10.1038/s41467-022-32015-7) | `multidisciplinary` | `seed_caption_siglip` | 0.98 | Nature Communications (2022) | 1200×887 (1.35) |
 |  | [`nature_medicine_10_1038_s41591_026_04646_6_fig_3_bab2d1`](https://doi.org/10.1038/s41591-026-04646-6) | `life_medicine` | `seed_caption_siglip` | 0.97 | Nature Medicine (2026) | 1200×1447 (0.83) |
+|  | [`nature_methods_10_1038_s41592_023_01853_8_fig_1_3c53d4`](https://doi.org/10.1038/s41592-023-01853-8) | `life_medicine` | `seed_caption_siglip` | 0.97 | Nature Methods (2023) | 1200×628 (1.91) |
 |  | [`nature_communication_10_1038_s41467_022_33349_y_fig_2_d09729`](https://doi.org/10.1038/s41467-022-33349-y) | `multidisciplinary` | `seed_caption_siglip` | 0.97 | Nature Communications (2022) | 1179×1600 (0.74) |
 |  | [`nature_immunology_10_1038_s41590_022_01208_z_fig_2_67dc92`](https://doi.org/10.1038/s41590-022-01208-z) | `life_medicine` | `seed_caption_siglip` | 0.97 | Nature Immunology (2022) | 1200×1189 (1.01) |
 |  | [`nature_medicine_10_1038_s41591_022_01897_x_fig_2_442d4f`](https://doi.org/10.1038/s41591-022-01897-x) | `life_medicine` | `seed_caption_siglip` | 0.97 | Nature Medicine (2022) | 1137×1600 (0.71) |
-|  | [`nature_methods_10_1038_s41592_023_01853_8_fig_1_3c53d4`](https://doi.org/10.1038/s41592-023-01853-8) | `life_medicine` | `seed_caption_siglip` | 0.97 | Nature Methods (2023) | 1200×628 (1.91) |
 |  | [`nature_chemistry_10_1038_s41557_023_01177_2_fig_3_fe205a`](https://doi.org/10.1038/s41557-023-01177-2) | `chemistry_materials` | `seed_caption_siglip` | 0.97 | Nature Chemistry (2023) | 1200×1248 (0.96) |
 |  | [`communications_mater_10_1038_s43246_023_00368_1_fig_1_bd36a6`](https://doi.org/10.1038/s43246-023-00368-1) | `chemistry_materials` | `seed_caption_siglip` | 0.97 | Communications Materials (2023) | 1200×662 (1.81) |
 |  | [`nature_methods_10_1038_s41592_026_03127_5_fig_4_78adb4`](https://doi.org/10.1038/s41592-026-03127-5) | `life_medicine` | `seed_caption_siglip` | 0.97 | Nature Methods (2026) | 1200×1114 (1.08) |
@@ -270,5 +268,7 @@ python -m corpus_library.fetch_library --fine-archetype microscopy_histology_ima
 |  | [`nature_communication_10_1038_s41467_026_79169_2_fig_2_fb6881`](https://doi.org/10.1038/s41467-026-79169-2) | `multidisciplinary` | `seed_caption_siglip` | 0.95 | Nature Communications (2026) | 1145×1600 (0.72) |
 |  | [`scientific_reports_10_1038_s41598_023_48884_x_fig_2_6c664e`](https://doi.org/10.1038/s41598-023-48884-x) | `econ_social` | `seed_caption_siglip` | 0.95 | Scientific Reports (2023) | 1200×1376 (0.87) |
 |  | [`nature_methods_10_1038_s41592_026_03154_2_fig_1_e531d1`](https://doi.org/10.1038/s41592-026-03154-2) | `life_medicine` | `seed_caption_siglip` | 0.95 | Nature Methods (2026) | 1200×925 (1.30) |
+|  | [`nature_medicine_10_1038_s41591_026_04738_3_fig_2_98d596`](https://doi.org/10.1038/s41591-026-04738-3) | `life_medicine` | `seed_caption_siglip` | 0.95 | Nature Medicine (2026) | 1200×1586 (0.76) |
+|  | [`communications_earth_10_1038_s43247_026_03959_1_fig_3_e1c8c3`](https://doi.org/10.1038/s43247-026-03959-1) | `earth_climate` | `seed_caption_siglip` | 0.95 | Communications Earth & Environment (2026) | 1200×801 (1.50) |
 
-> Showing top 250 of 381 figures for fast web preview; all 381 are in `catalog_index.json`.
+> Showing top 250 of 382 figures for fast web preview; all 382 are in `catalog_index.json`.

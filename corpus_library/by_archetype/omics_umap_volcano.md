@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `omics_umap_volcano` (274 Figures)
+# Coarse Visual Archetype: `omics_umap_volcano` (273 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype omics_umap_volcano --limit 30 --out corpus_library/downloaded
@@ -10,7 +10,7 @@ python -m corpus_library.fetch_library --archetype omics_umap_volcano --limit 30
 | [`life_medicine`](../by_discipline/life_medicine.md) | 43 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 38 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 34 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 30 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 29 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 27 |
 | [`econ_social`](../by_discipline/econ_social.md) | 23 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 21 |
@@ -284,7 +284,6 @@ python -m corpus_library.fetch_library --archetype omics_umap_volcano --limit 30
 |  | [`communications_earth_10_1038_s43247_026_04116_4_fig_1_c052d0`](https://doi.org/10.1038/s43247-026-04116-4) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 1200×844 (1.42) |
 |  | [`nature_sustainabilit_10_1038_s41893_023_01130_8_fig_3_c654bc`](https://doi.org/10.1038/s41893-023-01130-8) | `engineering_agriculture` | `scatter_ols_marginal` | Nature Sustainability (2023) | 1200×585 (2.05) |
 |  | [`npj_clean_water_10_1038_s41545_023_00260_y_fig_2_77a162`](https://doi.org/10.1038/s41545-023-00260-y) | `engineering_agriculture` | `timeseries_ci_ribbon` | npj Clean Water (2023) | 1135×1600 (0.71) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2511_22699_figure_2_7fd7b2`](https://doi.org/10.48550/arxiv.2511.22699) | `ai_cs` | `pipeline_architecture_schematic` | arXiv (AI/CS CC-BY) (2025) | 1122×1600 (0.70) |
 |  | [`nature_10_1038_s41586_023_06735_9_fig_3_6ce01e`](https://doi.org/10.1038/s41586-023-06735-9) | `multidisciplinary` | `ridgeline_density_ecdf` | Nature (2023) | 1200×787 (1.52) |
 |  | [`plos_computational_b_10_1371_journal_pcbi_1010295_fig_2_97d091`](https://doi.org/10.1371/journal.pcbi.1010295) | `life_medicine` | `heatmap_correlation_matrix` | PLOS Computational Biology (2022) | 1600×803 (1.99) |
 |  | [`nature_machine_intel_10_1038_s42256_024_00956_x_fig_3_6ea2c8`](https://doi.org/10.1038/s42256-024-00956-x) | `ai_cs` | `pipeline_architecture_schematic` | Nature Machine Intelligence (2025) | 752×477 (1.58) |

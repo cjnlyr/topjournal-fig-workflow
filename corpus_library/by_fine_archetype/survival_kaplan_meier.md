@@ -21,10 +21,10 @@ python -m corpus_library.fetch_library --fine-archetype survival_kaplan_meier --
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
 | ★ | [`npj_digital_medicine_10_1038_s41746_026_03254_5_fig_2_8df191`](https://doi.org/10.1038/s41746-026-03254-5) | `ai_cs` | `seed_caption_siglip` | 0.99 | npj Digital Medicine (2026) | 1104×1600 (0.69) |
 | ★ | [`scientific_reports_10_1038_s41598_026_64955_1_fig_2_3ee9b4`](https://doi.org/10.1038/s41598-026-64955-1) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×867 (1.38) |
+| ★ | [`nature_medicine_10_1038_s41591_026_04565_6_fig_3_02e607`](https://doi.org/10.1038/s41591-026-04565-6) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Medicine (2026) | 1196×1600 (0.75) |
 | ★ | [`nature_10_1038_s41586_026_10641_1_fig_3_386b28`](https://doi.org/10.1038/s41586-026-10641-1) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×1504 (0.80) |
 | ★ | [`nature_communication_10_1038_s41467_026_78812_2_fig_7_d367ef`](https://doi.org/10.1038/s41467-026-78812-2) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1007 (1.19) |
-| ★ | [`nature_medicine_10_1038_s41591_026_04677_z_fig_2_685f8c`](https://doi.org/10.1038/s41591-026-04677-z) | `life_medicine` | `siglip_prototype` | 0.92 | Nature Medicine (2026) | 1012×1600 (0.63) |
-| ★ | [`scientific_reports_10_1038_s41598_026_37804_4_fig_3_9960f6`](https://doi.org/10.1038/s41598-026-37804-4) | `econ_social` | `siglip_prototype` | 0.85 | Scientific Reports (2026) | 879×1600 (0.55) |
+| ★ | [`scientific_reports_10_1038_s41598_025_99665_7_fig_2_183dcc`](https://doi.org/10.1038/s41598-025-99665-7) | `econ_social` | `seed_caption_siglip` | 0.88 | Scientific Reports (2025) | 1200×1116 (1.07) |
 |  | [`nature_machine_intel_10_1038_s42256_024_00807_9_fig_3_450621`](https://doi.org/10.1038/s42256-024-00807-9) | `ai_cs` | `seed_caption_siglip` | 0.99 | Nature Machine Intelligence (2024) | 1200×1388 (0.86) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02663_w_fig_2_5c550f`](https://doi.org/10.1038/s41746-026-02663-w) | `ai_cs` | `seed_caption_siglip` | 0.99 | npj Digital Medicine (2026) | 1200×1259 (0.95) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02665_8_fig_2_cf18b0`](https://doi.org/10.1038/s41746-026-02665-8) | `ai_cs` | `seed_caption_siglip` | 0.99 | npj Digital Medicine (2026) | 1200×1566 (0.77) |
@@ -62,7 +62,6 @@ python -m corpus_library.fetch_library --fine-archetype survival_kaplan_meier --
 |  | [`nature_medicine_10_1038_s41591_026_04353_2_fig_5_ce7435`](https://doi.org/10.1038/s41591-026-04353-2) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Medicine (2026) | 1200×1412 (0.85) |
 |  | [`nature_medicine_10_1038_s41591_026_04446_y_fig_5_9b9abb`](https://doi.org/10.1038/s41591-026-04446-y) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Medicine (2026) | 1200×1513 (0.79) |
 |  | [`nature_medicine_10_1038_s41591_026_04565_6_fig_2_a073f7`](https://doi.org/10.1038/s41591-026-04565-6) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Medicine (2026) | 1200×1302 (0.92) |
-|  | [`nature_medicine_10_1038_s41591_026_04565_6_fig_3_02e607`](https://doi.org/10.1038/s41591-026-04565-6) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Medicine (2026) | 1196×1600 (0.75) |
 |  | [`nature_medicine_10_1038_s41591_026_04646_6_fig_2_312839`](https://doi.org/10.1038/s41591-026-04646-6) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Medicine (2026) | 1200×1240 (0.97) |
 |  | [`nature_medicine_10_1038_s41591_026_04707_w_fig_1_70fa50`](https://doi.org/10.1038/s41591-026-04707-w) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Medicine (2026) | 1200×1497 (0.80) |
 |  | [`nature_10_1038_s41586_022_04441_6_fig_2_9936d6`](https://doi.org/10.1038/s41586-022-04441-6) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2022) | 1200×1596 (0.75) |
@@ -121,11 +120,11 @@ python -m corpus_library.fetch_library --fine-archetype survival_kaplan_meier --
 |  | [`scientific_reports_10_1038_s41598_025_32900_3_fig_10_d23e21`](https://doi.org/10.1038/s41598-025-32900-3) | `econ_social` | `seed_caption_siglip` | 0.91 | Scientific Reports (2026) | 1200×974 (1.23) |
 |  | [`nature_medicine_10_1038_s41591_026_04395_6_fig_3_43e478`](https://doi.org/10.1038/s41591-026-04395-6) | `life_medicine` | `seed_caption_siglip` | 0.91 | Nature Medicine (2026) | 1200×876 (1.37) |
 |  | [`communications_biolo_10_1038_s42003_026_10534_z_fig_5_76cedc`](https://doi.org/10.1038/s42003-026-10534-z) | `life_medicine` | `seed_caption_siglip` | 0.89 | Communications Biology (2026) | 1000×755 (1.32) |
-|  | [`scientific_reports_10_1038_s41598_025_99665_7_fig_2_183dcc`](https://doi.org/10.1038/s41598-025-99665-7) | `econ_social` | `seed_caption_siglip` | 0.88 | Scientific Reports (2025) | 1200×1116 (1.07) |
 |  | [`communications_biolo_10_1038_s42003_026_10534_z_fig_4_bc3516`](https://doi.org/10.1038/s42003-026-10534-z) | `life_medicine` | `seed_caption_siglip` | 0.88 | Communications Biology (2026) | 750×765 (0.98) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03170_8_fig_3_41f278`](https://doi.org/10.1038/s41746-026-03170-8) | `ai_cs` | `seed_caption_siglip` | 0.88 | npj Digital Medicine (2026) | 1200×806 (1.49) |
 |  | [`scientific_reports_10_1038_s41598_025_99665_7_fig_1_b855d0`](https://doi.org/10.1038/s41598-025-99665-7) | `econ_social` | `seed_caption_siglip` | 0.87 | Scientific Reports (2025) | 1200×1095 (1.10) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02790_4_fig_5_55945c`](https://doi.org/10.1038/s41746-026-02790-4) | `ai_cs` | `seed_caption_siglip` | 0.84 | npj Digital Medicine (2026) | 1200×664 (1.81) |
+|  | [`nature_medicine_10_1038_s41591_026_04677_z_fig_2_685f8c`](https://doi.org/10.1038/s41591-026-04677-z) | `life_medicine` | `siglip_prototype` | 0.92 | Nature Medicine (2026) | 1012×1600 (0.63) |
 |  | [`nature_medicine_10_1038_s41591_026_04677_z_fig_3_b06d99`](https://doi.org/10.1038/s41591-026-04677-z) | `life_medicine` | `siglip_prototype` | 0.91 | Nature Medicine (2026) | 1079×1600 (0.67) |
 |  | [`scientific_reports_10_1038_s41598_026_66202_z_fig_2_710b7c`](https://doi.org/10.1038/s41598-026-66202-z) | `ai_cs` | `siglip_prototype` | 0.90 | Scientific Reports (2026) | 1147×1600 (0.72) |
 |  | [`nature_medicine_10_1038_s41591_026_04677_z_fig_1_9b3773`](https://doi.org/10.1038/s41591-026-04677-z) | `life_medicine` | `siglip_prototype` | 0.90 | Nature Medicine (2026) | 1200×956 (1.25) |
@@ -136,6 +135,7 @@ python -m corpus_library.fetch_library --fine-archetype survival_kaplan_meier --
 |  | [`nature_medicine_10_1038_s41591_023_02465_7_fig_2_4ad5ba`](https://doi.org/10.1038/s41591-023-02465-7) | `life_medicine` | `siglip_prototype` | 0.87 | Nature Medicine (2023) | 1200×1550 (0.77) |
 |  | [`nature_medicine_10_1038_s41591_023_02465_7_fig_3_b11dd1`](https://doi.org/10.1038/s41591-023-02465-7) | `life_medicine` | `siglip_prototype` | 0.87 | Nature Medicine (2023) | 1200×1545 (0.78) |
 |  | [`nature_medicine_10_1038_s41591_023_02528_9_fig_3_342087`](https://doi.org/10.1038/s41591-023-02528-9) | `life_medicine` | `siglip_prototype` | 0.87 | Nature Medicine (2023) | 1159×1600 (0.72) |
+|  | [`scientific_reports_10_1038_s41598_026_37804_4_fig_3_9960f6`](https://doi.org/10.1038/s41598-026-37804-4) | `econ_social` | `siglip_prototype` | 0.85 | Scientific Reports (2026) | 879×1600 (0.55) |
 |  | [`scientific_reports_10_1038_s41598_026_37804_4_fig_4_ba7f64`](https://doi.org/10.1038/s41598-026-37804-4) | `econ_social` | `siglip_prototype` | 0.85 | Scientific Reports (2026) | 913×1600 (0.57) |
 |  | [`nature_medicine_10_1038_s41591_025_04138_z_fig_4_f3165e`](https://doi.org/10.1038/s41591-025-04138-z) | `life_medicine` | `siglip_prototype` | 0.83 | Nature Medicine (2026) | 1057×1012 (1.04) |
 |  | [`scientific_reports_10_1038_s41598_026_61410_z_fig_3_619f8f`](https://doi.org/10.1038/s41598-026-61410-z) | `ai_cs` | `siglip_prototype` | 0.83 | Scientific Reports (2026) | 1200×1374 (0.87) |

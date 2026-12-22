@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_sankey_alluvial_flow` (258 Matched Corpus Figures)
+# Built-In Python Template: `plot_sankey_alluvial_flow` (260 Matched Corpus Figures)
 
 - **Import**: `from templates.extended_templates import plot_sankey_alluvial_flow`
-- **Mapped Fine Archetypes**: `sankey_alluvial_flow` (135), `network_graph_chord` (123)
+- **Mapped Fine Archetypes**: `sankey_alluvial_flow` (136), `network_graph_chord` (124)
 ```bash
 python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --limit 20 --out corpus_library/downloaded
 ```
@@ -14,16 +14,16 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 | ★ | [`nature_communication_10_1038_s41467_026_75326_9_fig_4_1f1c8c`](https://doi.org/10.1038/s41467-026-75326-9) | `physics_astronomy` | `sankey_alluvial_flow` | `exact` | Nature Communications (2026) | 1.10 |
 | ★ | [`scientific_reports_10_1038_s41598_026_40859_y_fig_7_967cff`](https://doi.org/10.1038/s41598-026-40859-y) | `earth_climate` | `sankey_alluvial_flow` | `exact` | Scientific Reports (2026) | 1.17 |
 | ★ | [`nature_medicine_10_1038_s41591_025_03534_9_fig_3_87a499`](https://doi.org/10.1038/s41591-025-03534-9) | `life_medicine` | `sankey_alluvial_flow` | `exact` | Nature Medicine (2025) | 0.89 |
-| ★ | [`nature_food_10_1038_s43016_026_01375_4_fig_3_16273d`](https://doi.org/10.1038/s43016-026-01375-4) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | Nature Food (2026) | 1.16 |
+| ★ | [`nature_food_10_1038_s43016_023_00881_z_fig_1_1660e4`](https://doi.org/10.1038/s43016-023-00881-z) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | Nature Food (2023) | 0.72 |
 | ★ | [`communications_chemi_10_1038_s42004_025_01490_6_fig_8_8b01d9`](https://doi.org/10.1038/s42004-025-01490-6) | `chemistry_materials` | `sankey_alluvial_flow` | `exact` | Communications Chemistry (2025) | 1.77 |
 | ★ | [`scientific_reports_10_1038_s41598_026_66202_z_fig_3_02d6d3`](https://doi.org/10.1038/s41598-026-66202-z) | `ai_cs` | `network_graph_chord` | `companion_composite` | Scientific Reports (2026) | 0.71 |
 | ★ | [`scientific_reports_10_1038_s41598_025_07261_6_fig_7_da420c`](https://doi.org/10.1038/s41598-025-07261-6) | `chemistry_materials` | `network_graph_chord` | `companion_composite` | Scientific Reports (2025) | 1.51 |
+| ★ | [`scientific_reports_10_1038_s41598_025_00363_1_fig_5_4ade2f`](https://doi.org/10.1038/s41598-025-00363-1) | `econ_social` | `network_graph_chord` | `companion_composite` | Scientific Reports (2025) | 0.46 |
 | ★ | [`nature_neuroscience_10_1038_s41593_021_00999_y_fig_3_a0b0be`](https://doi.org/10.1038/s41593-021-00999-y) | `life_medicine` | `network_graph_chord` | `companion_composite` | Nature Neuroscience (2022) | 0.57 |
+| ★ | [`nature_communication_10_1038_s41467_026_75736_9_fig_5_65d854`](https://doi.org/10.1038/s41467-026-75736-9) | `multidisciplinary` | `network_graph_chord` | `companion_composite` | Nature Communications (2026) | 1.10 |
+| ★ | [`nature_food_10_1038_s43016_023_00814_w_fig_1_dbfd1b`](https://doi.org/10.1038/s43016-023-00814-w) | `engineering_agriculture` | `network_graph_chord` | `companion_composite` | Nature Food (2023) | 1.17 |
 | ★ | [`scientific_reports_10_1038_s41598_025_20452_5_fig_4_f50682`](https://doi.org/10.1038/s41598-025-20452-5) | `earth_climate` | `network_graph_chord` | `companion_composite` | Scientific Reports (2025) | 1.48 |
-| ★ | [`nature_10_1038_s41586_026_10852_6_fig_1_7e5d20`](https://doi.org/10.1038/s41586-026-10852-6) | `multidisciplinary` | `network_graph_chord` | `companion_composite` | Nature (2026) | 1.47 |
-| ★ | [`nature_physics_10_1038_s41567_022_01866_8_fig_2_376acd`](https://doi.org/10.1038/s41567-022-01866-8) | `physics_astronomy` | `network_graph_chord` | `companion_composite` | Nature Physics (2023) | 2.07 |
-| ★ | [`humanities_and_socia_10_1057_s41599_023_01799_4_fig_2_93db0b`](https://doi.org/10.1057/s41599-023-01799-4) | `econ_social` | `network_graph_chord` | `companion_composite` | Humanities and Social Sciences Communications (2023) | 1.28 |
-| ★ | [`npj_clean_water_10_1038_s41545_023_00261_x_fig_3_9ac6e5`](https://doi.org/10.1038/s41545-023-00261-x) | `engineering_agriculture` | `network_graph_chord` | `companion_composite` | npj Clean Water (2023) | 2.11 |
+| ★ | [`nature_photonics_10_1038_s41566_023_01187_z_fig_2_09d826`](https://doi.org/10.1038/s41566-023-01187-z) | `physics_astronomy` | `network_graph_chord` | `companion_composite` | Nature Photonics (2023) | 0.90 |
 |  | [`nature_cities_10_1038_s44284_026_00537_6_fig_4_4c4aa1`](https://doi.org/10.1038/s44284-026-00537-6) | `econ_social` | `sankey_alluvial_flow` | `exact` | Nature Cities (2026) | 2.21 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02505_5_fig_1_94721f`](https://doi.org/10.1038/s41562-026-02505-5) | `econ_social` | `sankey_alluvial_flow` | `exact` | Nature Human Behaviour (2026) | 1.76 |
 |  | [`nature_food_10_1038_s43016_025_01148_5_fig_2_6a5509`](https://doi.org/10.1038/s43016-025-01148-5) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | Nature Food (2025) | 1.19 |
@@ -69,9 +69,9 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 |  | [`npj_digital_medicine_10_1038_s41746_026_03060_z_fig_2_f9fc3f`](https://doi.org/10.1038/s41746-026-03060-z) | `ai_cs` | `sankey_alluvial_flow` | `exact` | npj Digital Medicine (2026) | 1.51 |
 |  | [`scientific_reports_10_1038_s41598_025_23133_5_fig_2_eab1bb`](https://doi.org/10.1038/s41598-025-23133-5) | `earth_climate` | `sankey_alluvial_flow` | `exact` | Scientific Reports (2025) | 1.43 |
 |  | [`nature_communication_10_1038_s41467_026_76826_4_fig_7_1865df`](https://doi.org/10.1038/s41467-026-76826-4) | `multidisciplinary` | `sankey_alluvial_flow` | `exact` | Nature Communications (2026) | 0.87 |
-|  | [`nature_food_10_1038_s43016_023_00881_z_fig_1_1660e4`](https://doi.org/10.1038/s43016-023-00881-z) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | Nature Food (2023) | 0.72 |
 |  | [`scientific_reports_10_1038_s41598_026_43082_x_fig_1_fb8e92`](https://doi.org/10.1038/s41598-026-43082-x) | `earth_climate` | `sankey_alluvial_flow` | `exact` | Scientific Reports (2026) | 0.67 |
 |  | [`nature_communication_10_1038_s41467_026_74405_1_fig_5_1d8d7d`](https://doi.org/10.1038/s41467-026-74405-1) | `physics_astronomy` | `sankey_alluvial_flow` | `exact` | Nature Communications (2026) | 0.95 |
+|  | [`nature_food_10_1038_s43016_026_01375_4_fig_3_16273d`](https://doi.org/10.1038/s43016-026-01375-4) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | Nature Food (2026) | 1.16 |
 |  | [`communications_biolo_10_1038_s42003_026_10743_6_fig_2_d11c13`](https://doi.org/10.1038/s42003-026-10743-6) | `life_medicine` | `sankey_alluvial_flow` | `exact` | Communications Biology (2026) | 1.09 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02964_0_fig_3_8f5e9b`](https://doi.org/10.1038/s41746-026-02964-0) | `ai_cs` | `sankey_alluvial_flow` | `exact` | npj Digital Medicine (2026) | 1.67 |
 |  | [`scientific_reports_10_1038_s41598_023_46895_2_fig_1_cf7972`](https://doi.org/10.1038/s41598-023-46895-2) | `econ_social` | `sankey_alluvial_flow` | `exact` | Scientific Reports (2023) | 1.33 |
@@ -82,8 +82,8 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 |  | [`nature_10_1038_s41586_026_11372_z_fig_3_987fdf`](https://doi.org/10.1038/s41586-026-11372-z) | `multidisciplinary` | `sankey_alluvial_flow` | `exact` | Nature (2026) | 1.34 |
 |  | [`npj_sustainable_agri_10_1038_s44264_024_00019_z_fig_3_8eaeb1`](https://doi.org/10.1038/s44264-024-00019-z) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | npj Sustainable Agriculture (2024) | 1.32 |
 |  | [`scientific_reports_10_1038_s41598_026_35602_6_fig_2_1eb42e`](https://doi.org/10.1038/s41598-026-35602-6) | `earth_climate` | `sankey_alluvial_flow` | `exact` | Scientific Reports (2026) | 2.06 |
-|  | [`nature_medicine_10_1038_s41591_026_04687_x_fig_1_0f7c35`](https://doi.org/10.1038/s41591-026-04687-x) | `life_medicine` | `sankey_alluvial_flow` | `exact` | Nature Medicine (2026) | 1.12 |
 |  | [`nature_communication_10_1038_s41467_026_76841_5_fig_3_e31ebe`](https://doi.org/10.1038/s41467-026-76841-5) | `multidisciplinary` | `sankey_alluvial_flow` | `exact` | Nature Communications (2026) | 0.84 |
+|  | [`nature_medicine_10_1038_s41591_026_04687_x_fig_1_0f7c35`](https://doi.org/10.1038/s41591-026-04687-x) | `life_medicine` | `sankey_alluvial_flow` | `exact` | Nature Medicine (2026) | 1.12 |
 |  | [`nature_communication_10_1038_s41467_026_79351_6_fig_1_9e85c9`](https://doi.org/10.1038/s41467-026-79351-6) | `multidisciplinary` | `sankey_alluvial_flow` | `exact` | Nature Communications (2026) | 1.01 |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00777_z_fig_2_434938`](https://doi.org/10.1038/s41746-023-00777-z) | `ai_cs` | `sankey_alluvial_flow` | `exact` | npj Digital Medicine (2023) | 2.30 |
 |  | [`hydrology_and_earth__10_5194_hess_30_5281_2026_figure_3_0b3c98`](https://doi.org/10.5194/hess-30-5281-2026) | `earth_climate` | `sankey_alluvial_flow` | `exact` | Hydrology and Earth System Sciences (2026) | 1.17 |
@@ -99,6 +99,7 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 |  | [`npj_digital_medicine_10_1038_s41746_026_03449_w_fig_1_8e93a1`](https://doi.org/10.1038/s41746-026-03449-w) | `ai_cs` | `sankey_alluvial_flow` | `exact` | npj Digital Medicine (2026) | 1.27 |
 |  | [`nature_human_behavio_10_1038_s41562_023_01550_8_fig_2_209d53`](https://doi.org/10.1038/s41562-023-01550-8) | `econ_social` | `sankey_alluvial_flow` | `exact` | Nature Human Behaviour (2023) | 1.88 |
 |  | [`nature_medicine_10_1038_s41591_022_02026_4_fig_1_cfc291`](https://doi.org/10.1038/s41591-022-02026-4) | `life_medicine` | `sankey_alluvial_flow` | `exact` | Nature Medicine (2022) | 1.68 |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02858_1_fig_2_19819d`](https://doi.org/10.1038/s41746-026-02858-1) | `ai_cs` | `sankey_alluvial_flow` | `exact` | npj Digital Medicine (2026) | 1.02 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02935_5_fig_1_7f47d7`](https://doi.org/10.1038/s41746-026-02935-5) | `ai_cs` | `sankey_alluvial_flow` | `exact` | npj Digital Medicine (2026) | 0.79 |
 |  | [`communications_psych_10_1038_s44271_025_00336_0_fig_2_f15927`](https://doi.org/10.1038/s44271-025-00336-0) | `econ_social` | `sankey_alluvial_flow` | `exact` | Communications Psychology (2025) | 2.43 |
 |  | [`nature_medicine_10_1038_s41591_026_04313_w_fig_1_d8bb3b`](https://doi.org/10.1038/s41591-026-04313-w) | `life_medicine` | `sankey_alluvial_flow` | `exact` | Nature Medicine (2026) | 1.80 |
@@ -135,7 +136,6 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 |  | [`earth_system_science_10_5194_essd_18_8361_2026_figure_3_3cd10e`](https://doi.org/10.5194/essd-18-8361-2026) | `earth_climate` | `sankey_alluvial_flow` | `exact` | Earth System Science Data (2026) | 1.02 |
 |  | [`nature_communication_10_1038_s41467_023_38039_x_fig_1_bfb2e0`](https://doi.org/10.1038/s41467-023-38039-x) | `multidisciplinary` | `sankey_alluvial_flow` | `exact` | Nature Communications (2023) | 0.85 |
 |  | [`scientific_reports_10_1038_s41598_023_49929_x_fig_2_11d499`](https://doi.org/10.1038/s41598-023-49929-x) | `econ_social` | `sankey_alluvial_flow` | `exact` | Scientific Reports (2023) | 0.59 |
-|  | [`nature_sustainabilit_10_1038_s41893_024_01433_4_fig_3_6aeb44`](https://doi.org/10.1038/s41893-024-01433-4) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | Nature Sustainability (2024) | 1.15 |
 |  | [`npj_sustainable_agri_10_1038_s44264_023_00006_w_fig_1_df8ba0`](https://doi.org/10.1038/s44264-023-00006-w) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | npj Sustainable Agriculture (2023) | 2.42 |
 |  | [`nature_energy_10_1038_s41560_023_01355_z_fig_2_b6c01a`](https://doi.org/10.1038/s41560-023-01355-z) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | Nature Energy (2023) | 1.30 |
 |  | [`humanities_and_socia_10_1057_s41599_024_03432_4_fig_3_e78278`](https://doi.org/10.1057/s41599-024-03432-4) | `econ_social` | `sankey_alluvial_flow` | `exact` | Humanities and Social Sciences Communications (2024) | 1.12 |
@@ -145,6 +145,7 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 |  | [`scientific_reports_10_1038_s41598_025_02691_8_fig_21_e8b26d`](https://doi.org/10.1038/s41598-025-02691-8) | `chemistry_materials` | `sankey_alluvial_flow` | `exact` | Scientific Reports (2025) | 1.70 |
 |  | [`plos_biology_10_1371_journal_pbio_3001687_fig_2_3beba4`](https://doi.org/10.1371/journal.pbio.3001687) | `life_medicine` | `sankey_alluvial_flow` | `exact` | PLOS Biology (2022) | 0.71 |
 |  | [`atmospheric_chemistr_10_5194_acp_22_9349_2022_figure_2_71656b`](https://doi.org/10.5194/acp-22-9349-2022) | `earth_climate` | `sankey_alluvial_flow` | `exact` | Atmospheric Chemistry and Physics (2022) | 1.55 |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02771_7_fig_2_158efe`](https://doi.org/10.1038/s41746-026-02771-7) | `ai_cs` | `sankey_alluvial_flow` | `exact` | npj Digital Medicine (2026) | 1.00 |
 |  | [`nature_food_10_1038_s43016_026_01305_4_fig_2_8e9f38`](https://doi.org/10.1038/s43016-026-01305-4) | `engineering_agriculture` | `sankey_alluvial_flow` | `exact` | Nature Food (2026) | 2.88 |
 |  | [`nature_medicine_10_1038_s41591_026_04385_8_fig_1_3031b1`](https://doi.org/10.1038/s41591-026-04385-8) | `life_medicine` | `sankey_alluvial_flow` | `exact` | Nature Medicine (2026) | 0.80 |
 |  | [`nature_medicine_10_1038_s41591_026_04385_8_fig_2_3a5733`](https://doi.org/10.1038/s41591-026-04385-8) | `life_medicine` | `sankey_alluvial_flow` | `exact` | Nature Medicine (2026) | 1.38 |
@@ -155,10 +156,8 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 |  | [`scientific_reports_10_1038_s41598_026_56865_z_fig_16_40e07d`](https://doi.org/10.1038/s41598-026-56865-z) | `ai_cs` | `network_graph_chord` | `companion_composite` | Scientific Reports (2026) | 2.70 |
 |  | [`communications_chemi_10_1038_s42004_026_02049_9_fig_3_ba58de`](https://doi.org/10.1038/s42004-026-02049-9) | `chemistry_materials` | `network_graph_chord` | `companion_composite` | Communications Chemistry (2026) | 0.81 |
 |  | [`communications_chemi_10_1038_s42004_026_02127_y_fig_7_d198c3`](https://doi.org/10.1038/s42004-026-02127-y) | `chemistry_materials` | `network_graph_chord` | `companion_composite` | Communications Chemistry (2026) | 1.26 |
-|  | [`scientific_reports_10_1038_s41598_025_00363_1_fig_5_4ade2f`](https://doi.org/10.1038/s41598-025-00363-1) | `econ_social` | `network_graph_chord` | `companion_composite` | Scientific Reports (2025) | 0.46 |
 |  | [`communications_biolo_10_1038_s42003_026_11334_1_fig_2_e7a90d`](https://doi.org/10.1038/s42003-026-11334-1) | `life_medicine` | `network_graph_chord` | `companion_composite` | Communications Biology (2026) | 0.74 |
 |  | [`nature_10_1038_s41586_026_10873_1_fig_4_da1f5f`](https://doi.org/10.1038/s41586-026-10873-1) | `multidisciplinary` | `network_graph_chord` | `companion_composite` | Nature (2026) | 0.99 |
-|  | [`nature_communication_10_1038_s41467_026_75736_9_fig_5_65d854`](https://doi.org/10.1038/s41467-026-75736-9) | `multidisciplinary` | `network_graph_chord` | `companion_composite` | Nature Communications (2026) | 1.10 |
 |  | [`nature_human_behavio_10_1038_s41562_022_01394_8_fig_3_9e1d10`](https://doi.org/10.1038/s41562-022-01394-8) | `econ_social` | `network_graph_chord` | `companion_composite` | Nature Human Behaviour (2022) | 2.00 |
 |  | [`communications_earth_10_1038_s43247_026_04215_2_fig_6_59b54b`](https://doi.org/10.1038/s43247-026-04215-2) | `earth_climate` | `network_graph_chord` | `companion_composite` | Communications Earth & Environment (2026) | 0.80 |
 |  | [`scientific_reports_10_1038_s41598_023_49129_7_fig_2_7890de`](https://doi.org/10.1038/s41598-023-49129-7) | `econ_social` | `network_graph_chord` | `companion_composite` | Scientific Reports (2023) | 1.86 |
@@ -166,7 +165,6 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 |  | [`communications_biolo_10_1038_s42003_026_10853_1_fig_4_ea6a5d`](https://doi.org/10.1038/s42003-026-10853-1) | `life_medicine` | `network_graph_chord` | `companion_composite` | Communications Biology (2026) | 0.94 |
 |  | [`npj_quantum_informat_10_1038_s41534_024_00901_1_fig_1_7b4f6b`](https://doi.org/10.1038/s41534-024-00901-1) | `physics_astronomy` | `network_graph_chord` | `companion_composite` | npj Quantum Information (2024) | 1.96 |
 |  | [`nature_machine_intel_10_1038_s42256_023_00654_0_fig_1_bd6aaf`](https://doi.org/10.1038/s42256-023-00654-0) | `ai_cs` | `network_graph_chord` | `companion_composite` | Nature Machine Intelligence (2023) | 1.20 |
-|  | [`nature_food_10_1038_s43016_023_00814_w_fig_1_dbfd1b`](https://doi.org/10.1038/s43016-023-00814-w) | `engineering_agriculture` | `network_graph_chord` | `companion_composite` | Nature Food (2023) | 1.17 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02993_9_fig_6_f59d4d`](https://doi.org/10.1038/s41746-026-02993-9) | `ai_cs` | `network_graph_chord` | `companion_composite` | npj Digital Medicine (2026) | 1.35 |
 |  | [`communications_psych_10_1038_s44271_025_00307_5_fig_2_4eefb9`](https://doi.org/10.1038/s44271-025-00307-5) | `econ_social` | `network_graph_chord` | `companion_composite` | Communications Psychology (2025) | 1.20 |
 |  | [`communications_engin_10_1038_s44172_026_00767_5_fig_1_7a0c08`](https://doi.org/10.1038/s44172-026-00767-5) | `engineering_agriculture` | `network_graph_chord` | `companion_composite` | Communications Engineering (2026) | 1.28 |
@@ -182,16 +180,17 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 |  | [`nature_machine_intel_10_1038_s42256_023_00654_0_fig_2_ca447c`](https://doi.org/10.1038/s42256-023-00654-0) | `ai_cs` | `network_graph_chord` | `companion_composite` | Nature Machine Intelligence (2023) | 1.52 |
 |  | [`communications_chemi_10_1038_s42004_026_02049_9_fig_1_32821c`](https://doi.org/10.1038/s42004-026-02049-9) | `chemistry_materials` | `network_graph_chord` | `companion_composite` | Communications Chemistry (2026) | 1.77 |
 |  | [`nature_computational_10_1038_s43588_023_00589_x_fig_1_7b6966`](https://doi.org/10.1038/s43588-023-00589-x) | `ai_cs` | `network_graph_chord` | `companion_composite` | Nature Computational Science (2024) | 3.66 |
-|  | [`nature_photonics_10_1038_s41566_023_01187_z_fig_2_09d826`](https://doi.org/10.1038/s41566-023-01187-z) | `physics_astronomy` | `network_graph_chord` | `companion_composite` | Nature Photonics (2023) | 0.90 |
 |  | [`communications_psych_10_1038_s44271_025_00215_8_fig_5_a9663e`](https://doi.org/10.1038/s44271-025-00215-8) | `econ_social` | `network_graph_chord` | `companion_composite` | Communications Psychology (2025) | 2.12 |
 |  | [`scientific_reports_10_1038_s41598_026_56998_1_fig_3_ccd1ca`](https://doi.org/10.1038/s41598-026-56998-1) | `earth_climate` | `network_graph_chord` | `companion_composite` | Scientific Reports (2026) | 1.18 |
 |  | [`scientific_reports_10_1038_s41598_026_39157_4_fig_6_702c6a`](https://doi.org/10.1038/s41598-026-39157-4) | `earth_climate` | `network_graph_chord` | `companion_composite` | Scientific Reports (2026) | 1.09 |
 |  | [`communications_chemi_10_1038_s42004_023_00998_z_fig_1_bb07b8`](https://doi.org/10.1038/s42004-023-00998-z) | `chemistry_materials` | `network_graph_chord` | `companion_composite` | Communications Chemistry (2023) | 2.34 |
 |  | [`nature_communication_10_1038_s41467_026_78346_7_fig_2_8f2ee4`](https://doi.org/10.1038/s41467-026-78346-7) | `multidisciplinary` | `network_graph_chord` | `companion_composite` | Nature Communications (2026) | 0.75 |
+|  | [`nature_10_1038_s41586_026_10852_6_fig_1_7e5d20`](https://doi.org/10.1038/s41586-026-10852-6) | `multidisciplinary` | `network_graph_chord` | `companion_composite` | Nature (2026) | 1.47 |
 |  | [`communications_earth_10_1038_s43247_026_04215_2_fig_3_9a60b7`](https://doi.org/10.1038/s43247-026-04215-2) | `earth_climate` | `network_graph_chord` | `companion_composite` | Communications Earth & Environment (2026) | 1.04 |
 |  | [`nature_10_1038_s41586_022_05575_3_fig_2_1c0592`](https://doi.org/10.1038/s41586-022-05575-3) | `multidisciplinary` | `network_graph_chord` | `companion_composite` | Nature (2023) | 0.97 |
 |  | [`scientific_reports_10_1038_s41598_026_65150_y_fig_12_8f93e2`](https://doi.org/10.1038/s41598-026-65150-y) | `ai_cs` | `network_graph_chord` | `companion_composite` | Scientific Reports (2026) | 1.71 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03142_y_fig_2_19dfc5`](https://doi.org/10.1038/s41746-026-03142-y) | `ai_cs` | `network_graph_chord` | `companion_composite` | npj Digital Medicine (2026) | 0.87 |
+|  | [`nature_physics_10_1038_s41567_022_01866_8_fig_2_376acd`](https://doi.org/10.1038/s41567-022-01866-8) | `physics_astronomy` | `network_graph_chord` | `companion_composite` | Nature Physics (2023) | 2.07 |
 |  | [`nature_communication_10_1038_s41467_022_28448_9_fig_3_e912c4`](https://doi.org/10.1038/s41467-022-28448-9) | `multidisciplinary` | `network_graph_chord` | `companion_composite` | Nature Communications (2022) | 1.22 |
 |  | [`communications_chemi_10_1038_s42004_025_01778_7_fig_3_901567`](https://doi.org/10.1038/s42004-025-01778-7) | `chemistry_materials` | `network_graph_chord` | `companion_composite` | Communications Chemistry (2025) | 0.90 |
 |  | [`communications_biolo_10_1038_s42003_026_10895_5_fig_4_648091`](https://doi.org/10.1038/s42003-026-10895-5) | `life_medicine` | `network_graph_chord` | `companion_composite` | Communications Biology (2026) | 1.16 |
@@ -208,5 +207,6 @@ python -m corpus_library.fetch_library --template plot_sankey_alluvial_flow --li
 |  | [`earth_system_science_10_5194_essd_18_9335_2026_figure_16_632e7e`](https://doi.org/10.5194/essd-18-9335-2026) | `earth_climate` | `network_graph_chord` | `companion_composite` | Earth System Science Data (2026) | 1.76 |
 |  | [`nature_computational_10_1038_s43588_024_00735_z_fig_1_f09abd`](https://doi.org/10.1038/s43588-024-00735-z) | `ai_cs` | `network_graph_chord` | `companion_composite` | Nature Computational Science (2025) | 0.87 |
 |  | [`humanities_and_socia_10_1057_s41599_023_01799_4_fig_1_8b3c47`](https://doi.org/10.1057/s41599-023-01799-4) | `econ_social` | `network_graph_chord` | `companion_composite` | Humanities and Social Sciences Communications (2023) | 1.10 |
+|  | [`nature_computational_10_1038_s43588_022_00199_z_fig_2_79fda3`](https://doi.org/10.1038/s43588-022-00199-z) | `ai_cs` | `network_graph_chord` | `companion_composite` | Nature Computational Science (2022) | 0.78 |
 
-> Showing top 200 of 258 figures; all 258 are indexed in `catalog_index.json`.
+> Showing top 200 of 260 figures; all 260 are indexed in `catalog_index.json`.

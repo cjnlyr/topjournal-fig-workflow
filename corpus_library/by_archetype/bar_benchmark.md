@@ -31,6 +31,7 @@ python -m corpus_library.fetch_library --archetype bar_benchmark --limit 30 --ou
 |  | [`npj_digital_medicine_10_1038_s41746_026_02709_z_fig_8_701af8`](https://doi.org/10.1038/s41746-026-02709-z) | `ai_cs` | `survival_kaplan_meier` | npj Digital Medicine (2026) | 1069×1600 (0.67) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02782_4_fig_5_194f42`](https://doi.org/10.1038/s41746-026-02782-4) | `ai_cs` | `lollipop_dumbbell_slope` | npj Digital Medicine (2026) | 1200×1192 (1.01) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02789_x_fig_2_f71b84`](https://doi.org/10.1038/s41746-026-02789-x) | `ai_cs` | `grouped_stacked_benchmark_bar` | npj Digital Medicine (2026) | 1200×652 (1.84) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02866_1_fig_4_dcbd93`](https://doi.org/10.1038/s41746-026-02866-1) | `ai_cs` | `ablation_sensitivity_grid` | npj Digital Medicine (2026) | 1200×962 (1.25) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02876_z_fig_3_fe3fd3`](https://doi.org/10.1038/s41746-026-02876-z) | `ai_cs` | `ablation_sensitivity_grid` | npj Digital Medicine (2026) | 1200×786 (1.53) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02890_1_fig_3_29a4cc`](https://doi.org/10.1038/s41746-026-02890-1) | `ai_cs` | `ablation_sensitivity_grid` | npj Digital Medicine (2026) | 1200×518 (2.32) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03011_8_fig_3_dd65e7`](https://doi.org/10.1038/s41746-026-03011-8) | `ai_cs` | `grouped_stacked_benchmark_bar` | npj Digital Medicine (2026) | 1200×1250 (0.96) |
@@ -71,7 +72,7 @@ python -m corpus_library.fetch_library --archetype bar_benchmark --limit 30 --ou
 |  | [`scientific_reports_10_1038_s41598_026_40195_1_fig_10_9e9c72`](https://doi.org/10.1038/s41598-026-40195-1) | `chemistry_materials` | `pipeline_architecture_schematic` | Scientific Reports (2026) | 1200×772 (1.55) |
 |  | [`scientific_reports_10_1038_s41598_026_41519_x_fig_19_8744f0`](https://doi.org/10.1038/s41598-026-41519-x) | `chemistry_materials` | `grouped_stacked_benchmark_bar` | Scientific Reports (2026) | 1200×828 (1.45) |
 |  | [`scientific_reports_10_1038_s41598_026_46978_w_fig_5_ab70d3`](https://doi.org/10.1038/s41598-026-46978-w) | `chemistry_materials` | `ablation_sensitivity_grid` | Scientific Reports (2026) | 1040×591 (1.76) |
-|  | [`earth_system_science_10_5194_essd_18_7301_2026_figure_1_820685`](https://doi.org/10.5194/essd-18-7301-2026) | `earth_climate` | `polar_radar_circos` | Earth System Science Data (2026) | 1600×1080 (1.48) |
+|  | [`earth_system_science_10_5194_essd_18_7301_2026_figure_1_820685`](https://doi.org/10.5194/essd-18-7301-2026) | `earth_climate` | `ternary_simplex_contour` | Earth System Science Data (2026) | 1600×1080 (1.48) |
 |  | [`earth_system_science_10_5194_essd_18_7345_2026_figure_3_3e5951`](https://doi.org/10.5194/essd-18-7345-2026) | `earth_climate` | `grouped_stacked_benchmark_bar` | Earth System Science Data (2026) | 1600×594 (2.69) |
 |  | [`earth_system_science_10_5194_essd_18_7593_2026_figure_10_6240e6`](https://doi.org/10.5194/essd-18-7593-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1600×1000 (1.60) |
 |  | [`earth_system_science_10_5194_essd_18_7593_2026_figure_15_0fb43a`](https://doi.org/10.5194/essd-18-7593-2026) | `earth_climate` | `grouped_stacked_benchmark_bar` | Earth System Science Data (2026) | 1600×1251 (1.28) |
@@ -283,4 +284,3 @@ python -m corpus_library.fetch_library --archetype bar_benchmark --limit 30 --ou
 |  | [`nature_machine_intel_10_1038_s42256_025_01055_1_fig_2_18788a`](https://doi.org/10.1038/s42256-025-01055-1) | `ai_cs` | `pipeline_architecture_schematic` | Nature Machine Intelligence (2025) | 1200×429 (2.80) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03366_y_fig_5_d1df33`](https://doi.org/10.1038/s41746-026-03366-y) | `ai_cs` | `forest_effect_size` | npj Digital Medicine (2026) | 1200×563 (2.13) |
 |  | [`humanities_and_socia_10_1057_s41599_024_03432_4_fig_3_e78278`](https://doi.org/10.1057/s41599-024-03432-4) | `econ_social` | `sankey_alluvial_flow` | Humanities and Social Sciences Communications (2024) | 750×667 (1.12) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2604_15804_figure_1_0159db`](https://doi.org/10.48550/arxiv.2604.15804) | `ai_cs` | `pipeline_architecture_schematic` | arXiv (AI/CS CC-BY) (2026) | 1600×900 (1.78) |

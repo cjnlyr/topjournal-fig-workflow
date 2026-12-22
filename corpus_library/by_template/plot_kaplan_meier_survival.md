@@ -10,10 +10,10 @@ python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --l
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
 | ★ | [`npj_digital_medicine_10_1038_s41746_026_03254_5_fig_2_8df191`](https://doi.org/10.1038/s41746-026-03254-5) | `ai_cs` | `survival_kaplan_meier` | `exact` | npj Digital Medicine (2026) | 0.69 |
 | ★ | [`scientific_reports_10_1038_s41598_026_64955_1_fig_2_3ee9b4`](https://doi.org/10.1038/s41598-026-64955-1) | `engineering_agriculture` | `survival_kaplan_meier` | `exact` | Scientific Reports (2026) | 1.38 |
+| ★ | [`nature_medicine_10_1038_s41591_026_04565_6_fig_3_02e607`](https://doi.org/10.1038/s41591-026-04565-6) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2026) | 0.75 |
 | ★ | [`nature_10_1038_s41586_026_10641_1_fig_3_386b28`](https://doi.org/10.1038/s41586-026-10641-1) | `multidisciplinary` | `survival_kaplan_meier` | `exact` | Nature (2026) | 0.80 |
 | ★ | [`nature_communication_10_1038_s41467_026_78812_2_fig_7_d367ef`](https://doi.org/10.1038/s41467-026-78812-2) | `physics_astronomy` | `survival_kaplan_meier` | `exact` | Nature Communications (2026) | 1.19 |
-| ★ | [`nature_medicine_10_1038_s41591_026_04677_z_fig_2_685f8c`](https://doi.org/10.1038/s41591-026-04677-z) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2026) | 0.63 |
-| ★ | [`scientific_reports_10_1038_s41598_026_37804_4_fig_3_9960f6`](https://doi.org/10.1038/s41598-026-37804-4) | `econ_social` | `survival_kaplan_meier` | `exact` | Scientific Reports (2026) | 0.55 |
+| ★ | [`scientific_reports_10_1038_s41598_025_99665_7_fig_2_183dcc`](https://doi.org/10.1038/s41598-025-99665-7) | `econ_social` | `survival_kaplan_meier` | `exact` | Scientific Reports (2025) | 1.07 |
 |  | [`scientific_reports_10_1038_s41598_026_66202_z_fig_4_2b21d5`](https://doi.org/10.1038/s41598-026-66202-z) | `ai_cs` | `survival_kaplan_meier` | `exact` | Scientific Reports (2026) | 0.71 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02663_w_fig_2_5c550f`](https://doi.org/10.1038/s41746-026-02663-w) | `ai_cs` | `survival_kaplan_meier` | `exact` | npj Digital Medicine (2026) | 0.95 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02665_8_fig_2_cf18b0`](https://doi.org/10.1038/s41746-026-02665-8) | `ai_cs` | `survival_kaplan_meier` | `exact` | npj Digital Medicine (2026) | 0.77 |
@@ -23,7 +23,6 @@ python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --l
 |  | [`npj_digital_medicine_10_1038_s41746_026_03254_5_fig_1_3e55fc`](https://doi.org/10.1038/s41746-026-03254-5) | `ai_cs` | `survival_kaplan_meier` | `exact` | npj Digital Medicine (2026) | 0.82 |
 |  | [`nature_machine_intel_10_1038_s42256_024_00807_9_fig_3_450621`](https://doi.org/10.1038/s42256-024-00807-9) | `ai_cs` | `survival_kaplan_meier` | `exact` | Nature Machine Intelligence (2024) | 0.86 |
 |  | [`scientific_reports_10_1038_s41598_026_64955_1_fig_3_16ac3b`](https://doi.org/10.1038/s41598-026-64955-1) | `engineering_agriculture` | `survival_kaplan_meier` | `exact` | Scientific Reports (2026) | 1.45 |
-|  | [`nature_medicine_10_1038_s41591_026_04565_6_fig_3_02e607`](https://doi.org/10.1038/s41591-026-04565-6) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2026) | 0.75 |
 |  | [`communications_biolo_10_1038_s42003_026_10552_x_fig_4_acc592`](https://doi.org/10.1038/s42003-026-10552-x) | `life_medicine` | `survival_kaplan_meier` | `exact` | Communications Biology (2026) | 0.94 |
 |  | [`communications_biolo_10_1038_s42003_026_10792_x_fig_1_68a56c`](https://doi.org/10.1038/s42003-026-10792-x) | `life_medicine` | `survival_kaplan_meier` | `exact` | Communications Biology (2026) | 0.90 |
 |  | [`communications_biolo_10_1038_s42003_026_10792_x_fig_3_7bbb0e`](https://doi.org/10.1038/s42003-026-10792-x) | `life_medicine` | `survival_kaplan_meier` | `exact` | Communications Biology (2026) | 0.82 |
@@ -106,6 +105,7 @@ python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --l
 |  | [`nature_communication_10_1038_s41467_026_77615_9_fig_3_89f752`](https://doi.org/10.1038/s41467-026-77615-9) | `multidisciplinary` | `survival_kaplan_meier` | `exact` | Nature Communications (2026) | 2.20 |
 |  | [`nature_medicine_10_1038_s41591_025_04107_6_fig_3_f11321`](https://doi.org/10.1038/s41591-025-04107-6) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2026) | 1.45 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02802_3_fig_3_b66565`](https://doi.org/10.1038/s41746-026-02802-3) | `ai_cs` | `survival_kaplan_meier` | `exact` | npj Digital Medicine (2026) | 2.11 |
+|  | [`nature_medicine_10_1038_s41591_026_04677_z_fig_2_685f8c`](https://doi.org/10.1038/s41591-026-04677-z) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2026) | 0.63 |
 |  | [`nature_medicine_10_1038_s41591_025_04037_3_fig_2_5a800c`](https://doi.org/10.1038/s41591-025-04037-3) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2026) | 3.07 |
 |  | [`scientific_reports_10_1038_s41598_025_32900_3_fig_10_d23e21`](https://doi.org/10.1038/s41598-025-32900-3) | `econ_social` | `survival_kaplan_meier` | `exact` | Scientific Reports (2026) | 1.23 |
 |  | [`nature_medicine_10_1038_s41591_026_04677_z_fig_3_b06d99`](https://doi.org/10.1038/s41591-026-04677-z) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2026) | 0.67 |
@@ -115,7 +115,6 @@ python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --l
 |  | [`communications_biolo_10_1038_s42003_026_10534_z_fig_5_76cedc`](https://doi.org/10.1038/s42003-026-10534-z) | `life_medicine` | `survival_kaplan_meier` | `exact` | Communications Biology (2026) | 1.32 |
 |  | [`nature_10_1038_s41586_022_04980_y_fig_2_05f684`](https://doi.org/10.1038/s41586-022-04980-y) | `multidisciplinary` | `survival_kaplan_meier` | `exact` | Nature (2022) | 1.96 |
 |  | [`nature_medicine_10_1038_s41591_026_04280_2_fig_5_71fd99`](https://doi.org/10.1038/s41591-026-04280-2) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2026) | 1.20 |
-|  | [`scientific_reports_10_1038_s41598_025_99665_7_fig_2_183dcc`](https://doi.org/10.1038/s41598-025-99665-7) | `econ_social` | `survival_kaplan_meier` | `exact` | Scientific Reports (2025) | 1.07 |
 |  | [`communications_biolo_10_1038_s42003_026_10534_z_fig_4_bc3516`](https://doi.org/10.1038/s42003-026-10534-z) | `life_medicine` | `survival_kaplan_meier` | `exact` | Communications Biology (2026) | 0.98 |
 |  | [`nature_10_1038_s41586_026_10940_7_fig_1_ce9ce8`](https://doi.org/10.1038/s41586-026-10940-7) | `multidisciplinary` | `survival_kaplan_meier` | `exact` | Nature (2026) | 1.40 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03170_8_fig_3_41f278`](https://doi.org/10.1038/s41746-026-03170-8) | `ai_cs` | `survival_kaplan_meier` | `exact` | npj Digital Medicine (2026) | 1.49 |
@@ -124,6 +123,7 @@ python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --l
 |  | [`scientific_reports_10_1038_s41598_025_99665_7_fig_1_b855d0`](https://doi.org/10.1038/s41598-025-99665-7) | `econ_social` | `survival_kaplan_meier` | `exact` | Scientific Reports (2025) | 1.10 |
 |  | [`nature_medicine_10_1038_s41591_023_02465_7_fig_3_b11dd1`](https://doi.org/10.1038/s41591-023-02465-7) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2023) | 0.78 |
 |  | [`nature_medicine_10_1038_s41591_023_02528_9_fig_3_342087`](https://doi.org/10.1038/s41591-023-02528-9) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2023) | 0.72 |
+|  | [`scientific_reports_10_1038_s41598_026_37804_4_fig_3_9960f6`](https://doi.org/10.1038/s41598-026-37804-4) | `econ_social` | `survival_kaplan_meier` | `exact` | Scientific Reports (2026) | 0.55 |
 |  | [`scientific_reports_10_1038_s41598_026_37804_4_fig_4_ba7f64`](https://doi.org/10.1038/s41598-026-37804-4) | `econ_social` | `survival_kaplan_meier` | `exact` | Scientific Reports (2026) | 0.57 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02790_4_fig_5_55945c`](https://doi.org/10.1038/s41746-026-02790-4) | `ai_cs` | `survival_kaplan_meier` | `exact` | npj Digital Medicine (2026) | 1.81 |
 |  | [`nature_medicine_10_1038_s41591_025_04138_z_fig_4_f3165e`](https://doi.org/10.1038/s41591-025-04138-z) | `life_medicine` | `survival_kaplan_meier` | `exact` | Nature Medicine (2026) | 1.04 |

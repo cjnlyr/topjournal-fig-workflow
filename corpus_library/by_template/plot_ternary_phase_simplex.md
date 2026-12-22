@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_ternary_phase_simplex` (430 Matched Corpus Figures)
+# Built-In Python Template: `plot_ternary_phase_simplex` (435 Matched Corpus Figures)
 
 - **Import**: `from templates.extended_templates import plot_ternary_phase_simplex`
-- **Mapped Fine Archetypes**: `phase_diagram_3d_surface` (295), `ternary_simplex_contour` (135)
+- **Mapped Fine Archetypes**: `phase_diagram_3d_surface` (298), `ternary_simplex_contour` (137)
 ```bash
 python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --limit 20 --out corpus_library/downloaded
 ```
@@ -9,19 +9,19 @@ python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --l
 | ★ | Figure ID | Discipline | Fine Archetype | Match | Journal (Year) | AR |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
 | ★ | [`npj_computational_ma_10_1038_s41524_026_02404_3_fig_5_d19605`](https://doi.org/10.1038/s41524-026-02404-3) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | npj Computational Materials (2026) | 1.34 |
+| ★ | [`communications_earth_10_1038_s43247_025_02982_y_fig_1_45a173`](https://doi.org/10.1038/s43247-025-02982-y) | `earth_climate` | `ternary_simplex_contour` | `exact` | Communications Earth & Environment (2025) | 3.38 |
 | ★ | [`nature_biotechnology_10_1038_s41587_023_01953_y_fig_2_8a802f`](https://doi.org/10.1038/s41587-023-01953-y) | `life_medicine` | `ternary_simplex_contour` | `exact` | Nature Biotechnology (2024) | 2.06 |
 | ★ | [`nature_10_1038_s41586_026_11140_z_fig_4_0f167e`](https://doi.org/10.1038/s41586-026-11140-z) | `multidisciplinary` | `ternary_simplex_contour` | `exact` | Nature (2026) | 0.80 |
 | ★ | [`communications_physi_10_1038_s42005_026_02714_4_fig_3_e05b66`](https://doi.org/10.1038/s42005-026-02714-4) | `physics_astronomy` | `ternary_simplex_contour` | `exact` | Communications Physics (2026) | 1.52 |
-| ★ | [`scientific_reports_10_1038_s41598_026_60562_2_fig_10_c34f87`](https://doi.org/10.1038/s41598-026-60562-2) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 0.93 |
 | ★ | [`nature_human_behavio_10_1038_s41562_026_02562_w_fig_2_d60b66`](https://doi.org/10.1038/s41562-026-02562-w) | `econ_social` | `ternary_simplex_contour` | `exact` | Nature Human Behaviour (2026) | 2.61 |
-| ★ | [`communications_engin_10_1038_s44172_025_00468_5_fig_3_99f55b`](https://doi.org/10.1038/s44172-025-00468-5) | `engineering_agriculture` | `ternary_simplex_contour` | `exact` | Communications Engineering (2025) | 2.81 |
+| ★ | [`scientific_reports_10_1038_s41598_026_59295_z_fig_5_8357fe`](https://doi.org/10.1038/s41598-026-59295-z) | `engineering_agriculture` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 1.50 |
 | ★ | [`nature_computational_10_1038_s43588_022_00395_x_fig_6_1f22f4`](https://doi.org/10.1038/s43588-022-00395-x) | `ai_cs` | `phase_diagram_3d_surface` | `companion_composite` | Nature Computational Science (2023) | 3.16 |
+| ★ | [`communications_mater_10_1038_s43246_025_00776_5_fig_3_f80fd3`](https://doi.org/10.1038/s43246-025-00776-5) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | Communications Materials (2025) | 0.59 |
+| ★ | [`nature_physics_10_1038_s41567_022_01699_5_fig_2_50c8d3`](https://doi.org/10.1038/s41567-022-01699-5) | `physics_astronomy` | `phase_diagram_3d_surface` | `companion_composite` | Nature Physics (2022) | 2.00 |
 | ★ | [`nature_neuroscience_10_1038_s41593_024_01668_6_fig_1_c9973a`](https://doi.org/10.1038/s41593-024-01668-6) | `life_medicine` | `phase_diagram_3d_surface` | `companion_composite` | Nature Neuroscience (2024) | 0.96 |
-| ★ | [`communications_mater_10_1038_s43246_025_00776_5_fig_1_de489a`](https://doi.org/10.1038/s43246-025-00776-5) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | Communications Materials (2025) | 2.08 |
-| ★ | [`communications_physi_10_1038_s42005_026_02903_1_fig_6_1cae81`](https://doi.org/10.1038/s42005-026-02903-1) | `physics_astronomy` | `phase_diagram_3d_surface` | `companion_composite` | Communications Physics (2026) | 2.17 |
-| ★ | [`communications_engin_10_1038_s44172_026_00599_3_fig_3_5bde61`](https://doi.org/10.1038/s44172-026-00599-3) | `engineering_agriculture` | `phase_diagram_3d_surface` | `companion_composite` | Communications Engineering (2026) | 1.71 |
-| ★ | [`scientific_reports_10_1038_s41598_025_24512_8_fig_6_7cc7f6`](https://doi.org/10.1038/s41598-025-24512-8) | `econ_social` | `phase_diagram_3d_surface` | `companion_composite` | Scientific Reports (2025) | 3.83 |
-| ★ | [`scientific_reports_10_1038_s41598_026_50875_7_fig_14_1c89e7`](https://doi.org/10.1038/s41598-026-50875-7) | `earth_climate` | `phase_diagram_3d_surface` | `companion_composite` | Scientific Reports (2026) | 0.70 |
+| ★ | [`scientific_reports_10_1038_s41598_026_58844_w_fig_10_db413f`](https://doi.org/10.1038/s41598-026-58844-w) | `engineering_agriculture` | `phase_diagram_3d_surface` | `companion_composite` | Scientific Reports (2026) | 0.82 |
+| ★ | [`scientific_reports_10_1038_s41598_026_52936_3_fig_14_6fbffe`](https://doi.org/10.1038/s41598-026-52936-3) | `earth_climate` | `phase_diagram_3d_surface` | `companion_composite` | Scientific Reports (2026) | 1.24 |
+| ★ | [`scientific_reports_10_1038_s41598_025_99294_0_fig_18_305ecc`](https://doi.org/10.1038/s41598-025-99294-0) | `econ_social` | `phase_diagram_3d_surface` | `companion_composite` | Scientific Reports (2025) | 2.04 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02751_x_fig_2_c2c316`](https://doi.org/10.1038/s41746-026-02751-x) | `ai_cs` | `ternary_simplex_contour` | `exact` | npj Digital Medicine (2026) | 0.88 |
 |  | [`nature_machine_intel_10_1038_s42256_025_01119_2_fig_2_0d0d00`](https://doi.org/10.1038/s42256-025-01119-2) | `ai_cs` | `ternary_simplex_contour` | `exact` | Nature Machine Intelligence (2025) | 0.56 |
 |  | [`npj_computational_ma_10_1038_s41524_025_01933_7_fig_2_2dfeb7`](https://doi.org/10.1038/s41524-025-01933-7) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | npj Computational Materials (2026) | 0.76 |
@@ -32,7 +32,6 @@ python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --l
 |  | [`scientific_reports_10_1038_s41598_026_44095_2_fig_1_e27323`](https://doi.org/10.1038/s41598-026-44095-2) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 0.81 |
 |  | [`scientific_reports_10_1038_s41598_026_44095_2_fig_4_4f176e`](https://doi.org/10.1038/s41598-026-44095-2) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 0.85 |
 |  | [`npj_climate_and_atmo_10_1038_s41612_024_00758_3_fig_4_ba4626`](https://doi.org/10.1038/s41612-024-00758-3) | `earth_climate` | `ternary_simplex_contour` | `exact` | npj Climate and Atmospheric Science (2024) | 0.95 |
-|  | [`communications_earth_10_1038_s43247_025_02982_y_fig_1_45a173`](https://doi.org/10.1038/s43247-025-02982-y) | `earth_climate` | `ternary_simplex_contour` | `exact` | Communications Earth & Environment (2025) | 3.38 |
 |  | [`communications_biolo_10_1038_s42003_026_10593_2_fig_4_fdcf7d`](https://doi.org/10.1038/s42003-026-10593-2) | `life_medicine` | `ternary_simplex_contour` | `exact` | Communications Biology (2026) | 1.36 |
 |  | [`nature_10_1038_s41586_026_10996_5_fig_4_ec67a0`](https://doi.org/10.1038/s41586-026-10996-5) | `multidisciplinary` | `ternary_simplex_contour` | `exact` | Nature (2026) | 2.27 |
 |  | [`nature_communication_10_1038_s41467_026_75864_2_fig_1_c39fb5`](https://doi.org/10.1038/s41467-026-75864-2) | `multidisciplinary` | `ternary_simplex_contour` | `exact` | Nature Communications (2026) | 1.39 |
@@ -43,6 +42,7 @@ python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --l
 |  | [`nature_astronomy_10_1038_s41550_022_01841_6_fig_3_bf53e9`](https://doi.org/10.1038/s41550-022-01841-6) | `physics_astronomy` | `ternary_simplex_contour` | `exact` | Nature Astronomy (2022) | 0.62 |
 |  | [`communications_physi_10_1038_s42005_023_01413_8_fig_2_d9b7e6`](https://doi.org/10.1038/s42005-023-01413-8) | `physics_astronomy` | `ternary_simplex_contour` | `exact` | Communications Physics (2023) | 1.26 |
 |  | [`communications_earth_10_1038_s43247_026_03813_4_fig_2_a0558c`](https://doi.org/10.1038/s43247-026-03813-4) | `earth_climate` | `ternary_simplex_contour` | `exact` | Communications Earth & Environment (2026) | 1.32 |
+|  | [`scientific_reports_10_1038_s41598_026_60562_2_fig_10_c34f87`](https://doi.org/10.1038/s41598-026-60562-2) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 0.93 |
 |  | [`scientific_reports_10_1038_s41598_026_67979_9_fig_6_a7049c`](https://doi.org/10.1038/s41598-026-67979-9) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 1.13 |
 |  | [`scientific_reports_10_1038_s41598_026_67979_9_fig_5_d9e2ce`](https://doi.org/10.1038/s41598-026-67979-9) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 0.83 |
 |  | [`communications_mater_10_1038_s43246_023_00351_w_fig_1_b52051`](https://doi.org/10.1038/s43246-023-00351-w) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Communications Materials (2023) | 2.36 |
@@ -79,8 +79,8 @@ python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --l
 |  | [`communications_psych_10_1038_s44271_025_00227_4_fig_1_a24df2`](https://doi.org/10.1038/s44271-025-00227-4) | `econ_social` | `ternary_simplex_contour` | `exact` | Communications Psychology (2025) | 1.70 |
 |  | [`scientific_reports_10_1038_s41598_026_38619_z_fig_4_f5de34`](https://doi.org/10.1038/s41598-026-38619-z) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 2.57 |
 |  | [`scientific_reports_10_1038_s41598_025_12170_9_fig_4_801a04`](https://doi.org/10.1038/s41598-025-12170-9) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Scientific Reports (2025) | 0.97 |
-|  | [`scientific_reports_10_1038_s41598_026_46324_0_fig_3_6c82e7`](https://doi.org/10.1038/s41598-026-46324-0) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 0.87 |
 |  | [`scientific_reports_10_1038_s41598_024_85062_z_fig_1_7e3281`](https://doi.org/10.1038/s41598-024-85062-z) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Scientific Reports (2025) | 1.53 |
+|  | [`scientific_reports_10_1038_s41598_026_46324_0_fig_3_6c82e7`](https://doi.org/10.1038/s41598-026-46324-0) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 0.87 |
 |  | [`npj_computational_ma_10_1038_s41524_024_01278_7_fig_2_9d9ccc`](https://doi.org/10.1038/s41524-024-01278-7) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | npj Computational Materials (2024) | 2.44 |
 |  | [`scientific_reports_10_1038_s41598_025_02088_7_fig_1_98e562`](https://doi.org/10.1038/s41598-025-02088-7) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Scientific Reports (2025) | 1.40 |
 |  | [`nature_communication_10_1038_s41467_026_78066_y_fig_1_5118aa`](https://doi.org/10.1038/s41467-026-78066-y) | `multidisciplinary` | `ternary_simplex_contour` | `exact` | Nature Communications (2026) | 0.90 |
@@ -109,7 +109,6 @@ python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --l
 |  | [`scientific_reports_10_1038_s41598_026_55003_z_fig_5_18d6d7`](https://doi.org/10.1038/s41598-026-55003-z) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 1.44 |
 |  | [`communications_mater_10_1038_s43246_024_00502_7_fig_3_238cc2`](https://doi.org/10.1038/s43246-024-00502-7) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Communications Materials (2024) | 1.26 |
 |  | [`scientific_reports_10_1038_s41598_024_78854_w_fig_1_1bcda5`](https://doi.org/10.1038/s41598-024-78854-w) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Scientific Reports (2024) | 2.22 |
-|  | [`scientific_reports_10_1038_s41598_026_59295_z_fig_5_8357fe`](https://doi.org/10.1038/s41598-026-59295-z) | `engineering_agriculture` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 1.50 |
 |  | [`scientific_reports_10_1038_s41598_026_69103_3_fig_2_ea4af1`](https://doi.org/10.1038/s41598-026-69103-3) | `physics_astronomy` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 1.38 |
 |  | [`scientific_reports_10_1038_s41598_025_24665_6_fig_12_4b8bea`](https://doi.org/10.1038/s41598-025-24665-6) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2025) | 1.36 |
 |  | [`communications_chemi_10_1038_s42004_025_01598_9_fig_1_91c08d`](https://doi.org/10.1038/s42004-025-01598-9) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Communications Chemistry (2025) | 1.78 |
@@ -136,12 +135,15 @@ python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --l
 |  | [`npj_computational_ma_10_1038_s41524_026_02339_9_fig_8_214fc6`](https://doi.org/10.1038/s41524-026-02339-9) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | npj Computational Materials (2026) | 0.85 |
 |  | [`communications_mater_10_1038_s43246_022_00245_3_fig_3_ce9487`](https://doi.org/10.1038/s43246-022-00245-3) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Communications Materials (2022) | 1.03 |
 |  | [`communications_mater_10_1038_s43246_023_00353_8_fig_7_1cb634`](https://doi.org/10.1038/s43246-023-00353-8) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Communications Materials (2023) | 1.37 |
+|  | [`communications_engin_10_1038_s44172_025_00468_5_fig_3_99f55b`](https://doi.org/10.1038/s44172-025-00468-5) | `engineering_agriculture` | `ternary_simplex_contour` | `exact` | Communications Engineering (2025) | 2.81 |
 |  | [`scientific_reports_10_1038_s41598_026_50411_7_fig_5_9f0970`](https://doi.org/10.1038/s41598-026-50411-7) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 0.72 |
 |  | [`scientific_reports_10_1038_s41598_026_40638_9_fig_10_25fdcd`](https://doi.org/10.1038/s41598-026-40638-9) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 1.00 |
 |  | [`scientific_reports_10_1038_s41598_026_40638_9_fig_9_3e3b4c`](https://doi.org/10.1038/s41598-026-40638-9) | `earth_climate` | `ternary_simplex_contour` | `exact` | Scientific Reports (2026) | 1.33 |
 |  | [`npj_computational_ma_10_1038_s41524_026_02232_5_fig_3_93c85d`](https://doi.org/10.1038/s41524-026-02232-5) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | npj Computational Materials (2026) | 0.82 |
+|  | [`communications_chemi_10_1038_s42004_026_01983_y_fig_3_929edc`](https://doi.org/10.1038/s42004-026-01983-y) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | Communications Chemistry (2026) | 1.76 |
 |  | [`npj_computational_ma_10_1038_s41524_026_02156_0_fig_1_06e059`](https://doi.org/10.1038/s41524-026-02156-0) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | npj Computational Materials (2026) | 1.75 |
 |  | [`npj_computational_ma_10_1038_s41524_025_01650_1_fig_2_922d6d`](https://doi.org/10.1038/s41524-025-01650-1) | `chemistry_materials` | `ternary_simplex_contour` | `exact` | npj Computational Materials (2025) | 2.04 |
+|  | [`earth_system_science_10_5194_essd_18_7301_2026_figure_1_820685`](https://doi.org/10.5194/essd-18-7301-2026) | `earth_climate` | `ternary_simplex_contour` | `exact` | Earth System Science Data (2026) | 1.48 |
 |  | [`communications_earth_10_1038_s43247_026_03997_9_fig_3_9ef63c`](https://doi.org/10.1038/s43247-026-03997-9) | `earth_climate` | `ternary_simplex_contour` | `exact` | Communications Earth & Environment (2026) | 0.77 |
 |  | [`scientific_reports_10_1038_s41598_025_99294_0_fig_22_9ca607`](https://doi.org/10.1038/s41598-025-99294-0) | `econ_social` | `ternary_simplex_contour` | `exact` | Scientific Reports (2025) | 2.04 |
 |  | [`communications_engin_10_1038_s44172_024_00216_1_fig_4_c500ce`](https://doi.org/10.1038/s44172-024-00216-1) | `engineering_agriculture` | `ternary_simplex_contour` | `exact` | Communications Engineering (2024) | 0.87 |
@@ -156,7 +158,6 @@ python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --l
 |  | [`npj_computational_ma_10_1038_s41524_026_02184_w_fig_3_eb0ae4`](https://doi.org/10.1038/s41524-026-02184-w) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | npj Computational Materials (2026) | 1.68 |
 |  | [`communications_chemi_10_1038_s42004_025_01716_7_fig_4_76b52b`](https://doi.org/10.1038/s42004-025-01716-7) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | Communications Chemistry (2025) | 2.29 |
 |  | [`nature_chemistry_10_1038_s41557_023_01391_y_fig_2_ef91e9`](https://doi.org/10.1038/s41557-023-01391-y) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | Nature Chemistry (2023) | 1.91 |
-|  | [`communications_mater_10_1038_s43246_025_00776_5_fig_3_f80fd3`](https://doi.org/10.1038/s43246-025-00776-5) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | Communications Materials (2025) | 0.59 |
 |  | [`npj_computational_ma_10_1038_s41524_026_02268_7_fig_2_c7556c`](https://doi.org/10.1038/s41524-026-02268-7) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | npj Computational Materials (2026) | 1.92 |
 |  | [`npj_computational_ma_10_1038_s41524_023_01107_3_fig_3_1c4893`](https://doi.org/10.1038/s41524-023-01107-3) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | npj Computational Materials (2023) | 1.32 |
 |  | [`npj_computational_ma_10_1038_s41524_026_02346_w_fig_2_18f2ce`](https://doi.org/10.1038/s41524-026-02346-w) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | npj Computational Materials (2026) | 1.08 |
@@ -167,7 +168,6 @@ python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --l
 |  | [`npj_computational_ma_10_1038_s41524_026_02382_6_fig_6_edf487`](https://doi.org/10.1038/s41524-026-02382-6) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | npj Computational Materials (2026) | 1.08 |
 |  | [`communications_mater_10_1038_s43246_026_01336_1_fig_3_d7bf54`](https://doi.org/10.1038/s43246-026-01336-1) | `chemistry_materials` | `phase_diagram_3d_surface` | `companion_composite` | Communications Materials (2026) | 2.67 |
 |  | [`communications_biolo_10_1038_s42003_026_11157_0_fig_3_c60891`](https://doi.org/10.1038/s42003-026-11157-0) | `life_medicine` | `phase_diagram_3d_surface` | `companion_composite` | Communications Biology (2026) | 1.22 |
-|  | [`nature_physics_10_1038_s41567_022_01699_5_fig_2_50c8d3`](https://doi.org/10.1038/s41567-022-01699-5) | `physics_astronomy` | `phase_diagram_3d_surface` | `companion_composite` | Nature Physics (2022) | 2.00 |
 |  | [`communications_physi_10_1038_s42005_026_02808_z_fig_3_0f2528`](https://doi.org/10.1038/s42005-026-02808-z) | `physics_astronomy` | `phase_diagram_3d_surface` | `companion_composite` | Communications Physics (2026) | 0.53 |
 |  | [`communications_physi_10_1038_s42005_026_02845_8_fig_1_fb9e81`](https://doi.org/10.1038/s42005-026-02845-8) | `physics_astronomy` | `phase_diagram_3d_surface` | `companion_composite` | Communications Physics (2026) | 1.92 |
 |  | [`nature_communication_10_1038_s41467_026_74065_1_fig_3_692833`](https://doi.org/10.1038/s41467-026-74065-1) | `physics_astronomy` | `phase_diagram_3d_surface` | `companion_composite` | Nature Communications (2026) | 1.27 |
@@ -209,4 +209,4 @@ python -m corpus_library.fetch_library --template plot_ternary_phase_simplex --l
 |  | [`nature_communication_10_1038_s41467_026_78039_1_fig_1_24c919`](https://doi.org/10.1038/s41467-026-78039-1) | `physics_astronomy` | `phase_diagram_3d_surface` | `companion_composite` | Nature Communications (2026) | 1.83 |
 |  | [`nature_communication_10_1038_s41467_026_77083_1_fig_4_3d097d`](https://doi.org/10.1038/s41467-026-77083-1) | `physics_astronomy` | `phase_diagram_3d_surface` | `companion_composite` | Nature Communications (2026) | 0.82 |
 
-> Showing top 200 of 430 figures; all 430 are indexed in `catalog_index.json`.
+> Showing top 200 of 435 figures; all 435 are indexed in `catalog_index.json`.

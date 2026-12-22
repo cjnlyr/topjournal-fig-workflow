@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_confusion_matrix_annotated` (124 Matched Corpus Figures)
+# Built-In Python Template: `plot_confusion_matrix_annotated` (116 Matched Corpus Figures)
 
 - **Import**: `from templates.extended_templates_v4b import plot_confusion_matrix_annotated`
-- **Mapped Fine Archetypes**: `confusion_table_matrix` (124)
+- **Mapped Fine Archetypes**: `confusion_table_matrix` (116)
 ```bash
 python -m corpus_library.fetch_library --template plot_confusion_matrix_annotated --limit 20 --out corpus_library/downloaded
 ```
@@ -10,17 +10,18 @@ python -m corpus_library.fetch_library --template plot_confusion_matrix_annotate
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
 | ★ | [`nature_machine_intel_10_1038_s42256_023_00702_9_fig_3_1a78ab`](https://doi.org/10.1038/s42256-023-00702-9) | `ai_cs` | `confusion_table_matrix` | `exact` | Nature Machine Intelligence (2023) | 0.67 |
 | ★ | [`scientific_reports_10_1038_s41598_026_41519_x_fig_22_9a416f`](https://doi.org/10.1038/s41598-026-41519-x) | `chemistry_materials` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 2.10 |
-| ★ | [`scientific_reports_10_1038_s41598_024_79058_y_fig_6_cf4a81`](https://doi.org/10.1038/s41598-024-79058-y) | `econ_social` | `confusion_table_matrix` | `exact` | Scientific Reports (2024) | 2.30 |
 | ★ | [`scientific_reports_10_1038_s41598_026_61051_2_fig_8_e3bafa`](https://doi.org/10.1038/s41598-026-61051-2) | `engineering_agriculture` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 1.07 |
 | ★ | [`nature_methods_10_1038_s41592_023_02059_8_fig_3_df2783`](https://doi.org/10.1038/s41592-023-02059-8) | `life_medicine` | `confusion_table_matrix` | `exact` | Nature Methods (2023) | 1.01 |
 | ★ | [`nature_communication_10_1038_s41467_026_76355_0_fig_3_aa5bf3`](https://doi.org/10.1038/s41467-026-76355-0) | `multidisciplinary` | `confusion_table_matrix` | `exact` | Nature Communications (2026) | 1.13 |
+| ★ | [`nature_physics_10_1038_s41567_024_02534_9_fig_2_9386ab`](https://doi.org/10.1038/s41567-024-02534-9) | `physics_astronomy` | `confusion_table_matrix` | `exact` | Nature Physics (2024) | 2.81 |
 | ★ | [`earth_system_science_10_5194_essd_18_6293_2026_figure_a7_adb176`](https://doi.org/10.5194/essd-18-6293-2026) | `earth_climate` | `confusion_table_matrix` | `exact` | Earth System Science Data (2026) | 1.78 |
-| ★ | [`communications_physi_10_1038_s42005_026_02905_z_fig_3_0ef461`](https://doi.org/10.1038/s42005-026-02905-z) | `physics_astronomy` | `confusion_table_matrix` | `exact` | Communications Physics (2026) | 1.19 |
+| ★ | [`communications_psych_10_1038_s44271_025_00377_5_fig_3_5b4086`](https://doi.org/10.1038/s44271-025-00377-5) | `econ_social` | `confusion_table_matrix` | `exact` | Communications Psychology (2025) | 1.25 |
 |  | [`npj_computational_ma_10_1038_s41524_026_01972_8_fig_3_709a8e`](https://doi.org/10.1038/s41524-026-01972-8) | `chemistry_materials` | `confusion_table_matrix` | `exact` | npj Computational Materials (2026) | 1.41 |
 |  | [`communications_chemi_10_1038_s42004_025_01656_2_fig_8_1e24bb`](https://doi.org/10.1038/s42004-025-01656-2) | `chemistry_materials` | `confusion_table_matrix` | `exact` | Communications Chemistry (2025) | 0.86 |
 |  | [`scientific_reports_10_1038_s41598_025_04370_0_fig_9_94766c`](https://doi.org/10.1038/s41598-025-04370-0) | `chemistry_materials` | `confusion_table_matrix` | `exact` | Scientific Reports (2025) | 1.31 |
 |  | [`earth_system_science_10_5194_essd_18_9159_2026_figure_6_a54683`](https://doi.org/10.5194/essd-18-9159-2026) | `earth_climate` | `confusion_table_matrix` | `exact` | Earth System Science Data (2026) | 3.30 |
 |  | [`scientific_reports_10_1038_s41598_025_32606_6_fig_6_69132e`](https://doi.org/10.1038/s41598-025-32606-6) | `econ_social` | `confusion_table_matrix` | `exact` | Scientific Reports (2025) | 1.19 |
+|  | [`scientific_reports_10_1038_s41598_024_79058_y_fig_6_cf4a81`](https://doi.org/10.1038/s41598-024-79058-y) | `econ_social` | `confusion_table_matrix` | `exact` | Scientific Reports (2024) | 2.30 |
 |  | [`scientific_reports_10_1038_s41598_026_42999_7_fig_2_930196`](https://doi.org/10.1038/s41598-026-42999-7) | `engineering_agriculture` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 2.67 |
 |  | [`scientific_reports_10_1038_s41598_026_45653_4_fig_7_44526d`](https://doi.org/10.1038/s41598-026-45653-4) | `engineering_agriculture` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 1.18 |
 |  | [`scientific_reports_10_1038_s41598_026_47585_5_fig_14_cfcd46`](https://doi.org/10.1038/s41598-026-47585-5) | `engineering_agriculture` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 1.75 |
@@ -50,7 +51,6 @@ python -m corpus_library.fetch_library --template plot_confusion_matrix_annotate
 |  | [`nature_medicine_10_1038_s41591_026_04652_8_fig_3_0de562`](https://doi.org/10.1038/s41591-026-04652-8) | `life_medicine` | `confusion_table_matrix` | `exact` | Nature Medicine (2026) | 1.28 |
 |  | [`nature_communication_10_1038_s41467_026_77446_8_fig_3_665caa`](https://doi.org/10.1038/s41467-026-77446-8) | `multidisciplinary` | `confusion_table_matrix` | `exact` | Nature Communications (2026) | 0.75 |
 |  | [`nature_communication_10_1038_s41467_026_78786_1_fig_3_230b3a`](https://doi.org/10.1038/s41467-026-78786-1) | `multidisciplinary` | `confusion_table_matrix` | `exact` | Nature Communications (2026) | 2.19 |
-|  | [`nature_physics_10_1038_s41567_024_02534_9_fig_2_9386ab`](https://doi.org/10.1038/s41567-024-02534-9) | `physics_astronomy` | `confusion_table_matrix` | `exact` | Nature Physics (2024) | 2.81 |
 |  | [`scientific_reports_10_1038_s41598_026_46726_0_fig_2_3cea42`](https://doi.org/10.1038/s41598-026-46726-0) | `engineering_agriculture` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 1.72 |
 |  | [`nature_machine_intel_10_1038_s42256_024_00883_x_fig_3_5a45fb`](https://doi.org/10.1038/s42256-024-00883-x) | `ai_cs` | `confusion_table_matrix` | `exact` | Nature Machine Intelligence (2024) | 0.96 |
 |  | [`scientific_reports_10_1038_s41598_026_45073_4_fig_3_a52db0`](https://doi.org/10.1038/s41598-026-45073-4) | `engineering_agriculture` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 1.03 |
@@ -82,7 +82,6 @@ python -m corpus_library.fetch_library --template plot_confusion_matrix_annotate
 |  | [`npj_digital_medicine_10_1038_s41746_026_02661_y_fig_3_11291d`](https://doi.org/10.1038/s41746-026-02661-y) | `ai_cs` | `confusion_table_matrix` | `exact` | npj Digital Medicine (2026) | 2.05 |
 |  | [`communications_psych_10_1038_s44271_024_00097_2_fig_3_45803b`](https://doi.org/10.1038/s44271-024-00097-2) | `econ_social` | `confusion_table_matrix` | `exact` | Communications Psychology (2024) | 2.51 |
 |  | [`scientific_reports_10_1038_s41598_026_65844_3_fig_2_b40504`](https://doi.org/10.1038/s41598-026-65844-3) | `engineering_agriculture` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 3.68 |
-|  | [`communications_psych_10_1038_s44271_025_00377_5_fig_3_5b4086`](https://doi.org/10.1038/s44271-025-00377-5) | `econ_social` | `confusion_table_matrix` | `exact` | Communications Psychology (2025) | 1.25 |
 |  | [`nature_communication_10_1038_s41467_026_77600_2_fig_5_011d56`](https://doi.org/10.1038/s41467-026-77600-2) | `multidisciplinary` | `confusion_table_matrix` | `exact` | Nature Communications (2026) | 0.66 |
 |  | [`scientific_reports_10_1038_s41598_026_58537_4_fig_7_0f089d`](https://doi.org/10.1038/s41598-026-58537-4) | `engineering_agriculture` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 1.00 |
 |  | [`scientific_reports_10_1038_s41598_026_67450_9_fig_8_603bf2`](https://doi.org/10.1038/s41598-026-67450-9) | `engineering_agriculture` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 0.94 |
@@ -94,7 +93,6 @@ python -m corpus_library.fetch_library --template plot_confusion_matrix_annotate
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2411_11296_figure_3_89fa55`](https://doi.org/10.48550/arxiv.2411.11296) | `ai_cs` | `confusion_table_matrix` | `exact` | arXiv (Multimodal/Agents CC-BY) (2024) | 1.72 |
 |  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2502_07275_figure_3_b66a30`](https://doi.org/10.48550/arxiv.2502.07275) | `econ_social` | `confusion_table_matrix` | `exact` | arXiv (Econ/Stat CC-BY) (2025) | 0.75 |
 |  | [`npj_digital_medicine_10_1038_s41746_024_01233_2_fig_2_88b0c0`](https://doi.org/10.1038/s41746-024-01233-2) | `ai_cs` | `confusion_table_matrix` | `exact` | npj Digital Medicine (2024) | 1.46 |
-|  | [`communications_chemi_10_1038_s42004_026_01983_y_fig_3_929edc`](https://doi.org/10.1038/s42004-026-01983-y) | `chemistry_materials` | `confusion_table_matrix` | `exact` | Communications Chemistry (2026) | 1.76 |
 |  | [`communications_psych_10_1038_s44271_024_00098_1_fig_3_0a836a`](https://doi.org/10.1038/s44271-024-00098-1) | `econ_social` | `confusion_table_matrix` | `exact` | Communications Psychology (2024) | 1.05 |
 |  | [`scientific_reports_10_1038_s41598_024_74187_w_fig_3_dbf501`](https://doi.org/10.1038/s41598-024-74187-w) | `econ_social` | `confusion_table_matrix` | `exact` | Scientific Reports (2024) | 2.20 |
 |  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2502_07641_figure_5_16e416`](https://doi.org/10.48550/arxiv.2502.07641) | `econ_social` | `confusion_table_matrix` | `exact` | arXiv (Econ/Stat CC-BY) (2025) | 2.07 |
@@ -102,6 +100,7 @@ python -m corpus_library.fetch_library --template plot_confusion_matrix_annotate
 |  | [`humanities_and_socia_10_1057_s41599_022_01174_9_fig_3_89923c`](https://doi.org/10.1057/s41599-022-01174-9) | `econ_social` | `confusion_table_matrix` | `exact` | Humanities and Social Sciences Communications (2022) | 2.21 |
 |  | [`nature_medicine_10_1038_s41591_026_04494_4_fig_3_436a09`](https://doi.org/10.1038/s41591-026-04494-4) | `life_medicine` | `confusion_table_matrix` | `exact` | Nature Medicine (2026) | 1.02 |
 |  | [`nature_medicine_10_1038_s41591_024_03435_3_fig_2_15db4f`](https://doi.org/10.1038/s41591-024-03435-3) | `life_medicine` | `confusion_table_matrix` | `exact` | Nature Medicine (2025) | 1.68 |
+|  | [`communications_physi_10_1038_s42005_026_02905_z_fig_3_0ef461`](https://doi.org/10.1038/s42005-026-02905-z) | `physics_astronomy` | `confusion_table_matrix` | `exact` | Communications Physics (2026) | 1.19 |
 |  | [`scientific_reports_10_1038_s41598_025_03917_5_fig_6_5b3038`](https://doi.org/10.1038/s41598-025-03917-5) | `chemistry_materials` | `confusion_table_matrix` | `exact` | Scientific Reports (2025) | 0.86 |
 |  | [`scientific_reports_10_1038_s41598_026_60710_8_fig_3_fb6db6`](https://doi.org/10.1038/s41598-026-60710-8) | `physics_astronomy` | `confusion_table_matrix` | `exact` | Scientific Reports (2026) | 0.97 |
 |  | [`communications_psych_10_1038_s44271_026_00394_y_fig_3_6a7233`](https://doi.org/10.1038/s44271-026-00394-y) | `econ_social` | `confusion_table_matrix` | `exact` | Communications Psychology (2026) | 0.90 |
@@ -123,12 +122,5 @@ python -m corpus_library.fetch_library --template plot_confusion_matrix_annotate
 |  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2402_08797_figure_1_e60f02`](https://doi.org/10.48550/arxiv.2402.08797) | `ai_cs` | `confusion_table_matrix` | `exact` | arXiv (AI/CS CC-BY) (2024) | 1.54 |
 |  | [`npj_quantum_informat_10_1038_s41534_026_01202_5_fig_2_1e4652`](https://doi.org/10.1038/s41534-026-01202-5) | `physics_astronomy` | `confusion_table_matrix` | `exact` | npj Quantum Information (2026) | 2.14 |
 |  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2512_11150_figure_4_9f2163`](https://doi.org/10.48550/arxiv.2512.11150) | `econ_social` | `confusion_table_matrix` | `exact` | arXiv (Econ/Stat CC-BY) (2025) | 2.55 |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2501_00656_figure_17_ae8c8c`](https://doi.org/10.48550/arxiv.2501.00656) | `ai_cs` | `confusion_table_matrix` | `exact` | arXiv (AI/CS CC-BY) (2025) | 1.77 |
-|  | [`arxiv_multimodal_age_10_48550_arxiv_2406_09455_figure_3_162ec5`](https://doi.org/10.48550/arxiv.2406.09455) | `ai_cs` | `confusion_table_matrix` | `exact` | arXiv (Multimodal/Agents CC-BY) (2024) | 2.11 |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00939_z_fig_1_c94dd2`](https://doi.org/10.1038/s41746-023-00939-z) | `ai_cs` | `confusion_table_matrix` | `exact` | npj Digital Medicine (2023) | 1.99 |
-|  | [`humanities_and_socia_10_1057_s41599_023_01914_5_fig_2_da6515`](https://doi.org/10.1057/s41599-023-01914-5) | `econ_social` | `confusion_table_matrix` | `exact` | Humanities and Social Sciences Communications (2023) | 1.77 |
 |  | [`communications_psych_10_1038_s44271_025_00188_8_fig_1_f3eef5`](https://doi.org/10.1038/s44271-025-00188-8) | `econ_social` | `confusion_table_matrix` | `exact` | Communications Psychology (2025) | 3.82 |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2606_03748_figure_4_6f934d`](https://doi.org/10.48550/arxiv.2606.03748) | `ai_cs` | `confusion_table_matrix` | `exact` | arXiv (AI/CS CC-BY) (2026) | 2.75 |
-|  | [`arxiv_multimodal_age_10_48550_arxiv_2607_08448_figure_3_2cd370`](https://doi.org/10.48550/arxiv.2607.08448) | `ai_cs` | `confusion_table_matrix` | `exact` | arXiv (Multimodal/Agents CC-BY) (2026) | 1.00 |
-|  | [`arxiv_multimodal_age_10_48550_arxiv_2511_00062_figure_8_231e4a`](https://doi.org/10.48550/arxiv.2511.00062) | `ai_cs` | `confusion_table_matrix` | `exact` | arXiv (Multimodal/Agents CC-BY) (2025) | 1.82 |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2409_18869_figure_4_09ab28`](https://doi.org/10.48550/arxiv.2409.18869) | `ai_cs` | `confusion_table_matrix` | `exact` | arXiv (AI/CS CC-BY) (2024) | 1.04 |

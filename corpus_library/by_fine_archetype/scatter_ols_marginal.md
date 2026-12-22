@@ -1,8 +1,8 @@
-# Fine Archetype: `scatter_ols_marginal` (336 Verified Figures)
+# Fine Archetype: `scatter_ols_marginal` (335 Verified Figures)
 
 - **Recommended Template**: [`plot_pareto_efficiency_frontier`](../by_template/plot_pareto_efficiency_frontier.md) (`templates.topjournal_styles`, match=`companion_composite`)
 - **Summary**: Scatter calibration / regression trade-off with direct non-overlapping labels.
-- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `256` / `58`
+- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `256` / `57`
 ```bash
 python -m corpus_library.fetch_library --fine-archetype scatter_ols_marginal --limit 25 --out corpus_library/downloaded
 ```
@@ -10,7 +10,7 @@ python -m corpus_library.fetch_library --fine-archetype scatter_ols_marginal --l
 | Discipline | Count |
 | :--- | :---: |
 | [`econ_social`](../by_discipline/econ_social.md) | 98 |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 61 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 60 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 43 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 40 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 39 |
@@ -137,8 +137,8 @@ python -m corpus_library.fetch_library --fine-archetype scatter_ols_marginal --l
 |  | [`nature_communication_10_1038_s41467_022_30485_3_fig_2_6dcc0e`](https://doi.org/10.1038/s41467-022-30485-3) | `multidisciplinary` | `seed_caption_siglip` | 0.98 | Nature Communications (2022) | 1200×1216 (0.99) |
 |  | [`nature_food_10_1038_s43016_025_01286_w_fig_4_71e704`](https://doi.org/10.1038/s43016-025-01286-w) | `engineering_agriculture` | `seed_caption_siglip` | 0.98 | Nature Food (2026) | 1200×1596 (0.75) |
 |  | [`nature_water_10_1038_s44221_023_00057_w_fig_3_c9745a`](https://doi.org/10.1038/s44221-023-00057-w) | `engineering_agriculture` | `seed_caption_siglip` | 0.98 | Nature Water (2023) | 1200×1008 (1.19) |
-|  | [`nature_human_behavio_10_1038_s41562_024_01980_y_fig_1_9b01fc`](https://doi.org/10.1038/s41562-024-01980-y) | `econ_social` | `seed_caption_siglip` | 0.98 | Nature Human Behaviour (2024) | 1200×578 (2.08) |
 |  | [`scientific_reports_10_1038_s41598_026_59591_8_fig_4_185a67`](https://doi.org/10.1038/s41598-026-59591-8) | `ai_cs` | `seed_caption_siglip` | 0.98 | Scientific Reports (2026) | 1200×765 (1.57) |
+|  | [`nature_human_behavio_10_1038_s41562_024_01980_y_fig_1_9b01fc`](https://doi.org/10.1038/s41562-024-01980-y) | `econ_social` | `seed_caption_siglip` | 0.98 | Nature Human Behaviour (2024) | 1200×578 (2.08) |
 |  | [`communications_biolo_10_1038_s42003_022_03036_1_fig_1_16cdfd`](https://doi.org/10.1038/s42003-022-03036-1) | `life_medicine` | `seed_caption_siglip` | 0.98 | Communications Biology (2022) | 1200×453 (2.65) |
 |  | [`communications_earth_10_1038_s43247_026_03698_3_fig_7_dbaf09`](https://doi.org/10.1038/s43247-026-03698-3) | `earth_climate` | `seed_caption_siglip` | 0.98 | Communications Earth & Environment (2026) | 1200×1092 (1.10) |
 |  | [`communications_psych_10_1038_s44271_026_00492_x_fig_3_d91766`](https://doi.org/10.1038/s44271-026-00492-x) | `econ_social` | `seed_caption_siglip` | 0.98 | Communications Psychology (2026) | 1200×955 (1.26) |
@@ -271,4 +271,4 @@ python -m corpus_library.fetch_library --fine-archetype scatter_ols_marginal --l
 |  | [`nature_geoscience_10_1038_s41561_022_01114_x_fig_2_213bbe`](https://doi.org/10.1038/s41561-022-01114-x) | `earth_climate` | `seed_caption_siglip` | 0.84 | Nature Geoscience (2023) | 757×660 (1.15) |
 |  | [`scientific_reports_10_1038_s41598_023_47259_6_fig_1_4adcf1`](https://doi.org/10.1038/s41598-023-47259-6) | `econ_social` | `seed_caption_siglip` | 0.84 | Scientific Reports (2023) | 1200×862 (1.39) |
 
-> Showing top 250 of 336 figures for fast web preview; all 336 are in `catalog_index.json`.
+> Showing top 250 of 335 figures for fast web preview; all 335 are in `catalog_index.json`.

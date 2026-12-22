@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_timeseries_ci_ribbon` (475 Matched Corpus Figures)
+# Built-In Python Template: `plot_timeseries_ci_ribbon` (470 Matched Corpus Figures)
 
 - **Import**: `from templates.extended_templates import plot_timeseries_ci_ribbon`
-- **Mapped Fine Archetypes**: `timeseries_ci_ribbon` (475)
+- **Mapped Fine Archetypes**: `timeseries_ci_ribbon` (470)
 ```bash
 python -m corpus_library.fetch_library --template plot_timeseries_ci_ribbon --limit 20 --out corpus_library/downloaded
 ```
@@ -182,8 +182,8 @@ python -m corpus_library.fetch_library --template plot_timeseries_ci_ribbon --li
 |  | [`communications_earth_10_1038_s43247_026_03981_3_fig_4_70426c`](https://doi.org/10.1038/s43247-026-03981-3) | `earth_climate` | `timeseries_ci_ribbon` | `exact` | Communications Earth & Environment (2026) | 1.58 |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00486_0_fig_1_b4f03a`](https://doi.org/10.1038/s41612-023-00486-0) | `earth_climate` | `timeseries_ci_ribbon` | `exact` | npj Climate and Atmospheric Science (2023) | 0.77 |
 |  | [`atmospheric_chemistr_10_5194_acp_22_8935_2022_figure_1_bdeb1f`](https://doi.org/10.5194/acp-22-8935-2022) | `earth_climate` | `timeseries_ci_ribbon` | `exact` | Atmospheric Chemistry and Physics (2022) | 3.00 |
-|  | [`scientific_reports_10_1038_s41598_025_03917_5_fig_12_97be72`](https://doi.org/10.1038/s41598-025-03917-5) | `chemistry_materials` | `timeseries_ci_ribbon` | `exact` | Scientific Reports (2025) | 2.41 |
 |  | [`hydrology_and_earth__10_5194_hess_30_7895_2026_figure_4_67bbb2`](https://doi.org/10.5194/hess-30-7895-2026) | `earth_climate` | `timeseries_ci_ribbon` | `exact` | Hydrology and Earth System Sciences (2026) | 1.61 |
+|  | [`scientific_reports_10_1038_s41598_025_03917_5_fig_12_97be72`](https://doi.org/10.1038/s41598-025-03917-5) | `chemistry_materials` | `timeseries_ci_ribbon` | `exact` | Scientific Reports (2025) | 2.41 |
 |  | [`earth_system_science_10_5194_essd_18_9095_2026_figure_2_333992`](https://doi.org/10.5194/essd-18-9095-2026) | `earth_climate` | `timeseries_ci_ribbon` | `exact` | Earth System Science Data (2026) | 0.99 |
 |  | [`communications_engin_10_1038_s44172_026_00770_w_fig_2_c90188`](https://doi.org/10.1038/s44172-026-00770-w) | `engineering_agriculture` | `timeseries_ci_ribbon` | `exact` | Communications Engineering (2026) | 1.03 |
 |  | [`npj_climate_and_atmo_10_1038_s41612_024_00578_5_fig_3_e84941`](https://doi.org/10.1038/s41612-024-00578-5) | `earth_climate` | `timeseries_ci_ribbon` | `exact` | npj Climate and Atmospheric Science (2024) | 1.03 |
@@ -209,4 +209,4 @@ python -m corpus_library.fetch_library --template plot_timeseries_ci_ribbon --li
 |  | [`earth_system_science_10_5194_essd_18_9031_2026_figure_6_79f346`](https://doi.org/10.5194/essd-18-9031-2026) | `earth_climate` | `timeseries_ci_ribbon` | `exact` | Earth System Science Data (2026) | 1.38 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03414_7_fig_2_c73103`](https://doi.org/10.1038/s41746-026-03414-7) | `ai_cs` | `timeseries_ci_ribbon` | `exact` | npj Digital Medicine (2026) | 2.08 |
 
-> Showing top 200 of 475 figures; all 475 are indexed in `catalog_index.json`.
+> Showing top 200 of 470 figures; all 470 are indexed in `catalog_index.json`.

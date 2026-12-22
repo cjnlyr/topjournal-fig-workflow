@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `heatmap_clustermap` (608 Figures)
+# Coarse Visual Archetype: `heatmap_clustermap` (607 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype heatmap_clustermap --limit 30 --out corpus_library/downloaded
@@ -12,17 +12,17 @@ python -m corpus_library.fetch_library --archetype heatmap_clustermap --limit 30
 | [`life_medicine`](../by_discipline/life_medicine.md) | 76 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 69 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 66 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 63 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 62 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 52 |
 
 | ★ | Figure ID | Discipline | Fine Sub-Type | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| ★ | [`npj_computational_ma_10_1038_s41524_026_02246_z_fig_2_b17270`](https://doi.org/10.1038/s41524-026-02246-z) | `chemistry_materials` | `heatmap_correlation_matrix` | npj Computational Materials (2026) | 1200×937 (1.28) |
+| ★ | [`nature_communication_10_1038_s41467_026_78987_8_fig_4_4dbee6`](https://doi.org/10.1038/s41467-026-78987-8) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1463 (0.82) |
+| ★ | [`scientific_reports_10_1038_s41598_026_59877_x_fig_11_4aee2c`](https://doi.org/10.1038/s41598-026-59877-x) | `physics_astronomy` | `heatmap_correlation_matrix` | Scientific Reports (2026) | 1200×807 (1.49) |
 | ★ | [`communications_earth_10_1038_s43247_025_02765_5_fig_6_e3d408`](https://doi.org/10.1038/s43247-025-02765-5) | `earth_climate` | `heatmap_correlation_matrix` | Communications Earth & Environment (2025) | 1200×675 (1.78) |
 | ★ | [`nature_human_behavio_10_1038_s41562_026_02486_5_fig_1_2d3eff`](https://doi.org/10.1038/s41562-026-02486-5) | `econ_social` | `confusion_table_matrix` | Nature Human Behaviour (2026) | 1058×1195 (0.89) |
-| ★ | [`nature_communication_10_1038_s41467_022_28034_z_fig_1_05540d`](https://doi.org/10.1038/s41467-022-28034-z) | `multidisciplinary` | `heatmap_correlation_matrix` | Nature Communications (2022) | 1100×1600 (0.69) |
 | ★ | [`nature_genetics_10_1038_s41588_022_01102_2_fig_2_ac353c`](https://doi.org/10.1038/s41588-022-01102-2) | `life_medicine` | `heatmap_correlation_matrix` | Nature Genetics (2022) | 1200×1331 (0.90) |
-| ★ | [`npj_computational_ma_10_1038_s41524_026_02286_5_fig_2_645ab1`](https://doi.org/10.1038/s41524-026-02286-5) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | npj Computational Materials (2026) | 1200×494 (2.43) |
-| ★ | [`nature_physics_10_1038_s41567_023_02319_6_fig_3_91dd03`](https://doi.org/10.1038/s41567-023-02319-6) | `physics_astronomy` | `heatmap_correlation_matrix` | Nature Physics (2024) | 1200×492 (2.44) |
 | ★ | [`npj_digital_medicine_10_1038_s41746_022_00689_4_fig_3_aafbfa`](https://doi.org/10.1038/s41746-022-00689-4) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2022) | 1200×964 (1.25) |
 | ★ | [`nature_food_10_1038_s43016_024_01013_x_fig_1_628c93`](https://doi.org/10.1038/s43016-024-01013-x) | `engineering_agriculture` | `mechanism_pathway_diagram` | Nature Food (2024) | 1200×1500 (0.80) |
 |  | [`nature_computational_10_1038_s43588_022_00263_8_fig_3_2a6ca7`](https://doi.org/10.1038/s43588-022-00263-8) | `ai_cs` | `umap_tsne_embedding` | Nature Computational Science (2022) | 1200×1379 (0.87) |
@@ -95,7 +95,6 @@ python -m corpus_library.fetch_library --archetype heatmap_clustermap --limit 30
 |  | [`npj_computational_ma_10_1038_s41524_026_02206_7_fig_2_a96d46`](https://doi.org/10.1038/s41524-026-02206-7) | `chemistry_materials` | `heatmap_correlation_matrix` | npj Computational Materials (2026) | 1200×666 (1.80) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02211_w_fig_7_aee308`](https://doi.org/10.1038/s41524-026-02211-w) | `chemistry_materials` | `heatmap_correlation_matrix` | npj Computational Materials (2026) | 1200×967 (1.24) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02219_2_fig_2_4a6d80`](https://doi.org/10.1038/s41524-026-02219-2) | `chemistry_materials` | `molecular_crystal_structure` | npj Computational Materials (2026) | 1200×978 (1.23) |
-|  | [`npj_computational_ma_10_1038_s41524_026_02246_z_fig_2_b17270`](https://doi.org/10.1038/s41524-026-02246-z) | `chemistry_materials` | `heatmap_correlation_matrix` | npj Computational Materials (2026) | 1200×937 (1.28) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02277_6_fig_1_48ce11`](https://doi.org/10.1038/s41524-026-02277-6) | `chemistry_materials` | `molecular_crystal_structure` | npj Computational Materials (2026) | 1200×945 (1.27) |
 |  | [`scientific_reports_10_1038_s41598_024_82344_4_fig_5_214fe9`](https://doi.org/10.1038/s41598-024-82344-4) | `chemistry_materials` | `confusion_table_matrix` | Scientific Reports (2024) | 1200×1081 (1.11) |
 |  | [`scientific_reports_10_1038_s41598_025_02691_8_fig_17_67a405`](https://doi.org/10.1038/s41598-025-02691-8) | `chemistry_materials` | `heatmap_correlation_matrix` | Scientific Reports (2025) | 968×991 (0.98) |
@@ -136,7 +135,7 @@ python -m corpus_library.fetch_library --archetype heatmap_clustermap --limit 30
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01408_6_fig_5_438cde`](https://doi.org/10.1038/s41612-026-01408-6) | `earth_climate` | `heatmap_correlation_matrix` | npj Climate and Atmospheric Science (2026) | 1200×687 (1.75) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01449_x_fig_2_873c14`](https://doi.org/10.1038/s41612-026-01449-x) | `earth_climate` | `heatmap_correlation_matrix` | npj Climate and Atmospheric Science (2026) | 1200×1306 (0.92) |
 |  | [`scientific_reports_10_1038_s41598_025_20886_x_fig_11_666eae`](https://doi.org/10.1038/s41598-025-20886-x) | `earth_climate` | `pipeline_architecture_schematic` | Scientific Reports (2025) | 1200×775 (1.55) |
-|  | [`scientific_reports_10_1038_s41598_025_23133_5_fig_6_08c301`](https://doi.org/10.1038/s41598-025-23133-5) | `earth_climate` | `bubble_pareto_frontier` | Scientific Reports (2025) | 1200×1291 (0.93) |
+|  | [`scientific_reports_10_1038_s41598_025_23133_5_fig_6_08c301`](https://doi.org/10.1038/s41598-025-23133-5) | `earth_climate` | `phylogenetic_hierarchical_tree` | Scientific Reports (2025) | 1200×1291 (0.93) |
 |  | [`scientific_reports_10_1038_s41598_025_24036_1_fig_12_e3de21`](https://doi.org/10.1038/s41598-025-24036-1) | `earth_climate` | `heatmap_correlation_matrix` | Scientific Reports (2025) | 1200×648 (1.85) |
 |  | [`scientific_reports_10_1038_s41598_025_24107_3_fig_2_368677`](https://doi.org/10.1038/s41598-025-24107-3) | `earth_climate` | `heatmap_correlation_matrix` | Scientific Reports (2025) | 1200×1037 (1.16) |
 |  | [`scientific_reports_10_1038_s41598_025_25592_2_fig_5_aa29b4`](https://doi.org/10.1038/s41598-025-25592-2) | `earth_climate` | `heatmap_correlation_matrix` | Scientific Reports (2025) | 1200×973 (1.23) |
@@ -317,5 +316,6 @@ python -m corpus_library.fetch_library --archetype heatmap_clustermap --limit 30
 |  | [`communications_biolo_10_1038_s42003_026_10646_6_fig_4_c55903`](https://doi.org/10.1038/s42003-026-10646-6) | `life_medicine` | `heatmap_correlation_matrix` | Communications Biology (2026) | 766×1600 (0.48) |
 |  | [`communications_biolo_10_1038_s42003_026_10652_8_fig_6_61a6b2`](https://doi.org/10.1038/s42003-026-10652-8) | `life_medicine` | `phase_diagram_3d_surface` | Communications Biology (2026) | 1200×658 (1.82) |
 |  | [`communications_biolo_10_1038_s42003_026_10703_0_fig_3_e6c58f`](https://doi.org/10.1038/s42003-026-10703-0) | `life_medicine` | `heatmap_correlation_matrix` | Communications Biology (2026) | 1200×1438 (0.83) |
+|  | [`communications_biolo_10_1038_s42003_026_10708_9_fig_4_873fc3`](https://doi.org/10.1038/s42003-026-10708-9) | `life_medicine` | `heatmap_correlation_matrix` | Communications Biology (2026) | 1200×1176 (1.02) |
 
-> Showing top 300 of 608 figures here for fast GitHub rendering. All 608 records are in `catalog_index.json` and pullable via `fetch_library.py`.
+> Showing top 300 of 607 figures here for fast GitHub rendering. All 607 records are in `catalog_index.json` and pullable via `fetch_library.py`.

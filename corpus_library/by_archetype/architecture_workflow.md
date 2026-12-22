@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `architecture_workflow` (945 Figures)
+# Coarse Visual Archetype: `architecture_workflow` (951 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype architecture_workflow --limit 30 --out corpus_library/downloaded
@@ -6,7 +6,7 @@ python -m corpus_library.fetch_library --archetype architecture_workflow --limit
 
 | Discipline | Count |
 | :--- | :---: |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 195 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 201 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 124 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 121 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 110 |
@@ -17,11 +17,11 @@ python -m corpus_library.fetch_library --archetype architecture_workflow --limit
 
 | ★ | Figure ID | Discipline | Fine Sub-Type | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| ★ | [`communications_engin_10_1038_s44172_024_00246_9_fig_1_65c042`](https://doi.org/10.1038/s44172-024-00246-9) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2024) | 1200×1164 (1.03) |
 | ★ | [`npj_digital_medicine_10_1038_s41746_022_00689_4_fig_1_c1fe83`](https://doi.org/10.1038/s41746-022-00689-4) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2022) | 1200×1460 (0.82) |
 | ★ | [`hydrology_and_earth__10_5194_hess_26_1579_2022_figure_1_c7b778`](https://doi.org/10.5194/hess-26-1579-2022) | `earth_climate` | `pipeline_architecture_schematic` | Hydrology and Earth System Sciences (2022) | 1600×958 (1.67) |
 | ★ | [`npj_computational_ma_10_1038_s41524_026_02272_x_fig_1_0a86cf`](https://doi.org/10.1038/s41524-026-02272-x) | `chemistry_materials` | `pipeline_architecture_schematic` | npj Computational Materials (2026) | 1200×767 (1.56) |
 | ★ | [`plos_computational_b_10_1371_journal_pcbi_1010492_fig_2_2ab81d`](https://doi.org/10.1371/journal.pcbi.1010492) | `life_medicine` | `pipeline_architecture_schematic` | PLOS Computational Biology (2022) | 1600×1324 (1.21) |
-| ★ | [`communications_engin_10_1038_s44172_025_00367_9_fig_3_460cbf`](https://doi.org/10.1038/s44172-025-00367-9) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2025) | 1200×775 (1.55) |
 | ★ | [`nature_10_1038_s41586_024_07215_4_fig_1_f226df`](https://doi.org/10.1038/s41586-024-07215-4) | `multidisciplinary` | `microscopy_histology_imaging` | Nature (2024) | 1200×1051 (1.14) |
 | ★ | [`communications_physi_10_1038_s42005_022_00941_z_fig_1_979486`](https://doi.org/10.1038/s42005-022-00941-z) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | Communications Physics (2022) | 1200×429 (2.80) |
 | ★ | [`communications_psych_10_1038_s44271_026_00495_8_fig_2_4eaa6e`](https://doi.org/10.1038/s44271-026-00495-8) | `econ_social` | `pipeline_architecture_schematic` | Communications Psychology (2026) | 1200×1017 (1.18) |
@@ -61,9 +61,15 @@ python -m corpus_library.fetch_library --archetype architecture_workflow --limit
 |  | [`npj_digital_medicine_10_1038_s41746_026_02809_w_fig_4_8d6977`](https://doi.org/10.1038/s41746-026-02809-w) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1200×428 (2.80) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02809_w_fig_5_2ca99d`](https://doi.org/10.1038/s41746-026-02809-w) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1200×900 (1.33) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02810_3_fig_6_2c0423`](https://doi.org/10.1038/s41746-026-02810-3) | `ai_cs` | `ablation_sensitivity_grid` | npj Digital Medicine (2026) | 1200×929 (1.29) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02819_8_fig_2_e84adb`](https://doi.org/10.1038/s41746-026-02819-8) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1200×390 (3.08) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02819_8_fig_3_72905c`](https://doi.org/10.1038/s41746-026-02819-8) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1139×1600 (0.71) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02821_0_fig_1_3d83ba`](https://doi.org/10.1038/s41746-026-02821-0) | `ai_cs` | `heatmap_correlation_matrix` | npj Digital Medicine (2026) | 1200×899 (1.33) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02858_1_fig_2_19819d`](https://doi.org/10.1038/s41746-026-02858-1) | `ai_cs` | `sankey_alluvial_flow` | npj Digital Medicine (2026) | 1200×1174 (1.02) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02858_1_fig_3_087cd7`](https://doi.org/10.1038/s41746-026-02858-1) | `ai_cs` | `forest_effect_size` | npj Digital Medicine (2026) | 1200×1289 (0.93) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02866_1_fig_1_40a313`](https://doi.org/10.1038/s41746-026-02866-1) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1200×1225 (0.98) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02876_z_fig_1_744d42`](https://doi.org/10.1038/s41746-026-02876-z) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1200×1246 (0.96) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02885_y_fig_1_ab4054`](https://doi.org/10.1038/s41746-026-02885-y) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1125×1600 (0.70) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02886_x_fig_1_ed75cc`](https://doi.org/10.1038/s41746-026-02886-x) | `ai_cs` | `forest_effect_size` | npj Digital Medicine (2026) | 1200×1203 (1.00) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02890_1_fig_2_54820e`](https://doi.org/10.1038/s41746-026-02890-1) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1200×1316 (0.91) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02898_7_fig_2_6dfd7a`](https://doi.org/10.1038/s41746-026-02898-7) | `ai_cs` | `spectra_xrd_ftir_waveform` | npj Digital Medicine (2026) | 1117×1600 (0.70) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02898_7_fig_3_ea29f4`](https://doi.org/10.1038/s41746-026-02898-7) | `ai_cs` | `spectra_xrd_ftir_waveform` | npj Digital Medicine (2026) | 1200×1599 (0.75) |
@@ -311,11 +317,5 @@ python -m corpus_library.fetch_library --archetype architecture_workflow --limit
 |  | [`communications_engin_10_1038_s44172_024_00211_6_fig_2_8e1d29`](https://doi.org/10.1038/s44172-024-00211-6) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2024) | 1200×1285 (0.93) |
 |  | [`communications_engin_10_1038_s44172_024_00211_6_fig_3_af1798`](https://doi.org/10.1038/s44172-024-00211-6) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2024) | 1200×1389 (0.86) |
 |  | [`communications_engin_10_1038_s44172_024_00213_4_fig_1_f7dd17`](https://doi.org/10.1038/s44172-024-00213-4) | `engineering_agriculture` | `mechanism_pathway_diagram` | Communications Engineering (2024) | 1200×700 (1.71) |
-|  | [`communications_engin_10_1038_s44172_024_00223_2_fig_3_1c6090`](https://doi.org/10.1038/s44172-024-00223-2) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2024) | 1200×718 (1.67) |
-|  | [`communications_engin_10_1038_s44172_024_00225_0_fig_2_7acfb2`](https://doi.org/10.1038/s44172-024-00225-0) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2024) | 1200×770 (1.56) |
-|  | [`communications_engin_10_1038_s44172_024_00226_z_fig_1_96a745`](https://doi.org/10.1038/s44172-024-00226-z) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2024) | 1200×1287 (0.93) |
-|  | [`communications_engin_10_1038_s44172_024_00227_y_fig_3_881f26`](https://doi.org/10.1038/s44172-024-00227-y) | `engineering_agriculture` | `mechanism_pathway_diagram` | Communications Engineering (2024) | 1200×1252 (0.96) |
-|  | [`communications_engin_10_1038_s44172_024_00227_y_fig_5_795c9f`](https://doi.org/10.1038/s44172-024-00227-y) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | Communications Engineering (2024) | 1200×1584 (0.76) |
-|  | [`communications_engin_10_1038_s44172_024_00233_0_fig_2_9dacae`](https://doi.org/10.1038/s44172-024-00233-0) | `engineering_agriculture` | `mechanism_pathway_diagram` | Communications Engineering (2024) | 1200×635 (1.89) |
 
-> Showing top 300 of 945 figures here for fast GitHub rendering. All 945 records are in `catalog_index.json` and pullable via `fetch_library.py`.
+> Showing top 300 of 951 figures here for fast GitHub rendering. All 951 records are in `catalog_index.json` and pullable via `fetch_library.py`.

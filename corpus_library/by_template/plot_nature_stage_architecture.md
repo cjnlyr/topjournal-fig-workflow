@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_nature_stage_architecture` (1763 Matched Corpus Figures)
+# Built-In Python Template: `plot_nature_stage_architecture` (1776 Matched Corpus Figures)
 
 - **Import**: `from templates.topjournal_styles import plot_nature_stage_architecture`
-- **Mapped Fine Archetypes**: `pipeline_architecture_schematic` (1240), `mechanism_pathway_diagram` (523)
+- **Mapped Fine Archetypes**: `pipeline_architecture_schematic` (1249), `mechanism_pathway_diagram` (527)
 ```bash
 python -m corpus_library.fetch_library --template plot_nature_stage_architecture --limit 20 --out corpus_library/downloaded
 ```
@@ -12,6 +12,7 @@ python -m corpus_library.fetch_library --template plot_nature_stage_architecture
 | ★ | [`npj_digital_medicine_10_1038_s41746_026_02783_3_fig_2_0efeee`](https://doi.org/10.1038/s41746-026-02783-3) | `ai_cs` | `pipeline_architecture_schematic` | `exact` | npj Digital Medicine (2026) | 1.20 |
 | ★ | [`npj_computational_ma_10_1038_s41524_026_02272_x_fig_1_0a86cf`](https://doi.org/10.1038/s41524-026-02272-x) | `chemistry_materials` | `pipeline_architecture_schematic` | `exact` | npj Computational Materials (2026) | 1.56 |
 | ★ | [`nature_human_behavio_10_1038_s41562_026_02533_1_fig_3_a7174c`](https://doi.org/10.1038/s41562-026-02533-1) | `econ_social` | `mechanism_pathway_diagram` | `exact` | Nature Human Behaviour (2026) | 2.07 |
+| ★ | [`nature_human_behavio_10_1038_s41562_026_02414_7_fig_6_6eeadf`](https://doi.org/10.1038/s41562-026-02414-7) | `econ_social` | `pipeline_architecture_schematic` | `exact` | Nature Human Behaviour (2026) | 1.08 |
 | ★ | [`communications_engin_10_1038_s44172_026_00874_3_fig_5_fabe76`](https://doi.org/10.1038/s44172-026-00874-3) | `engineering_agriculture` | `mechanism_pathway_diagram` | `exact` | Communications Engineering (2026) | 0.64 |
 | ★ | [`communications_engin_10_1038_s44172_024_00246_9_fig_1_65c042`](https://doi.org/10.1038/s44172-024-00246-9) | `engineering_agriculture` | `pipeline_architecture_schematic` | `exact` | Communications Engineering (2024) | 1.03 |
 | ★ | [`nature_methods_10_1038_s41592_026_03211_w_fig_3_f95ec3`](https://doi.org/10.1038/s41592-026-03211-w) | `life_medicine` | `mechanism_pathway_diagram` | `exact` | Nature Methods (2026) | 0.77 |
@@ -23,7 +24,6 @@ python -m corpus_library.fetch_library --template plot_nature_stage_architecture
 | ★ | [`nature_chemistry_10_1038_s41557_022_01062_4_fig_3_23a730`](https://doi.org/10.1038/s41557-022-01062-4) | `chemistry_materials` | `mechanism_pathway_diagram` | `exact` | Nature Chemistry (2022) | 1.42 |
 | ★ | [`nature_ecology_evolu_10_1038_s41559_022_01740_z_fig_2_ba0e6d`](https://doi.org/10.1038/s41559-022-01740-z) | `earth_climate` | `mechanism_pathway_diagram` | `exact` | Nature Ecology & Evolution (2022) | 2.67 |
 | ★ | [`biogeosciences_10_5194_bg_19_1087_2022_figure_1_2c1eb6`](https://doi.org/10.5194/bg-19-1087-2022) | `earth_climate` | `pipeline_architecture_schematic` | `exact` | Biogeosciences (2022) | 2.12 |
-| ★ | [`nature_human_behavio_10_1038_s41562_024_02046_9_fig_2_bf4ead`](https://doi.org/10.1038/s41562-024-02046-9) | `econ_social` | `pipeline_architecture_schematic` | `exact` | Nature Human Behaviour (2024) | 3.30 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02779_z_fig_2_788e92`](https://doi.org/10.1038/s41746-026-02779-z) | `ai_cs` | `mechanism_pathway_diagram` | `exact` | npj Digital Medicine (2026) | 0.72 |
 |  | [`nature_computational_10_1038_s43588_022_00370_6_fig_3_faf1c6`](https://doi.org/10.1038/s43588-022-00370-6) | `ai_cs` | `mechanism_pathway_diagram` | `exact` | Nature Computational Science (2022) | 3.73 |
 |  | [`nature_computational_10_1038_s43588_025_00854_1_fig_3_dbee82`](https://doi.org/10.1038/s43588-025-00854-1) | `ai_cs` | `mechanism_pathway_diagram` | `exact` | Nature Computational Science (2025) | 1.67 |
@@ -71,6 +71,7 @@ python -m corpus_library.fetch_library --template plot_nature_stage_architecture
 |  | [`npj_computational_ma_10_1038_s41524_026_02174_y_fig_2_90801b`](https://doi.org/10.1038/s41524-026-02174-y) | `chemistry_materials` | `pipeline_architecture_schematic` | `exact` | npj Computational Materials (2026) | 2.52 |
 |  | [`npj_computational_ma_10_1038_s41524_026_02190_y_fig_5_06c9b6`](https://doi.org/10.1038/s41524-026-02190-y) | `chemistry_materials` | `pipeline_architecture_schematic` | `exact` | npj Computational Materials (2026) | 0.75 |
 |  | [`npj_computational_ma_10_1038_s41524_025_01701_7_fig_1_bc736f`](https://doi.org/10.1038/s41524-025-01701-7) | `chemistry_materials` | `pipeline_architecture_schematic` | `exact` | npj Computational Materials (2025) | 1.40 |
+|  | [`communications_chemi_10_1038_s42004_026_02198_x_fig_1_478563`](https://doi.org/10.1038/s42004-026-02198-x) | `chemistry_materials` | `pipeline_architecture_schematic` | `exact` | Communications Chemistry (2026) | 2.47 |
 |  | [`nature_materials_10_1038_s41563_022_01269_3_fig_2_855734`](https://doi.org/10.1038/s41563-022-01269-3) | `chemistry_materials` | `pipeline_architecture_schematic` | `exact` | Nature Materials (2022) | 1.09 |
 |  | [`nature_materials_10_1038_s41563_023_01698_8_fig_1_0f87dc`](https://doi.org/10.1038/s41563-023-01698-8) | `chemistry_materials` | `pipeline_architecture_schematic` | `exact` | Nature Materials (2023) | 0.80 |
 |  | [`communications_mater_10_1038_s43246_026_01286_8_fig_1_67832c`](https://doi.org/10.1038/s43246-026-01286-8) | `chemistry_materials` | `pipeline_architecture_schematic` | `exact` | Communications Materials (2026) | 2.58 |
@@ -88,7 +89,6 @@ python -m corpus_library.fetch_library --template plot_nature_stage_architecture
 |  | [`nature_human_behavio_10_1038_s41562_022_01383_x_fig_3_2430ba`](https://doi.org/10.1038/s41562-022-01383-x) | `econ_social` | `mechanism_pathway_diagram` | `exact` | Nature Human Behaviour (2022) | 1.58 |
 |  | [`nature_human_behavio_10_1038_s41562_024_01951_3_fig_3_fd6cbe`](https://doi.org/10.1038/s41562-024-01951-3) | `econ_social` | `pipeline_architecture_schematic` | `exact` | Nature Human Behaviour (2024) | 0.91 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02447_y_fig_1_0b1c2d`](https://doi.org/10.1038/s41562-026-02447-y) | `econ_social` | `pipeline_architecture_schematic` | `exact` | Nature Human Behaviour (2026) | 1.19 |
-|  | [`nature_human_behavio_10_1038_s41562_026_02414_7_fig_6_6eeadf`](https://doi.org/10.1038/s41562-026-02414-7) | `econ_social` | `pipeline_architecture_schematic` | `exact` | Nature Human Behaviour (2026) | 1.08 |
 |  | [`communications_psych_10_1038_s44271_026_00466_z_fig_2_3da930`](https://doi.org/10.1038/s44271-026-00466-z) | `econ_social` | `pipeline_architecture_schematic` | `exact` | Communications Psychology (2026) | 0.80 |
 |  | [`nature_food_10_1038_s43016_024_01013_x_fig_1_628c93`](https://doi.org/10.1038/s43016-024-01013-x) | `engineering_agriculture` | `mechanism_pathway_diagram` | `exact` | Nature Food (2024) | 0.80 |
 |  | [`communications_engin_10_1038_s44172_025_00420_7_fig_2_e93fa0`](https://doi.org/10.1038/s44172-025-00420-7) | `engineering_agriculture` | `mechanism_pathway_diagram` | `exact` | Communications Engineering (2025) | 1.54 |
@@ -209,4 +209,4 @@ python -m corpus_library.fetch_library --template plot_nature_stage_architecture
 |  | [`communications_physi_10_1038_s42005_026_02922_y_fig_5_e8f09f`](https://doi.org/10.1038/s42005-026-02922-y) | `physics_astronomy` | `mechanism_pathway_diagram` | `exact` | Communications Physics (2026) | 1.66 |
 |  | [`nature_communication_10_1038_s41467_026_79637_9_fig_4_e49f42`](https://doi.org/10.1038/s41467-026-79637-9) | `physics_astronomy` | `mechanism_pathway_diagram` | `exact` | Nature Communications (2026) | 1.14 |
 
-> Showing top 200 of 1763 figures; all 1763 are indexed in `catalog_index.json`.
+> Showing top 200 of 1776 figures; all 1776 are indexed in `catalog_index.json`.

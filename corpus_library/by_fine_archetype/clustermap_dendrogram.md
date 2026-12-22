@@ -1,15 +1,15 @@
-# Fine Archetype: `clustermap_dendrogram` (40 Verified Figures)
+# Fine Archetype: `clustermap_dendrogram` (39 Verified Figures)
 
 - **Recommended Template**: [`plot_clustered_heatmap_annotated`](../by_template/plot_clustered_heatmap_annotated.md) (`templates.extended_templates`, match=`exact`)
 - **Summary**: Hierarchically clustered z-score heatmap with row/col dendrograms and group annotation strip.
-- **Fine Centroids ★**: `5` | **Seed / SigLIP-Proto**: `12` / `27`
+- **Fine Centroids ★**: `5` | **Seed / SigLIP-Proto**: `12` / `26`
 ```bash
 python -m corpus_library.fetch_library --fine-archetype clustermap_dendrogram --limit 25 --out corpus_library/downloaded
 ```
 
 | Discipline | Count |
 | :--- | :---: |
-| [`life_medicine`](../by_discipline/life_medicine.md) | 13 |
+| [`life_medicine`](../by_discipline/life_medicine.md) | 12 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 8 |
 | [`econ_social`](../by_discipline/econ_social.md) | 7 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 5 |
@@ -20,15 +20,14 @@ python -m corpus_library.fetch_library --fine-archetype clustermap_dendrogram --
 | ★ | Figure ID | Discipline | Source | Conf | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
 | ★ | [`communications_psych_10_1038_s44271_026_00485_w_fig_1_aea954`](https://doi.org/10.1038/s44271-026-00485-w) | `econ_social` | `seed_caption_siglip` | 0.99 | Communications Psychology (2026) | 1200×776 (1.55) |
-| ★ | [`scientific_reports_10_1038_s41598_026_70106_3_fig_1_66cc0f`](https://doi.org/10.1038/s41598-026-70106-3) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×904 (1.33) |
+| ★ | [`nature_neuroscience_10_1038_s41593_021_00999_y_fig_1_cc0684`](https://doi.org/10.1038/s41593-021-00999-y) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Neuroscience (2022) | 1076×1600 (0.67) |
+| ★ | [`scientific_reports_10_1038_s41598_026_66841_2_fig_5_f13c76`](https://doi.org/10.1038/s41598-026-66841-2) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×669 (1.79) |
 | ★ | [`nature_10_1038_s41586_026_10778_z_fig_4_484469`](https://doi.org/10.1038/s41586-026-10778-z) | `multidisciplinary` | `siglip_prototype` | 0.90 | Nature (2026) | 1200×1028 (1.17) |
 | ★ | [`communications_earth_10_1038_s43247_023_00796_4_fig_2_06fce9`](https://doi.org/10.1038/s43247-023-00796-4) | `earth_climate` | `siglip_prototype` | 0.82 | Communications Earth & Environment (2023) | 1200×1198 (1.00) |
-| ★ | [`communications_biolo_10_1038_s42003_026_10927_0_fig_1_b67c30`](https://doi.org/10.1038/s42003-026-10927-0) | `life_medicine` | `siglip_prototype` | 0.81 | Communications Biology (2026) | 1200×1328 (0.90) |
 |  | [`communications_chemi_10_1038_s42004_025_01741_6_fig_4_4ad7f2`](https://doi.org/10.1038/s42004-025-01741-6) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | Communications Chemistry (2025) | 951×1600 (0.59) |
 |  | [`communications_biolo_10_1038_s42003_026_10646_6_fig_2_9eab70`](https://doi.org/10.1038/s42003-026-10646-6) | `life_medicine` | `seed_caption_siglip` | 0.99 | Communications Biology (2026) | 864×1600 (0.54) |
-|  | [`nature_neuroscience_10_1038_s41593_021_00999_y_fig_1_cc0684`](https://doi.org/10.1038/s41593-021-00999-y) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Neuroscience (2022) | 1076×1600 (0.67) |
 |  | [`scientific_reports_10_1038_s41598_026_55009_7_fig_8_20ee35`](https://doi.org/10.1038/s41598-026-55009-7) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×892 (1.34) |
-|  | [`scientific_reports_10_1038_s41598_026_66841_2_fig_5_f13c76`](https://doi.org/10.1038/s41598-026-66841-2) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×669 (1.79) |
+|  | [`scientific_reports_10_1038_s41598_026_70106_3_fig_1_66cc0f`](https://doi.org/10.1038/s41598-026-70106-3) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×904 (1.33) |
 |  | [`communications_biolo_10_1038_s42003_026_11319_0_fig_4_099947`](https://doi.org/10.1038/s42003-026-11319-0) | `life_medicine` | `seed_caption_siglip` | 0.99 | Communications Biology (2026) | 1200×560 (2.14) |
 |  | [`communications_psych_10_1038_s44271_025_00214_9_fig_1_029d19`](https://doi.org/10.1038/s44271-025-00214-9) | `econ_social` | `seed_caption_siglip` | 0.97 | Communications Psychology (2025) | 1200×1308 (0.92) |
 |  | [`nature_chemistry_10_1038_s41557_022_00923_2_fig_1_ca41ad`](https://doi.org/10.1038/s41557-022-00923-2) | `chemistry_materials` | `seed_caption_siglip` | 0.97 | Nature Chemistry (2022) | 1200×747 (1.61) |
@@ -41,9 +40,9 @@ python -m corpus_library.fetch_library --fine-archetype clustermap_dendrogram --
 |  | [`communications_biolo_10_1038_s42003_026_11067_1_fig_3_a69b2a`](https://doi.org/10.1038/s42003-026-11067-1) | `life_medicine` | `siglip_prototype` | 0.83 | Communications Biology (2026) | 1200×888 (1.35) |
 |  | [`nature_ecology_evolu_10_1038_s41559_022_01885_x_fig_2_5fda19`](https://doi.org/10.1038/s41559-022-01885-x) | `earth_climate` | `siglip_prototype` | 0.82 | Nature Ecology & Evolution (2022) | 1200×690 (1.74) |
 |  | [`nature_human_behavio_10_1038_s41562_020_01003_6_fig_3_704337`](https://doi.org/10.1038/s41562-020-01003-6) | `econ_social` | `siglip_prototype` | 0.82 | Nature Human Behaviour (2021) | 1200×678 (1.77) |
+|  | [`communications_biolo_10_1038_s42003_026_10927_0_fig_1_b67c30`](https://doi.org/10.1038/s42003-026-10927-0) | `life_medicine` | `siglip_prototype` | 0.81 | Communications Biology (2026) | 1200×1328 (0.90) |
 |  | [`nature_10_1038_s41586_022_05580_6_fig_2_a0d16c`](https://doi.org/10.1038/s41586-022-05580-6) | `multidisciplinary` | `siglip_prototype` | 0.81 | Nature (2023) | 1200×1016 (1.18) |
 |  | [`nature_communication_10_1038_s41467_022_34502_3_fig_1_5a11d8`](https://doi.org/10.1038/s41467-022-34502-3) | `multidisciplinary` | `siglip_prototype` | 0.81 | Nature Communications (2022) | 1200×1201 (1.00) |
-|  | [`plos_biology_10_1371_journal_pbio_3001769_fig_1_17d7d4`](https://doi.org/10.1371/journal.pbio.3001769) | `life_medicine` | `siglip_prototype` | 0.81 | PLOS Biology (2022) | 1353×1600 (0.85) |
 |  | [`scientific_reports_10_1038_s41598_023_49908_2_fig_1_5c67f4`](https://doi.org/10.1038/s41598-023-49908-2) | `econ_social` | `siglip_prototype` | 0.81 | Scientific Reports (2023) | 1200×1002 (1.20) |
 |  | [`nature_ecology_evolu_10_1038_s41559_022_01885_x_fig_3_8fbe86`](https://doi.org/10.1038/s41559-022-01885-x) | `earth_climate` | `siglip_prototype` | 0.80 | Nature Ecology & Evolution (2022) | 1200×977 (1.23) |
 |  | [`nature_genetics_10_1038_s41588_023_01340_y_fig_1_c3d23c`](https://doi.org/10.1038/s41588-023-01340-y) | `life_medicine` | `siglip_prototype` | 0.80 | Nature Genetics (2023) | 1200×727 (1.65) |

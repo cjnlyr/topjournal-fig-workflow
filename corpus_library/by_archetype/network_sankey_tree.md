@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `network_sankey_tree` (317 Figures)
+# Coarse Visual Archetype: `network_sankey_tree` (318 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype network_sankey_tree --limit 30 --out corpus_library/downloaded
@@ -10,7 +10,7 @@ python -m corpus_library.fetch_library --archetype network_sankey_tree --limit 3
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 52 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 50 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 39 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 36 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 37 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 28 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 26 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 24 |
@@ -33,6 +33,7 @@ python -m corpus_library.fetch_library --archetype network_sankey_tree --limit 3
 |  | [`nature_computational_10_1038_s43588_022_00332_y_fig_4_fb61bd`](https://doi.org/10.1038/s43588-022-00332-y) | `ai_cs` | `mechanism_pathway_diagram` | Nature Computational Science (2022) | 1200×1089 (1.10) |
 |  | [`nature_computational_10_1038_s43588_022_00395_x_fig_1_87d59e`](https://doi.org/10.1038/s43588-022-00395-x) | `ai_cs` | `mechanism_pathway_diagram` | Nature Computational Science (2023) | 1200×854 (1.41) |
 |  | [`nature_computational_10_1038_s43588_023_00417_2_fig_6_1acf04`](https://doi.org/10.1038/s43588-023-00417-2) | `ai_cs` | `microscopy_histology_imaging` | Nature Computational Science (2023) | 1200×576 (2.08) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02771_7_fig_2_158efe`](https://doi.org/10.1038/s41746-026-02771-7) | `ai_cs` | `sankey_alluvial_flow` | npj Digital Medicine (2026) | 1200×1200 (1.00) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02906_w_fig_2_628fcf`](https://doi.org/10.1038/s41746-026-02906-w) | `ai_cs` | `roc_pr_calibration_curve` | npj Digital Medicine (2026) | 1200×1573 (0.76) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02906_w_fig_4_a3b3f1`](https://doi.org/10.1038/s41746-026-02906-w) | `ai_cs` | `roc_pr_calibration_curve` | npj Digital Medicine (2026) | 1103×1600 (0.69) |
 |  | [`scientific_data_10_1038_s41597_026_09153_4_fig_5_06c9f2`](https://doi.org/10.1038/s41597-026-09153-4) | `ai_cs` | `polar_radar_circos` | Scientific Data (2026) | 1200×1120 (1.07) |
@@ -112,7 +113,7 @@ python -m corpus_library.fetch_library --archetype network_sankey_tree --limit 3
 |  | [`earth_system_science_10_5194_essd_18_7751_2026_figure_1_cce152`](https://doi.org/10.5194/essd-18-7751-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1600×982 (1.63) |
 |  | [`earth_system_science_10_5194_essd_18_7751_2026_figure_3_ce5501`](https://doi.org/10.5194/essd-18-7751-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1600×677 (2.36) |
 |  | [`earth_system_science_10_5194_essd_18_7763_2026_figure_4_6a8b73`](https://doi.org/10.5194/essd-18-7763-2026) | `earth_climate` | `scatter_ols_marginal` | Earth System Science Data (2026) | 880×720 (1.22) |
-|  | [`earth_system_science_10_5194_essd_18_8361_2026_figure_12_945b6e`](https://doi.org/10.5194/essd-18-8361-2026) | `earth_climate` | `polar_radar_circos` | Earth System Science Data (2026) | 1200×1600 (0.75) |
+|  | [`earth_system_science_10_5194_essd_18_8361_2026_figure_12_945b6e`](https://doi.org/10.5194/essd-18-8361-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1200×1600 (0.75) |
 |  | [`earth_system_science_10_5194_essd_18_8361_2026_figure_3_3cd10e`](https://doi.org/10.5194/essd-18-8361-2026) | `earth_climate` | `sankey_alluvial_flow` | Earth System Science Data (2026) | 1600×1564 (1.02) |
 |  | [`earth_system_science_10_5194_essd_18_8361_2026_figure_4_f4c444`](https://doi.org/10.5194/essd-18-8361-2026) | `earth_climate` | `sankey_alluvial_flow` | Earth System Science Data (2026) | 1600×1320 (1.21) |
 |  | [`earth_system_science_10_5194_essd_18_9223_2026_figure_17_503514`](https://doi.org/10.5194/essd-18-9223-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1600×439 (3.65) |
@@ -287,7 +288,7 @@ python -m corpus_library.fetch_library --archetype network_sankey_tree --limit 3
 |  | [`npj_digital_medicine_10_1038_s41746_026_03416_5_fig_2_783ef8`](https://doi.org/10.1038/s41746-026-03416-5) | `ai_cs` | `forest_effect_size` | npj Digital Medicine (2026) | 1006×1600 (0.63) |
 |  | [`nature_communication_10_1038_s41467_022_30755_0_fig_2_9dbcb5`](https://doi.org/10.1038/s41467-022-30755-0) | `multidisciplinary` | `network_graph_chord` | Nature Communications (2022) | 1200×642 (1.87) |
 |  | [`communications_chemi_10_1038_s42004_023_00998_z_fig_1_bb07b8`](https://doi.org/10.1038/s42004-023-00998-z) | `chemistry_materials` | `network_graph_chord` | Communications Chemistry (2023) | 1200×512 (2.34) |
-|  | [`nature_sustainabilit_10_1038_s41893_024_01433_4_fig_3_6aeb44`](https://doi.org/10.1038/s41893-024-01433-4) | `engineering_agriculture` | `sankey_alluvial_flow` | Nature Sustainability (2024) | 1200×1045 (1.15) |
+|  | [`nature_sustainabilit_10_1038_s41893_024_01433_4_fig_3_6aeb44`](https://doi.org/10.1038/s41893-024-01433-4) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Sustainability (2024) | 1200×1045 (1.15) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03060_z_fig_2_f9fc3f`](https://doi.org/10.1038/s41746-026-03060-z) | `ai_cs` | `sankey_alluvial_flow` | npj Digital Medicine (2026) | 1200×796 (1.51) |
 |  | [`npj_clean_water_10_1038_s41545_023_00275_5_fig_2_6ae699`](https://doi.org/10.1038/s41545-023-00275-5) | `engineering_agriculture` | `pipeline_architecture_schematic` | npj Clean Water (2023) | 1200×835 (1.44) |
 |  | [`nature_water_10_1038_s44221_023_00057_w_fig_1_2b5f15`](https://doi.org/10.1038/s44221-023-00057-w) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Water (2023) | 1200×705 (1.70) |
@@ -316,6 +317,5 @@ python -m corpus_library.fetch_library --archetype network_sankey_tree --limit 3
 |  | [`communications_earth_10_1038_s43247_026_04013_w_fig_1_7c94c6`](https://doi.org/10.1038/s43247-026-04013-w) | `earth_climate` | `mechanism_pathway_diagram` | Communications Earth & Environment (2026) | 1200×801 (1.50) |
 |  | [`humanities_and_socia_10_1057_s41599_023_01799_4_fig_2_93db0b`](https://doi.org/10.1057/s41599-023-01799-4) | `econ_social` | `network_graph_chord` | Humanities and Social Sciences Communications (2023) | 1200×940 (1.28) |
 |  | [`nature_genetics_10_1038_s41588_022_01062_7_fig_2_370df0`](https://doi.org/10.1038/s41588-022-01062-7) | `life_medicine` | `volcano_manhattan_differential` | Nature Genetics (2022) | 1030×837 (1.23) |
-|  | [`npj_digital_medicine_10_1038_s41746_024_01213_6_fig_2_df433d`](https://doi.org/10.1038/s41746-024-01213-6) | `ai_cs` | `phylogenetic_hierarchical_tree` | npj Digital Medicine (2024) | 1200×715 (1.68) |
 
-> Showing top 300 of 317 figures here for fast GitHub rendering. All 317 records are in `catalog_index.json` and pullable via `fetch_library.py`.
+> Showing top 300 of 318 figures here for fast GitHub rendering. All 318 records are in `catalog_index.json` and pullable via `fetch_library.py`.

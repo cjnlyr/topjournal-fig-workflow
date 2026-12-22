@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `radar_polar_circos` (94 Figures)
+# Coarse Visual Archetype: `radar_polar_circos` (87 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype radar_polar_circos --limit 30 --out corpus_library/downloaded
@@ -7,22 +7,21 @@ python -m corpus_library.fetch_library --archetype radar_polar_circos --limit 30
 | Discipline | Count |
 | :--- | :---: |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 17 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 16 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 16 |
 | [`econ_social`](../by_discipline/econ_social.md) | 15 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 13 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 9 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 8 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 5 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 4 |
 
 | ★ | Figure ID | Discipline | Fine Sub-Type | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :--- | :---: |
+| ★ | [`earth_system_science_10_5194_essd_18_8275_2026_figure_8_192136`](https://doi.org/10.5194/essd-18-8275-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1208×1600 (0.76) |
 | ★ | [`nature_sustainabilit_10_1038_s41893_022_01054_9_fig_2_e22a23`](https://doi.org/10.1038/s41893-022-01054-9) | `engineering_agriculture` | `polar_radar_circos` | Nature Sustainability (2023) | 1063×1118 (0.95) |
 | ★ | [`arxiv_social_network_10_48550_arxiv_2601_06064_figure_1_99fb11`](https://doi.org/10.48550/arxiv.2601.06064) | `econ_social` | `polar_radar_circos` | arXiv (Social/Network CC-BY) (2026) | 710×580 (1.22) |
-| ★ | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2405_09818_figure_3_12b2c3`](https://doi.org/10.48550/arxiv.2405.09818) | `ai_cs` | `polar_radar_circos` | arXiv (AI/CS CC-BY) (2024) | 1600×1465 (1.09) |
 | ★ | [`nature_communication_10_1038_s41467_026_79037_z_fig_2_57e74d`](https://doi.org/10.1038/s41467-026-79037-z) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×751 (1.60) |
 | ★ | [`nature_astronomy_10_1038_s41550_023_02087_6_fig_2_28ad52`](https://doi.org/10.1038/s41550-023-02087-6) | `physics_astronomy` | `polar_radar_circos` | Nature Astronomy (2023) | 1057×1069 (0.99) |
-| ★ | [`nature_ecology_evolu_10_1038_s41559_024_02564_9_fig_2_d309fc`](https://doi.org/10.1038/s41559-024-02564-9) | `earth_climate` | `polar_radar_circos` | Nature Ecology & Evolution (2024) | 1200×1082 (1.11) |
 |  | [`nature_computational_10_1038_s43588_023_00453_y_fig_1_be3e1b`](https://doi.org/10.1038/s43588-023-00453-y) | `ai_cs` | `network_graph_chord` | Nature Computational Science (2023) | 1200×722 (1.66) |
 |  | [`nature_computational_10_1038_s43588_023_00453_y_fig_3_9756aa`](https://doi.org/10.1038/s43588-023-00453-y) | `ai_cs` | `polar_radar_circos` | Nature Computational Science (2023) | 1200×1197 (1.00) |
 |  | [`nature_machine_intel_10_1038_s42256_022_00520_5_fig_2_954dfa`](https://doi.org/10.1038/s42256-022-00520-5) | `ai_cs` | `grouped_stacked_benchmark_bar` | Nature Machine Intelligence (2022) | 1200×1270 (0.94) |
@@ -46,7 +45,6 @@ python -m corpus_library.fetch_library --archetype radar_polar_circos --limit 30
 |  | [`communications_earth_10_1038_s43247_023_01053_4_fig_4_f8ae4d`](https://doi.org/10.1038/s43247-023-01053-4) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2023) | 1200×1176 (1.02) |
 |  | [`earth_system_science_10_5194_essd_18_7679_2026_figure_1_3be847`](https://doi.org/10.5194/essd-18-7679-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1600×787 (2.03) |
 |  | [`earth_system_science_10_5194_essd_18_7915_2026_figure_4_624ce3`](https://doi.org/10.5194/essd-18-7915-2026) | `earth_climate` | `polar_radar_circos` | Earth System Science Data (2026) | 1600×616 (2.60) |
-|  | [`earth_system_science_10_5194_essd_18_8275_2026_figure_8_192136`](https://doi.org/10.5194/essd-18-8275-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1208×1600 (0.76) |
 |  | [`earth_system_science_10_5194_essd_18_9647_2026_figure_4_0f27d0`](https://doi.org/10.5194/essd-18-9647-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1370×723 (1.90) |
 |  | [`earth_system_science_10_5194_essd_18_9647_2026_figure_5_79924c`](https://doi.org/10.5194/essd-18-9647-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1600×892 (1.79) |
 |  | [`hydrology_and_earth__10_5194_hess_30_5593_2026_figure_c2_aefdbe`](https://doi.org/10.5194/hess-30-5593-2026) | `earth_climate` | `polar_radar_circos` | Hydrology and Earth System Sciences (2026) | 1105×750 (1.47) |
@@ -87,7 +85,7 @@ python -m corpus_library.fetch_library --archetype radar_polar_circos --limit 30
 |  | [`nature_immunology_10_1038_s41590_023_01588_w_fig_1_ab1877`](https://doi.org/10.1038/s41590-023-01588-w) | `life_medicine` | `polar_radar_circos` | Nature Immunology (2023) | 1200×1205 (1.00) |
 |  | [`arxiv_social_network_10_48550_arxiv_2605_20087_figure_3_91bb4c`](https://doi.org/10.48550/arxiv.2605.20087) | `econ_social` | `polar_radar_circos` | arXiv (Social/Network CC-BY) (2026) | 640×640 (1.00) |
 |  | [`nature_food_10_1038_s43016_025_01252_6_fig_2_61f07f`](https://doi.org/10.1038/s43016-025-01252-6) | `engineering_agriculture` | `polar_radar_circos` | Nature Food (2025) | 1200×842 (1.43) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2606_03748_figure_6_c4c3c2`](https://doi.org/10.48550/arxiv.2606.03748) | `ai_cs` | `polar_radar_circos` | arXiv (AI/CS CC-BY) (2026) | 682×682 (1.00) |
+|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2606_03748_figure_6_c4c3c2`](https://doi.org/10.48550/arxiv.2606.03748) | `ai_cs` | `pipeline_architecture_schematic` | arXiv (AI/CS CC-BY) (2026) | 682×682 (1.00) |
 |  | [`nature_cities_10_1038_s44284_024_00187_6_fig_1_c59848`](https://doi.org/10.1038/s44284-024-00187-6) | `econ_social` | `network_graph_chord` | Nature Cities (2025) | 1200×925 (1.30) |
 |  | [`nature_cities_10_1038_s44284_026_00515_y_fig_3_aae7e6`](https://doi.org/10.1038/s44284-026-00515-y) | `econ_social` | `pipeline_architecture_schematic` | Nature Cities (2026) | 1055×906 (1.17) |
 |  | [`nature_communication_10_1038_s41467_026_79037_z_fig_3_9c0b98`](https://doi.org/10.1038/s41467-026-79037-z) | `multidisciplinary` | `polar_radar_circos` | Nature Communications (2026) | 1200×357 (3.36) |
@@ -96,18 +94,13 @@ python -m corpus_library.fetch_library --archetype radar_polar_circos --limit 30
 |  | [`nature_computational_10_1038_s43588_025_00836_3_fig_2_11cdc9`](https://doi.org/10.1038/s43588-025-00836-3) | `ai_cs` | `spectra_xrd_ftir_waveform` | Nature Computational Science (2025) | 1200×684 (1.75) |
 |  | [`communications_physi_10_1038_s42005_026_02943_7_fig_4_49f8ba`](https://doi.org/10.1038/s42005-026-02943-7) | `physics_astronomy` | `polar_radar_circos` | Communications Physics (2026) | 950×699 (1.36) |
 |  | [`arxiv_social_network_10_48550_arxiv_2411_09788_fig_1_e8aa65`](https://doi.org/10.48550/arxiv.2411.09788) | `econ_social` | `pipeline_architecture_schematic` | arXiv (Social/Network CC-BY) (2024) | 716×647 (1.11) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2511_22699_figure_1_e92127`](https://doi.org/10.48550/arxiv.2511.22699) | `ai_cs` | `pipeline_architecture_schematic` | arXiv (AI/CS CC-BY) (2025) | 1122×1600 (0.70) |
+|  | [`nature_ecology_evolu_10_1038_s41559_024_02564_9_fig_2_d309fc`](https://doi.org/10.1038/s41559-024-02564-9) | `earth_climate` | `network_graph_chord` | Nature Ecology & Evolution (2024) | 1200×1082 (1.11) |
 |  | [`geoscientific_model__10_5194_gmd_16_779_2023_figure_1_9d7843`](https://doi.org/10.5194/gmd-16-779-2023) | `earth_climate` | `pipeline_architecture_schematic` | Geoscientific Model Development (2023) | 1598×1600 (1.00) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2402_13929_figure_2_f18691`](https://doi.org/10.48550/arxiv.2402.13929) | `ai_cs` | `polar_radar_circos` | arXiv (AI/CS CC-BY) (2024) | 1024×1024 (1.00) |
 |  | [`nature_chemistry_10_1038_s41557_025_01815_x_fig_2_f3cf67`](https://doi.org/10.1038/s41557-025-01815-x) | `chemistry_materials` | `pipeline_architecture_schematic` | Nature Chemistry (2025) | 1200×677 (1.77) |
-|  | [`nature_photonics_10_1038_s41566_023_01168_2_fig_1_4552ca`](https://doi.org/10.1038/s41566-023-01168-2) | `physics_astronomy` | `polar_radar_circos` | Nature Photonics (2023) | 750×803 (0.93) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2501_00103_figure_1_61aa79`](https://doi.org/10.48550/arxiv.2501.00103) | `ai_cs` | `polar_radar_circos` | arXiv (AI/CS CC-BY) (2025) | 768×512 (1.50) |
+|  | [`nature_photonics_10_1038_s41566_023_01168_2_fig_1_4552ca`](https://doi.org/10.1038/s41566-023-01168-2) | `physics_astronomy` | `mechanism_pathway_diagram` | Nature Photonics (2023) | 750×803 (0.93) |
+|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2501_00103_figure_1_61aa79`](https://doi.org/10.48550/arxiv.2501.00103) | `ai_cs` | `mechanism_pathway_diagram` | arXiv (AI/CS CC-BY) (2025) | 768×512 (1.50) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01540_3_fig_4_424988`](https://doi.org/10.1038/s41612-026-01540-3) | `earth_climate` | `timeseries_ci_ribbon` | npj Climate and Atmospheric Science (2026) | 1200×597 (2.01) |
 |  | [`humanities_and_socia_10_1057_s41599_023_02512_1_fig_1_088c4f`](https://doi.org/10.1057/s41599-023-02512-1) | `econ_social` | `network_graph_chord` | Humanities and Social Sciences Communications (2024) | 1200×953 (1.26) |
 |  | [`nature_10_1038_s41586_022_05580_6_fig_2_a0d16c`](https://doi.org/10.1038/s41586-022-05580-6) | `multidisciplinary` | `clustermap_dendrogram` | Nature (2023) | 1200×1016 (1.18) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2402_13929_figure_3_a4616e`](https://doi.org/10.48550/arxiv.2402.13929) | `ai_cs` | `polar_radar_circos` | arXiv (AI/CS CC-BY) (2024) | 1024×1024 (1.00) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2405_09818_figure_4_f42275`](https://doi.org/10.48550/arxiv.2405.09818) | `ai_cs` | `polar_radar_circos` | arXiv (AI/CS CC-BY) (2024) | 1264×698 (1.81) |
 |  | [`nature_human_behavio_10_1038_s41562_025_02369_1_fig_2_abaed8`](https://doi.org/10.1038/s41562-025-02369-1) | `econ_social` | `forest_effect_size` | Nature Human Behaviour (2026) | 1200×1071 (1.12) |
 |  | [`npj_digital_medicine_10_1038_s41746_024_01258_7_fig_1_1c7acb`](https://doi.org/10.1038/s41746-024-01258-7) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2024) | 1200×735 (1.63) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2402_13929_figure_2_8c37a1`](https://doi.org/10.48550/arxiv.2402.13929) | `ai_cs` | `polar_radar_circos` | arXiv (AI/CS CC-BY) (2024) | 1024×1024 (1.00) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2506_15442_figure_1_82fb1a`](https://doi.org/10.48550/arxiv.2506.15442) | `ai_cs` | `polar_radar_circos` | arXiv (AI/CS CC-BY) (2025) | 1600×996 (1.61) |

@@ -1,22 +1,21 @@
-# Built-In Python Template: `plot_phylogenetic_cladogram` (49 Matched Corpus Figures)
+# Built-In Python Template: `plot_phylogenetic_cladogram` (50 Matched Corpus Figures)
 
 - **Import**: `from templates.extended_templates_v4b import plot_phylogenetic_cladogram`
-- **Mapped Fine Archetypes**: `phylogenetic_hierarchical_tree` (49)
+- **Mapped Fine Archetypes**: `phylogenetic_hierarchical_tree` (50)
 ```bash
 python -m corpus_library.fetch_library --template plot_phylogenetic_cladogram --limit 20 --out corpus_library/downloaded
 ```
 
 | ★ | Figure ID | Discipline | Fine Archetype | Match | Journal (Year) | AR |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| ★ | [`communications_chemi_10_1038_s42004_025_01732_7_fig_2_d5ff3f`](https://doi.org/10.1038/s42004-025-01732-7) | `chemistry_materials` | `phylogenetic_hierarchical_tree` | `exact` | Communications Chemistry (2025) | 1.19 |
 | ★ | [`plos_biology_10_1371_journal_pbio_3002697_fig_1_bb2da4`](https://doi.org/10.1371/journal.pbio.3002697) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | PLOS Biology (2024) | 0.50 |
 | ★ | [`nature_communication_10_1038_s41467_026_79127_y_fig_3_e0067b`](https://doi.org/10.1038/s41467-026-79127-y) | `multidisciplinary` | `phylogenetic_hierarchical_tree` | `exact` | Nature Communications (2026) | 0.70 |
 | ★ | [`nature_communication_10_1038_s41467_026_75624_2_fig_3_a427ea`](https://doi.org/10.1038/s41467-026-75624-2) | `physics_astronomy` | `phylogenetic_hierarchical_tree` | `exact` | Nature Communications (2026) | 0.75 |
 | ★ | [`npj_sustainable_agri_10_1038_s44264_024_00013_5_fig_2_698f4d`](https://doi.org/10.1038/s44264-024-00013-5) | `engineering_agriculture` | `phylogenetic_hierarchical_tree` | `exact` | npj Sustainable Agriculture (2024) | 1.41 |
-| ★ | [`communications_chemi_10_1038_s42004_025_01654_4_fig_4_e940d5`](https://doi.org/10.1038/s42004-025-01654-4) | `chemistry_materials` | `phylogenetic_hierarchical_tree` | `exact` | Communications Chemistry (2025) | 1.00 |
-| ★ | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2404_18416_figure_14_28bb8e`](https://doi.org/10.48550/arxiv.2404.18416) | `ai_cs` | `phylogenetic_hierarchical_tree` | `exact` | arXiv (AI/CS CC-BY) (2024) | 0.81 |
+| ★ | [`nature_machine_intel_10_1038_s42256_022_00568_3_fig_1_345927`](https://doi.org/10.1038/s42256-022-00568-3) | `ai_cs` | `phylogenetic_hierarchical_tree` | `exact` | Nature Machine Intelligence (2022) | 1.61 |
+| ★ | [`nature_ecology_evolu_10_1038_s41559_021_01652_4_fig_1_377dcc`](https://doi.org/10.1038/s41559-021-01652-4) | `earth_climate` | `phylogenetic_hierarchical_tree` | `exact` | Nature Ecology & Evolution (2022) | 1.92 |
 | ★ | [`communications_psych_10_1038_s44271_025_00381_9_fig_3_396e15`](https://doi.org/10.1038/s44271-025-00381-9) | `econ_social` | `phylogenetic_hierarchical_tree` | `exact` | Communications Psychology (2026) | 0.76 |
-| ★ | [`geoscientific_model__10_5194_gmd_19_2627_2026_box_1_f881e3`](https://doi.org/10.5194/gmd-19-2627-2026) | `earth_climate` | `phylogenetic_hierarchical_tree` | `exact` | Geoscientific Model Development (2026) | 1.47 |
-|  | [`communications_chemi_10_1038_s42004_025_01732_7_fig_2_d5ff3f`](https://doi.org/10.1038/s42004-025-01732-7) | `chemistry_materials` | `phylogenetic_hierarchical_tree` | `exact` | Communications Chemistry (2025) | 1.19 |
 |  | [`scientific_reports_10_1038_s41598_026_65580_8_fig_4_1d94c8`](https://doi.org/10.1038/s41598-026-65580-8) | `engineering_agriculture` | `phylogenetic_hierarchical_tree` | `exact` | Scientific Reports (2026) | 1.02 |
 |  | [`nature_machine_intel_10_1038_s42256_025_01124_5_fig_1_f1f6b8`](https://doi.org/10.1038/s42256-025-01124-5) | `ai_cs` | `phylogenetic_hierarchical_tree` | `exact` | Nature Machine Intelligence (2025) | 2.56 |
 |  | [`nature_communication_10_1038_s41467_026_79425_5_fig_4_c361f0`](https://doi.org/10.1038/s41467-026-79425-5) | `multidisciplinary` | `phylogenetic_hierarchical_tree` | `exact` | Nature Communications (2026) | 1.02 |
@@ -25,16 +24,17 @@ python -m corpus_library.fetch_library --template plot_phylogenetic_cladogram --
 |  | [`nature_methods_10_1038_s41592_024_02552_8_fig_1_985ba6`](https://doi.org/10.1038/s41592-024-02552-8) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | Nature Methods (2025) | 1.07 |
 |  | [`npj_sustainable_agri_10_1038_s44264_024_00013_5_fig_1_4da13a`](https://doi.org/10.1038/s44264-024-00013-5) | `engineering_agriculture` | `phylogenetic_hierarchical_tree` | `exact` | npj Sustainable Agriculture (2024) | 1.93 |
 |  | [`npj_sustainable_agri_10_1038_s44264_024_00013_5_fig_3_379ab9`](https://doi.org/10.1038/s44264-024-00013-5) | `engineering_agriculture` | `phylogenetic_hierarchical_tree` | `exact` | npj Sustainable Agriculture (2024) | 1.73 |
-|  | [`nature_machine_intel_10_1038_s42256_022_00568_3_fig_1_345927`](https://doi.org/10.1038/s42256-022-00568-3) | `ai_cs` | `phylogenetic_hierarchical_tree` | `exact` | Nature Machine Intelligence (2022) | 1.61 |
 |  | [`nature_methods_10_1038_s41592_026_03005_0_fig_5_758769`](https://doi.org/10.1038/s41592-026-03005-0) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | Nature Methods (2026) | 0.99 |
 |  | [`nature_ecology_evolu_10_1038_s41559_022_01885_x_fig_1_e056f2`](https://doi.org/10.1038/s41559-022-01885-x) | `earth_climate` | `phylogenetic_hierarchical_tree` | `exact` | Nature Ecology & Evolution (2022) | 1.47 |
 |  | [`communications_biolo_10_1038_s42003_026_10750_7_fig_4_5caa63`](https://doi.org/10.1038/s42003-026-10750-7) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | Communications Biology (2026) | 0.97 |
 |  | [`npj_digital_medicine_10_1038_s41746_024_01213_6_fig_2_df433d`](https://doi.org/10.1038/s41746-024-01213-6) | `ai_cs` | `phylogenetic_hierarchical_tree` | `exact` | npj Digital Medicine (2024) | 1.68 |
 |  | [`scientific_reports_10_1038_s41598_025_02691_8_fig_12_b23974`](https://doi.org/10.1038/s41598-025-02691-8) | `chemistry_materials` | `phylogenetic_hierarchical_tree` | `exact` | Scientific Reports (2025) | 0.80 |
+|  | [`plos_biology_10_1371_journal_pbio_3001769_fig_1_17d7d4`](https://doi.org/10.1371/journal.pbio.3001769) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | PLOS Biology (2022) | 0.85 |
 |  | [`communications_biolo_10_1038_s42003_026_10778_9_fig_2_4146c2`](https://doi.org/10.1038/s42003-026-10778-9) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | Communications Biology (2026) | 1.90 |
 |  | [`scientific_reports_10_1038_s41598_026_70735_8_fig_7_22e0b5`](https://doi.org/10.1038/s41598-026-70735-8) | `physics_astronomy` | `phylogenetic_hierarchical_tree` | `exact` | Scientific Reports (2026) | 0.87 |
 |  | [`plos_computational_b_10_1371_journal_pcbi_1012164_fig_1_48234f`](https://doi.org/10.1371/journal.pcbi.1012164) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | PLOS Computational Biology (2024) | 1.28 |
 |  | [`nature_communication_10_1038_s41467_026_80478_9_fig_3_5b52b4`](https://doi.org/10.1038/s41467-026-80478-9) | `multidisciplinary` | `phylogenetic_hierarchical_tree` | `exact` | Nature Communications (2026) | 0.97 |
+|  | [`communications_chemi_10_1038_s42004_025_01654_4_fig_4_e940d5`](https://doi.org/10.1038/s42004-025-01654-4) | `chemistry_materials` | `phylogenetic_hierarchical_tree` | `exact` | Communications Chemistry (2025) | 1.00 |
 |  | [`communications_biolo_10_1038_s42003_026_10927_0_fig_2_b3744b`](https://doi.org/10.1038/s42003-026-10927-0) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | Communications Biology (2026) | 1.99 |
 |  | [`nature_methods_10_1038_s41592_026_03126_6_fig_1_6abc6c`](https://doi.org/10.1038/s41592-026-03126-6) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | Nature Methods (2026) | 1.25 |
 |  | [`nature_10_1038_s41586_022_05165_3_fig_3_500d1c`](https://doi.org/10.1038/s41586-022-05165-3) | `multidisciplinary` | `phylogenetic_hierarchical_tree` | `exact` | Nature (2022) | 0.92 |
@@ -42,8 +42,8 @@ python -m corpus_library.fetch_library --template plot_phylogenetic_cladogram --
 |  | [`plos_computational_b_10_1371_journal_pcbi_1010378_fig_3_15d6a0`](https://doi.org/10.1371/journal.pcbi.1010378) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | PLOS Computational Biology (2022) | 1.54 |
 |  | [`communications_psych_10_1038_s44271_023_00022_z_fig_1_f2bbe6`](https://doi.org/10.1038/s44271-023-00022-z) | `econ_social` | `phylogenetic_hierarchical_tree` | `exact` | Communications Psychology (2023) | 0.72 |
 |  | [`nature_biotechnology_10_1038_s41587_023_01763_2_fig_1_011b2d`](https://doi.org/10.1038/s41587-023-01763-2) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | Nature Biotechnology (2024) | 3.32 |
+|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2404_18416_figure_14_28bb8e`](https://doi.org/10.48550/arxiv.2404.18416) | `ai_cs` | `phylogenetic_hierarchical_tree` | `exact` | arXiv (AI/CS CC-BY) (2024) | 0.81 |
 |  | [`nature_communication_10_1038_s41467_026_80439_2_fig_5_7dadf7`](https://doi.org/10.1038/s41467-026-80439-2) | `multidisciplinary` | `phylogenetic_hierarchical_tree` | `exact` | Nature Communications (2026) | 0.92 |
-|  | [`nature_ecology_evolu_10_1038_s41559_021_01652_4_fig_1_377dcc`](https://doi.org/10.1038/s41559-021-01652-4) | `earth_climate` | `phylogenetic_hierarchical_tree` | `exact` | Nature Ecology & Evolution (2022) | 1.92 |
 |  | [`communications_psych_10_1038_s44271_025_00381_9_fig_1_9871d1`](https://doi.org/10.1038/s44271-025-00381-9) | `econ_social` | `phylogenetic_hierarchical_tree` | `exact` | Communications Psychology (2026) | 0.80 |
 |  | [`nature_food_10_1038_s43016_024_01028_4_fig_1_5e3ff1`](https://doi.org/10.1038/s43016-024-01028-4) | `engineering_agriculture` | `phylogenetic_hierarchical_tree` | `exact` | Nature Food (2024) | 2.12 |
 |  | [`communications_biolo_10_1038_s42003_026_11074_2_fig_2_39f24e`](https://doi.org/10.1038/s42003-026-11074-2) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | Communications Biology (2026) | 1.44 |
@@ -54,6 +54,7 @@ python -m corpus_library.fetch_library --template plot_phylogenetic_cladogram --
 |  | [`plos_computational_b_10_1371_journal_pcbi_1010295_fig_1_fbee3e`](https://doi.org/10.1371/journal.pcbi.1010295) | `life_medicine` | `phylogenetic_hierarchical_tree` | `exact` | PLOS Computational Biology (2022) | 0.71 |
 |  | [`npj_digital_medicine_10_1038_s41746_024_01079_8_fig_2_cba6dd`](https://doi.org/10.1038/s41746-024-01079-8) | `ai_cs` | `phylogenetic_hierarchical_tree` | `exact` | npj Digital Medicine (2024) | 0.83 |
 |  | [`nature_food_10_1038_s43016_023_00734_9_fig_1_413c9a`](https://doi.org/10.1038/s43016-023-00734-9) | `engineering_agriculture` | `phylogenetic_hierarchical_tree` | `exact` | Nature Food (2023) | 0.90 |
+|  | [`geoscientific_model__10_5194_gmd_19_2627_2026_box_1_f881e3`](https://doi.org/10.5194/gmd-19-2627-2026) | `earth_climate` | `phylogenetic_hierarchical_tree` | `exact` | Geoscientific Model Development (2026) | 1.47 |
+|  | [`scientific_reports_10_1038_s41598_025_23133_5_fig_6_08c301`](https://doi.org/10.1038/s41598-025-23133-5) | `earth_climate` | `phylogenetic_hierarchical_tree` | `exact` | Scientific Reports (2025) | 0.93 |
 |  | [`npj_digital_medicine_10_1038_s41746_024_01010_1_fig_2_d61671`](https://doi.org/10.1038/s41746-024-01010-1) | `ai_cs` | `phylogenetic_hierarchical_tree` | `exact` | npj Digital Medicine (2024) | 0.83 |
-|  | [`geoscientific_model__10_5194_gmd_15_2973_2022_box_1_b97059`](https://doi.org/10.5194/gmd-15-2973-2022) | `earth_climate` | `phylogenetic_hierarchical_tree` | `exact` | Geoscientific Model Development (2022) | 0.60 |
 |  | [`npj_digital_medicine_10_1038_s41746_024_01010_1_fig_1_d83370`](https://doi.org/10.1038/s41746-024-01010-1) | `ai_cs` | `phylogenetic_hierarchical_tree` | `exact` | npj Digital Medicine (2024) | 1.30 |

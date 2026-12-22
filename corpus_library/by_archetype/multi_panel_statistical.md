@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `multi_panel_statistical` (3618 Figures)
+# Coarse Visual Archetype: `multi_panel_statistical` (3617 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype multi_panel_statistical --limit 30 --out corpus_library/downloaded
@@ -11,7 +11,7 @@ python -m corpus_library.fetch_library --archetype multi_panel_statistical --lim
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 495 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 482 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 454 |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 377 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 376 |
 | [`ai_cs`](../by_discipline/ai_cs.md) | 367 |
 | [`econ_social`](../by_discipline/econ_social.md) | 364 |
 
@@ -318,4 +318,4 @@ python -m corpus_library.fetch_library --archetype multi_panel_statistical --lim
 |  | [`nature_10_1038_s41586_022_04431_8_fig_2_77f61e`](https://doi.org/10.1038/s41586-022-04431-8) | `multidisciplinary` | `microscopy_histology_imaging` | Nature (2022) | 1200×1051 (1.14) |
 |  | [`communications_chemi_10_1038_s42004_026_02106_3_fig_5_93eb3f`](https://doi.org/10.1038/s42004-026-02106-3) | `chemistry_materials` | `roc_pr_calibration_curve` | Communications Chemistry (2026) | 1200×1452 (0.83) |
 
-> Showing top 300 of 3618 figures here for fast GitHub rendering. All 3618 records are in `catalog_index.json` and pullable via `fetch_library.py`.
+> Showing top 300 of 3617 figures here for fast GitHub rendering. All 3617 records are in `catalog_index.json` and pullable via `fetch_library.py`.

@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_forest_waterfall_attribution` (350 Matched Corpus Figures)
+# Built-In Python Template: `plot_forest_waterfall_attribution` (353 Matched Corpus Figures)
 
 - **Import**: `from templates.topjournal_styles import plot_forest_waterfall_attribution`
-- **Mapped Fine Archetypes**: `ablation_sensitivity_grid` (177), `forest_effect_size` (173)
+- **Mapped Fine Archetypes**: `ablation_sensitivity_grid` (177), `forest_effect_size` (176)
 ```bash
 python -m corpus_library.fetch_library --template plot_forest_waterfall_attribution --limit 20 --out corpus_library/downloaded
 ```
@@ -11,16 +11,16 @@ python -m corpus_library.fetch_library --template plot_forest_waterfall_attribut
 | ★ | [`scientific_reports_10_1038_s41598_026_67912_0_fig_6_ca56e9`](https://doi.org/10.1038/s41598-026-67912-0) | `ai_cs` | `ablation_sensitivity_grid` | `exact` | Scientific Reports (2026) | 0.75 |
 | ★ | [`scientific_reports_10_1038_s41598_026_65396_6_fig_3_712073`](https://doi.org/10.1038/s41598-026-65396-6) | `ai_cs` | `forest_effect_size` | `exact` | Scientific Reports (2026) | 0.57 |
 | ★ | [`hydrology_and_earth__10_5194_hess_27_139_2023_figure_3_79ba0b`](https://doi.org/10.5194/hess-27-139-2023) | `earth_climate` | `ablation_sensitivity_grid` | `exact` | Hydrology and Earth System Sciences (2023) | 3.28 |
+| ★ | [`communications_earth_10_1038_s43247_025_02506_8_fig_2_cbefff`](https://doi.org/10.1038/s43247-025-02506-8) | `earth_climate` | `forest_effect_size` | `exact` | Communications Earth & Environment (2025) | 1.80 |
+| ★ | [`scientific_reports_10_1038_s41598_026_47976_8_fig_4_411161`](https://doi.org/10.1038/s41598-026-47976-8) | `engineering_agriculture` | `forest_effect_size` | `exact` | Scientific Reports (2026) | 1.32 |
 | ★ | [`nature_methods_10_1038_s41592_026_03243_2_fig_2_e19b42`](https://doi.org/10.1038/s41592-026-03243-2) | `life_medicine` | `ablation_sensitivity_grid` | `exact` | Nature Methods (2026) | 1.28 |
 | ★ | [`nature_medicine_10_1038_s41591_023_02528_9_fig_2_bea081`](https://doi.org/10.1038/s41591-023-02528-9) | `life_medicine` | `forest_effect_size` | `exact` | Nature Medicine (2023) | 0.92 |
 | ★ | [`nature_communication_10_1038_s41467_026_78702_7_fig_3_43fd6f`](https://doi.org/10.1038/s41467-026-78702-7) | `multidisciplinary` | `forest_effect_size` | `exact` | Nature Communications (2026) | 1.23 |
+| ★ | [`nature_communication_10_1038_s41467_026_72508_3_fig_5_5a182b`](https://doi.org/10.1038/s41467-026-72508-3) | `physics_astronomy` | `ablation_sensitivity_grid` | `exact` | Nature Communications (2026) | 1.50 |
+| ★ | [`communications_engin_10_1038_s44172_026_00633_4_fig_5_aa9d97`](https://doi.org/10.1038/s44172-026-00633-4) | `engineering_agriculture` | `ablation_sensitivity_grid` | `exact` | Communications Engineering (2026) | 0.81 |
 | ★ | [`nature_human_behavio_10_1038_s41562_025_02369_1_fig_3_7be38b`](https://doi.org/10.1038/s41562-025-02369-1) | `econ_social` | `forest_effect_size` | `exact` | Nature Human Behaviour (2026) | 3.02 |
-| ★ | [`communications_earth_10_1038_s43247_026_03949_3_fig_2_78b34c`](https://doi.org/10.1038/s43247-026-03949-3) | `earth_climate` | `forest_effect_size` | `exact` | Communications Earth & Environment (2026) | 0.82 |
-| ★ | [`npj_computational_ma_10_1038_s41524_026_02272_x_fig_3_ed2648`](https://doi.org/10.1038/s41524-026-02272-x) | `chemistry_materials` | `ablation_sensitivity_grid` | `exact` | npj Computational Materials (2026) | 2.66 |
-| ★ | [`nature_food_10_1038_s43016_025_01176_1_fig_2_965942`](https://doi.org/10.1038/s43016-025-01176-1) | `engineering_agriculture` | `forest_effect_size` | `exact` | Nature Food (2025) | 0.97 |
-| ★ | [`humanities_and_socia_10_1057_s41599_024_03520_5_fig_3_b36c66`](https://doi.org/10.1057/s41599-024-03520-5) | `econ_social` | `ablation_sensitivity_grid` | `exact` | Humanities and Social Sciences Communications (2024) | 1.32 |
-| ★ | [`scientific_reports_10_1038_s41598_026_46004_z_fig_4_8436b5`](https://doi.org/10.1038/s41598-026-46004-z) | `engineering_agriculture` | `ablation_sensitivity_grid` | `exact` | Scientific Reports (2026) | 2.91 |
-| ★ | [`npj_quantum_informat_10_1038_s41534_023_00681_0_fig_3_0eeafc`](https://doi.org/10.1038/s41534-023-00681-0) | `physics_astronomy` | `ablation_sensitivity_grid` | `exact` | npj Quantum Information (2023) | 3.16 |
+| ★ | [`humanities_and_socia_10_1057_s41599_024_03520_5_fig_2_fd5f9b`](https://doi.org/10.1057/s41599-024-03520-5) | `econ_social` | `ablation_sensitivity_grid` | `exact` | Humanities and Social Sciences Communications (2024) | 2.34 |
+| ★ | [`scientific_reports_10_1038_s41598_026_46978_w_fig_5_ab70d3`](https://doi.org/10.1038/s41598-026-46978-w) | `chemistry_materials` | `ablation_sensitivity_grid` | `exact` | Scientific Reports (2026) | 1.76 |
 |  | [`nature_machine_intel_10_1038_s42256_021_00438_4_fig_3_873fe7`](https://doi.org/10.1038/s42256-021-00438-4) | `ai_cs` | `ablation_sensitivity_grid` | `exact` | Nature Machine Intelligence (2022) | 2.34 |
 |  | [`scientific_reports_10_1038_s41598_026_65397_5_fig_3_4039f1`](https://doi.org/10.1038/s41598-026-65397-5) | `ai_cs` | `ablation_sensitivity_grid` | `exact` | Scientific Reports (2026) | 1.86 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02738_8_fig_4_a2eaff`](https://doi.org/10.1038/s41746-026-02738-8) | `ai_cs` | `ablation_sensitivity_grid` | `exact` | npj Digital Medicine (2026) | 1.34 |
@@ -38,7 +38,6 @@ python -m corpus_library.fetch_library --template plot_forest_waterfall_attribut
 |  | [`nature_materials_10_1038_s41563_023_01771_2_fig_1_a598cf`](https://doi.org/10.1038/s41563-023-01771-2) | `chemistry_materials` | `forest_effect_size` | `exact` | Nature Materials (2024) | 2.37 |
 |  | [`scientific_reports_10_1038_s41598_026_56658_4_fig_5_5a23be`](https://doi.org/10.1038/s41598-026-56658-4) | `earth_climate` | `ablation_sensitivity_grid` | `exact` | Scientific Reports (2026) | 2.02 |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01606_2_fig_4_e6ecd8`](https://doi.org/10.1038/s41612-026-01606-2) | `earth_climate` | `ablation_sensitivity_grid` | `exact` | npj Climate and Atmospheric Science (2026) | 2.88 |
-|  | [`communications_earth_10_1038_s43247_025_02506_8_fig_2_cbefff`](https://doi.org/10.1038/s43247-025-02506-8) | `earth_climate` | `forest_effect_size` | `exact` | Communications Earth & Environment (2025) | 1.80 |
 |  | [`communications_psych_10_1038_s44271_025_00322_6_fig_6_8e1760`](https://doi.org/10.1038/s44271-025-00322-6) | `econ_social` | `ablation_sensitivity_grid` | `exact` | Communications Psychology (2025) | 1.89 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02486_5_fig_3_e1bbbb`](https://doi.org/10.1038/s41562-026-02486-5) | `econ_social` | `ablation_sensitivity_grid` | `exact` | Nature Human Behaviour (2026) | 1.03 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02533_1_fig_4_e7b335`](https://doi.org/10.1038/s41562-026-02533-1) | `econ_social` | `ablation_sensitivity_grid` | `exact` | Nature Human Behaviour (2026) | 2.00 |
@@ -56,7 +55,6 @@ python -m corpus_library.fetch_library --template plot_forest_waterfall_attribut
 |  | [`nature_human_behavio_10_1038_s41562_026_02556_8_fig_3_43db15`](https://doi.org/10.1038/s41562-026-02556-8) | `econ_social` | `forest_effect_size` | `exact` | Nature Human Behaviour (2026) | 1.21 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02505_5_fig_2_4ea37c`](https://doi.org/10.1038/s41562-026-02505-5) | `econ_social` | `forest_effect_size` | `exact` | Nature Human Behaviour (2026) | 0.88 |
 |  | [`communications_psych_10_1038_s44271_024_00055_y_fig_2_370692`](https://doi.org/10.1038/s44271-024-00055-y) | `econ_social` | `forest_effect_size` | `exact` | Communications Psychology (2024) | 1.25 |
-|  | [`scientific_reports_10_1038_s41598_026_47976_8_fig_4_411161`](https://doi.org/10.1038/s41598-026-47976-8) | `engineering_agriculture` | `forest_effect_size` | `exact` | Scientific Reports (2026) | 1.32 |
 |  | [`nature_medicine_10_1038_s41591_025_04009_7_fig_3_418bc3`](https://doi.org/10.1038/s41591-025-04009-7) | `life_medicine` | `forest_effect_size` | `exact` | Nature Medicine (2026) | 0.99 |
 |  | [`nature_medicine_10_1038_s41591_026_04331_8_fig_3_951cf4`](https://doi.org/10.1038/s41591-026-04331-8) | `life_medicine` | `forest_effect_size` | `exact` | Nature Medicine (2026) | 0.96 |
 |  | [`nature_medicine_10_1038_s41591_025_03693_9_fig_2_af5aa2`](https://doi.org/10.1038/s41591-025-03693-9) | `life_medicine` | `forest_effect_size` | `exact` | Nature Medicine (2025) | 1.03 |
@@ -84,19 +82,16 @@ python -m corpus_library.fetch_library --template plot_forest_waterfall_attribut
 |  | [`nature_10_1038_s41586_022_05477_4_fig_1_822936`](https://doi.org/10.1038/s41586-022-05477-4) | `multidisciplinary` | `forest_effect_size` | `exact` | Nature (2022) | 1.53 |
 |  | [`nature_10_1038_s41586_022_05165_3_fig_2_4da096`](https://doi.org/10.1038/s41586-022-05165-3) | `multidisciplinary` | `forest_effect_size` | `exact` | Nature (2022) | 0.77 |
 |  | [`nature_10_1038_s41586_024_07019_6_fig_3_49d28c`](https://doi.org/10.1038/s41586-024-07019-6) | `multidisciplinary` | `forest_effect_size` | `exact` | Nature (2024) | 2.69 |
-|  | [`nature_communication_10_1038_s41467_026_72508_3_fig_5_5a182b`](https://doi.org/10.1038/s41467-026-72508-3) | `physics_astronomy` | `ablation_sensitivity_grid` | `exact` | Nature Communications (2026) | 1.50 |
 |  | [`nature_communication_10_1038_s41467_026_75005_9_fig_3_554b12`](https://doi.org/10.1038/s41467-026-75005-9) | `physics_astronomy` | `ablation_sensitivity_grid` | `exact` | Nature Communications (2026) | 1.65 |
 |  | [`nature_communication_10_1038_s41467_026_78993_w_fig_4_50149d`](https://doi.org/10.1038/s41467-026-78993-w) | `physics_astronomy` | `forest_effect_size` | `exact` | Nature Communications (2026) | 1.45 |
 |  | [`nature_10_1038_s41586_026_11039_9_fig_2_bfe4df`](https://doi.org/10.1038/s41586-026-11039-9) | `multidisciplinary` | `forest_effect_size` | `exact` | Nature (2026) | 1.77 |
 |  | [`nature_human_behavio_10_1038_s41562_024_01907_7_fig_3_1a3f1b`](https://doi.org/10.1038/s41562-024-01907-7) | `econ_social` | `forest_effect_size` | `exact` | Nature Human Behaviour (2024) | 1.44 |
-|  | [`communications_engin_10_1038_s44172_026_00633_4_fig_5_aa9d97`](https://doi.org/10.1038/s44172-026-00633-4) | `engineering_agriculture` | `ablation_sensitivity_grid` | `exact` | Communications Engineering (2026) | 0.81 |
 |  | [`nature_ecology_evolu_10_1038_s41559_023_02206_6_fig_1_a5849b`](https://doi.org/10.1038/s41559-023-02206-6) | `earth_climate` | `ablation_sensitivity_grid` | `exact` | Nature Ecology & Evolution (2023) | 1.06 |
 |  | [`communications_earth_10_1038_s43247_025_02175_7_fig_4_32d66a`](https://doi.org/10.1038/s43247-025-02175-7) | `earth_climate` | `forest_effect_size` | `exact` | Communications Earth & Environment (2025) | 2.48 |
 |  | [`nature_human_behavio_10_1038_s41562_025_02121_9_fig_1_dd09b2`](https://doi.org/10.1038/s41562-025-02121-9) | `econ_social` | `forest_effect_size` | `exact` | Nature Human Behaviour (2025) | 3.48 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02505_5_fig_3_8c2ccf`](https://doi.org/10.1038/s41562-026-02505-5) | `econ_social` | `forest_effect_size` | `exact` | Nature Human Behaviour (2026) | 0.70 |
 |  | [`nature_immunology_10_1038_s41590_023_01588_w_fig_3_dd8d38`](https://doi.org/10.1038/s41590-023-01588-w) | `life_medicine` | `forest_effect_size` | `exact` | Nature Immunology (2023) | 0.95 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03109_z_fig_3_300c6c`](https://doi.org/10.1038/s41746-026-03109-z) | `ai_cs` | `forest_effect_size` | `exact` | npj Digital Medicine (2026) | 0.67 |
-|  | [`humanities_and_socia_10_1057_s41599_024_03520_5_fig_2_fd5f9b`](https://doi.org/10.1057/s41599-024-03520-5) | `econ_social` | `ablation_sensitivity_grid` | `exact` | Humanities and Social Sciences Communications (2024) | 2.34 |
 |  | [`communications_engin_10_1038_s44172_026_00767_5_fig_2_e04b5b`](https://doi.org/10.1038/s44172-026-00767-5) | `engineering_agriculture` | `ablation_sensitivity_grid` | `exact` | Communications Engineering (2026) | 0.70 |
 |  | [`nature_communication_10_1038_s41467_026_78509_6_fig_4_434d5c`](https://doi.org/10.1038/s41467-026-78509-6) | `multidisciplinary` | `forest_effect_size` | `exact` | Nature Communications (2026) | 1.08 |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01606_2_fig_2_c2bcfa`](https://doi.org/10.1038/s41612-026-01606-2) | `earth_climate` | `ablation_sensitivity_grid` | `exact` | npj Climate and Atmospheric Science (2026) | 1.39 |
@@ -137,7 +132,6 @@ python -m corpus_library.fetch_library --template plot_forest_waterfall_attribut
 |  | [`npj_digital_medicine_10_1038_s41746_026_03366_y_fig_5_d1df33`](https://doi.org/10.1038/s41746-026-03366-y) | `ai_cs` | `forest_effect_size` | `exact` | npj Digital Medicine (2026) | 2.13 |
 |  | [`scientific_reports_10_1038_s41598_026_46004_z_fig_3_dd71cb`](https://doi.org/10.1038/s41598-026-46004-z) | `engineering_agriculture` | `ablation_sensitivity_grid` | `exact` | Scientific Reports (2026) | 1.90 |
 |  | [`communications_psych_10_1038_s44271_026_00511_x_fig_4_7bf1e7`](https://doi.org/10.1038/s44271-026-00511-x) | `econ_social` | `forest_effect_size` | `exact` | Communications Psychology (2026) | 1.88 |
-|  | [`scientific_reports_10_1038_s41598_026_46978_w_fig_5_ab70d3`](https://doi.org/10.1038/s41598-026-46978-w) | `chemistry_materials` | `ablation_sensitivity_grid` | `exact` | Scientific Reports (2026) | 1.76 |
 |  | [`nature_computational_10_1038_s43588_021_00138_4_fig_1_5e3968`](https://doi.org/10.1038/s43588-021-00138-4) | `ai_cs` | `forest_effect_size` | `exact` | Nature Computational Science (2021) | 0.91 |
 |  | [`nature_medicine_10_1038_s41591_022_01925_w_fig_1_e6ee3b`](https://doi.org/10.1038/s41591-022-01925-w) | `life_medicine` | `forest_effect_size` | `exact` | Nature Medicine (2022) | 0.87 |
 |  | [`scientific_reports_10_1038_s41598_026_63133_7_fig_1_477ae7`](https://doi.org/10.1038/s41598-026-63133-7) | `ai_cs` | `ablation_sensitivity_grid` | `exact` | Scientific Reports (2026) | 3.27 |
@@ -196,6 +190,7 @@ python -m corpus_library.fetch_library --template plot_forest_waterfall_attribut
 |  | [`communications_chemi_10_1038_s42004_026_02122_3_fig_2_94e132`](https://doi.org/10.1038/s42004-026-02122-3) | `chemistry_materials` | `ablation_sensitivity_grid` | `exact` | Communications Chemistry (2026) | 0.84 |
 |  | [`npj_computational_ma_10_1038_s41524_026_02168_w_fig_5_176da7`](https://doi.org/10.1038/s41524-026-02168-w) | `chemistry_materials` | `ablation_sensitivity_grid` | `exact` | npj Computational Materials (2026) | 1.48 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02427_2_fig_2_477197`](https://doi.org/10.1038/s41562-026-02427-2) | `econ_social` | `forest_effect_size` | `exact` | Nature Human Behaviour (2026) | 2.01 |
+|  | [`communications_earth_10_1038_s43247_026_03949_3_fig_2_78b34c`](https://doi.org/10.1038/s43247-026-03949-3) | `earth_climate` | `forest_effect_size` | `exact` | Communications Earth & Environment (2026) | 0.82 |
 |  | [`nature_computational_10_1038_s43588_021_00183_z_fig_3_11a7e2`](https://doi.org/10.1038/s43588-021-00183-z) | `ai_cs` | `ablation_sensitivity_grid` | `exact` | Nature Computational Science (2022) | 1.87 |
 |  | [`communications_psych_10_1038_s44271_025_00379_3_fig_2_ad8138`](https://doi.org/10.1038/s44271-025-00379-3) | `econ_social` | `forest_effect_size` | `exact` | Communications Psychology (2026) | 1.27 |
 |  | [`nature_photonics_10_1038_s41566_024_01494_z_fig_2_d8c9fc`](https://doi.org/10.1038/s41566-024-01494-z) | `physics_astronomy` | `ablation_sensitivity_grid` | `exact` | Nature Photonics (2024) | 1.26 |
@@ -204,9 +199,14 @@ python -m corpus_library.fetch_library --template plot_forest_waterfall_attribut
 |  | [`communications_psych_10_1038_s44271_026_00523_7_fig_5_86d028`](https://doi.org/10.1038/s44271-026-00523-7) | `econ_social` | `forest_effect_size` | `exact` | Communications Psychology (2026) | 1.58 |
 |  | [`nature_human_behavio_10_1038_s41562_025_02394_0_fig_2_580edb`](https://doi.org/10.1038/s41562-025-02394-0) | `econ_social` | `forest_effect_size` | `exact` | Nature Human Behaviour (2026) | 1.54 |
 |  | [`npj_computational_ma_10_1038_s41524_026_02272_x_fig_2_dc1452`](https://doi.org/10.1038/s41524-026-02272-x) | `chemistry_materials` | `ablation_sensitivity_grid` | `exact` | npj Computational Materials (2026) | 2.12 |
+|  | [`npj_computational_ma_10_1038_s41524_026_02272_x_fig_3_ed2648`](https://doi.org/10.1038/s41524-026-02272-x) | `chemistry_materials` | `ablation_sensitivity_grid` | `exact` | npj Computational Materials (2026) | 2.66 |
 |  | [`communications_psych_10_1038_s44271_026_00440_9_fig_10_15ff40`](https://doi.org/10.1038/s44271-026-00440-9) | `econ_social` | `forest_effect_size` | `exact` | Communications Psychology (2026) | 0.38 |
+|  | [`nature_food_10_1038_s43016_025_01176_1_fig_2_965942`](https://doi.org/10.1038/s43016-025-01176-1) | `engineering_agriculture` | `forest_effect_size` | `exact` | Nature Food (2025) | 0.97 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03165_5_fig_4_07fb0b`](https://doi.org/10.1038/s41746-026-03165-5) | `ai_cs` | `forest_effect_size` | `exact` | npj Digital Medicine (2026) | 1.31 |
 |  | [`communications_psych_10_1038_s44271_025_00379_3_fig_3_65a08c`](https://doi.org/10.1038/s44271-025-00379-3) | `econ_social` | `forest_effect_size` | `exact` | Communications Psychology (2026) | 1.27 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03061_y_fig_2_9f6060`](https://doi.org/10.1038/s41746-026-03061-y) | `ai_cs` | `ablation_sensitivity_grid` | `exact` | npj Digital Medicine (2026) | 0.99 |
+|  | [`nature_medicine_10_1038_s41591_021_01630_0_fig_1_0ae87d`](https://doi.org/10.1038/s41591-021-01630-0) | `life_medicine` | `forest_effect_size` | `exact` | Nature Medicine (2022) | 1.57 |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02946_2_fig_1_b2f1b4`](https://doi.org/10.1038/s41746-026-02946-2) | `ai_cs` | `ablation_sensitivity_grid` | `exact` | npj Digital Medicine (2026) | 1.55 |
+|  | [`hydrology_and_earth__10_5194_hess_30_7885_2026_figure_4_71aece`](https://doi.org/10.5194/hess-30-7885-2026) | `earth_climate` | `forest_effect_size` | `exact` | Hydrology and Earth System Sciences (2026) | 1.47 |
 
-> Showing top 200 of 350 figures; all 350 are indexed in `catalog_index.json`.
+> Showing top 200 of 353 figures; all 353 are indexed in `catalog_index.json`.

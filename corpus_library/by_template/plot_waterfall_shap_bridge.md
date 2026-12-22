@@ -8,14 +8,13 @@ python -m corpus_library.fetch_library --template plot_waterfall_shap_bridge --l
 
 | ★ | Figure ID | Discipline | Fine Archetype | Match | Journal (Year) | AR |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| ★ | [`npj_digital_medicine_10_1038_s41746_026_03455_y_fig_4_e155f5`](https://doi.org/10.1038/s41746-026-03455-y) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2026) | 0.77 |
 | ★ | [`nature_medicine_10_1038_s41591_026_04657_3_fig_3_5cb9e2`](https://doi.org/10.1038/s41591-026-04657-3) | `life_medicine` | `waterfall_attribution_bridge` | `exact` | Nature Medicine (2026) | 0.82 |
 | ★ | [`nature_communication_10_1038_s41467_026_78309_y_fig_1_299947`](https://doi.org/10.1038/s41467-026-78309-y) | `multidisciplinary` | `waterfall_attribution_bridge` | `exact` | Nature Communications (2026) | 1.80 |
+| ★ | [`nature_human_behavio_10_1038_s41562_025_02231_4_fig_5_d95955`](https://doi.org/10.1038/s41562-025-02231-4) | `econ_social` | `waterfall_attribution_bridge` | `exact` | Nature Human Behaviour (2025) | 1.91 |
+| ★ | [`nature_water_10_1038_s44221_023_00126_0_fig_2_142958`](https://doi.org/10.1038/s44221-023-00126-0) | `engineering_agriculture` | `waterfall_attribution_bridge` | `exact` | Nature Water (2023) | 1.52 |
 | ★ | [`communications_earth_10_1038_s43247_026_04331_z_fig_4_acef22`](https://doi.org/10.1038/s43247-026-04331-z) | `earth_climate` | `waterfall_attribution_bridge` | `exact` | Communications Earth & Environment (2026) | 1.23 |
-| ★ | [`npj_digital_medicine_10_1038_s41746_026_03060_z_fig_3_13f8bd`](https://doi.org/10.1038/s41746-026-03060-z) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2026) | 1.00 |
-| ★ | [`nature_cities_10_1038_s44284_025_00260_8_fig_3_6081ed`](https://doi.org/10.1038/s44284-025-00260-8) | `econ_social` | `waterfall_attribution_bridge` | `exact` | Nature Cities (2025) | 2.12 |
-| ★ | [`nature_energy_10_1038_s41560_022_01057_y_fig_3_958dce`](https://doi.org/10.1038/s41560-022-01057-y) | `engineering_agriculture` | `waterfall_attribution_bridge` | `exact` | Nature Energy (2022) | 0.90 |
 |  | [`nature_computational_10_1038_s43588_022_00382_2_fig_3_f0c740`](https://doi.org/10.1038/s43588-022-00382-2) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | Nature Computational Science (2023) | 1.11 |
-|  | [`npj_digital_medicine_10_1038_s41746_026_03455_y_fig_4_e155f5`](https://doi.org/10.1038/s41746-026-03455-y) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2026) | 0.77 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03140_0_fig_2_7da6d9`](https://doi.org/10.1038/s41746-026-03140-0) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2026) | 0.53 |
 |  | [`nature_medicine_10_1038_s41591_025_04079_7_fig_2_5ff9d1`](https://doi.org/10.1038/s41591-025-04079-7) | `life_medicine` | `waterfall_attribution_bridge` | `exact` | Nature Medicine (2026) | 1.96 |
 |  | [`nature_medicine_10_1038_s41591_026_04306_9_fig_3_a92c47`](https://doi.org/10.1038/s41591-026-04306-9) | `life_medicine` | `waterfall_attribution_bridge` | `exact` | Nature Medicine (2026) | 0.76 |
@@ -28,12 +27,10 @@ python -m corpus_library.fetch_library --template plot_waterfall_shap_bridge --l
 |  | [`npj_digital_medicine_10_1038_s41746_026_02658_7_fig_3_9e935b`](https://doi.org/10.1038/s41746-026-02658-7) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2026) | 1.29 |
 |  | [`npj_quantum_informat_10_1038_s41534_026_01233_y_fig_1_71e156`](https://doi.org/10.1038/s41534-026-01233-y) | `physics_astronomy` | `waterfall_attribution_bridge` | `exact` | npj Quantum Information (2026) | 1.46 |
 |  | [`nature_communication_10_1038_s41467_026_78728_x_fig_4_c21fbe`](https://doi.org/10.1038/s41467-026-78728-x) | `multidisciplinary` | `waterfall_attribution_bridge` | `exact` | Nature Communications (2026) | 1.38 |
-|  | [`nature_human_behavio_10_1038_s41562_025_02231_4_fig_5_d95955`](https://doi.org/10.1038/s41562-025-02231-4) | `econ_social` | `waterfall_attribution_bridge` | `exact` | Nature Human Behaviour (2025) | 1.91 |
 |  | [`scientific_reports_10_1038_s41598_026_64405_y_fig_4_fd660b`](https://doi.org/10.1038/s41598-026-64405-y) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | Scientific Reports (2026) | 1.44 |
 |  | [`hydrology_and_earth__10_5194_hess_30_5647_2026_figure_21_0897a7`](https://doi.org/10.5194/hess-30-5647-2026) | `earth_climate` | `waterfall_attribution_bridge` | `exact` | Hydrology and Earth System Sciences (2026) | 1.53 |
 |  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2402_01761_figure_1_463460`](https://doi.org/10.48550/arxiv.2402.01761) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | arXiv (AI/CS CC-BY) (2024) | 1.80 |
 |  | [`scientific_reports_10_1038_s41598_026_68074_9_fig_4_3baf6e`](https://doi.org/10.1038/s41598-026-68074-9) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | Scientific Reports (2026) | 0.87 |
-|  | [`nature_water_10_1038_s44221_023_00126_0_fig_2_142958`](https://doi.org/10.1038/s44221-023-00126-0) | `engineering_agriculture` | `waterfall_attribution_bridge` | `exact` | Nature Water (2023) | 1.52 |
 |  | [`communications_chemi_10_1038_s42004_025_01530_1_fig_2_9b2916`](https://doi.org/10.1038/s42004-025-01530-1) | `chemistry_materials` | `waterfall_attribution_bridge` | `exact` | Communications Chemistry (2025) | 1.23 |
 |  | [`nature_cities_10_1038_s44284_026_00518_9_fig_3_f1e26d`](https://doi.org/10.1038/s44284-026-00518-9) | `econ_social` | `waterfall_attribution_bridge` | `exact` | Nature Cities (2026) | 1.46 |
 |  | [`communications_earth_10_1038_s43247_023_01196_4_fig_3_d11536`](https://doi.org/10.1038/s43247-023-01196-4) | `earth_climate` | `waterfall_attribution_bridge` | `exact` | Communications Earth & Environment (2024) | 1.32 |
@@ -49,12 +46,15 @@ python -m corpus_library.fetch_library --template plot_waterfall_shap_bridge --l
 |  | [`scientific_reports_10_1038_s41598_026_62071_8_fig_5_8222ea`](https://doi.org/10.1038/s41598-026-62071-8) | `engineering_agriculture` | `waterfall_attribution_bridge` | `exact` | Scientific Reports (2026) | 1.71 |
 |  | [`nature_communication_10_1038_s41467_026_78807_z_fig_2_98538c`](https://doi.org/10.1038/s41467-026-78807-z) | `multidisciplinary` | `waterfall_attribution_bridge` | `exact` | Nature Communications (2026) | 1.00 |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00837_4_fig_2_827741`](https://doi.org/10.1038/s41746-023-00837-4) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2023) | 1.66 |
+|  | [`npj_digital_medicine_10_1038_s41746_026_03060_z_fig_3_13f8bd`](https://doi.org/10.1038/s41746-026-03060-z) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2026) | 1.00 |
+|  | [`nature_cities_10_1038_s44284_025_00260_8_fig_3_6081ed`](https://doi.org/10.1038/s44284-025-00260-8) | `econ_social` | `waterfall_attribution_bridge` | `exact` | Nature Cities (2025) | 2.12 |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00970_0_fig_3_aa1cb2`](https://doi.org/10.1038/s41746-023-00970-0) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2024) | 1.48 |
 |  | [`npj_digital_medicine_10_1038_s41746_024_01185_7_fig_2_a0a683`](https://doi.org/10.1038/s41746-024-01185-7) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2024) | 0.75 |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00896_7_fig_3_ed07e6`](https://doi.org/10.1038/s41746-023-00896-7) | `ai_cs` | `waterfall_attribution_bridge` | `exact` | npj Digital Medicine (2023) | 1.44 |
 |  | [`nature_energy_10_1038_s41560_022_01065_y_fig_2_b3315b`](https://doi.org/10.1038/s41560-022-01065-y) | `engineering_agriculture` | `waterfall_attribution_bridge` | `exact` | Nature Energy (2022) | 1.03 |
 |  | [`nature_climate_chang_10_1038_s41558_022_01356_y_fig_3_35fa47`](https://doi.org/10.1038/s41558-022-01356-y) | `earth_climate` | `waterfall_attribution_bridge` | `exact` | Nature Climate Change (2022) | 1.05 |
 |  | [`nature_human_behavio_10_1038_s41562_024_01884_x_fig_3_a71725`](https://doi.org/10.1038/s41562-024-01884-x) | `econ_social` | `waterfall_attribution_bridge` | `exact` | Nature Human Behaviour (2024) | 2.01 |
+|  | [`nature_energy_10_1038_s41560_022_01057_y_fig_3_958dce`](https://doi.org/10.1038/s41560-022-01057-y) | `engineering_agriculture` | `waterfall_attribution_bridge` | `exact` | Nature Energy (2022) | 0.90 |
 |  | [`communications_psych_10_1038_s44271_026_00523_7_fig_4_e76745`](https://doi.org/10.1038/s44271-026-00523-7) | `econ_social` | `waterfall_attribution_bridge` | `exact` | Communications Psychology (2026) | 1.59 |
 |  | [`nature_ecology_evolu_10_1038_s41559_021_01652_4_fig_3_b151d7`](https://doi.org/10.1038/s41559-021-01652-4) | `earth_climate` | `waterfall_attribution_bridge` | `exact` | Nature Ecology & Evolution (2022) | 1.48 |
 |  | [`nature_medicine_10_1038_s41591_022_02049_x_fig_1_664394`](https://doi.org/10.1038/s41591-022-02049-x) | `life_medicine` | `waterfall_attribution_bridge` | `exact` | Nature Medicine (2022) | 3.77 |

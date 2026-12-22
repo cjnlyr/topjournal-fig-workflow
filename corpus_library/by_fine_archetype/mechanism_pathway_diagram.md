@@ -1,22 +1,22 @@
-# Fine Archetype: `mechanism_pathway_diagram` (523 Verified Figures)
+# Fine Archetype: `mechanism_pathway_diagram` (527 Verified Figures)
 
 - **Recommended Template**: [`plot_nature_stage_architecture`](../by_template/plot_nature_stage_architecture.md) (`templates.topjournal_styles`, match=`exact`)
 - **Summary**: Conceptual mechanism/pathway schematic using flat pastel nodes and crisp arrows.
-- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `417` / `104`
+- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `417` / `108`
 ```bash
 python -m corpus_library.fetch_library --fine-archetype mechanism_pathway_diagram --limit 25 --out corpus_library/downloaded
 ```
 
 | Discipline | Count |
 | :--- | :---: |
-| [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 118 |
+| [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 119 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 114 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 111 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 47 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 43 |
 | [`econ_social`](../by_discipline/econ_social.md) | 42 |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 42 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 32 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 17 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 19 |
 
 | ★ | Figure ID | Discipline | Source | Conf | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
@@ -184,8 +184,8 @@ python -m corpus_library.fetch_library --fine-archetype mechanism_pathway_diagra
 |  | [`nature_communication_10_1038_s41467_026_79173_6_fig_2_ae2afe`](https://doi.org/10.1038/s41467-026-79173-6) | `physics_astronomy` | `seed_caption_siglip` | 0.96 | Nature Communications (2026) | 1200×754 (1.59) |
 |  | [`npj_quantum_informat_10_1038_s41534_022_00644_x_fig_1_7fe5c5`](https://doi.org/10.1038/s41534-022-00644-x) | `physics_astronomy` | `seed_caption_siglip` | 0.96 | npj Quantum Information (2022) | 1200×538 (2.23) |
 |  | [`communications_chemi_10_1038_s42004_025_01447_9_fig_1_8f3013`](https://doi.org/10.1038/s42004-025-01447-9) | `chemistry_materials` | `seed_caption_siglip` | 0.96 | Communications Chemistry (2025) | 1200×897 (1.34) |
-|  | [`nature_food_10_1038_s43016_026_01295_3_fig_3_721f25`](https://doi.org/10.1038/s43016-026-01295-3) | `engineering_agriculture` | `seed_caption_siglip` | 0.96 | Nature Food (2026) | 1200×1277 (0.94) |
 |  | [`nature_machine_intel_10_1038_s42256_025_01052_4_fig_1_db6014`](https://doi.org/10.1038/s42256-025-01052-4) | `ai_cs` | `seed_caption_siglip` | 0.96 | Nature Machine Intelligence (2025) | 1200×581 (2.06) |
+|  | [`nature_food_10_1038_s43016_026_01295_3_fig_3_721f25`](https://doi.org/10.1038/s43016-026-01295-3) | `engineering_agriculture` | `seed_caption_siglip` | 0.96 | Nature Food (2026) | 1200×1277 (0.94) |
 |  | [`nature_human_behavio_10_1038_s41562_026_02445_0_fig_1_ef6f26`](https://doi.org/10.1038/s41562-026-02445-0) | `econ_social` | `seed_caption_siglip` | 0.96 | Nature Human Behaviour (2026) | 1200×749 (1.60) |
 |  | [`nature_water_10_1038_s44221_023_00150_0_fig_1_b72290`](https://doi.org/10.1038/s44221-023-00150-0) | `engineering_agriculture` | `seed_caption_siglip` | 0.96 | Nature Water (2023) | 1200×1166 (1.03) |
 |  | [`nature_chemistry_10_1038_s41557_024_01476_2_fig_2_2105e4`](https://doi.org/10.1038/s41557-024-01476-2) | `chemistry_materials` | `seed_caption_siglip` | 0.96 | Nature Chemistry (2024) | 1200×1369 (0.88) |
@@ -199,10 +199,10 @@ python -m corpus_library.fetch_library --fine-archetype mechanism_pathway_diagra
 |  | [`communications_engin_10_1038_s44172_026_00667_8_fig_1_1df719`](https://doi.org/10.1038/s44172-026-00667-8) | `engineering_agriculture` | `seed_caption_siglip` | 0.95 | Communications Engineering (2026) | 1200×869 (1.38) |
 |  | [`nature_neuroscience_10_1038_s41593_023_01456_8_fig_3_2aa20c`](https://doi.org/10.1038/s41593-023-01456-8) | `life_medicine` | `seed_caption_siglip` | 0.95 | Nature Neuroscience (2023) | 1200×1335 (0.90) |
 |  | [`communications_engin_10_1038_s44172_024_00233_0_fig_2_9dacae`](https://doi.org/10.1038/s44172-024-00233-0) | `engineering_agriculture` | `seed_caption_siglip` | 0.95 | Communications Engineering (2024) | 1200×635 (1.89) |
-|  | [`communications_psych_10_1038_s44271_026_00525_5_fig_1_20e707`](https://doi.org/10.1038/s44271-026-00525-5) | `econ_social` | `seed_caption_siglip` | 0.95 | Communications Psychology (2026) | 1200×634 (1.89) |
 |  | [`nature_10_1038_s41586_026_11113_2_fig_5_b6bce8`](https://doi.org/10.1038/s41586-026-11113-2) | `multidisciplinary` | `seed_caption_siglip` | 0.95 | Nature (2026) | 1200×807 (1.49) |
-|  | [`nature_synthesis_10_1038_s44160_024_00719_x_fig_1_346021`](https://doi.org/10.1038/s44160-024-00719-x) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | Nature Synthesis (2025) | 1200×962 (1.25) |
+|  | [`communications_psych_10_1038_s44271_026_00525_5_fig_1_20e707`](https://doi.org/10.1038/s44271-026-00525-5) | `econ_social` | `seed_caption_siglip` | 0.95 | Communications Psychology (2026) | 1200×634 (1.89) |
 |  | [`npj_quantum_informat_10_1038_s41534_022_00666_5_fig_1_1d6a93`](https://doi.org/10.1038/s41534-022-00666-5) | `physics_astronomy` | `seed_caption_siglip` | 0.95 | npj Quantum Information (2022) | 952×514 (1.85) |
+|  | [`nature_synthesis_10_1038_s44160_024_00719_x_fig_1_346021`](https://doi.org/10.1038/s44160-024-00719-x) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | Nature Synthesis (2025) | 1200×962 (1.25) |
 |  | [`communications_mater_10_1038_s43246_026_01234_6_fig_2_8b98cb`](https://doi.org/10.1038/s43246-026-01234-6) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | Communications Materials (2026) | 1200×1080 (1.11) |
 |  | [`communications_chemi_10_1038_s42004_026_01929_4_fig_2_c80aca`](https://doi.org/10.1038/s42004-026-01929-4) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | Communications Chemistry (2026) | 830×1600 (0.52) |
 |  | [`nature_communication_10_1038_s41467_026_79538_x_fig_1_0a0bd8`](https://doi.org/10.1038/s41467-026-79538-x) | `physics_astronomy` | `seed_caption_siglip` | 0.95 | Nature Communications (2026) | 1000×1425 (0.70) |
@@ -220,8 +220,8 @@ python -m corpus_library.fetch_library --fine-archetype mechanism_pathway_diagra
 |  | [`communications_chemi_10_1038_s42004_026_01901_2_fig_4_02f3f1`](https://doi.org/10.1038/s42004-026-01901-2) | `chemistry_materials` | `seed_caption_siglip` | 0.94 | Communications Chemistry (2026) | 1200×469 (2.56) |
 |  | [`communications_mater_10_1038_s43246_022_00310_x_fig_1_d5c99a`](https://doi.org/10.1038/s43246-022-00310-x) | `chemistry_materials` | `seed_caption_siglip` | 0.94 | Communications Materials (2022) | 1200×561 (2.14) |
 |  | [`communications_mater_10_1038_s43246_022_00288_6_fig_1_4e903b`](https://doi.org/10.1038/s43246-022-00288-6) | `chemistry_materials` | `seed_caption_siglip` | 0.94 | Communications Materials (2022) | 1200×599 (2.00) |
-|  | [`communications_engin_10_1038_s44172_025_00557_5_fig_4_d49eb4`](https://doi.org/10.1038/s44172-025-00557-5) | `engineering_agriculture` | `seed_caption_siglip` | 0.94 | Communications Engineering (2025) | 1200×504 (2.38) |
 |  | [`communications_physi_10_1038_s42005_026_02884_1_fig_1_3e8573`](https://doi.org/10.1038/s42005-026-02884-1) | `physics_astronomy` | `seed_caption_siglip` | 0.94 | Communications Physics (2026) | 1200×623 (1.93) |
+|  | [`communications_engin_10_1038_s44172_025_00557_5_fig_4_d49eb4`](https://doi.org/10.1038/s44172-025-00557-5) | `engineering_agriculture` | `seed_caption_siglip` | 0.94 | Communications Engineering (2025) | 1200×504 (2.38) |
 |  | [`scientific_reports_10_1038_s41598_026_64405_y_fig_2_8bd4a4`](https://doi.org/10.1038/s41598-026-64405-y) | `ai_cs` | `seed_caption_siglip` | 0.94 | Scientific Reports (2026) | 1200×775 (1.55) |
 |  | [`atmospheric_chemistr_10_5194_acp_22_2173_2022_figure_1_782b94`](https://doi.org/10.5194/acp-22-2173-2022) | `earth_climate` | `seed_caption_siglip` | 0.94 | Atmospheric Chemistry and Physics (2022) | 1600×1303 (1.23) |
 |  | [`nature_ecology_evolu_10_1038_s41559_022_01737_8_fig_1_f9dfc1`](https://doi.org/10.1038/s41559-022-01737-8) | `earth_climate` | `seed_caption_siglip` | 0.94 | Nature Ecology & Evolution (2022) | 1200×1519 (0.79) |
@@ -271,4 +271,4 @@ python -m corpus_library.fetch_library --fine-archetype mechanism_pathway_diagra
 |  | [`nature_communication_10_1038_s41467_026_79376_x_fig_2_340cda`](https://doi.org/10.1038/s41467-026-79376-x) | `multidisciplinary` | `seed_caption_siglip` | 0.92 | Nature Communications (2026) | 1200×1269 (0.95) |
 |  | [`communications_physi_10_1038_s42005_026_02922_y_fig_4_5ac277`](https://doi.org/10.1038/s42005-026-02922-y) | `physics_astronomy` | `seed_caption_siglip` | 0.92 | Communications Physics (2026) | 1000×682 (1.47) |
 
-> Showing top 250 of 523 figures for fast web preview; all 523 are in `catalog_index.json`.
+> Showing top 250 of 527 figures for fast web preview; all 527 are in `catalog_index.json`.

@@ -1,17 +1,17 @@
-# Fine Archetype: `geospatial_choropleth_map` (322 Verified Figures)
+# Fine Archetype: `geospatial_choropleth_map` (330 Verified Figures)
 
 - **Recommended Template**: [`plot_clustered_heatmap_annotated`](../by_template/plot_clustered_heatmap_annotated.md) (`templates.extended_templates`, match=`companion_composite`)
 - **Summary**: Spatial grid / regional map (pair with matrix/trend companion panel; use cartopy/geopandas for polygons).
-- **Fine Centroids ★**: `7` | **Seed / SigLIP-Proto**: `131` / `185`
+- **Fine Centroids ★**: `7` | **Seed / SigLIP-Proto**: `131` / `193`
 ```bash
 python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_map --limit 25 --out corpus_library/downloaded
 ```
 
 | Discipline | Count |
 | :--- | :---: |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 169 |
-| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 50 |
-| [`econ_social`](../by_discipline/econ_social.md) | 47 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 174 |
+| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 52 |
+| [`econ_social`](../by_discipline/econ_social.md) | 48 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 26 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 13 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 11 |
@@ -20,13 +20,13 @@ python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_ma
 
 | ★ | Figure ID | Discipline | Source | Conf | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| ★ | [`nature_geoscience_10_1038_s41561_024_01402_8_fig_1_a49de6`](https://doi.org/10.1038/s41561-024-01402-8) | `earth_climate` | `seed_caption_siglip` | 0.99 | Nature Geoscience (2024) | 1200×1201 (1.00) |
 | ★ | [`nature_cities_10_1038_s44284_026_00511_2_fig_3_7eceea`](https://doi.org/10.1038/s44284-026-00511-2) | `econ_social` | `seed_caption_siglip` | 0.99 | Nature Cities (2026) | 1200×404 (2.97) |
+| ★ | [`communications_biolo_10_1038_s42003_026_10626_w_fig_2_af6348`](https://doi.org/10.1038/s42003-026-10626-w) | `life_medicine` | `seed_caption_siglip` | 0.99 | Communications Biology (2026) | 1200×1483 (0.81) |
 | ★ | [`nature_communication_10_1038_s41467_026_78927_6_fig_3_6b3ee5`](https://doi.org/10.1038/s41467-026-78927-6) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1582 (0.76) |
 | ★ | [`nature_physics_10_1038_s41567_023_02089_1_fig_1_d211ab`](https://doi.org/10.1038/s41567-023-02089-1) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Nature Physics (2023) | 1200×625 (1.92) |
-| ★ | [`nature_geoscience_10_1038_s41561_023_01125_2_fig_1_079de1`](https://doi.org/10.1038/s41561-023-01125-2) | `earth_climate` | `siglip_prototype` | 0.89 | Nature Geoscience (2023) | 1200×1191 (1.01) |
-| ★ | [`communications_biolo_10_1038_s42003_022_03638_9_fig_3_b3b6d1`](https://doi.org/10.1038/s42003-022-03638-9) | `life_medicine` | `siglip_prototype` | 0.87 | Communications Biology (2022) | 1200×1086 (1.10) |
-| ★ | [`nature_water_10_1038_s44221_024_00194_w_fig_2_a450c7`](https://doi.org/10.1038/s44221-024-00194-w) | `engineering_agriculture` | `siglip_prototype` | 0.87 | Nature Water (2024) | 1200×1198 (1.00) |
-| ★ | [`nature_machine_intel_10_1038_s42256_023_00652_2_fig_2_cb9673`](https://doi.org/10.1038/s42256-023-00652-2) | `ai_cs` | `siglip_prototype` | 0.69 | Nature Machine Intelligence (2023) | 1200×470 (2.55) |
+| ★ | [`nature_water_10_1038_s44221_024_00206_9_fig_3_e872e8`](https://doi.org/10.1038/s44221-024-00206-9) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Nature Water (2024) | 1200×932 (1.29) |
+| ★ | [`scientific_data_10_1038_s41597_026_09143_6_fig_6_1ca398`](https://doi.org/10.1038/s41597-026-09143-6) | `ai_cs` | `seed_caption_siglip` | 0.95 | Scientific Data (2026) | 1200×733 (1.64) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02344_y_fig_7_1b7109`](https://doi.org/10.1038/s41524-026-02344-y) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | npj Computational Materials (2026) | 1200×1380 (0.87) |
 |  | [`communications_earth_10_1038_s43247_022_00603_6_fig_2_956f43`](https://doi.org/10.1038/s43247-022-00603-6) | `earth_climate` | `seed_caption_siglip` | 0.99 | Communications Earth & Environment (2022) | 1200×712 (1.69) |
 |  | [`communications_earth_10_1038_s43247_026_03990_2_fig_1_14a455`](https://doi.org/10.1038/s43247-026-03990-2) | `earth_climate` | `seed_caption_siglip` | 0.99 | Communications Earth & Environment (2026) | 1200×630 (1.91) |
@@ -37,7 +37,6 @@ python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_ma
 |  | [`nature_ecology_evolu_10_1038_s41559_024_02564_9_fig_3_22235a`](https://doi.org/10.1038/s41559-024-02564-9) | `earth_climate` | `seed_caption_siglip` | 0.99 | Nature Ecology & Evolution (2024) | 1200×1327 (0.90) |
 |  | [`nature_geoscience_10_1038_s41561_023_01126_1_fig_2_37765c`](https://doi.org/10.1038/s41561-023-01126-1) | `earth_climate` | `seed_caption_siglip` | 0.99 | Nature Geoscience (2023) | 1200×753 (1.59) |
 |  | [`nature_geoscience_10_1038_s41561_023_01126_1_fig_3_ede58f`](https://doi.org/10.1038/s41561-023-01126-1) | `earth_climate` | `seed_caption_siglip` | 0.99 | Nature Geoscience (2023) | 1200×614 (1.95) |
-|  | [`nature_geoscience_10_1038_s41561_024_01402_8_fig_1_a49de6`](https://doi.org/10.1038/s41561-024-01402-8) | `earth_climate` | `seed_caption_siglip` | 0.99 | Nature Geoscience (2024) | 1200×1201 (1.00) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00365_8_fig_3_4b1964`](https://doi.org/10.1038/s41612-023-00365-8) | `earth_climate` | `seed_caption_siglip` | 0.99 | npj Climate and Atmospheric Science (2023) | 1200×533 (2.25) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00512_1_fig_2_d6bf55`](https://doi.org/10.1038/s41612-023-00512-1) | `earth_climate` | `seed_caption_siglip` | 0.99 | npj Climate and Atmospheric Science (2023) | 1200×1143 (1.05) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_024_00708_z_fig_2_ce7a1b`](https://doi.org/10.1038/s41612-024-00708-z) | `earth_climate` | `seed_caption_siglip` | 0.99 | npj Climate and Atmospheric Science (2024) | 1200×1106 (1.08) |
@@ -48,7 +47,6 @@ python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_ma
 |  | [`nature_energy_10_1038_s41560_023_01304_w_fig_2_ca8560`](https://doi.org/10.1038/s41560-023-01304-w) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Nature Energy (2023) | 1200×791 (1.52) |
 |  | [`nature_food_10_1038_s43016_024_00968_1_fig_2_d81668`](https://doi.org/10.1038/s43016-024-00968-1) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Nature Food (2024) | 1089×1600 (0.68) |
 |  | [`scientific_reports_10_1038_s41598_026_46726_0_fig_1_8a6fc0`](https://doi.org/10.1038/s41598-026-46726-0) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×1195 (1.00) |
-|  | [`communications_biolo_10_1038_s42003_026_10626_w_fig_2_af6348`](https://doi.org/10.1038/s42003-026-10626-w) | `life_medicine` | `seed_caption_siglip` | 0.99 | Communications Biology (2026) | 1200×1483 (0.81) |
 |  | [`communications_biolo_10_1038_s42003_026_11067_1_fig_1_6946f0`](https://doi.org/10.1038/s42003-026-11067-1) | `life_medicine` | `seed_caption_siglip` | 0.99 | Communications Biology (2026) | 1200×1375 (0.87) |
 |  | [`nature_methods_10_1038_s41592_026_03314_4_fig_3_6c871d`](https://doi.org/10.1038/s41592-026-03314-4) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2026) | 1200×1433 (0.84) |
 |  | [`nature_10_1038_s41586_026_11156_5_fig_3_2cc3bc`](https://doi.org/10.1038/s41586-026-11156-5) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×558 (2.15) |
@@ -58,7 +56,6 @@ python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_ma
 |  | [`nature_sustainabilit_10_1038_s41893_022_00994_6_fig_2_4f7da1`](https://doi.org/10.1038/s41893-022-00994-6) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Nature Sustainability (2022) | 1200×1108 (1.08) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01680_6_fig_1_73925e`](https://doi.org/10.1038/s41612-026-01680-6) | `earth_climate` | `seed_caption_siglip` | 0.99 | npj Climate and Atmospheric Science (2026) | 1200×1311 (0.92) |
 |  | [`nature_climate_chang_10_1038_s41558_021_01265_6_fig_3_e5779d`](https://doi.org/10.1038/s41558-021-01265-6) | `earth_climate` | `seed_caption_siglip` | 0.99 | Nature Climate Change (2022) | 1050×1600 (0.66) |
-|  | [`nature_water_10_1038_s44221_024_00206_9_fig_3_e872e8`](https://doi.org/10.1038/s44221-024-00206-9) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Nature Water (2024) | 1200×932 (1.29) |
 |  | [`nature_10_1038_s41586_026_11209_9_fig_2_c69d07`](https://doi.org/10.1038/s41586-026-11209-9) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×1099 (1.09) |
 |  | [`nature_10_1038_s41586_022_05435_0_fig_1_15429e`](https://doi.org/10.1038/s41586-022-05435-0) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2022) | 1200×844 (1.42) |
 |  | [`communications_earth_10_1038_s43247_026_03990_2_fig_2_dd4fc0`](https://doi.org/10.1038/s43247-026-03990-2) | `earth_climate` | `seed_caption_siglip` | 0.99 | Communications Earth & Environment (2026) | 1200×912 (1.32) |
@@ -98,7 +95,6 @@ python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_ma
 |  | [`nature_cities_10_1038_s44284_025_00239_5_fig_3_9372ca`](https://doi.org/10.1038/s44284-025-00239-5) | `econ_social` | `seed_caption_siglip` | 0.95 | Nature Cities (2025) | 1200×588 (2.04) |
 |  | [`nature_10_1038_s41586_026_11199_8_fig_3_a88a78`](https://doi.org/10.1038/s41586-026-11199-8) | `multidisciplinary` | `seed_caption_siglip` | 0.95 | Nature (2026) | 1200×929 (1.29) |
 |  | [`nature_geoscience_10_1038_s41561_022_01035_9_fig_2_c46595`](https://doi.org/10.1038/s41561-022-01035-9) | `earth_climate` | `seed_caption_siglip` | 0.95 | Nature Geoscience (2022) | 1200×1005 (1.19) |
-|  | [`scientific_data_10_1038_s41597_026_09143_6_fig_6_1ca398`](https://doi.org/10.1038/s41597-026-09143-6) | `ai_cs` | `seed_caption_siglip` | 0.95 | Scientific Data (2026) | 1200×733 (1.64) |
 |  | [`earth_system_science_10_5194_essd_18_9505_2026_figure_4_a460f8`](https://doi.org/10.5194/essd-18-9505-2026) | `earth_climate` | `seed_caption_siglip` | 0.95 | Earth System Science Data (2026) | 1600×1333 (1.20) |
 |  | [`earth_system_science_10_5194_essd_18_8903_2026_figure_11_2d14f3`](https://doi.org/10.5194/essd-18-8903-2026) | `earth_climate` | `seed_caption_siglip` | 0.95 | Earth System Science Data (2026) | 1278×1600 (0.80) |
 |  | [`communications_earth_10_1038_s43247_026_03720_8_fig_2_a68662`](https://doi.org/10.1038/s43247-026-03720-8) | `earth_climate` | `seed_caption_siglip` | 0.95 | Communications Earth & Environment (2026) | 1200×518 (2.32) |
@@ -156,11 +152,14 @@ python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_ma
 |  | [`scientific_reports_10_1038_s41598_026_65952_0_fig_6_5a6b1f`](https://doi.org/10.1038/s41598-026-65952-0) | `ai_cs` | `seed_caption_siglip` | 0.81 | Scientific Reports (2026) | 1200×1141 (1.05) |
 |  | [`earth_system_science_10_5194_essd_14_3835_2022_figure_1_0aded9`](https://doi.org/10.5194/essd-14-3835-2022) | `earth_climate` | `seed_caption_siglip` | 0.77 | Earth System Science Data (2022) | 1296×1600 (0.81) |
 |  | [`nature_geoscience_10_1038_s41561_022_01122_x_fig_1_0cf87f`](https://doi.org/10.1038/s41561-022-01122-x) | `earth_climate` | `siglip_prototype` | 0.89 | Nature Geoscience (2023) | 1200×1180 (1.02) |
+|  | [`nature_geoscience_10_1038_s41561_023_01125_2_fig_1_079de1`](https://doi.org/10.1038/s41561-023-01125-2) | `earth_climate` | `siglip_prototype` | 0.89 | Nature Geoscience (2023) | 1200×1191 (1.01) |
 |  | [`nature_geoscience_10_1038_s41561_023_01125_2_fig_3_8db651`](https://doi.org/10.1038/s41561-023-01125-2) | `earth_climate` | `siglip_prototype` | 0.89 | Nature Geoscience (2023) | 1200×956 (1.25) |
 |  | [`nature_geoscience_10_1038_s41561_024_01384_7_fig_3_d3c893`](https://doi.org/10.1038/s41561-024-01384-7) | `earth_climate` | `siglip_prototype` | 0.89 | Nature Geoscience (2024) | 1200×718 (1.67) |
 |  | [`nature_climate_chang_10_1038_s41558_022_01309_5_fig_2_665f5d`](https://doi.org/10.1038/s41558-022-01309-5) | `earth_climate` | `siglip_prototype` | 0.88 | Nature Climate Change (2022) | 1013×1392 (0.73) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01613_3_fig_5_85e9ee`](https://doi.org/10.1038/s41612-026-01613-3) | `earth_climate` | `siglip_prototype` | 0.88 | npj Climate and Atmospheric Science (2026) | 1200×1305 (0.92) |
 |  | [`nature_climate_chang_10_1038_s41558_022_01309_5_fig_1_c2a66e`](https://doi.org/10.1038/s41558-022-01309-5) | `earth_climate` | `siglip_prototype` | 0.88 | Nature Climate Change (2022) | 1200×853 (1.41) |
+|  | [`communications_biolo_10_1038_s42003_022_03638_9_fig_3_b3b6d1`](https://doi.org/10.1038/s42003-022-03638-9) | `life_medicine` | `siglip_prototype` | 0.87 | Communications Biology (2022) | 1200×1086 (1.10) |
+|  | [`nature_water_10_1038_s44221_024_00194_w_fig_2_a450c7`](https://doi.org/10.1038/s44221-024-00194-w) | `engineering_agriculture` | `siglip_prototype` | 0.87 | Nature Water (2024) | 1200×1198 (1.00) |
 |  | [`nature_food_10_1038_s43016_022_00657_x_fig_2_9ea790`](https://doi.org/10.1038/s43016-022-00657-x) | `engineering_agriculture` | `siglip_prototype` | 0.85 | Nature Food (2023) | 1200×721 (1.66) |
 |  | [`communications_biolo_10_1038_s42003_022_03638_9_fig_2_d0a356`](https://doi.org/10.1038/s42003-022-03638-9) | `life_medicine` | `siglip_prototype` | 0.85 | Communications Biology (2022) | 1200×1090 (1.10) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_021_00224_4_fig_1_af76b7`](https://doi.org/10.1038/s41612-021-00224-4) | `earth_climate` | `siglip_prototype` | 0.85 | npj Climate and Atmospheric Science (2022) | 1200×943 (1.27) |
@@ -232,6 +231,7 @@ python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_ma
 |  | [`nature_food_10_1038_s43016_026_01317_0_fig_2_824a3d`](https://doi.org/10.1038/s43016-026-01317-0) | `engineering_agriculture` | `siglip_prototype` | 0.78 | Nature Food (2026) | 1200×1397 (0.86) |
 |  | [`communications_earth_10_1038_s43247_026_03925_x_fig_1_2dac36`](https://doi.org/10.1038/s43247-026-03925-x) | `earth_climate` | `seed_caption_clean_refill` | 0.78 | Communications Earth & Environment (2026) | 1200×834 (1.44) |
 |  | [`nature_medicine_10_1038_s41591_026_04764_1_fig_5_c63434`](https://doi.org/10.1038/s41591-026-04764-1) | `life_medicine` | `seed_caption_clean_refill` | 0.78 | Nature Medicine (2026) | 1200×700 (1.71) |
+|  | [`nature_human_behavio_10_1038_s41562_023_01800_9_fig_3_c45f22`](https://doi.org/10.1038/s41562-023-01800-9) | `econ_social` | `siglip_prototype` | 0.78 | Nature Human Behaviour (2024) | 1200×1337 (0.90) |
 |  | [`communications_earth_10_1038_s43247_024_01442_3_fig_2_6ab609`](https://doi.org/10.1038/s43247-024-01442-3) | `earth_climate` | `siglip_prototype` | 0.78 | Communications Earth & Environment (2024) | 953×1600 (0.60) |
 |  | [`earth_system_science_10_5194_essd_18_6667_2026_figure_20_8bf294`](https://doi.org/10.5194/essd-18-6667-2026) | `earth_climate` | `siglip_prototype` | 0.78 | Earth System Science Data (2026) | 1447×760 (1.90) |
 |  | [`communications_biolo_10_1038_s42003_022_03107_3_fig_3_b44f7c`](https://doi.org/10.1038/s42003-022-03107-3) | `life_medicine` | `siglip_prototype` | 0.78 | Communications Biology (2022) | 751×845 (0.89) |
@@ -244,11 +244,13 @@ python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_ma
 |  | [`communications_earth_10_1038_s43247_024_01731_x_fig_2_b192f5`](https://doi.org/10.1038/s43247-024-01731-x) | `earth_climate` | `siglip_prototype` | 0.77 | Communications Earth & Environment (2024) | 705×1600 (0.44) |
 |  | [`nature_cities_10_1038_s44284_024_00091_z_fig_2_42020b`](https://doi.org/10.1038/s44284-024-00091-z) | `econ_social` | `siglip_prototype` | 0.77 | Nature Cities (2024) | 1200×1123 (1.07) |
 |  | [`nature_ecology_evolu_10_1038_s41559_022_01934_5_fig_3_23c373`](https://doi.org/10.1038/s41559-022-01934-5) | `earth_climate` | `siglip_prototype` | 0.77 | Nature Ecology & Evolution (2022) | 1200×536 (2.24) |
+|  | [`communications_earth_10_1038_s43247_022_00500_y_fig_2_45d426`](https://doi.org/10.1038/s43247-022-00500-y) | `earth_climate` | `siglip_prototype` | 0.77 | Communications Earth & Environment (2022) | 1200×1584 (0.76) |
 |  | [`earth_system_science_10_5194_essd_18_7679_2026_figure_1_3be847`](https://doi.org/10.5194/essd-18-7679-2026) | `earth_climate` | `siglip_prototype` | 0.77 | Earth System Science Data (2026) | 1600×787 (2.03) |
 |  | [`communications_biolo_10_1038_s42003_022_03107_3_fig_2_1ab864`](https://doi.org/10.1038/s42003-022-03107-3) | `life_medicine` | `siglip_prototype` | 0.77 | Communications Biology (2022) | 1200×672 (1.79) |
 |  | [`nature_cities_10_1038_s44284_024_00100_1_fig_2_d7c6e7`](https://doi.org/10.1038/s44284-024-00100-1) | `econ_social` | `siglip_prototype` | 0.77 | Nature Cities (2024) | 750×1570 (0.48) |
 |  | [`nature_sustainabilit_10_1038_s41893_023_01068_x_fig_2_8c45b7`](https://doi.org/10.1038/s41893-023-01068-x) | `engineering_agriculture` | `siglip_prototype` | 0.77 | Nature Sustainability (2023) | 1102×1600 (0.69) |
 |  | [`npj_sustainable_agri_10_1038_s44264_025_00091_z_fig_1_fd6d4f`](https://doi.org/10.1038/s44264-025-00091-z) | `engineering_agriculture` | `siglip_prototype` | 0.77 | npj Sustainable Agriculture (2025) | 1200×1173 (1.02) |
+|  | [`communications_earth_10_1038_s43247_026_04149_9_fig_2_3169c5`](https://doi.org/10.1038/s43247-026-04149-9) | `earth_climate` | `siglip_prototype` | 0.77 | Communications Earth & Environment (2026) | 1200×1098 (1.09) |
 |  | [`earth_system_science_10_5194_essd_18_6763_2026_figure_1_cb5feb`](https://doi.org/10.5194/essd-18-6763-2026) | `earth_climate` | `siglip_prototype` | 0.76 | Earth System Science Data (2026) | 1600×698 (2.29) |
 |  | [`nature_medicine_10_1038_s41591_022_01911_2_fig_1_50c080`](https://doi.org/10.1038/s41591-022-01911-2) | `life_medicine` | `siglip_prototype` | 0.76 | Nature Medicine (2022) | 1200×1375 (0.87) |
 |  | [`communications_earth_10_1038_s43247_025_02963_1_fig_1_5101c2`](https://doi.org/10.1038/s43247-025-02963-1) | `earth_climate` | `siglip_prototype` | 0.76 | Communications Earth & Environment (2025) | 1200×748 (1.60) |
@@ -268,7 +270,5 @@ python -m corpus_library.fetch_library --fine-archetype geospatial_choropleth_ma
 |  | [`nature_water_10_1038_s44221_024_00239_0_fig_1_13d5b5`](https://doi.org/10.1038/s44221-024-00239-0) | `engineering_agriculture` | `siglip_prototype` | 0.75 | Nature Water (2024) | 1200×690 (1.74) |
 |  | [`geoscientific_model__10_5194_gmd_16_3873_2023_figure_1_209aaf`](https://doi.org/10.5194/gmd-16-3873-2023) | `earth_climate` | `siglip_prototype` | 0.75 | Geoscientific Model Development (2023) | 1600×1531 (1.04) |
 |  | [`hydrology_and_earth__10_5194_hess_30_5571_2026_figure_5_7c4b7a`](https://doi.org/10.5194/hess-30-5571-2026) | `earth_climate` | `siglip_prototype` | 0.75 | Hydrology and Earth System Sciences (2026) | 1600×1378 (1.16) |
-|  | [`nature_energy_10_1038_s41560_024_01676_7_fig_3_ffed42`](https://doi.org/10.1038/s41560-024-01676-7) | `engineering_agriculture` | `siglip_prototype` | 0.75 | Nature Energy (2024) | 1200×849 (1.41) |
-|  | [`communications_earth_10_1038_s43247_022_00603_6_fig_1_361510`](https://doi.org/10.1038/s43247-022-00603-6) | `earth_climate` | `siglip_prototype` | 0.75 | Communications Earth & Environment (2022) | 997×758 (1.31) |
 
-> Showing top 250 of 322 figures for fast web preview; all 322 are in `catalog_index.json`.
+> Showing top 250 of 330 figures for fast web preview; all 330 are in `catalog_index.json`.

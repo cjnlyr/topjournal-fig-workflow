@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_raincloud_paired_delta` (528 Matched Corpus Figures)
+# Built-In Python Template: `plot_raincloud_paired_delta` (529 Matched Corpus Figures)
 
 - **Import**: `from templates.topjournal_styles import plot_raincloud_paired_delta`
-- **Mapped Fine Archetypes**: `microscopy_histology_imaging` (381), `raincloud_violin_distribution` (147)
+- **Mapped Fine Archetypes**: `microscopy_histology_imaging` (382), `raincloud_violin_distribution` (147)
 ```bash
 python -m corpus_library.fetch_library --template plot_raincloud_paired_delta --limit 20 --out corpus_library/downloaded
 ```
@@ -11,19 +11,19 @@ python -m corpus_library.fetch_library --template plot_raincloud_paired_delta --
 | ★ | [`nature_machine_intel_10_1038_s42256_025_01122_7_fig_3_0d2f80`](https://doi.org/10.1038/s42256-025-01122-7) | `ai_cs` | `raincloud_violin_distribution` | `exact` | Nature Machine Intelligence (2025) | 0.72 |
 | ★ | [`communications_chemi_10_1038_s42004_026_02207_z_fig_3_d96497`](https://doi.org/10.1038/s42004-026-02207-z) | `chemistry_materials` | `raincloud_violin_distribution` | `exact` | Communications Chemistry (2026) | 0.70 |
 | ★ | [`communications_earth_10_1038_s43247_023_00958_4_fig_1_7f9d80`](https://doi.org/10.1038/s43247-023-00958-4) | `earth_climate` | `raincloud_violin_distribution` | `exact` | Communications Earth & Environment (2023) | 1.62 |
+| ★ | [`communications_psych_10_1038_s44271_024_00079_4_fig_3_b8232c`](https://doi.org/10.1038/s44271-024-00079-4) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2024) | 2.08 |
 | ★ | [`nature_food_10_1038_s43016_026_01314_3_fig_1_f24dae`](https://doi.org/10.1038/s43016-026-01314-3) | `engineering_agriculture` | `raincloud_violin_distribution` | `exact` | Nature Food (2026) | 1.08 |
 | ★ | [`nature_neuroscience_10_1038_s41593_024_01576_9_fig_1_e268e5`](https://doi.org/10.1038/s41593-024-01576-9) | `life_medicine` | `raincloud_violin_distribution` | `exact` | Nature Neuroscience (2024) | 0.85 |
 | ★ | [`nature_10_1038_s41586_022_05644_7_fig_3_373253`](https://doi.org/10.1038/s41586-022-05644-7) | `multidisciplinary` | `raincloud_violin_distribution` | `exact` | Nature (2023) | 1.93 |
 | ★ | [`communications_physi_10_1038_s42005_024_01875_4_fig_3_64ca55`](https://doi.org/10.1038/s42005-024-01875-4) | `physics_astronomy` | `raincloud_violin_distribution` | `exact` | Communications Physics (2024) | 2.47 |
-| ★ | [`communications_psych_10_1038_s44271_026_00455_2_fig_6_de4b63`](https://doi.org/10.1038/s44271-026-00455-2) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 3.27 |
 | ★ | [`nature_chemistry_10_1038_s41557_023_01289_9_fig_2_ed2eb8`](https://doi.org/10.1038/s41557-023-01289-9) | `chemistry_materials` | `microscopy_histology_imaging` | `companion_composite` | Nature Chemistry (2023) | 1.67 |
+| ★ | [`communications_earth_10_1038_s43247_024_01395_7_fig_2_25cfce`](https://doi.org/10.1038/s43247-024-01395-7) | `earth_climate` | `microscopy_histology_imaging` | `companion_composite` | Communications Earth & Environment (2024) | 0.76 |
+| ★ | [`scientific_reports_10_1038_s41598_023_48884_x_fig_1_e7d019`](https://doi.org/10.1038/s41598-023-48884-x) | `econ_social` | `microscopy_histology_imaging` | `companion_composite` | Scientific Reports (2023) | 0.78 |
 | ★ | [`nature_energy_10_1038_s41560_022_01078_7_fig_1_ba8183`](https://doi.org/10.1038/s41560-022-01078-7) | `engineering_agriculture` | `microscopy_histology_imaging` | `companion_composite` | Nature Energy (2022) | 0.80 |
 | ★ | [`nature_immunology_10_1038_s41590_022_01208_z_fig_1_ccc120`](https://doi.org/10.1038/s41590-022-01208-z) | `life_medicine` | `microscopy_histology_imaging` | `companion_composite` | Nature Immunology (2022) | 0.71 |
 | ★ | [`nature_communication_10_1038_s41467_026_79432_6_fig_1_ecda20`](https://doi.org/10.1038/s41467-026-79432-6) | `multidisciplinary` | `microscopy_histology_imaging` | `companion_composite` | Nature Communications (2026) | 0.63 |
 | ★ | [`nature_physics_10_1038_s41567_021_01462_2_fig_1_becb97`](https://doi.org/10.1038/s41567-021-01462-2) | `physics_astronomy` | `microscopy_histology_imaging` | `companion_composite` | Nature Physics (2022) | 2.33 |
 | ★ | [`nature_computational_10_1038_s43588_023_00417_2_fig_1_0838fc`](https://doi.org/10.1038/s43588-023-00417-2) | `ai_cs` | `microscopy_histology_imaging` | `companion_composite` | Nature Computational Science (2023) | 0.95 |
-| ★ | [`scientific_reports_10_1038_s41598_025_13887_3_fig_1_885659`](https://doi.org/10.1038/s41598-025-13887-3) | `econ_social` | `microscopy_histology_imaging` | `companion_composite` | Scientific Reports (2025) | 1.68 |
-| ★ | [`communications_earth_10_1038_s43247_025_02237_w_fig_3_c92e91`](https://doi.org/10.1038/s43247-025-02237-w) | `earth_climate` | `microscopy_histology_imaging` | `companion_composite` | Communications Earth & Environment (2025) | 1.52 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02686_3_fig_2_28a31a`](https://doi.org/10.1038/s41746-026-02686-3) | `ai_cs` | `raincloud_violin_distribution` | `exact` | npj Digital Medicine (2026) | 1.30 |
 |  | [`communications_chemi_10_1038_s42004_026_01936_5_fig_2_c81cd5`](https://doi.org/10.1038/s42004-026-01936-5) | `chemistry_materials` | `raincloud_violin_distribution` | `exact` | Communications Chemistry (2026) | 0.71 |
 |  | [`communications_chemi_10_1038_s42004_026_01936_5_fig_5_79f63c`](https://doi.org/10.1038/s42004-026-01936-5) | `chemistry_materials` | `raincloud_violin_distribution` | `exact` | Communications Chemistry (2026) | 0.70 |
@@ -39,7 +39,6 @@ python -m corpus_library.fetch_library --template plot_raincloud_paired_delta --
 |  | [`atmospheric_chemistr_10_5194_acp_26_17997_2026_figure_2_7c0ef3`](https://doi.org/10.5194/acp-26-17997-2026) | `earth_climate` | `raincloud_violin_distribution` | `exact` | Atmospheric Chemistry and Physics (2026) | 2.83 |
 |  | [`communications_earth_10_1038_s43247_024_01583_5_fig_2_9a532a`](https://doi.org/10.1038/s43247-024-01583-5) | `earth_climate` | `raincloud_violin_distribution` | `exact` | Communications Earth & Environment (2024) | 2.07 |
 |  | [`nature_ecology_evolu_10_1038_s41559_023_02066_0_fig_2_d806fe`](https://doi.org/10.1038/s41559-023-02066-0) | `earth_climate` | `raincloud_violin_distribution` | `exact` | Nature Ecology & Evolution (2023) | 1.17 |
-|  | [`communications_psych_10_1038_s44271_024_00079_4_fig_3_b8232c`](https://doi.org/10.1038/s44271-024-00079-4) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2024) | 2.08 |
 |  | [`communications_psych_10_1038_s44271_026_00465_0_fig_2_5f4be4`](https://doi.org/10.1038/s44271-026-00465-0) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 1.05 |
 |  | [`communications_psych_10_1038_s44271_026_00461_4_fig_3_b0f309`](https://doi.org/10.1038/s44271-026-00461-4) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 1.33 |
 |  | [`communications_psych_10_1038_s44271_025_00363_x_fig_5_ad5ce2`](https://doi.org/10.1038/s44271-025-00363-x) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2025) | 0.70 |
@@ -131,11 +130,12 @@ python -m corpus_library.fetch_library --template plot_raincloud_paired_delta --
 |  | [`communications_earth_10_1038_s43247_026_04220_5_fig_3_856ddc`](https://doi.org/10.1038/s43247-026-04220-5) | `earth_climate` | `raincloud_violin_distribution` | `exact` | Communications Earth & Environment (2026) | 1.20 |
 |  | [`plos_biology_10_1371_journal_pbio_3001711_fig_5_1eb73b`](https://doi.org/10.1371/journal.pbio.3001711) | `life_medicine` | `raincloud_violin_distribution` | `exact` | PLOS Biology (2022) | 1.35 |
 |  | [`communications_psych_10_1038_s44271_026_00505_9_fig_4_dd8949`](https://doi.org/10.1038/s44271-026-00505-9) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 0.69 |
-|  | [`communications_psych_10_1038_s44271_026_00505_9_fig_2_3a602b`](https://doi.org/10.1038/s44271-026-00505-9) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 0.63 |
 |  | [`scientific_reports_10_1038_s41598_026_50875_7_fig_16_91c496`](https://doi.org/10.1038/s41598-026-50875-7) | `earth_climate` | `raincloud_violin_distribution` | `exact` | Scientific Reports (2026) | 0.49 |
+|  | [`communications_psych_10_1038_s44271_026_00505_9_fig_2_3a602b`](https://doi.org/10.1038/s44271-026-00505-9) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 0.63 |
 |  | [`communications_psych_10_1038_s44271_026_00505_9_fig_3_a6d8c4`](https://doi.org/10.1038/s44271-026-00505-9) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 0.63 |
 |  | [`communications_psych_10_1038_s44271_025_00387_3_fig_2_87851c`](https://doi.org/10.1038/s44271-025-00387-3) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 1.64 |
 |  | [`communications_biolo_10_1038_s42003_022_03398_6_fig_2_113ca0`](https://doi.org/10.1038/s42003-022-03398-6) | `life_medicine` | `raincloud_violin_distribution` | `exact` | Communications Biology (2022) | 1.43 |
+|  | [`communications_psych_10_1038_s44271_026_00455_2_fig_6_de4b63`](https://doi.org/10.1038/s44271-026-00455-2) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 3.27 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02562_w_fig_3_016e1b`](https://doi.org/10.1038/s41562-026-02562-w) | `econ_social` | `raincloud_violin_distribution` | `exact` | Nature Human Behaviour (2026) | 3.09 |
 |  | [`nature_methods_10_1038_s41592_025_02626_1_fig_2_3fdb48`](https://doi.org/10.1038/s41592-025-02626-1) | `life_medicine` | `raincloud_violin_distribution` | `exact` | Nature Methods (2025) | 1.10 |
 |  | [`communications_chemi_10_1038_s42004_025_01741_6_fig_3_e0af08`](https://doi.org/10.1038/s42004-025-01741-6) | `chemistry_materials` | `raincloud_violin_distribution` | `exact` | Communications Chemistry (2025) | 0.64 |
@@ -145,7 +145,6 @@ python -m corpus_library.fetch_library --template plot_raincloud_paired_delta --
 |  | [`communications_psych_10_1038_s44271_025_00387_3_fig_3_f572ed`](https://doi.org/10.1038/s44271-025-00387-3) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2026) | 1.63 |
 |  | [`nature_10_1038_s41586_023_05964_2_fig_3_f7b8b0`](https://doi.org/10.1038/s41586-023-05964-2) | `multidisciplinary` | `raincloud_violin_distribution` | `exact` | Nature (2023) | 1.78 |
 |  | [`communications_earth_10_1038_s43247_026_04116_4_fig_3_a82334`](https://doi.org/10.1038/s43247-026-04116-4) | `earth_climate` | `raincloud_violin_distribution` | `exact` | Communications Earth & Environment (2026) | 2.08 |
-|  | [`nature_human_behavio_10_1038_s41562_023_01800_9_fig_3_c45f22`](https://doi.org/10.1038/s41562-023-01800-9) | `econ_social` | `raincloud_violin_distribution` | `exact` | Nature Human Behaviour (2024) | 0.90 |
 |  | [`communications_psych_10_1038_s44271_025_00320_8_fig_1_ecd4dd`](https://doi.org/10.1038/s44271-025-00320-8) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2025) | 1.01 |
 |  | [`communications_psych_10_1038_s44271_025_00356_w_fig_1_b7d3bb`](https://doi.org/10.1038/s44271-025-00356-w) | `econ_social` | `raincloud_violin_distribution` | `exact` | Communications Psychology (2025) | 0.96 |
 |  | [`nature_medicine_10_1038_s41591_026_04465_9_fig_3_93dc63`](https://doi.org/10.1038/s41591-026-04465-9) | `life_medicine` | `raincloud_violin_distribution` | `exact` | Nature Medicine (2026) | 1.79 |
@@ -154,6 +153,7 @@ python -m corpus_library.fetch_library --template plot_raincloud_paired_delta --
 |  | [`npj_digital_medicine_10_1038_s41746_026_02902_0_fig_3_c64163`](https://doi.org/10.1038/s41746-026-02902-0) | `ai_cs` | `raincloud_violin_distribution` | `exact` | npj Digital Medicine (2026) | 3.45 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02927_5_fig_2_150bb1`](https://doi.org/10.1038/s41746-026-02927-5) | `ai_cs` | `raincloud_violin_distribution` | `exact` | npj Digital Medicine (2026) | 0.96 |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03069_4_fig_3_a6d4d0`](https://doi.org/10.1038/s41746-026-03069-4) | `ai_cs` | `raincloud_violin_distribution` | `exact` | npj Digital Medicine (2026) | 1.86 |
+|  | [`communications_earth_10_1038_s43247_026_03485_0_fig_1_87c8d7`](https://doi.org/10.1038/s43247-026-03485-0) | `earth_climate` | `raincloud_violin_distribution` | `exact` | Communications Earth & Environment (2026) | 0.78 |
 |  | [`communications_earth_10_1038_s43247_026_03679_6_fig_5_fa5133`](https://doi.org/10.1038/s43247-026-03679-6) | `earth_climate` | `raincloud_violin_distribution` | `exact` | Communications Earth & Environment (2026) | 0.82 |
 |  | [`communications_engin_10_1038_s44172_024_00282_5_fig_4_4cfb73`](https://doi.org/10.1038/s44172-024-00282-5) | `engineering_agriculture` | `raincloud_violin_distribution` | `exact` | Communications Engineering (2024) | 2.29 |
 |  | [`nature_medicine_10_1038_s41591_026_04206_y_fig_6_02dfbd`](https://doi.org/10.1038/s41591-026-04206-y) | `life_medicine` | `raincloud_violin_distribution` | `exact` | Nature Medicine (2026) | 1.75 |
@@ -186,8 +186,6 @@ python -m corpus_library.fetch_library --template plot_raincloud_paired_delta --
 |  | [`communications_chemi_10_1038_s42004_023_00900_x_fig_2_c7c708`](https://doi.org/10.1038/s42004-023-00900-x) | `chemistry_materials` | `microscopy_histology_imaging` | `companion_composite` | Communications Chemistry (2023) | 0.87 |
 |  | [`communications_mater_10_1038_s43246_024_00590_5_fig_1_6f1ab7`](https://doi.org/10.1038/s43246-024-00590-5) | `chemistry_materials` | `microscopy_histology_imaging` | `companion_composite` | Communications Materials (2024) | 1.63 |
 |  | [`communications_chemi_10_1038_s42004_023_00900_x_fig_1_2ccd78`](https://doi.org/10.1038/s42004-023-00900-x) | `chemistry_materials` | `microscopy_histology_imaging` | `companion_composite` | Communications Chemistry (2023) | 1.23 |
-|  | [`communications_earth_10_1038_s43247_024_01395_7_fig_2_25cfce`](https://doi.org/10.1038/s43247-024-01395-7) | `earth_climate` | `microscopy_histology_imaging` | `companion_composite` | Communications Earth & Environment (2024) | 0.76 |
-|  | [`scientific_reports_10_1038_s41598_023_48884_x_fig_1_e7d019`](https://doi.org/10.1038/s41598-023-48884-x) | `econ_social` | `microscopy_histology_imaging` | `companion_composite` | Scientific Reports (2023) | 0.78 |
 |  | [`communications_engin_10_1038_s44172_024_00205_4_fig_4_ef74cf`](https://doi.org/10.1038/s44172-024-00205-4) | `engineering_agriculture` | `microscopy_histology_imaging` | `companion_composite` | Communications Engineering (2024) | 0.67 |
 |  | [`communications_engin_10_1038_s44172_024_00247_8_fig_2_498557`](https://doi.org/10.1038/s44172-024-00247-8) | `engineering_agriculture` | `microscopy_histology_imaging` | `companion_composite` | Communications Engineering (2024) | 1.14 |
 |  | [`communications_engin_10_1038_s44172_025_00575_3_fig_5_36ee5f`](https://doi.org/10.1038/s44172-025-00575-3) | `engineering_agriculture` | `microscopy_histology_imaging` | `companion_composite` | Communications Engineering (2025) | 0.70 |
@@ -208,5 +206,7 @@ python -m corpus_library.fetch_library --template plot_raincloud_paired_delta --
 |  | [`nature_neuroscience_10_1038_s41593_023_01257_z_fig_2_46af1c`](https://doi.org/10.1038/s41593-023-01257-z) | `life_medicine` | `microscopy_histology_imaging` | `companion_composite` | Nature Neuroscience (2023) | 1.55 |
 |  | [`nature_neuroscience_10_1038_s41593_022_01084_8_fig_1_ac1eea`](https://doi.org/10.1038/s41593-022-01084-8) | `life_medicine` | `microscopy_histology_imaging` | `companion_composite` | Nature Neuroscience (2022) | 0.77 |
 |  | [`communications_biolo_10_1038_s42003_026_11184_x_fig_2_2edfca`](https://doi.org/10.1038/s42003-026-11184-x) | `life_medicine` | `microscopy_histology_imaging` | `companion_composite` | Communications Biology (2026) | 0.71 |
+|  | [`nature_immunology_10_1038_s41590_022_01208_z_fig_3_b27bd5`](https://doi.org/10.1038/s41590-022-01208-z) | `life_medicine` | `microscopy_histology_imaging` | `companion_composite` | Nature Immunology (2022) | 1.49 |
+|  | [`nature_neuroscience_10_1038_s41593_023_01257_z_fig_3_2c744d`](https://doi.org/10.1038/s41593-023-01257-z) | `life_medicine` | `microscopy_histology_imaging` | `companion_composite` | Nature Neuroscience (2023) | 1.47 |
 
-> Showing top 200 of 528 figures; all 528 are indexed in `catalog_index.json`.
+> Showing top 200 of 529 figures; all 529 are indexed in `catalog_index.json`.

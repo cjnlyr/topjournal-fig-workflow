@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `violin_box_raincloud` (360 Figures)
+# Coarse Visual Archetype: `violin_box_raincloud` (361 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype violin_box_raincloud --limit 30 --out corpus_library/downloaded
@@ -7,7 +7,7 @@ python -m corpus_library.fetch_library --archetype violin_box_raincloud --limit 
 | Discipline | Count |
 | :--- | :---: |
 | [`econ_social`](../by_discipline/econ_social.md) | 69 |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 60 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 61 |
 | [`life_medicine`](../by_discipline/life_medicine.md) | 60 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 40 |
 | [`ai_cs`](../by_discipline/ai_cs.md) | 38 |
@@ -78,6 +78,7 @@ python -m corpus_library.fetch_library --archetype violin_box_raincloud --limit 
 |  | [`scientific_reports_10_1038_s41598_026_56312_z_fig_2_c24df2`](https://doi.org/10.1038/s41598-026-56312-z) | `chemistry_materials` | `ridgeline_density_ecdf` | Scientific Reports (2026) | 1200×786 (1.53) |
 |  | [`communications_earth_10_1038_s43247_020_00082_7_fig_5_773df6`](https://doi.org/10.1038/s43247-020-00082-7) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2021) | 1200×702 (1.71) |
 |  | [`communications_earth_10_1038_s43247_023_01053_4_fig_3_c896af`](https://doi.org/10.1038/s43247-023-01053-4) | `earth_climate` | `timeseries_ci_ribbon` | Communications Earth & Environment (2023) | 1164×1600 (0.73) |
+|  | [`communications_earth_10_1038_s43247_026_03485_0_fig_1_87c8d7`](https://doi.org/10.1038/s43247-026-03485-0) | `earth_climate` | `raincloud_violin_distribution` | Communications Earth & Environment (2026) | 1200×1541 (0.78) |
 |  | [`communications_earth_10_1038_s43247_026_03679_6_fig_4_aa11ad`](https://doi.org/10.1038/s43247-026-03679-6) | `earth_climate` | `boxplot_jitter_swarm` | Communications Earth & Environment (2026) | 1200×802 (1.50) |
 |  | [`communications_earth_10_1038_s43247_026_03679_6_fig_5_fa5133`](https://doi.org/10.1038/s43247-026-03679-6) | `earth_climate` | `raincloud_violin_distribution` | Communications Earth & Environment (2026) | 1200×1467 (0.82) |
 |  | [`earth_system_science_10_5194_essd_18_6293_2026_figure_7_358875`](https://doi.org/10.5194/essd-18-6293-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1600×1031 (1.55) |
@@ -316,6 +317,5 @@ python -m corpus_library.fetch_library --archetype violin_box_raincloud --limit 
 |  | [`communications_psych_10_1038_s44271_026_00482_z_fig_4_7cea9c`](https://doi.org/10.1038/s44271-026-00482-z) | `econ_social` | `ridgeline_density_ecdf` | Communications Psychology (2026) | 1000×614 (1.63) |
 |  | [`nature_climate_chang_10_1038_s41558_022_01527_x_fig_2_3ad540`](https://doi.org/10.1038/s41558-022-01527-x) | `earth_climate` | `spectra_xrd_ftir_waveform` | Nature Climate Change (2022) | 1200×928 (1.29) |
 |  | [`npj_computational_ma_10_1038_s41524_023_00987_9_fig_3_ff3810`](https://doi.org/10.1038/s41524-023-00987-9) | `chemistry_materials` | `boxplot_jitter_swarm` | npj Computational Materials (2023) | 1200×409 (2.93) |
-|  | [`plos_biology_10_1371_journal_pbio_3001669_fig_3_76d092`](https://doi.org/10.1371/journal.pbio.3001669) | `life_medicine` | `spectra_xrd_ftir_waveform` | PLOS Biology (2022) | 1600×697 (2.30) |
 
-> Showing top 300 of 360 figures here for fast GitHub rendering. All 360 records are in `catalog_index.json` and pullable via `fetch_library.py`.
+> Showing top 300 of 361 figures here for fast GitHub rendering. All 361 records are in `catalog_index.json` and pullable via `fetch_library.py`.

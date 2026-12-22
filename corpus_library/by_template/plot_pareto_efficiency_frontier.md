@@ -1,7 +1,7 @@
-# Built-In Python Template: `plot_pareto_efficiency_frontier` (336 Matched Corpus Figures)
+# Built-In Python Template: `plot_pareto_efficiency_frontier` (335 Matched Corpus Figures)
 
 - **Import**: `from templates.topjournal_styles import plot_pareto_efficiency_frontier`
-- **Mapped Fine Archetypes**: `scatter_ols_marginal` (336)
+- **Mapped Fine Archetypes**: `scatter_ols_marginal` (335)
 ```bash
 python -m corpus_library.fetch_library --template plot_pareto_efficiency_frontier --limit 20 --out corpus_library/downloaded
 ```
@@ -16,10 +16,10 @@ python -m corpus_library.fetch_library --template plot_pareto_efficiency_frontie
 | ★ | [`nature_medicine_10_1038_s41591_026_04707_w_fig_4_495cb4`](https://doi.org/10.1038/s41591-026-04707-w) | `life_medicine` | `scatter_ols_marginal` | `companion_composite` | Nature Medicine (2026) | 0.76 |
 | ★ | [`nature_10_1038_s41586_022_04738_6_fig_1_970550`](https://doi.org/10.1038/s41586-022-04738-6) | `multidisciplinary` | `scatter_ols_marginal` | `companion_composite` | Nature (2022) | 1.26 |
 | ★ | [`communications_physi_10_1038_s42005_022_00949_5_fig_2_dbad35`](https://doi.org/10.1038/s42005-022-00949-5) | `physics_astronomy` | `scatter_ols_marginal` | `companion_composite` | Communications Physics (2022) | 1.69 |
-|  | [`npj_digital_medicine_10_1038_s41746_026_02946_2_fig_4_d9c438`](https://doi.org/10.1038/s41746-026-02946-2) | `ai_cs` | `scatter_ols_marginal` | `companion_composite` | npj Digital Medicine (2026) | 2.08 |
 |  | [`nature_machine_intel_10_1038_s42256_026_01180_5_fig_4_8b26e4`](https://doi.org/10.1038/s42256-026-01180-5) | `ai_cs` | `scatter_ols_marginal` | `companion_composite` | Nature Machine Intelligence (2026) | 1.58 |
 |  | [`nature_computational_10_1038_s43588_023_00428_z_fig_3_c74fba`](https://doi.org/10.1038/s43588-023-00428-z) | `ai_cs` | `scatter_ols_marginal` | `companion_composite` | Nature Computational Science (2023) | 0.51 |
 |  | [`nature_computational_10_1038_s43588_026_01017_6_fig_4_c55238`](https://doi.org/10.1038/s43588-026-01017-6) | `ai_cs` | `scatter_ols_marginal` | `companion_composite` | Nature Computational Science (2026) | 2.75 |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02946_2_fig_4_d9c438`](https://doi.org/10.1038/s41746-026-02946-2) | `ai_cs` | `scatter_ols_marginal` | `companion_composite` | npj Digital Medicine (2026) | 2.08 |
 |  | [`nature_machine_intel_10_1038_s42256_026_01328_3_fig_2_106c3a`](https://doi.org/10.1038/s42256-026-01328-3) | `ai_cs` | `scatter_ols_marginal` | `companion_composite` | Nature Machine Intelligence (2026) | 1.76 |
 |  | [`npj_computational_ma_10_1038_s41524_026_02195_7_fig_5_b7a308`](https://doi.org/10.1038/s41524-026-02195-7) | `chemistry_materials` | `scatter_ols_marginal` | `companion_composite` | npj Computational Materials (2026) | 2.98 |
 |  | [`scientific_reports_10_1038_s41598_025_24613_4_fig_5_5f59ec`](https://doi.org/10.1038/s41598-025-24613-4) | `chemistry_materials` | `scatter_ols_marginal` | `companion_composite` | Scientific Reports (2025) | 1.16 |
@@ -36,8 +36,8 @@ python -m corpus_library.fetch_library --template plot_pareto_efficiency_frontie
 |  | [`communications_earth_10_1038_s43247_025_02051_4_fig_3_301725`](https://doi.org/10.1038/s43247-025-02051-4) | `earth_climate` | `scatter_ols_marginal` | `companion_composite` | Communications Earth & Environment (2025) | 1.00 |
 |  | [`communications_earth_10_1038_s43247_026_04147_x_fig_3_7f3d6d`](https://doi.org/10.1038/s43247-026-04147-x) | `earth_climate` | `scatter_ols_marginal` | `companion_composite` | Communications Earth & Environment (2026) | 1.01 |
 |  | [`communications_earth_10_1038_s43247_026_04077_8_fig_4_cc10e3`](https://doi.org/10.1038/s43247-026-04077-8) | `earth_climate` | `scatter_ols_marginal` | `companion_composite` | Communications Earth & Environment (2026) | 2.51 |
-|  | [`communications_psych_10_1038_s44271_025_00254_1_fig_5_1c1213`](https://doi.org/10.1038/s44271-025-00254-1) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Communications Psychology (2025) | 1.76 |
 |  | [`communications_psych_10_1038_s44271_025_00324_4_fig_4_4913d3`](https://doi.org/10.1038/s44271-025-00324-4) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Communications Psychology (2025) | 2.23 |
+|  | [`communications_psych_10_1038_s44271_025_00254_1_fig_5_1c1213`](https://doi.org/10.1038/s44271-025-00254-1) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Communications Psychology (2025) | 1.76 |
 |  | [`communications_psych_10_1038_s44271_024_00083_8_fig_3_db981c`](https://doi.org/10.1038/s44271-024-00083-8) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Communications Psychology (2024) | 0.61 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02473_w_fig_1_b90987`](https://doi.org/10.1038/s41562-026-02473-w) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Nature Human Behaviour (2026) | 1.02 |
 |  | [`nature_human_behavio_10_1038_s41562_026_02473_w_fig_3_312efb`](https://doi.org/10.1038/s41562-026-02473-w) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Nature Human Behaviour (2026) | 2.48 |
@@ -125,8 +125,8 @@ python -m corpus_library.fetch_library --template plot_pareto_efficiency_frontie
 |  | [`nature_communication_10_1038_s41467_022_30485_3_fig_2_6dcc0e`](https://doi.org/10.1038/s41467-022-30485-3) | `multidisciplinary` | `scatter_ols_marginal` | `companion_composite` | Nature Communications (2022) | 0.99 |
 |  | [`nature_food_10_1038_s43016_025_01286_w_fig_4_71e704`](https://doi.org/10.1038/s43016-025-01286-w) | `engineering_agriculture` | `scatter_ols_marginal` | `companion_composite` | Nature Food (2026) | 0.75 |
 |  | [`nature_water_10_1038_s44221_023_00057_w_fig_3_c9745a`](https://doi.org/10.1038/s44221-023-00057-w) | `engineering_agriculture` | `scatter_ols_marginal` | `companion_composite` | Nature Water (2023) | 1.19 |
-|  | [`nature_human_behavio_10_1038_s41562_024_01980_y_fig_1_9b01fc`](https://doi.org/10.1038/s41562-024-01980-y) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Nature Human Behaviour (2024) | 2.08 |
 |  | [`scientific_reports_10_1038_s41598_026_59591_8_fig_4_185a67`](https://doi.org/10.1038/s41598-026-59591-8) | `ai_cs` | `scatter_ols_marginal` | `companion_composite` | Scientific Reports (2026) | 1.57 |
+|  | [`nature_human_behavio_10_1038_s41562_024_01980_y_fig_1_9b01fc`](https://doi.org/10.1038/s41562-024-01980-y) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Nature Human Behaviour (2024) | 2.08 |
 |  | [`communications_biolo_10_1038_s42003_022_03036_1_fig_1_16cdfd`](https://doi.org/10.1038/s42003-022-03036-1) | `life_medicine` | `scatter_ols_marginal` | `companion_composite` | Communications Biology (2022) | 2.65 |
 |  | [`communications_earth_10_1038_s43247_026_03698_3_fig_7_dbaf09`](https://doi.org/10.1038/s43247-026-03698-3) | `earth_climate` | `scatter_ols_marginal` | `companion_composite` | Communications Earth & Environment (2026) | 1.10 |
 |  | [`communications_psych_10_1038_s44271_026_00492_x_fig_3_d91766`](https://doi.org/10.1038/s44271-026-00492-x) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Communications Psychology (2026) | 1.26 |
@@ -209,4 +209,4 @@ python -m corpus_library.fetch_library --template plot_pareto_efficiency_frontie
 |  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2502_06008_figure_3_7521a5`](https://doi.org/10.48550/arxiv.2502.06008) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | arXiv (Econ/Stat CC-BY) (2025) | 1.10 |
 |  | [`communications_psych_10_1038_s44271_026_00475_y_fig_3_0a21d7`](https://doi.org/10.1038/s44271-026-00475-y) | `econ_social` | `scatter_ols_marginal` | `companion_composite` | Communications Psychology (2026) | 0.91 |
 
-> Showing top 200 of 336 figures; all 336 are indexed in `catalog_index.json`.
+> Showing top 200 of 335 figures; all 335 are indexed in `catalog_index.json`.
