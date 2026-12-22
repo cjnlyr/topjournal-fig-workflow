@@ -51,6 +51,8 @@ jobs:
           python -m corpus_library.fetch_library --canonical-only --dry-run | grep -q "Matched 110 figures across 8 shard(s)"
           PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --fine-canonical-only --dry-run | grep -q "Matched 192 figures across 8 shard(s)"
           PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --limit 5 --dry-run | grep -q "Matched"
+          python -m corpus_library.build_explorer
+          test -s corpus_library/index.html && test -s corpus_library/explorer_data.js
 
       - name: Verify full 5,600-row enrichment join & privacy hygiene
         shell: bash

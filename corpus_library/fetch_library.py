@@ -80,9 +80,13 @@ def filter_figures(
     fine_canonical_only: bool = False,
     white_bg_min: Optional[float] = None,
     query: Optional[str] = None,
+    ids: Optional[List[str]] = None,
     limit: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
     figs = cat["figures"]
+    if ids:
+        id_set = {x.strip() for x in ids if x.strip()}
+        figs = [r for r in figs if r["id"] in id_set]
     if discipline:
         dl = discipline.strip().lower()
         figs = [r for r in figs if r["d"].lower() == dl]
@@ -231,6 +235,8 @@ def main() -> None:
     ap.add_argument("--fine-canonical-only", action="store_true", help="Select only the 192 fine canonical centroids.")
     ap.add_argument("--white-bg-min", type=float, default=None)
     ap.add_argument("--query", type=str, default=None)
+    ap.add_argument("--ids", type=str, default=None, help="Comma-separated exact figure_ids to pull.")
+    ap.add_argument("--ids-file", type=str, default=None, help="Path to a text/JSON file containing figure_ids (one per line or JSON array).")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--out", type=str, default="corpus_library/downloaded")
@@ -243,6 +249,21 @@ def main() -> None:
         print_matrix(cat)
         return
 
+    ids_list: Optional[List[str]] = None
+    if args.ids or args.ids_file:
+        ids_list = []
+        if args.ids:
+            ids_list.extend(x.strip() for x in args.ids.split(",") if x.strip())
+        if args.ids_file:
+            raw_ids = Path(args.ids_file).read_text(encoding="utf-8").strip()
+            if raw_ids.startswith("["):
+                parsed = json.loads(raw_ids)
+                ids_list.extend(str(x).strip() for x in parsed if str(x).strip())
+            else:
+                ids_list.extend(
+                    ln.strip() for ln in raw_ids.splitlines() if ln.strip() and not ln.strip().startswith("#")
+                )
+
     selected = filter_figures(
         cat,
         discipline=args.discipline,
@@ -254,6 +275,7 @@ def main() -> None:
         fine_canonical_only=args.fine_canonical_only,
         white_bg_min=args.white_bg_min,
         query=args.query,
+        ids=ids_list,
         limit=args.limit,
     )
     shards_needed = sorted({r["sh"] for r in selected})

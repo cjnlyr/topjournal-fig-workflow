@@ -280,6 +280,8 @@ def build_catalog() -> Dict[str, Any]:
         "Lightweight indexes live right here in Git, and `fetch_library.py` pulls and auto-sorts **only what you ask for** "
         "into `<out>/<discipline>/<fine_archetype>/<figure_id>.webp` plus a `manifest.json`.",
         "",
+        "> **Interactive HTML Explorer**: Open [`corpus_library/index.html`](index.html) directly in any browser (zero server, zero CDN, works offline via `file://` or GitHub Pages) to inspect the **7-step indexing pipeline**, filter live across discipline × fine archetype × template × provenance × aspect ratio × white canvas %, check figures into a **Selection Cart**, and copy exact `--ids` / `--ids-file` pull commands.",
+        "",
         "## Quick Pull Commands",
         "",
         "```bash",
@@ -340,7 +342,7 @@ def build_catalog() -> Dict[str, Any]:
             f"| **`{d}`** | {len(rows_d)} | {sum(1 for r in rows_d if r['fcanon'])} | {mb} MB | [`by_discipline/{d}.md`](by_discipline/{d}.md) |"
         )
 
-    readme += ["", "## Rebuild Index", "", "```bash", "python -m corpus_library.build_fine_index --visual-index <path/to/visual_index_so400m_v0.3-corpus.npz>", "python -m corpus_library.build_catalog", "```"]
+    readme += ["", "## Rebuild Index & HTML Explorer", "", "```bash", "python -m corpus_library.build_fine_index --visual-index <path/to/visual_index_so400m_v0.3-corpus.npz>", "python -m corpus_library.build_catalog", "python -m corpus_library.build_explorer", "```"]
     (LIB_DIR / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
     total_bytes = sum(p.stat().st_size for p in LIB_DIR.rglob("*") if p.is_file() and p.suffix in {".md", ".json"})

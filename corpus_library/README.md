@@ -4,6 +4,8 @@ Categorized browse & on-demand fetch index covering **all `5,600` verified CC-BY
 
 > **Zero-Bloat Git Design**: Raw `.webp` images (`639.51 MB`) remain on [GitHub Release `v0.3-corpus`](https://github.com/cjnlyr/topjournal-fig-workflow/releases/tag/v0.3-corpus). Lightweight indexes live right here in Git, and `fetch_library.py` pulls and auto-sorts **only what you ask for** into `<out>/<discipline>/<fine_archetype>/<figure_id>.webp` plus a `manifest.json`.
 
+> **Interactive HTML Explorer**: Open [`corpus_library/index.html`](index.html) directly in any browser (zero server, zero CDN, works offline via `file://` or GitHub Pages) to inspect the **7-step indexing pipeline**, filter live across discipline × fine archetype × template × provenance × aspect ratio × white canvas %, check figures into a **Selection Cart**, and copy exact `--ids` / `--ids-file` pull commands.
+
 ## Quick Pull Commands
 
 ```bash
@@ -95,9 +97,10 @@ python -m corpus_library.fetch_library --query "volcano differential expression"
 | **`multidisciplinary`** | 700 | 26 | 105.04 MB | [`by_discipline/multidisciplinary.md`](by_discipline/multidisciplinary.md) |
 | **`physics_astronomy`** | 700 | 17 | 66.53 MB | [`by_discipline/physics_astronomy.md`](by_discipline/physics_astronomy.md) |
 
-## Rebuild Index
+## Rebuild Index & HTML Explorer
 
 ```bash
 python -m corpus_library.build_fine_index --visual-index <path/to/visual_index_so400m_v0.3-corpus.npz>
 python -m corpus_library.build_catalog
+python -m corpus_library.build_explorer
 ```
