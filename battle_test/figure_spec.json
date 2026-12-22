@@ -74,9 +74,9 @@
         "mean": 1.8602,
         "std": 0.2087,
         "min": 1.48,
-        "25%": 1.7718,
+        "25%": 1.7717,
         "50%": 1.879,
-        "75%": 1.9582,
+        "75%": 1.9583,
         "max": 2.164
       },
       "white_bg_pct": {
@@ -118,43 +118,6 @@
     "divergent_options": [
       {
         "option_id": "Option_A",
-        "palette_id": "nature_npg_muted",
-        "palette_label": "Nature Portfolio NPG (Muted Editorial)",
-        "accents": [
-          "#3C5488",
-          "#E64B35",
-          "#00A087",
-          "#4DBBD5",
-          "#F39B7F",
-          "#8491B4"
-        ],
-        "pastels": [
-          "#D4DCEB",
-          "#F9D6D0",
-          "#C8EBE4",
-          "#D2EFF6",
-          "#FCE4DA",
-          "#E3E6EE"
-        ],
-        "topology_id": "asymmetric_hero_sidebar",
-        "topology_desc": "Asymmetric 1.5:1 left hero panel + right stacked effect/summary sidebar",
-        "recommended_ar": 1.65,
-        "encoding_id": "forest_waterfall_combo",
-        "encoding_desc": "Tabular CI Forest coefficient panel + cumulative step-by-step attribution waterfall",
-        "anchored_exemplar": {
-          "journal": "Nature Communications",
-          "year": 2022,
-          "doi": "10.1038/s41467-022-28865-w",
-          "chart_type_siglip": "multi_panel_statistical"
-        },
-        "cooldown_avoided": {
-          "palette_fresh": true,
-          "topology_fresh": true,
-          "encoding_fresh": true
-        }
-      },
-      {
-        "option_id": "Option_B",
         "palette_id": "okabe_ito_classic",
         "palette_label": "Okabe–Ito Universal (Clean High-Contrast)",
         "accents": [
@@ -179,10 +142,10 @@
         "encoding_id": "raincloud_effect_delta",
         "encoding_desc": "Half-violin KDE + inner quantile strip + companion bootstrap Gardner–Altman Δ panel",
         "anchored_exemplar": {
-          "journal": "Nature",
-          "year": 2024,
-          "doi": "10.1038/s41586-024-07441-w",
-          "chart_type_siglip": "bar_benchmark"
+          "journal": "Nature Communications",
+          "year": 2022,
+          "doi": "10.1038/s41467-022-28865-w",
+          "chart_type_siglip": "multi_panel_statistical"
         },
         "cooldown_avoided": {
           "palette_fresh": true,
@@ -191,7 +154,7 @@
         }
       },
       {
-        "option_id": "Option_C",
+        "option_id": "Option_B",
         "palette_id": "science_aaas_crisp",
         "palette_label": "Science / AAAS (Deep Indigo–Emerald)",
         "accents": [
@@ -216,6 +179,43 @@
         "encoding_id": "open_markers_over_raw",
         "encoding_desc": "White-filled open markers (○/□/△) + error bars layered over faint raw replicate dots",
         "anchored_exemplar": {
+          "journal": "Nature",
+          "year": 2024,
+          "doi": "10.1038/s41586-024-07441-w",
+          "chart_type_siglip": "bar_benchmark"
+        },
+        "cooldown_avoided": {
+          "palette_fresh": true,
+          "topology_fresh": true,
+          "encoding_fresh": true
+        }
+      },
+      {
+        "option_id": "Option_C",
+        "palette_id": "nature_npg_muted",
+        "palette_label": "Nature Portfolio NPG (Muted Editorial)",
+        "accents": [
+          "#3C5488",
+          "#E64B35",
+          "#00A087",
+          "#4DBBD5",
+          "#F39B7F",
+          "#8491B4"
+        ],
+        "pastels": [
+          "#D4DCEB",
+          "#F9D6D0",
+          "#C8EBE4",
+          "#D2EFF6",
+          "#FCE4DA",
+          "#E3E6EE"
+        ],
+        "topology_id": "wide_1x3_stage_strip",
+        "topology_desc": "Wide horizontal 3-stage triptych (a)|(b)|(c) with dashed dividers",
+        "recommended_ar": 2.1,
+        "encoding_id": "stage_architecture_1to1",
+        "encoding_desc": "Strict 1:1 equal-aspect micro-rounded charcoal-outlined semantic pastel stage pipeline",
+        "anchored_exemplar": {
           "journal": "Nature Communications",
           "year": 2022,
           "doi": "10.1038/s41467-022-28020-5",
@@ -233,7 +233,7 @@
     "canvas_facecolor": "#FFFFFF",
     "figsize_inches": [
       7.2,
-      4.36
+      5.62
     ],
     "dpi": 300,
     "export_formats": [
@@ -247,17 +247,17 @@
       0.935,
       1.48
     ],
-    "selected_palette_family": "nature_npg_muted",
+    "selected_palette_family": "okabe_ito_classic",
     "selected_palette_accents": [
-      "#3C5488",
-      "#E64B35",
-      "#00A087",
-      "#4DBBD5",
-      "#F39B7F",
-      "#8491B4"
+      "#0072B2",
+      "#D55E00",
+      "#009E73",
+      "#CC79A7",
+      "#E69F00",
+      "#7F7F7F"
     ],
-    "selected_topology": "asymmetric_hero_sidebar",
-    "selected_encoding": "forest_waterfall_combo",
+    "selected_topology": "balanced_2x2_synthesis",
+    "selected_encoding": "raincloud_effect_delta",
     "empirical_journal_swatches": [
       "#FCCCCC",
       "#B4CCE4",
@@ -271,7 +271,7 @@
   },
   "retrieved_top_journal_exemplars": [
     {
-      "score": 0.1106,
+      "score": 0.0916,
       "figure_id": "nature_communication_10_1038_s41467_022_28865_w_fig_3_b635af",
       "discipline": "multidisciplinary",
       "journal": "Nature Communications",
@@ -297,11 +297,11 @@
       "is_canonical_exemplar": false,
       "caption_preview": "DockQ distributions for test dataset (n = 1481) tertiles.a Distribution of DockQ scores for three sets of interfaces with the majority of Helix, Sheet and Coil secondary structures. b Distribution of DockQ scores for tertiles derived from the distribution of contact counts in doc",
       "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-28865-w/MediaObjects/41467_2022_28865_Fig3_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.1-corpus/shard_multidisciplinary.tar.gz",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
       "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_28865_w_fig_3_b635af.webp"
     },
     {
-      "score": 0.0886,
+      "score": 0.0854,
       "figure_id": "nature_10_1038_s41586_024_07441_w_fig_3_dc77e4",
       "discipline": "multidisciplinary",
       "journal": "Nature",
@@ -327,11 +327,11 @@
       "is_canonical_exemplar": true,
       "caption_preview": "Comparison on cancer subtyping.a–f, Bar plots comparing cancer subtyping performance in terms of AUROC (a,c,e) and balanced accuracy (b,d,f) on nine cancer types. Data are mean ± s.e.m. across n = 10 independent experiments. The listed P value indicates the significance for Prov-",
       "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-024-07441-w/MediaObjects/41586_2024_7441_Fig3_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.1-corpus/shard_multidisciplinary.tar.gz",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
       "member_path": "multidisciplinary/nature_10_1038_s41586_024_07441_w_fig_3_dc77e4.webp"
     },
     {
-      "score": 0.0776,
+      "score": 0.076,
       "figure_id": "nature_communication_10_1038_s41467_022_28020_5_fig_2_bd071d",
       "discipline": "multidisciplinary",
       "journal": "Nature Communications",
@@ -354,69 +354,68 @@
       "is_canonical_exemplar": true,
       "caption_preview": "Comparison of deconvolution algorithms in mixtures of two cell lines.The cell lines HEK293T and CCRF-CEM were mixed in varying proportions and profiled with the GeoMx platform. a True mixing proportions plotted against estimates from four deconvolution algorithms: non-negative le",
       "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-28020-5/MediaObjects/41467_2022_28020_Fig2_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.1-corpus/shard_multidisciplinary.tar.gz",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
       "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_28020_5_fig_2_bd071d.webp"
     },
     {
-      "score": 0.08,
-      "figure_id": "nature_10_1038_s41586_022_05435_0_fig_1_15429e",
+      "score": 0.065,
+      "figure_id": "nature_10_1038_s41586_024_07487_w_fig_3_afbbda",
       "discipline": "multidisciplinary",
       "journal": "Nature",
-      "year": 2022,
-      "doi": "10.1038/s41586-022-05435-0",
-      "license_spdx": "CC-BY-4.0",
-      "fig_label": "Fig. 1",
-      "width_x_height": "1200x844",
-      "aspect_ratio": 1.4218,
-      "white_bg_ratio": 0.4902,
-      "dominant_hex_palette": [
-        "#6C6C84",
-        "#B4B4E4",
-        "#9C3C54",
-        "#849CCC",
-        "#CC84B4",
-        "#CCE46C"
-      ],
-      "chart_tags": [
-        "distribution_violin_box",
-        "microscopy_imaging"
-      ],
-      "chart_type_siglip": "multi_panel_statistical",
-      "is_canonical_exemplar": false,
-      "caption_preview": "Assessing the spatial distribution of intratumoral bacteria throughout the tumour tissue.a, Haematoxylin and eosin (H&E) staining (left), spatial distribution of total bacterial reads (centre) and total UMI transcripts (right) throughout the tumour tissue in the 10x Visium captur",
-      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-022-05435-0/MediaObjects/41586_2022_5435_Fig1_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.1-corpus/shard_multidisciplinary.tar.gz",
-      "member_path": "multidisciplinary/nature_10_1038_s41586_022_05435_0_fig_1_15429e.webp"
-    },
-    {
-      "score": 0.073,
-      "figure_id": "nature_communication_10_1038_s41467_022_28803_w_fig_3_97b74d",
-      "discipline": "multidisciplinary",
-      "journal": "Nature Communications",
-      "year": 2022,
-      "doi": "10.1038/s41467-022-28803-w",
+      "year": 2024,
+      "doi": "10.1038/s41586-024-07487-w",
       "license_spdx": "CC-BY-4.0",
       "fig_label": "Fig. 3",
-      "width_x_height": "1200x1164",
-      "aspect_ratio": 1.0309,
-      "white_bg_ratio": 0.8488,
+      "width_x_height": "1200x662",
+      "aspect_ratio": 1.8127,
+      "white_bg_ratio": 0.6071,
       "dominant_hex_palette": [
-        "#CC9C0C",
-        "#B49CE4",
-        "#9CB40C",
-        "#E4CC6C",
-        "#0CB4E4",
-        "#0CCC9C"
+        "#B4CCE4",
+        "#849CB4",
+        "#54849C",
+        "#84CCB4",
+        "#B49C6C",
+        "#E4CCB4"
       ],
       "chart_tags": [
         "general_scientific"
       ],
-      "chart_type_siglip": "omics_umap_volcano",
-      "is_canonical_exemplar": false,
-      "caption_preview": "ScType utilizes negative markers when distinguishing between groups of T-cells.a Automated cell type annotations with ScType in the human PBMC dataset when utilizing both positive and negative marker genes (left panel), and only positive marker genes (right panel). b Expression o",
-      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-28803-w/MediaObjects/41467_2022_28803_Fig3_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.1-corpus/shard_multidisciplinary.tar.gz",
-      "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_28803_w_fig_3_97b74d.webp"
+      "chart_type_siglip": "molecular_crystal_structure",
+      "is_canonical_exemplar": true,
+      "caption_preview": "Examples of predicted complexes.Selected structure predictions from AF3. Predicted protein chains are shown in blue (predicted antibody in green), predicted ligands and glycans in orange, predicted RNA in purple and the ground truth is shown in grey. a, Human 40S small ribosomal ",
+      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-024-07487-w/MediaObjects/41586_2024_7487_Fig3_HTML.png",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
+      "member_path": "multidisciplinary/nature_10_1038_s41586_024_07487_w_fig_3_afbbda.webp"
+    },
+    {
+      "score": 0.065,
+      "figure_id": "nature_10_1038_s41586_023_05812_3_fig_2_8a8eff",
+      "discipline": "multidisciplinary",
+      "journal": "Nature",
+      "year": 2023,
+      "doi": "10.1038/s41586-023-05812-3",
+      "license_spdx": "CC-BY-4.0",
+      "fig_label": "Fig. 2",
+      "width_x_height": "1200x1350",
+      "aspect_ratio": 0.8889,
+      "white_bg_ratio": 0.8103,
+      "dominant_hex_palette": [
+        "#3C9C9C",
+        "#84B4CC",
+        "#CC3C6C",
+        "#B4CCE4",
+        "#E46C84",
+        "#CCB4B4"
+      ],
+      "chart_tags": [
+        "general_scientific"
+      ],
+      "chart_type_siglip": "survival_forest_roc",
+      "is_canonical_exemplar": true,
+      "caption_preview": "Characterization of remissions with the menin inhibitor revumenib in susceptible relapsed or refractory acute leukaemia subtypes.a, Time to response, duration of treatment (censored at time of HSCT) and patient status by the cutoff date. *Other reasons for treatment discontinuati",
+      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-023-05812-3/MediaObjects/41586_2023_5812_Fig2_HTML.png",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.2-corpus/shard_multidisciplinary.tar.gz",
+      "member_path": "multidisciplinary/nature_10_1038_s41586_023_05812_3_fig_2_8a8eff.webp"
     }
   ],
   "matched_local_code_templates": [

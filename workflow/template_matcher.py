@@ -3,8 +3,14 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "skill" / "topjournal-figure-workflow" / "scripts"
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+from retrieve_exemplars import expand_bilingual_query
 
 DEFAULT_SF_ROOT = Path(
     os.environ.get(
@@ -24,7 +30,8 @@ def search_local_templates(
     if not cat_dir.exists():
         return []
 
-    tokens = [t.lower() for t in re.findall(r"[a-zA-Z0-9_\u4e00-\u9fff]{2,}", query)]
+    expanded_q = expand_bilingual_query(query)
+    tokens = list(dict.fromkeys(t.lower() for t in re.findall(r"[a-zA-Z0-9_\u4e00-\u9fff]{2,}", expanded_q)))
     if not tokens:
         return []
 

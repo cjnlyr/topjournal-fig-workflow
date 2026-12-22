@@ -9,9 +9,17 @@ Prevents "template monoculture" across a multi-figure paper or repeated workflow
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import re
+import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Set
+
+_SCRIPTS_DIR = Path(__file__).resolve().parents[1] / "skill" / "topjournal-figure-workflow" / "scripts"
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+from retrieve_exemplars import expand_bilingual_query
 
 # 6 distinct, restrained, publication-grade colorblind-safe palette families
 PALETTE_FAMILIES: Dict[str, Dict[str, Any]] = {
@@ -148,50 +156,136 @@ def propose_divergent_options(
     """Generate 3 maximally distinct top-journal visual design concepts, cooling down recently used choices."""
     hist = load_ledger(ledger_path) if ledger_path else []
     recent = hist[-3:]
-    recent_pals = {h.get("palette_id") for h in recent}
-    recent_topos = {h.get("topology_id") for h in recent}
-    recent_encs = {h.get("encoding_id") for h in recent}
+    last_entry = hist[-1] if hist else {}
+    recent_pals = {h.get("palette_id") for h in recent if h.get("palette_id")}
+    recent_topos = {h.get("topology_id") for h in recent if h.get("topology_id")}
+    recent_encs = {h.get("encoding_id") for h in recent if h.get("encoding_id")}
 
-    # Rank palettes: prefer discipline-appropriate palettes NOT used in recent figures
+    ql = expand_bilingual_query(query).lower()
+
+    def _tie_hash(kind: str, item_id: str) -> str:
+        return hashlib.md5(f"{discipline}:{ql}:{kind}:{item_id}".encode("utf-8")).hexdigest()
+
+    # Rank palettes: strictly avoid immediate consecutive repeat, cool down recent 3, prefer discipline fit
     pal_ranked = sorted(
         PALETTE_FAMILIES.items(),
         key=lambda kv: (
-            kv[0] in recent_pals,                       # False (unused) first!
-            discipline not in kv[1]["best_disciplines"],  # True match first!
-            kv[0],
+            kv[0] == last_entry.get("palette_id"),        # Never repeat immediately previous figure!
+            kv[0] in recent_pals,                         # Unused in last 3 figures first!
+            discipline not in kv[1]["best_disciplines"],  # Discipline match first!
+            _tie_hash("pal", kv[0]),
         ),
     )
 
-    # Rank topologies: unused first
-    topo_ranked = sorted(LAYOUT_TOPOLOGIES, key=lambda t: (t["id"] in recent_topos, t["id"]))
-
-    # Rank encodings: query relevance + cooldown penalty
-    ql = query.lower()
-    def _enc_score(e: Dict[str, Any]) -> float:
+    # Rank topologies: intent-aware + discipline-aware + anti-path-dependence cooldown + hash tie-breaker
+    def _topo_score(t: Dict[str, Any]) -> float:
+        tid = t["id"]
         sc = 0.0
-        if any(w in ql for w in ["workflow", "architecture", "pipeline", "diagram"]) and "architecture" in e["id"]:
-            sc += 3.0
-        if any(w in ql for w in ["matrix", "heatmap", "correlation"]) and "matrix" in e["id"]:
-            sc += 3.0
-        if any(w in ql for w in ["pareto", "flops", "latency", "efficiency", "benchmark"]) and "pareto" in e["id"]:
-            sc += 2.5
-        if any(w in ql for w in ["radar", "polar", "profile", "dna", "multi-metric"]) and "polar" in e["id"]:
-            sc += 2.5
-        if any(w in ql for w in ["forest", "ablation", "waterfall", "effect", "ci"]) and "forest" in e["id"]:
-            sc += 2.5
-        if any(w in ql for w in ["distribution", "violin", "raincloud", "box", "compare"]) and "raincloud" in e["id"]:
-            sc += 2.5
-        if e["id"] in recent_encs:
-            sc -= 2.2  # strong anti-repetition cooldown!
+        if re.search(r"\b(matrix|heatmap|correlation|polar|radar|ring|ternary|simplex)\b", ql) and tid == "focused_single_dense":
+            sc += 2.6
+        if re.search(r"\b(workflow|architecture|pipeline|stage|schematic|flowchart|triptych)\b", ql) and tid == "wide_1x3_stage_strip":
+            sc += 2.6
+        if re.search(r"\b(trajectory|time\s*series|temporal|longitudinal|overview|ribbon|spectrum)\b", ql) and tid == "top_banner_bottom_split":
+            sc += 2.6
+        if re.search(r"\b(multi-panel|composite|synthesis|trial|cohort|omics)\b", ql) and tid == "balanced_2x2_synthesis":
+            sc += 2.6
+        if re.search(r"\b(pareto|frontier|raincloud|violin|delta|forest|waterfall|ablation)\b", ql) and tid == "asymmetric_hero_sidebar":
+            sc += 2.3
+        if tid == last_entry.get("topology_id"):
+            sc -= 6.5
+        elif tid in recent_topos:
+            sc -= 3.4
         return sc
 
-    enc_ranked = sorted(ENCODING_GRAMMARS, key=lambda e: (-_enc_score(e), e["id"]))
+    topo_ranked = sorted(LAYOUT_TOPOLOGIES, key=lambda t: (-_topo_score(t), _tie_hash("topo", t["id"])))
 
+    # Rank encodings: weighted word-boundary query relevance (explicit chart-type nouns outweigh modifiers) + strict cooldown
+    def _enc_score(e: Dict[str, Any]) -> float:
+        eid = e["id"]
+        sc = 0.0
+        if eid == "stage_architecture_1to1":
+            if re.search(r"\b(workflow|architecture|pipeline|schematic|flowchart|diagram)\b", ql):
+                sc += 3.4
+        elif eid == "split_dual_matrix":
+            if re.search(r"\b(matrix|heatmap|clustermap|confusion)\b", ql):
+                sc += 3.4
+            elif re.search(r"\bcorrelation\b", ql):
+                sc += 2.2
+        elif eid == "pareto_step_lollipop":
+            if re.search(r"\b(pareto|frontier|flops)\b", ql):
+                sc += 3.5
+            elif re.search(r"\b(latency|efficiency|trade-off)\b", ql):
+                sc += 1.6
+            elif re.search(r"\bbenchmark\b", ql):
+                sc += 0.8
+        elif eid == "polar_iqr_lollipop_ring":
+            if re.search(r"\b(polar|radar|spider|ring|circos)\b", ql):
+                sc += 3.5
+            elif re.search(r"\b(multi-metric|profile|dna)\b", ql):
+                sc += 1.2
+        elif eid == "forest_waterfall_combo":
+            if re.search(r"\b(forest|waterfall|event\s+study|hazard)\b", ql):
+                sc += 3.4
+            elif re.search(r"\b(ablation|attribution|ci)\b", ql):
+                sc += 1.6
+            elif re.search(r"\beffect\b", ql):
+                sc += 0.8
+        elif eid == "raincloud_effect_delta":
+            if re.search(r"\b(raincloud|violin|boxplot|half-violin)\b", ql):
+                sc += 3.5
+            elif re.search(r"\b(distribution|paired|dose)\b", ql):
+                sc += 1.4
+        elif eid == "small_multiples_ribbon":
+            if re.search(r"\b(time\s*series|trajectory|scissors|ribbon|evolution)\b", ql):
+                sc += 3.2
+            elif re.search(r"\b(temporal|margin|growth|trend|yoy)\b", ql):
+                sc += 1.5
+            elif re.search(r"\bcurve\b", ql):
+                sc += 0.9
+        elif eid == "open_markers_over_raw":
+            if re.search(r"\b(replicate|raw|scatter|versus|vs|contrast)\b", ql):
+                sc += 2.3
+            elif re.search(r"\b(compare|comparison)\b", ql):
+                sc += 1.0
+        if eid == last_entry.get("encoding_id"):
+            sc -= 6.5  # strict anti-consecutive-repetition lock!
+        elif eid in recent_encs:
+            sc -= 3.4  # always outweighs single keyword boost across 3-figure window
+        return sc
+
+    enc_ranked = sorted(ENCODING_GRAMMARS, key=lambda e: (-_enc_score(e), _tie_hash("enc", e["id"])))
+
+    def _enc_topo_compat(eid: str, tid: str) -> float:
+        """Couple layout topology to chosen visual encoding (e.g. stage_architecture_1to1 -> wide_1x3_stage_strip, never AR=1.08 square)."""
+        if eid == "stage_architecture_1to1":
+            if tid == "wide_1x3_stage_strip":
+                return 3.5
+            if tid == "focused_single_dense":
+                return -4.0
+        elif eid in ("polar_iqr_lollipop_ring", "split_dual_matrix"):
+            if tid == "focused_single_dense":
+                return 3.2
+            if tid == "wide_1x3_stage_strip":
+                return -2.5
+        elif eid == "small_multiples_ribbon":
+            if tid in ("top_banner_bottom_split", "balanced_2x2_synthesis"):
+                return 1.8
+        elif eid in ("pareto_step_lollipop", "raincloud_effect_delta", "forest_waterfall_combo"):
+            if tid == "asymmetric_hero_sidebar":
+                return 1.5
+        return 0.0
+
+    remaining_topos = list(LAYOUT_TOPOLOGIES)
     options: List[Dict[str, Any]] = []
-    for k in range(min(n_options, len(pal_ranked), len(topo_ranked), len(enc_ranked))):
+    n_sel = min(n_options, len(pal_ranked), len(remaining_topos), len(enc_ranked))
+    for k in range(n_sel):
         pal_id, pal_info = pal_ranked[k]
-        topo = topo_ranked[k]
         enc = enc_ranked[k]
+        # Pick best compatible topology not yet used by earlier options in this proposal
+        remaining_topos.sort(
+            key=lambda t: (- (_topo_score(t) + _enc_topo_compat(enc["id"], t["id"])), _tie_hash("topo", t["id"]))
+        )
+        topo = remaining_topos.pop(0)
         ex_ref = exemplars[k] if k < len(exemplars) else (exemplars[0] if exemplars else None)
         options.append({
             "option_id": f"Option_{chr(65 + k)}",

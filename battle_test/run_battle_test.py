@@ -359,11 +359,13 @@ def main() -> None:
     except Exception:
         ft = fl = ImageFont.load_default()
 
-    draw.text((pad, 16), "Real-Data Modex Closed-Loop Progression: Round 0 (FAIL) -> Round 1 (WARN) -> Round 2 Nature 2x2 (PASS)", fill=(35, 43, 51), font=ft)
+    r1_ar = rep1["deterministic"]["features"]["aspect_ratio"]
+    hdr_txt = f"Real-Data Modex Closed-Loop Progression: Round 0 ({rep0['verdict']}) -> Round 1 ({rep1['verdict']}) -> Round 2 Nature 2x2 ({rep2['verdict']})"
+    draw.text((pad, 16), hdr_txt, fill=(35, 43, 51), font=ft)
 
     items = [
         (BT_DIR / "fig_round0_naive.png", f"Round 0 Naive | [{rep0['verdict']}] {rep0['final_score']}/100 (col={rep0['deterministic']['pdf_typography'].get('text_collision_count',0)}, def={rep0['deterministic']['defect_count']})", (190, 40, 40)),
-        (BT_DIR / "fig_round1_repaired.png", f"Round 1 Clean | [{rep1['verdict']}] {rep1['final_score']}/100 (AR=2.0, col={rep1['deterministic']['pdf_typography'].get('text_collision_count',0)})", (185, 115, 0)),
+        (BT_DIR / "fig_round1_repaired.png", f"Round 1 Clean | [{rep1['verdict']}] {rep1['final_score']}/100 (AR={r1_ar:.2f}, col={rep1['deterministic']['pdf_typography'].get('text_collision_count',0)})", (185, 115, 0)),
         (BT_DIR / "fig_round2_nature_grid.png", f"Round 2 Nature 2x2 | [{rep2['verdict']}] {rep2['final_score']}/100 (col={rep2['deterministic']['pdf_typography'].get('text_collision_count',0)}, def={rep2['deterministic']['defect_count']})", (0, 128, 85)),
     ]
     for idx, (img_p, caption, col_rgb) in enumerate(items):

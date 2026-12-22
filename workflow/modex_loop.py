@@ -10,11 +10,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +39,59 @@ CURATED_NOVEL_STYLES = [
 ]
 
 
+def _json_safe(val: Any) -> Any:
+    """Recursively sanitize NaN, +Inf, -Inf, and NumPy scalars for strict RFC-8259 JSON compliance."""
+    if val is None or isinstance(val, (bool, str)):
+        return val
+    if isinstance(val, (int, np.integer)):
+        return int(val)
+    if isinstance(val, (float, np.floating)):
+        fv = float(val)
+        return round(fv, 4) if math.isfinite(fv) else None
+    if isinstance(val, dict):
+        return {str(k): _json_safe(v) for k, v in val.items()}
+    if isinstance(val, (list, tuple)):
+        return [_json_safe(x) for x in val]
+    return str(val)
+
+
+def _read_delimited_resilient(p: Path, default_sep: str = ",") -> pd.DataFrame:
+    if p.stat().st_size == 0:
+        return pd.DataFrame()
+    last_err: Optional[Exception] = None
+    for enc in ("utf-8-sig", "utf-8", "gb18030", "latin-1"):
+        try:
+            text_head = ""
+            with p.open("r", encoding=enc) as fh:
+                for _ in range(5):
+                    ln = fh.readline()
+                    if not ln:
+                        break
+                    if ln.strip():
+                        text_head = ln
+                        break
+            if not text_head.strip():
+                return pd.DataFrame()
+            sep = default_sep
+            if default_sep == ",":
+                n_comma = text_head.count(",")
+                n_semi = text_head.count(";")
+                n_tab = text_head.count("\t")
+                if n_tab > max(n_comma, n_semi):
+                    sep = "\t"
+                elif n_semi > n_comma:
+                    sep = ";"
+            return pd.read_csv(p, encoding=enc, sep=sep)
+        except pd.errors.EmptyDataError:
+            return pd.DataFrame()
+        except UnicodeDecodeError as exc:
+            last_err = exc
+            continue
+    if last_err is not None:
+        raise last_err
+    return pd.DataFrame()
+
+
 def inspect_data_file(data_path: Optional[str]) -> Dict[str, Any]:
     if not data_path:
         return {"provided": False}
@@ -48,24 +103,87 @@ def inspect_data_file(data_path: Optional[str]) -> Dict[str, Any]:
         disp_path = p.resolve().relative_to(ROOT).as_posix()
     except Exception:
         disp_path = p.name
-    if ext == ".csv":
-        df = pd.read_csv(p)
+
+    if p.stat().st_size == 0:
+        return {
+            "provided": True,
+            "path": disp_path,
+            "rows": 0,
+            "columns": [],
+            "dtypes": {},
+            "numeric_summary": {},
+            "note": "Empty 0-byte data file",
+        }
+
+    if ext in (".csv", ".txt"):
+        df = _read_delimited_resilient(p, default_sep=",")
+    elif ext == ".tsv":
+        df = _read_delimited_resilient(p, default_sep="\t")
     elif ext in (".xlsx", ".xls"):
         df = pd.read_excel(p)
     elif ext == ".parquet":
         df = pd.read_parquet(p)
+    elif ext in (".jsonl", ".ndjson"):
+        df = pd.read_json(p, lines=True)
     elif ext == ".json":
-        df = pd.read_json(p)
+        raw_text = p.read_text(encoding="utf-8-sig")
+        raw_obj = json.loads(raw_text)
+        df = None
+        if isinstance(raw_obj, list):
+            try:
+                df = pd.DataFrame(raw_obj)
+            except Exception:
+                df = None
+        elif isinstance(raw_obj, dict):
+            try:
+                df = pd.read_json(p)
+            except ValueError:
+                df = None
+
+        if df is None and isinstance(raw_obj, dict):
+            # Multi-table / heterogeneous nested JSON (e.g. verified research data bundles with unequal list lengths)
+            sub_tables: Dict[str, Any] = {}
+            total_rows = 0
+            for k, v in raw_obj.items():
+                if isinstance(v, list):
+                    total_rows += len(v)
+                    fields = list(v[0].keys()) if (v and isinstance(v[0], dict)) else []
+                    sub_tables[str(k)] = {"type": "table" if fields else "list", "rows": len(v), "fields": [str(f) for f in fields[:30]]}
+                elif isinstance(v, dict):
+                    total_rows += 1
+                    sub_tables[str(k)] = {"type": "dict", "rows": len(v), "fields": [str(f) for f in list(v.keys())[:30]]}
+                else:
+                    sub_tables[str(k)] = {"type": type(v).__name__, "rows": 1, "value_preview": _json_safe(v)}
+            return _json_safe({
+                "provided": True,
+                "path": disp_path,
+                "format": "nested_multi_table_json",
+                "rows": int(total_rows),
+                "columns": [str(k) for k in raw_obj.keys()],
+                "top_level_keys": [str(k) for k in raw_obj.keys()],
+                "sub_tables": sub_tables,
+                "dtypes": {str(k): type(v).__name__ for k, v in raw_obj.items()},
+                "numeric_summary": {},
+            })
+        if df is None:
+            df = pd.json_normalize(raw_obj) if isinstance(raw_obj, (dict, list)) else pd.DataFrame()
     else:
         return {"provided": True, "path": disp_path, "note": f"Unparsed format {ext}"}
-    return {
+
+    num_cols = df.select_dtypes("number").columns if len(df.columns) else []
+    raw_summary: Dict[str, Any] = {}
+    if len(num_cols) > 0 and len(df) > 0:
+        clean_num = df[num_cols].replace([np.inf, -np.inf], np.nan)
+        raw_summary = _json_safe(clean_num.describe().to_dict())
+
+    return _json_safe({
         "provided": True,
         "path": disp_path,
         "rows": int(len(df)),
-        "columns": list(df.columns),
-        "dtypes": {c: str(t) for c, t in df.dtypes.items()},
-        "numeric_summary": df.describe().round(4).to_dict() if len(df.select_dtypes("number").columns) else {},
-    }
+        "columns": [str(c) for c in df.columns],
+        "dtypes": {str(c): str(t) for c, t in df.dtypes.items()},
+        "numeric_summary": raw_summary,
+    })
 
 
 def cmd_plan(args: argparse.Namespace) -> None:

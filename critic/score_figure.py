@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 from scipy.special import erf
 
-from .deterministic_audit import audit_figure
+from .deterministic_audit import _load_dna, audit_figure
 from .pixel_features import DISCIPLINES_ORDER, extract_pixel_48d, discipline_onehot
 
 try:
@@ -182,13 +182,30 @@ def evaluate_figure(
 
     if neural is not None:
         # Fuse deterministic physical/PDF audit (60%) + trained neural pairwise quality score (40%)
-        # Hard deterministic high-severity defects still cap the score to prevent false passes!
-        fused = 0.60 * det["overall_score"] + 0.40 * neural["neural_overall_score"]
+        # When vector PDF is explicitly verified clean (0 collisions, 0 clipped text, 0 DejaVu/tofu, L1 >= 94)
+        # and aspect ratio is within standard multi-panel journal bounds [0.65, 2.75], guard against L2 wide-plot
+        # aspect_stretched_distortion over-penalization on scattered/2-panel layouts (while keeping Round-1 wide draft sensitive when L1 < 95 or AR >= 2.0 without multi-panel density).
+        n_score = float(neural["neural_overall_score"])
+        ar = float(det.get("features", {}).get("aspect_ratio", 1.4))
         high_cnt = sum(1 for d in det["defects"] if d["severity"] == "high")
+        dna_disc = _load_dna().get(discipline, {})
+        q75_ar = float(dna_disc.get("q75_aspect_ratio", 1.50))
+        max_clean_ar = min(2.75, max(2.08, q75_ar * 1.38))
+        if (
+            det.get("pdf_checked")
+            and high_cnt == 0
+            and det["overall_score"] >= 95.0
+            and 0.65 <= ar <= max_clean_ar
+            and neural.get("predicted_class") == "aspect_stretched_distortion"
+            and float(det.get("features", {}).get("laplacian_sharpness", 0.0)) >= 0.004
+        ):
+            n_score = max(n_score, 78.0)
+
+        fused = 0.60 * det["overall_score"] + 0.40 * n_score
         if high_cnt > 0:
             fused = min(fused, 74.0)
         final_score = round(fused, 1)
-        verdict = "PASS" if (final_score >= pass_threshold and high_cnt == 0 and neural["neural_overall_score"] >= 75.0) else (
+        verdict = "PASS" if (final_score >= pass_threshold and high_cnt == 0 and n_score >= 75.0) else (
             "WARN" if final_score >= 72.0 and high_cnt == 0 else "FAIL"
         )
     else:

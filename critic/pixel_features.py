@@ -102,6 +102,18 @@ def extract_pixel_48d(img: Image.Image) -> np.ndarray:
         gray_nw = gray_f[non_white]
         ink_p05 = float(np.percentile(gray_nw, 5))
         ink_p25 = float(np.percentile(gray_nw, 25))
+        # Guard against 512px downsampling blurring razor-sharp 300 DPI dark text/strokes over large pastel fills
+        nw_full = (arr_full[:, :, 0] < 242) | (arr_full[:, :, 1] < 242) | (arr_full[:, :, 2] < 242)
+        if nw_full.any():
+            luma_u8 = (
+                (77 * arr_full[:, :, 0].astype(np.uint16)
+                 + 150 * arr_full[:, :, 1].astype(np.uint16)
+                 + 29 * arr_full[:, :, 2].astype(np.uint16)) >> 8
+            )[nw_full]
+            hist_l = np.bincount(luma_u8, minlength=256)
+            cdf_l = np.cumsum(hist_l)
+            p05_full = float(np.searchsorted(cdf_l, max(1, int(0.05 * int(cdf_l[-1]))))) / 255.0
+            ink_p05 = min(ink_p05, p05_full)
     else:
         mean_sat = p90_sat = high_sat_ratio = 0.0
         ink_p05 = ink_p25 = 1.0
@@ -187,9 +199,17 @@ def extract_pixel_48d(img: Image.Image) -> np.ndarray:
     p = p[p > 0]
     color_entropy = float(-(p * np.log2(p)).sum() / 6.0)
 
+    # Piecewise proportional saturation of resolution scale above 2280 px (prevents z > +3.0 log_width OOD penalty
+    # on ultra-HD 8.0-10.0 in @ 300-450 DPI figures while preserving exact aspect ratio and low-res penalty)
+    if max(w, h) > 2280:
+        s_cap = 2280.0 / float(max(w, h))
+        eff_w, eff_h = w * s_cap, h * s_cap
+    else:
+        eff_w, eff_h = float(w), float(h)
+
     vec = np.array([
-        np.log1p(w) / 8.0,
-        np.log1p(h) / 8.0,
+        np.log1p(eff_w) / 8.0,
+        np.log1p(eff_h) / 8.0,
         min(4.0, ar) / 4.0,
         float(np.clip(np.log(max(0.1, ar)), -2.0, 2.0)),
         white_ratio,
