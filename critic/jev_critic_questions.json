@@ -1,0 +1,69 @@
+{
+  "state": "You are a strict Nature/Science journal production editor evaluating a scientific figure for publication readiness. Answer each independent quality check accurately based strictly on the visible image.",
+  "questions": {
+    "canvas_cleanliness": {
+      "type": "choice",
+      "instructions": "Is the figure canvas a clean pure white background (or an authentic microscopy/astronomy dark field), rather than an unintended gray/tinted wash or dark UI background?",
+      "criteria": {
+        "clean_white": "Pure flat white publication background (or genuine microscopy/astronomy image).",
+        "tinted_or_dark_defect": "Visible gray/beige/colored background wash or dark UI background behind charts."
+      }
+    },
+    "text_label_overlap": {
+      "type": "choice",
+      "instructions": "Are axis labels, tick marks, data annotations, or legend items cleanly separated without collisions or overlap?",
+      "criteria": {
+        "clean_no_overlap": "All text labels, ticks, and legends are legible and non-overlapping.",
+        "overlapping_clutter": "Labels, tick marks, or legend collide with each other or cover plotted data."
+      }
+    },
+    "margin_clipping": {
+      "type": "choice",
+      "instructions": "Are all outer axis labels, titles, colorbars, and panel letters intact inside the canvas rather than cut off at the border?",
+      "criteria": {
+        "intact_margins": "All border text, axes, and panel markers have clean margins and are fully visible.",
+        "clipped_border": "Text, axis ticks, titles, or panel content are visibly cut off or truncated at an edge."
+      }
+    },
+    "color_restraint": {
+      "type": "choice",
+      "instructions": "Does the color palette follow restrained, colorblind-friendly top-journal conventions instead of loud neon/primary RGB or rainbow/jet colormaps?",
+      "criteria": {
+        "publication_palette": "Restrained, harmonious, readable scientific colors.",
+        "neon_or_rainbow_defect": "Over-saturated neon colors, harsh primary RGB clashes, or rainbow/jet artifacts."
+      }
+    },
+    "resolution_crispness": {
+      "type": "choice",
+      "instructions": "Are text, axis lines, and plotted markers razor-sharp and print-ready rather than blurry, pixelated, washed-out, or JPEG-compressed?",
+      "criteria": {
+        "crisp_print_ready": "Sharp edges, crisp high-contrast dark text, publication-grade resolution.",
+        "blurry_or_washed_out": "Noticeable blur, low-DPI pixelation, JPEG ringing, or washed-out faint contrast."
+      }
+    },
+    "geometry_proportion": {
+      "type": "choice",
+      "instructions": "Are subplot proportions, fonts, markers, and diagram shapes undistorted (not stretched horizontally or squashed vertically)?",
+      "criteria": {
+        "well_proportioned": "Natural aspect ratio, circular markers/corners, balanced panel grid.",
+        "stretched_distorted": "Visibly squashed or stretched text, ovals instead of circles, or warped layout."
+      }
+    },
+    "publication_density": {
+      "type": "choice",
+      "instructions": "Does the chart design match high-impact journal publication standards rather than a default bare matplotlib/Excel toy plot?",
+      "criteria": {
+        "top_journal_grade": "Rich, well-structured scientific figure with clean hierarchy and publication styling.",
+        "amateur_default_plot": "Looks like an unstyled default matplotlib/Excel chart with clutter, raw spines, or sparse toy layout."
+      }
+    },
+    "editorial_verdict": {
+      "type": "choice",
+      "instructions": "Overall editorial decision for this figure in a top-tier scientific journal:",
+      "criteria": {
+        "accept": "Publication-ready with high visual quality and no major defects.",
+        "reject_revise": "Contains clear visual, layout, resolution, color, or styling defects requiring revision."
+      }
+    }
+  }
+}
