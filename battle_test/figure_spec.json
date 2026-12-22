@@ -4,7 +4,7 @@
   "query": "multi-panel comparison horizontal dot dumbbell aspect ratio distribution across disciplines",
   "data_profile": {
     "provided": true,
-    "path": "C:\\Users\\20633\\Desktop\\顶刊图工作流\\battle_test\\real_discipline_dna.csv",
+    "path": "battle_test/real_discipline_dna.csv",
     "rows": 8,
     "columns": [
       "discipline",
@@ -142,10 +142,10 @@
         "encoding_id": "forest_waterfall_combo",
         "encoding_desc": "Tabular CI Forest coefficient panel + cumulative step-by-step attribution waterfall",
         "anchored_exemplar": {
-          "journal": "Nature",
-          "year": 2024,
-          "doi": "10.1038/s41586-024-07441-w",
-          "chart_type_siglip": "bar_benchmark"
+          "journal": "Nature Communications",
+          "year": 2022,
+          "doi": "10.1038/s41467-022-28865-w",
+          "chart_type_siglip": "multi_panel_statistical"
         },
         "cooldown_avoided": {
           "palette_fresh": true,
@@ -179,10 +179,10 @@
         "encoding_id": "raincloud_effect_delta",
         "encoding_desc": "Half-violin KDE + inner quantile strip + companion bootstrap Gardner–Altman Δ panel",
         "anchored_exemplar": {
-          "journal": "Nature Communications",
-          "year": 2022,
-          "doi": "10.1038/s41467-022-32283-3",
-          "chart_type_siglip": "multi_panel_statistical"
+          "journal": "Nature",
+          "year": 2024,
+          "doi": "10.1038/s41586-024-07441-w",
+          "chart_type_siglip": "bar_benchmark"
         },
         "cooldown_avoided": {
           "palette_fresh": true,
@@ -271,7 +271,37 @@
   },
   "retrieved_top_journal_exemplars": [
     {
-      "score": 0.117,
+      "score": 0.1106,
+      "figure_id": "nature_communication_10_1038_s41467_022_28865_w_fig_3_b635af",
+      "discipline": "multidisciplinary",
+      "journal": "Nature Communications",
+      "year": 2022,
+      "doi": "10.1038/s41467-022-28865-w",
+      "license_spdx": "CC-BY-4.0",
+      "fig_label": "Fig. 3",
+      "width_x_height": "1200x1221",
+      "aspect_ratio": 0.9828,
+      "white_bg_ratio": 0.8504,
+      "dominant_hex_palette": [
+        "#84B4CC",
+        "#9CCC9C",
+        "#FCB484",
+        "#B4CCE4",
+        "#FCE4CC",
+        "#CC9C6C"
+      ],
+      "chart_tags": [
+        "distribution_violin_box"
+      ],
+      "chart_type_siglip": "multi_panel_statistical",
+      "is_canonical_exemplar": false,
+      "caption_preview": "DockQ distributions for test dataset (n = 1481) tertiles.a Distribution of DockQ scores for three sets of interfaces with the majority of Helix, Sheet and Coil secondary structures. b Distribution of DockQ scores for tertiles derived from the distribution of contact counts in doc",
+      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-28865-w/MediaObjects/41467_2022_28865_Fig3_HTML.png",
+      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.1-corpus/shard_multidisciplinary.tar.gz",
+      "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_28865_w_fig_3_b635af.webp"
+    },
+    {
+      "score": 0.0886,
       "figure_id": "nature_10_1038_s41586_024_07441_w_fig_3_dc77e4",
       "discipline": "multidisciplinary",
       "journal": "Nature",
@@ -301,39 +331,7 @@
       "member_path": "multidisciplinary/nature_10_1038_s41586_024_07441_w_fig_3_dc77e4.webp"
     },
     {
-      "score": 0.1151,
-      "figure_id": "nature_communication_10_1038_s41467_022_32283_3_fig_2_46c691",
-      "discipline": "multidisciplinary",
-      "journal": "Nature Communications",
-      "year": 2022,
-      "doi": "10.1038/s41467-022-32283-3",
-      "license_spdx": "CC-BY-4.0",
-      "fig_label": "Fig. 2",
-      "width_x_height": "1076x1600",
-      "aspect_ratio": 0.6725,
-      "white_bg_ratio": 0.4968,
-      "dominant_hex_palette": [
-        "#B4CCE4",
-        "#0C9CFC",
-        "#843C9C",
-        "#0C0C24",
-        "#0C6CFC",
-        "#849CCC"
-      ],
-      "chart_tags": [
-        "distribution_violin_box",
-        "survival_forest_clinical",
-        "microscopy_imaging"
-      ],
-      "chart_type_siglip": "multi_panel_statistical",
-      "is_canonical_exemplar": true,
-      "caption_preview": "Characterization of the heterogeneous T cell populations in HCC.a Expression profiles of canonical marker genes of T/NK subtypes (top) and their tissue preferences (bottom). Dot size indicates the ratios of the observed versus expected cell numbers (RO/E); Dot color indicates the",
-      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-32283-3/MediaObjects/41467_2022_32283_Fig2_HTML.png",
-      "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.1-corpus/shard_multidisciplinary.tar.gz",
-      "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_32283_3_fig_2_46c691.webp"
-    },
-    {
-      "score": 0.0924,
+      "score": 0.0776,
       "figure_id": "nature_communication_10_1038_s41467_022_28020_5_fig_2_bd071d",
       "discipline": "multidisciplinary",
       "journal": "Nature Communications",
@@ -360,64 +358,65 @@
       "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_28020_5_fig_2_bd071d.webp"
     },
     {
-      "score": 0.065,
-      "figure_id": "nature_10_1038_s41586_023_05812_3_fig_2_8a8eff",
+      "score": 0.08,
+      "figure_id": "nature_10_1038_s41586_022_05435_0_fig_1_15429e",
       "discipline": "multidisciplinary",
       "journal": "Nature",
-      "year": 2023,
-      "doi": "10.1038/s41586-023-05812-3",
+      "year": 2022,
+      "doi": "10.1038/s41586-022-05435-0",
       "license_spdx": "CC-BY-4.0",
-      "fig_label": "Fig. 2",
-      "width_x_height": "1200x1350",
-      "aspect_ratio": 0.8889,
-      "white_bg_ratio": 0.8103,
+      "fig_label": "Fig. 1",
+      "width_x_height": "1200x844",
+      "aspect_ratio": 1.4218,
+      "white_bg_ratio": 0.4902,
       "dominant_hex_palette": [
-        "#3C9C9C",
-        "#84B4CC",
-        "#CC3C6C",
-        "#B4CCE4",
-        "#E46C84",
-        "#CCB4B4"
+        "#6C6C84",
+        "#B4B4E4",
+        "#9C3C54",
+        "#849CCC",
+        "#CC84B4",
+        "#CCE46C"
       ],
       "chart_tags": [
-        "general_scientific"
+        "distribution_violin_box",
+        "microscopy_imaging"
       ],
-      "chart_type_siglip": "survival_forest_roc",
-      "is_canonical_exemplar": true,
-      "caption_preview": "Characterization of remissions with the menin inhibitor revumenib in susceptible relapsed or refractory acute leukaemia subtypes.a, Time to response, duration of treatment (censored at time of HSCT) and patient status by the cutoff date. *Other reasons for treatment discontinuati",
-      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-023-05812-3/MediaObjects/41586_2023_5812_Fig2_HTML.png",
+      "chart_type_siglip": "multi_panel_statistical",
+      "is_canonical_exemplar": false,
+      "caption_preview": "Assessing the spatial distribution of intratumoral bacteria throughout the tumour tissue.a, Haematoxylin and eosin (H&E) staining (left), spatial distribution of total bacterial reads (centre) and total UMI transcripts (right) throughout the tumour tissue in the 10x Visium captur",
+      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41586-022-05435-0/MediaObjects/41586_2022_5435_Fig1_HTML.png",
       "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.1-corpus/shard_multidisciplinary.tar.gz",
-      "member_path": "multidisciplinary/nature_10_1038_s41586_023_05812_3_fig_2_8a8eff.webp"
+      "member_path": "multidisciplinary/nature_10_1038_s41586_022_05435_0_fig_1_15429e.webp"
     },
     {
-      "score": 0.0733,
-      "figure_id": "nature_communication_10_1038_s41467_022_28034_z_fig_1_05540d",
+      "score": 0.073,
+      "figure_id": "nature_communication_10_1038_s41467_022_28803_w_fig_3_97b74d",
       "discipline": "multidisciplinary",
       "journal": "Nature Communications",
       "year": 2022,
-      "doi": "10.1038/s41467-022-28034-z",
+      "doi": "10.1038/s41467-022-28803-w",
       "license_spdx": "CC-BY-4.0",
-      "fig_label": "Fig. 1",
-      "width_x_height": "1100x1600",
-      "aspect_ratio": 0.6875,
-      "white_bg_ratio": 0.2891,
+      "fig_label": "Fig. 3",
+      "width_x_height": "1200x1164",
+      "aspect_ratio": 1.0309,
+      "white_bg_ratio": 0.8488,
       "dominant_hex_palette": [
-        "#9CB4CC",
-        "#CCCC9C",
-        "#FCE49C",
-        "#CC9C6C",
-        "#FCFCCC",
-        "#CC6C54"
+        "#CC9C0C",
+        "#B49CE4",
+        "#9CB40C",
+        "#E4CC6C",
+        "#0CB4E4",
+        "#0CCC9C"
       ],
       "chart_tags": [
         "general_scientific"
       ],
-      "chart_type_siglip": "heatmap_clustermap",
-      "is_canonical_exemplar": true,
-      "caption_preview": "Variation in the proportion of significant features depending on the differential abundance method and dataset.Heatmaps indicate the numbers of significant amplicon sequence variants (ASVs) identified in each dataset by the corresponding tool based on a unfiltered data and b 10% ",
-      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-28034-z/MediaObjects/41467_2022_28034_Fig1_HTML.png",
+      "chart_type_siglip": "omics_umap_volcano",
+      "is_canonical_exemplar": false,
+      "caption_preview": "ScType utilizes negative markers when distinguishing between groups of T-cells.a Automated cell type annotations with ScType in the human PBMC dataset when utilizing both positive and negative marker genes (left panel), and only positive marker genes (right panel). b Expression o",
+      "image_source_url": "https://media.springernature.com/lw1200/springer-static/image/art%3A10.1038%2Fs41467-022-28803-w/MediaObjects/41467_2022_28803_Fig3_HTML.png",
       "release_download_url": "https://github.com/cjnlyr/topjournal-fig-workflow/releases/download/v0.1-corpus/shard_multidisciplinary.tar.gz",
-      "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_28034_z_fig_1_05540d.webp"
+      "member_path": "multidisciplinary/nature_communication_10_1038_s41467_022_28803_w_fig_3_97b74d.webp"
     }
   ],
   "matched_local_code_templates": [
@@ -425,7 +424,7 @@
       "match_score": 8,
       "catalog_group": "0804-0813-human-computer-interaction",
       "script_name": "fig_soc_mobility_matrix.py",
-      "script_path": "C:\\Users\\20633\\.agents\\skills\\scientific-figures\\scripts\\fig_soc_mobility_matrix.py",
+      "script_relpath": "scripts/fig_soc_mobility_matrix.py",
       "script_exists": true,
       "summary": "808 | `fig_soc_mobility_matrix.py` | Five-by-five intergenerational outflow table as an equal-aspect heat map with row percentages printed in ink that flips on dark cells, flanked by marginal strips for the origin distri"
     },
@@ -433,7 +432,7 @@
       "match_score": 8,
       "catalog_group": "1002-1007-water-supply-networks",
       "script_name": "fig_wsn_pipe_network_hydraulics.py",
-      "script_path": "C:\\Users\\20633\\.agents\\skills\\scientific-figures\\scripts\\fig_wsn_pipe_network_hydraulics.py",
+      "script_relpath": "scripts/fig_wsn_pipe_network_hydraulics.py",
       "script_exists": true,
       "summary": "1002 | `fig_wsn_pipe_network_hydraulics.py` | Looped 20-junction distribution grid solved by a damped Newton iteration on nodal continuity: equal-aspect topology with junctions coloured by residual pressure head and size"
     },
@@ -441,7 +440,7 @@
       "match_score": 6,
       "catalog_group": "0111-0118-medical-clinical-trials",
       "script_name": "fig_biomarker_panel.py",
-      "script_path": "C:\\Users\\20633\\.agents\\skills\\scientific-figures\\scripts\\fig_biomarker_panel.py",
+      "script_relpath": "scripts/fig_biomarker_panel.py",
       "script_exists": true,
       "summary": "118 | `fig_biomarker_panel.py` | Four-panel biomarker workup: case–control violins with significance brackets, ROC comparison of single markers versus a cross-validated combined panel, Spearman correlation heatmap and ob"
     },
@@ -449,7 +448,7 @@
       "match_score": 6,
       "catalog_group": "0684-0693-cryosphere",
       "script_name": "fig_for_stand_structure.py",
-      "script_path": "C:\\Users\\20633\\.agents\\skills\\scientific-figures\\scripts\\fig_for_stand_structure.py",
+      "script_relpath": "scripts/fig_for_stand_structure.py",
       "script_exists": true,
       "summary": "684 | `fig_for_stand_structure.py` | Crown map of an uneven-aged mixed stand on a 3 x 3 quadrat grid, every crown a circle scaled by DBH through one crown-radius allometry and coloured by species, so the drawn overlap is"
     },
@@ -457,7 +456,7 @@
       "match_score": 6,
       "catalog_group": "1038-1043-heat-transfer",
       "script_name": "fig_ht_effectiveness_ntu.py",
-      "script_path": "C:\\Users\\20633\\.agents\\skills\\scientific-figures\\scripts\\fig_ht_effectiveness_ntu.py",
+      "script_relpath": "scripts/fig_ht_effectiveness_ntu.py",
       "script_exists": true,
       "summary": "1039 | `fig_ht_effectiveness_ntu.py` | Effectiveness against NTU for counterflow swept over the capacity ratio with the design point recovered by inverting the plotted curve, the same capacity ratio compared across count"
     }

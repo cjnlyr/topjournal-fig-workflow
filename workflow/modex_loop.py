@@ -44,6 +44,10 @@ def inspect_data_file(data_path: Optional[str]) -> Dict[str, Any]:
     if not p.exists():
         raise FileNotFoundError(f"Data file not found: {p}")
     ext = p.suffix.lower()
+    try:
+        disp_path = p.resolve().relative_to(ROOT).as_posix()
+    except Exception:
+        disp_path = p.name
     if ext == ".csv":
         df = pd.read_csv(p)
     elif ext in (".xlsx", ".xls"):
@@ -53,10 +57,10 @@ def inspect_data_file(data_path: Optional[str]) -> Dict[str, Any]:
     elif ext == ".json":
         df = pd.read_json(p)
     else:
-        return {"provided": True, "path": str(p), "note": f"Unparsed format {ext}"}
+        return {"provided": True, "path": disp_path, "note": f"Unparsed format {ext}"}
     return {
         "provided": True,
-        "path": str(p),
+        "path": disp_path,
         "rows": int(len(df)),
         "columns": list(df.columns),
         "dtypes": {c: str(t) for c, t in df.dtypes.items()},

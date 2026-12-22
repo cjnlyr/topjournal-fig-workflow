@@ -1,11 +1,17 @@
 """Bridge between our real CC-BY top-journal corpus and local `scientific-figures` (1,219 templates)."""
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-DEFAULT_SF_ROOT = Path(r"C:\Users\20633\.agents\skills\scientific-figures")
+DEFAULT_SF_ROOT = Path(
+    os.environ.get(
+        "SCIENTIFIC_FIGURES_ROOT",
+        str(Path.home() / ".agents" / "skills" / "scientific-figures"),
+    )
+)
 
 
 def search_local_templates(
@@ -44,7 +50,7 @@ def search_local_templates(
                 "match_score": score,
                 "catalog_group": md.stem,
                 "script_name": script_name,
-                "script_path": str(script_path),
+                "script_relpath": f"scripts/{script_name}",
                 "script_exists": script_path.exists(),
                 "summary": " | ".join(cols[:4])[:220],
             })

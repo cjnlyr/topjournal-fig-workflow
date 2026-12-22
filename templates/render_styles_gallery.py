@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -19,9 +20,7 @@ from templates.topjournal_styles import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_TMP = Path(r"C:\Users\20633\.gemini\antigravity\brain\69433031-1e19-493a-bedf-aa5cf11545fa\scratch\styles_gallery_tmp")
-shutil.rmtree(OUT_TMP, ignore_errors=True)
-OUT_TMP.mkdir(parents=True, exist_ok=True)
+OUT_TMP = Path(tempfile.mkdtemp(prefix="topjournal_styles_gallery_"))
 
 dna = json.loads((ROOT / "registry" / "discipline_visual_dna.json").read_text(encoding="utf-8"))
 rng = np.random.default_rng(2026)

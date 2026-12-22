@@ -31,3 +31,9 @@ __pycache__/
 .idea/
 *.log
 tmp_*
+
+# Ephemeral local battle-test outputs & per-project style cooldown ledgers
+battle_test/round*.py
+battle_test/fig_round*.*
+battle_test/report_round*.json
+**/used_styles_ledger.json
