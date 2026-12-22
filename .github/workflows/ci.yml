@@ -43,12 +43,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Audit CC-BY corpus metadata & categorized template library
+      - name: Audit CC-BY corpus metadata & V4 categorized template library
         shell: bash
         run: |
           python -m crawler.audit_dataset --no-local-shards
           python -m corpus_library.fetch_library --list
           python -m corpus_library.fetch_library --canonical-only --dry-run | grep -q "Matched 110 figures across 8 shard(s)"
+          PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --fine-canonical-only --dry-run | grep -q "Matched 192 figures across 8 shard(s)"
+          PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --limit 5 --dry-run | grep -q "Matched"
 
       - name: Verify full 5,600-row enrichment join & privacy hygiene
         shell: bash
@@ -91,18 +93,20 @@ jobs:
           python -m critic.score_figure skill/topjournal-figure-workflow/examples/02_polar_dna_ring.png --pdf skill/topjournal-figure-workflow/examples/02_polar_dna_ring.pdf --discipline multidisciplinary
           python -m critic.score_figure skill/topjournal-figure-workflow/examples/03_stage_architecture.png --pdf skill/topjournal-figure-workflow/examples/03_stage_architecture.pdf --discipline ai_cs
 
-      - name: Run 6-style gallery & 3-round battle test
+      - name: Run 6-style gallery, V4 12-template gallery & 3-round battle test
         shell: bash
         env:
           PYTHONIOENCODING: "utf-8"
         run: |
           python -m templates.render_styles_gallery | tee "${RUNNER_TEMP}/gallery.log"
           grep -q "ALL_PASS=True" "${RUNNER_TEMP}/gallery.log"
+          python -m templates.render_v4_gallery | tee "${RUNNER_TEMP}/v4_gallery.log"
+          grep -q "ALL_PASS=True" "${RUNNER_TEMP}/v4_gallery.log"
           python -m battle_test.run_battle_test | tee "${RUNNER_TEMP}/bt.log"
           grep -q "R2=" "${RUNNER_TEMP}/bt.log"
           grep -q "\[PASS\]$" "${RUNNER_TEMP}/bt.log"
 
-      - name: Run core adversarial regression (Batch 9 + Batch 10)
+      - name: Run core adversarial regression (Batch 9 + Batch 10 + V4 24-round audit)
         shell: bash
         env:
           PYTHONIOENCODING: "utf-8"
@@ -111,3 +115,5 @@ jobs:
           grep -q "80/80 (100.0%)" "${RUNNER_TEMP}/b9.log"
           python -u tests/stress_audit_wave3.py --batch 10 --out "${RUNNER_TEMP}/b10.json" | tee "${RUNNER_TEMP}/b10.log"
           grep -q "50/50 (100.0%)" "${RUNNER_TEMP}/b10.log"
+          python -u tests/stress_audit_v4.py | tee "${RUNNER_TEMP}/v4.log"
+          grep -q "24/24 (100.0%)" "${RUNNER_TEMP}/v4.log"

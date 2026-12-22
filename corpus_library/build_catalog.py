@@ -1,14 +1,14 @@
-"""Generate a browsable, categorized 5,600-figure template catalog under `corpus_library/`.
+"""Generate a browsable, fine-grained categorized template catalog under `corpus_library/` (V4.0).
 
-Reads `registry/enriched_metadata.parquet` (100% SigLIP-SO400M indexed, 0 unenriched rows)
-and builds lightweight Git-friendly indexes — zero WebP binaries committed to Git:
-  - corpus_library/README.md
-  - corpus_library/catalog_index.json  (5,600 compact records with Release shard pointers)
-  - corpus_library/by_discipline/<discipline>.md  (8 discipline catalogs)
-  - corpus_library/by_archetype/<chart_type>.md   (16 SigLIP visual archetype catalogs)
-
-Every real WebP image can be fetched on demand by discipline, visual archetype, canonical
-centroid flag, journal, or search query via `python -m corpus_library.fetch_library`.
+Reads `registry/enriched_metadata.parquet` (100% SigLIP-SO400M indexed + 32-class fine taxonomy
++ 18 built-in Python template mappings) and builds lightweight Git-friendly indexes — zero WebP
+binaries committed to Git:
+  - corpus_library/README.md                         (8x16 + 32-archetype + 18-template overview)
+  - corpus_library/catalog_index.json                (compact records with Release shard pointers)
+  - corpus_library/by_discipline/<discipline>.md     (8 discipline catalogs)
+  - corpus_library/by_archetype/<coarse_type>.md     (16 coarse SigLIP archetype catalogs)
+  - corpus_library/by_fine_archetype/<fine_type>.md  (31+ fine-grained archetype catalogs)
+  - corpus_library/by_template/<template_fn>.md      (18 built-in Python template catalogs)
 """
 from __future__ import annotations
 
@@ -22,9 +22,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 PARQUET_PATH = ROOT / "registry" / "enriched_metadata.parquet"
 STATS_PATH = ROOT / "registry" / "dataset_stats.json"
+TPL_REG_PATH = ROOT / "corpus_library" / "template_registry.json"
 LIB_DIR = ROOT / "corpus_library"
 DISC_DIR = LIB_DIR / "by_discipline"
 ARCH_DIR = LIB_DIR / "by_archetype"
+FINE_DIR = LIB_DIR / "by_fine_archetype"
+TPL_DIR = LIB_DIR / "by_template"
 
 
 def _safe_list(val: Any) -> List[str]:
@@ -47,26 +50,26 @@ def build_catalog() -> Dict[str, Any]:
     stats = json.loads(STATS_PATH.read_text(encoding="utf-8"))
     release_tag = str(stats["release_tag"])
     repo_slug = "cjnlyr/topjournal-fig-workflow"
+    has_fine = "fine_archetype" in df.columns
 
     assert len(df) == int(stats["total_figures"]), f"Expected {stats['total_figures']} rows, got {len(df)}"
     assert int(df["chart_type_siglip"].isna().sum()) == 0, "Found unenriched chart_type_siglip rows!"
 
-    DISC_DIR.mkdir(parents=True, exist_ok=True)
-    ARCH_DIR.mkdir(parents=True, exist_ok=True)
-
-    # Clear stale markdown files before rebuilding
-    for old_md in list(DISC_DIR.glob("*.md")) + list(ARCH_DIR.glob("*.md")):
-        old_md.unlink()
+    for d_out in (DISC_DIR, ARCH_DIR, FINE_DIR, TPL_DIR):
+        d_out.mkdir(parents=True, exist_ok=True)
+        for old_md in d_out.glob("*.md"):
+            old_md.unlink()
 
     records: List[Dict[str, Any]] = []
     by_disc: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     by_arch: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    by_fine: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    by_tpl: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
     matrix: Dict[str, Counter] = defaultdict(Counter)
+    fine_matrix: Dict[str, Counter] = defaultdict(Counter)
 
-    df_sorted = df.sort_values(
-        by=["discipline", "chart_type_siglip", "is_canonical_exemplar", "chart_type_conf", "year"],
-        ascending=[True, True, False, False, False],
-    )
+    sort_cols = ["discipline", "fine_archetype" if has_fine else "chart_type_siglip", "is_canonical_exemplar", "chart_type_conf", "year"]
+    df_sorted = df.sort_values(by=sort_cols, ascending=[True, True, False, False, False])
 
     for _, row in df_sorted.iterrows():
         pal = _safe_list(row.get("dominant_hex_palette"))[:5]
@@ -78,6 +81,13 @@ def build_catalog() -> Dict[str, Any]:
             "ct2": str(row.get("chart_type_siglip_top2", "")),
             "conf": round(float(row.get("chart_type_conf", 0.0)), 4),
             "canon": bool(row.get("is_canonical_exemplar", False)),
+            "fa": str(row.get("fine_archetype", row["chart_type_siglip"])),
+            "fa2": str(row.get("fine_archetype_secondary", "")),
+            "fconf": round(float(row.get("fine_archetype_conf", row.get("chart_type_conf", 0.0))), 4),
+            "fsrc": str(row.get("fine_archetype_source", "coarse_only")),
+            "fcanon": bool(row.get("is_fine_canonical", row.get("is_canonical_exemplar", False))),
+            "tpl": str(row.get("recommended_template", "")),
+            "mq": str(row.get("template_match_quality", "")),
             "j": str(row["journal"]),
             "y": int(row["year"]),
             "doi": str(row["doi"]),
@@ -95,144 +105,231 @@ def build_catalog() -> Dict[str, Any]:
         records.append(rec)
         by_disc[rec["d"]].append(rec)
         by_arch[rec["ct"]].append(rec)
+        by_fine[rec["fa"]].append(rec)
+        if rec["tpl"]:
+            by_tpl[rec["tpl"]].append(rec)
         matrix[rec["d"]][rec["ct"]] += 1
+        fine_matrix[rec["d"]][rec["fa"]] += 1
 
     discs = sorted(by_disc.keys())
     archs = sorted(by_arch.keys())
+    fines = sorted(by_fine.keys())
+    tpls = sorted(by_tpl.keys())
     n_canon = sum(1 for r in records if r["canon"])
+    n_fcanon = sum(1 for r in records if r["fcanon"])
 
-    # 1. Write compact machine-readable index
     catalog_payload = {
+        "version": "V4.0" if has_fine else "V3.0",
         "release_tag": release_tag,
         "repo_slug": repo_slug,
         "total_figures": len(records),
         "n_disciplines": len(discs),
         "n_archetypes": len(archs),
+        "n_fine_archetypes": len(fines),
+        "n_builtin_templates": len(tpls),
         "n_canonical_centroids": n_canon,
+        "n_fine_canonical_centroids": n_fcanon,
         "disciplines": discs,
         "archetypes": archs,
+        "fine_archetypes": fines,
+        "builtin_templates": tpls,
         "matrix_discipline_x_archetype": {d: dict(sorted(matrix[d].items())) for d in discs},
+        "matrix_discipline_x_fine": {d: dict(sorted(fine_matrix[d].items())) for d in discs},
         "figures": records,
     }
-    idx_path = LIB_DIR / "catalog_index.json"
-    idx_path.write_text(json.dumps(catalog_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (LIB_DIR / "catalog_index.json").write_text(
+        json.dumps(catalog_payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
 
-    # 2. Write 8 per-discipline markdown catalogs
+    # 1. Per-discipline catalogs (8)
     for d in discs:
         rows_d = by_disc[d]
-        shard_name = rows_d[0]["sh"]
-        shard_mb = stats["shards"][shard_name]["size_mb"]
-        ct_counts = Counter(r["ct"] for r in rows_d)
+        sh = rows_d[0]["sh"]
+        mb = stats["shards"][sh]["size_mb"]
+        fa_cnt = Counter(r["fa"] for r in rows_d)
         lines = [
-            f"# Discipline Reference Library: `{d}` ({len(rows_d)} Verified CC-BY/CC0 Figures)",
+            f"# Discipline Reference Library: `{d}` ({len(rows_d)} Verified Figures · V4.0)",
             "",
-            f"- **Release Shard**: [`{shard_name}`](https://github.com/{repo_slug}/releases/download/{release_tag}/{shard_name}) (`{shard_mb} MB`)",
-            f"- **Canonical Centroids**: `{sum(1 for r in rows_d if r['canon'])}`",
-            f"- **Pull Entire Discipline (auto-sorted into `<archetype>/` folders)**:",
+            f"- **Release Shard**: [`{sh}`](https://github.com/{repo_slug}/releases/download/{release_tag}/{sh}) (`{mb} MB`)",
+            f"- **Fine Centroids ★**: `{sum(1 for r in rows_d if r['fcanon'])}` | **Coarse Centroids**: `{sum(1 for r in rows_d if r['canon'])}`",
             "```bash",
-            f"python -m corpus_library.fetch_library --discipline {d} --out corpus_library/downloaded/{d}",
+            f"python -m corpus_library.fetch_library --discipline {d} --out corpus_library/downloaded",
             "```",
             "",
-            "## Archetype Breakdown",
+            "## Fine-Grained Archetype Breakdown",
             "",
-            "| Visual Archetype (`SigLIP-SO400M`) | Count | Pull Command |",
+            "| Fine Archetype | Count | Recommended Template |",
             "| :--- | :---: | :--- |",
         ]
-        for ct, cnt in ct_counts.most_common():
-            lines.append(
-                f"| [`{ct}`](../by_archetype/{ct}.md) | **{cnt}** | "
-                f"`python -m corpus_library.fetch_library --discipline {d} --archetype {ct} --out corpus_library/downloaded` |"
-            )
+        for fa, cnt in fa_cnt.most_common():
+            tpl_n = next((r["tpl"] for r in rows_d if r["fa"] == fa), "")
+            lines.append(f"| [`{fa}`](../by_fine_archetype/{fa}.md) | **{cnt}** | [`{tpl_n}`](../by_template/{tpl_n}.md) |")
         lines += [
             "",
-            "## Full Figure Index (Canonical Centroids ★ Listed First Within Each Archetype)",
+            "## Figure Index (Fine Centroids ★ First; max 700 rows)",
             "",
-            "| ★ | Figure ID | Archetype | Journal (Year) | Size (AR) | White BG | License | Palette | Shard Member |",
-            "| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |",
+            "| ★ | Figure ID | Fine Archetype | Template | Journal (Year) | Size (AR) | WB | Palette |",
+            "| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :--- |",
         ]
-        for r in rows_d:
-            star = "★" if r["canon"] else ""
-            pal_s = " ".join(f"`{h}`" for h in r["pal"][:3])
-            j_short = _md_escape(r["j"])
+        for r in sorted(rows_d, key=lambda x: (not x["fcanon"], x["fa"], -x["fconf"])):
+            star = "★" if r["fcanon"] else ""
+            pal_s = " ".join(f"`{h}`" for h in r["pal"][:2])
             lines.append(
-                f"| {star} | [`{r['id']}`](https://doi.org/{r['doi']}) | `{r['ct']}` | {j_short} ({r['y']}) | "
-                f"{r['w']}×{r['h']} ({r['ar']:.2f}) | {r['wb']*100:.0f}% | {r['lic']} | {pal_s} | `{r['mp']}` |"
+                f"| {star} | [`{r['id']}`](https://doi.org/{r['doi']}) | `{r['fa']}` | `{r['tpl']}` | "
+                f"{_md_escape(r['j'])} ({r['y']}) | {r['w']}×{r['h']} ({r['ar']:.2f}) | {r['wb']*100:.0f}% | {pal_s} |"
             )
         (DISC_DIR / f"{d}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # 3. Write 16 per-archetype markdown catalogs
+    # 2. Per-coarse-archetype catalogs (16)
     for ct in archs:
         rows_c = sorted(by_arch[ct], key=lambda r: (not r["canon"], -r["conf"], r["d"], r["id"]))
         d_counts = Counter(r["d"] for r in rows_c)
         lines = [
-            f"# Visual Archetype Library: `{ct}` ({len(rows_c)} Verified CC-BY/CC0 Figures)",
+            f"# Coarse Visual Archetype: `{ct}` ({len(rows_c)} Figures)",
             "",
-            f"- **Disciplines Covered**: `{len(d_counts)}` | **Canonical Centroids**: `{sum(1 for r in rows_c if r['canon'])}`",
-            f"- **Pull Top 30 Archetype Figures (auto-sorted into `<discipline>/<archetype>/`)**:",
             "```bash",
             f"python -m corpus_library.fetch_library --archetype {ct} --limit 30 --out corpus_library/downloaded",
             "```",
             "",
-            "## Discipline Breakdown",
+            "| Discipline | Count |",
+            "| :--- | :---: |",
+            *[f"| [`{d}`](../by_discipline/{d}.md) | {cnt} |" for d, cnt in d_counts.most_common()],
             "",
-            "| Discipline | Count | Pull Command |",
-            "| :--- | :---: | :--- |",
+            "| ★ | Figure ID | Discipline | Fine Sub-Type | Journal (Year) | Size (AR) |",
+            "| :---: | :--- | :--- | :--- | :--- | :---: |",
+            *[
+                f"| {'★' if r['canon'] else ''} | [`{r['id']}`](https://doi.org/{r['doi']}) | `{r['d']}` | `{r['fa']}` | {_md_escape(r['j'])} ({r['y']}) | {r['w']}×{r['h']} ({r['ar']:.2f}) |"
+                for r in rows_c[:300]
+            ],
         ]
-        for d, cnt in d_counts.most_common():
-            lines.append(
-                f"| [`{d}`](../by_discipline/{d}.md) | **{cnt}** | "
-                f"`python -m corpus_library.fetch_library --discipline {d} --archetype {ct} --out corpus_library/downloaded` |"
-            )
-        lines += [
-            "",
-            "## Full Figure Index (★ = Canonical Centroid)",
-            "",
-            "| ★ | Figure ID | Discipline | Journal (Year) | Conf | Size (AR) | White BG | Palette | Shard Member |",
-            "| :---: | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |",
-        ]
-        for r in rows_c:
-            star = "★" if r["canon"] else ""
-            pal_s = " ".join(f"`{h}`" for h in r["pal"][:3])
-            lines.append(
-                f"| {star} | [`{r['id']}`](https://doi.org/{r['doi']}) | `{r['d']}` | {_md_escape(r['j'])} ({r['y']}) | "
-                f"{r['conf']:.2f} | {r['w']}×{r['h']} ({r['ar']:.2f}) | {r['wb']*100:.0f}% | {pal_s} | `{r['mp']}` |"
-            )
+        if len(rows_c) > 300:
+            lines.append(f"\n> Showing top 300 of {len(rows_c)} figures here for fast GitHub rendering. All {len(rows_c)} records are in `catalog_index.json` and pullable via `fetch_library.py`.")
         (ARCH_DIR / f"{ct}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # 4. Write top-level corpus_library/README.md with cross-tab matrix
+    # 3. Per-fine-archetype catalogs (31+ active)
+    tpl_reg = json.loads(TPL_REG_PATH.read_text(encoding="utf-8")) if TPL_REG_PATH.exists() else {}
+    for fa in fines:
+        rows_f = sorted(by_fine[fa], key=lambda r: (not r["fcanon"], r["fsrc"] != "seed_caption_siglip", -r["fconf"], r["d"], r["id"]))
+        d_counts = Counter(r["d"] for r in rows_f)
+        tpl_n = rows_f[0]["tpl"]
+        meta_fa = tpl_reg.get("archetypes", {}).get(fa, {})
+        lines = [
+            f"# Fine Archetype: `{fa}` ({len(rows_f)} Verified Figures)",
+            "",
+            f"- **Recommended Template**: [`{tpl_n}`](../by_template/{tpl_n}.md) (`{meta_fa.get('module','')}`, match=`{meta_fa.get('match_quality','')}`)",
+            f"- **Summary**: {meta_fa.get('description','')}",
+            f"- **Fine Centroids ★**: `{sum(1 for r in rows_f if r['fcanon'])}` | **Seed / SigLIP-Proto**: `{sum(1 for r in rows_f if r['fsrc']=='seed_caption_siglip')}` / `{sum(1 for r in rows_f if r['fsrc']=='siglip_prototype')}`",
+            "```bash",
+            f"python -m corpus_library.fetch_library --fine-archetype {fa} --limit 25 --out corpus_library/downloaded",
+            "```",
+            "",
+            "| Discipline | Count |",
+            "| :--- | :---: |",
+            *[f"| [`{d}`](../by_discipline/{d}.md) | {cnt} |" for d, cnt in d_counts.most_common()],
+            "",
+            "| ★ | Figure ID | Discipline | Source | Conf | Journal (Year) | Size (AR) |",
+            "| :---: | :--- | :--- | :--- | :---: | :--- | :---: |",
+            *[
+                f"| {'★' if r['fcanon'] else ''} | [`{r['id']}`](https://doi.org/{r['doi']}) | `{r['d']}` | `{r['fsrc']}` | {r['fconf']:.2f} | {_md_escape(r['j'])} ({r['y']}) | {r['w']}×{r['h']} ({r['ar']:.2f}) |"
+                for r in rows_f[:250]
+            ],
+        ]
+        if len(rows_f) > 250:
+            lines.append(f"\n> Showing top 250 of {len(rows_f)} figures for fast web preview; all {len(rows_f)} are in `catalog_index.json`.")
+        (FINE_DIR / f"{fa}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # 4. Per-Python-template catalogs (18 built-in templates)
+    for tpl_n in tpls:
+        rows_t = sorted(by_tpl[tpl_n], key=lambda r: (not r["fcanon"], r["mq"] != "exact", -r["fconf"], r["d"]))
+        fa_cnt = Counter(r["fa"] for r in rows_t)
+        mod_n = "templates.topjournal_styles" if tpl_n in {
+            "plot_raincloud_paired_delta", "plot_pareto_efficiency_frontier",
+            "plot_polar_dna_reference_ring", "plot_split_triangle_dual_matrix",
+            "plot_nature_stage_architecture", "plot_forest_waterfall_attribution",
+        } else "templates.extended_templates"
+        lines = [
+            f"# Built-In Python Template: `{tpl_n}` ({len(rows_t)} Matched Corpus Figures)",
+            "",
+            f"- **Import**: `from {mod_n} import {tpl_n}`",
+            f"- **Mapped Fine Archetypes**: " + ", ".join(f"`{k}` ({v})" for k, v in fa_cnt.most_common()),
+            "```bash",
+            f"python -m corpus_library.fetch_library --template {tpl_n} --limit 20 --out corpus_library/downloaded",
+            "```",
+            "",
+            "| ★ | Figure ID | Discipline | Fine Archetype | Match | Journal (Year) | AR |",
+            "| :---: | :--- | :--- | :--- | :---: | :--- | :---: |",
+            *[
+                f"| {'★' if r['fcanon'] else ''} | [`{r['id']}`](https://doi.org/{r['doi']}) | `{r['d']}` | `{r['fa']}` | `{r['mq']}` | {_md_escape(r['j'])} ({r['y']}) | {r['ar']:.2f} |"
+                for r in rows_t[:200]
+            ],
+        ]
+        if len(rows_t) > 200:
+            lines.append(f"\n> Showing top 200 of {len(rows_t)} figures; all {len(rows_t)} are indexed in `catalog_index.json`.")
+        (TPL_DIR / f"{tpl_n}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # 5. Top-level corpus_library/README.md
     readme = [
-        f"# Top-Journal Reference Template Library (`{len(records):,}` Verified Figures · `{release_tag}`)",
+        f"# Top-Journal Fine-Grained Reference & Template Library (`{len(records):,}` Figures · `{release_tag}` · V4.0)",
         "",
-        f"Categorized browse & on-demand fetch index for **all `{len(records):,}` dual-layer audited CC-BY/CC0 top-journal figures** "
-        f"across **`{len(discs)}` disciplines × `{len(archs)}` `SigLIP-SO400M` visual archetypes** (`{n_canon}` canonical centroids).",
+        f"Categorized browse & on-demand fetch index covering **all `{len(records):,}` verified CC-BY/CC0 top-journal figures** "
+        f"across **`{len(discs)}` disciplines × `{len(fines)}` active fine-grained archetypes** (`{len(archs)}` coarse SigLIP classes, "
+        f"**`{n_fcanon}` fine canonical centroids**), directly mapped to **`{len(tpls)}` built-in pure-Python templates**.",
         "",
-        f"> **Zero-Bloat Git Design**: Raw `.webp` images (`{stats['total_shards_mb']} MB`) stay on "
-        f"[GitHub Release `{release_tag}`](https://github.com/{repo_slug}/releases/tag/{release_tag}) instead of Git history. "
-        "Every Markdown/JSON index lives right here in Git (~7.5 MiB uncompressed text), and `fetch_library.py` downloads and sorts **only the category you ask for** "
-        "into `<out>/<discipline>/<archetype>/<figure_id>.webp` plus a `manifest.json`.",
+        f"> **Zero-Bloat Git Design**: Raw `.webp` images (`{stats['total_shards_mb']} MB`) remain on "
+        f"[GitHub Release `{release_tag}`](https://github.com/{repo_slug}/releases/tag/{release_tag}). "
+        "Lightweight indexes live right here in Git, and `fetch_library.py` pulls and auto-sorts **only what you ask for** "
+        "into `<out>/<discipline>/<fine_archetype>/<figure_id>.webp` plus a `manifest.json`.",
         "",
         "## Quick Pull Commands",
         "",
         "```bash",
-        "# 1. Inspect the full 8 x 16 category matrix (offline, instant)",
+        "# 1. Print full discipline x fine-archetype x template matrix (offline, instant)",
         "python -m corpus_library.fetch_library --list",
         "",
-        "# 2. Pull ALL 700 figures for one discipline (auto-sorted by visual archetype)",
-        "python -m corpus_library.fetch_library --discipline ai_cs --out corpus_library/downloaded",
+        "# 2. Pull figures matching ANY built-in Python template (e.g., Kaplan-Meier survival)",
+        "python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --limit 15 --out corpus_library/downloaded",
         "",
-        "# 3. Pull ONLY one visual archetype inside a discipline (e.g., 25 raincloud/violin figs)",
-        "python -m corpus_library.fetch_library --discipline econ_social --archetype violin_box_raincloud --limit 25 --out corpus_library/downloaded",
+        "# 3. Pull figures by fine-grained archetype (e.g., XPS/XRD/Raman spectra or DID event studies)",
+        "python -m corpus_library.fetch_library --fine-archetype spectra_xrd_ftir_waveform --discipline chemistry_materials --limit 20 --out corpus_library/downloaded",
         "",
-        "# 4. Pull ALL 110 canonical centroid exemplars across all 8 disciplines",
-        "python -m corpus_library.fetch_library --canonical-only --out corpus_library/downloaded",
+        "# 4. Pull ALL 192 fine-grained canonical centroids across 8 disciplines",
+        "python -m corpus_library.fetch_library --fine-canonical-only --out corpus_library/downloaded",
         "",
-        "# 5. Search by keyword (English or Chinese) and materialize actual WebP images",
-        "python -m corpus_library.fetch_library --query \"survival forest plot clinical\" --discipline life_medicine --limit 10 --out corpus_library/downloaded",
+        "# 5. Pull by English or Chinese keyword search",
+        "python -m corpus_library.fetch_library --query \"volcano differential expression\" --discipline life_medicine --limit 10 --out corpus_library/downloaded",
         "```",
+        "",
+        f"## 18 Built-In Python Templates Mapped to `{len(records):,}` Real Figures (`by_template/`)",
+        "",
+        "| Built-In Python Function | Matched Figs | Fine Centroids ★ | Catalog |",
+        "| :--- | :---: | :---: | :--- |",
+    ]
+    for tpl_n in sorted(tpls, key=lambda t: -len(by_tpl[t])):
+        rows_t = by_tpl[tpl_n]
+        readme.append(
+            f"| **`{tpl_n}`** | {len(rows_t)} | {sum(1 for r in rows_t if r['fcanon'])} | [`by_template/{tpl_n}.md`](by_template/{tpl_n}.md) |"
+        )
+
+    readme += [
+        "",
+        f"## `{len(fines)}` Active Fine-Grained Archetypes (`by_fine_archetype/`)",
+        "",
+        "| Fine Archetype | Figures | Fine ★ | Seed / SigLIP-Proto | Built-In Template | Catalog |",
+        "| :--- | :---: | :---: | :---: | :--- | :--- |",
+    ]
+    for fa in sorted(fines, key=lambda k: -len(by_fine[k])):
+        rows_f = by_fine[fa]
+        n_seed = sum(1 for r in rows_f if r["fsrc"] == "seed_caption_siglip")
+        n_pr = sum(1 for r in rows_f if r["fsrc"] == "siglip_prototype")
+        readme.append(
+            f"| `{fa}` | {len(rows_f)} | {sum(1 for r in rows_f if r['fcanon'])} | {n_seed} / {n_pr} | `{rows_f[0]['tpl']}` | [`by_fine_archetype/{fa}.md`](by_fine_archetype/{fa}.md) |"
+        )
+
+    readme += [
         "",
         "## Browse by Discipline (`by_discipline/`)",
         "",
-        "| Discipline | Figures | Canonical ★ | Shard Size | Catalog |",
+        "| Discipline | Figures | Fine Centroids ★ | Shard Size | Catalog |",
         "| :--- | :---: | :---: | :---: | :--- |",
     ]
     for d in discs:
@@ -240,47 +337,16 @@ def build_catalog() -> Dict[str, Any]:
         sh = rows_d[0]["sh"]
         mb = stats["shards"][sh]["size_mb"]
         readme.append(
-            f"| **`{d}`** | {len(rows_d)} | {sum(1 for r in rows_d if r['canon'])} | {mb} MB | [`by_discipline/{d}.md`](by_discipline/{d}.md) |"
+            f"| **`{d}`** | {len(rows_d)} | {sum(1 for r in rows_d if r['fcanon'])} | {mb} MB | [`by_discipline/{d}.md`](by_discipline/{d}.md) |"
         )
 
-    readme += [
-        "",
-        "## Browse by Visual Archetype (`by_archetype/`)",
-        "",
-        "| Visual Archetype (`SigLIP-SO400M`) | Figures | Canonical ★ | Disciplines | Catalog |",
-        "| :--- | :---: | :---: | :---: | :--- |",
-    ]
-    for ct in sorted(archs, key=lambda c: -len(by_arch[c])):
-        rows_c = by_arch[ct]
-        readme.append(
-            f"| **`{ct}`** | {len(rows_c)} | {sum(1 for r in rows_c if r['canon'])} | {len({r['d'] for r in rows_c})} | [`by_archetype/{ct}.md`](by_archetype/{ct}.md) |"
-        )
-
-    readme += [
-        "",
-        "## Full `8 Disciplines × 16 Archetypes` Matrix",
-        "",
-        "| Archetype \\ Discipline | " + " | ".join(f"`{d.split('_')[0]}`" for d in discs) + " | Total |",
-        "| :--- | " + " | ".join(":---:" for _ in discs) + " | :---: |",
-    ]
-    for ct in sorted(archs, key=lambda c: -len(by_arch[c])):
-        cells = [str(matrix[d].get(ct, 0)) for d in discs]
-        readme.append(f"| `{ct}` | " + " | ".join(cells) + f" | **{len(by_arch[ct])}** |")
-
-    readme += [
-        "",
-        "## Rebuild Catalog After Future Corpus Expansions",
-        "",
-        "```bash",
-        "python -m corpus_library.build_catalog",
-        "```",
-    ]
+    readme += ["", "## Rebuild Index", "", "```bash", "python -m corpus_library.build_fine_index --visual-index <path/to/visual_index_so400m_v0.3-corpus.npz>", "python -m corpus_library.build_catalog", "```"]
     (LIB_DIR / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
     total_bytes = sum(p.stat().st_size for p in LIB_DIR.rglob("*") if p.is_file() and p.suffix in {".md", ".json"})
     print(
-        f"[CATALOG] Built {len(records)} figures across {len(discs)} disciplines x {len(archs)} archetypes "
-        f"({n_canon} canonical centroids) | catalog size = {total_bytes / (1024*1024):.2f} MiB"
+        f"[CATALOG V4] {len(records)} figs | {len(discs)} disc | {len(fines)} fine archetypes | "
+        f"{len(tpls)} templates | {n_fcanon} fine centroids | size = {total_bytes / (1024*1024):.2f} MiB"
     )
     return catalog_payload
 

@@ -3,13 +3,15 @@ name: topjournal-figure-workflow
 description: >-
   Self-contained, anti-convergence scientific figure workflow for researchers and AI
   agents. Grounded in 5,600 verified CC-BY/CC0 top-journal figures across 8 disciplines
-  (54 journals, 2,212 DOIs), 6 curated/invented composite figure generators, an
-  anti-convergence rotation engine, and a local zero-account CPU Critic (PyMuPDF vector
-  OBB collision, box-overflow, glyph-tofu linter + <10 ms NumPy V3 multi-scale Pixel Critic).
-  Use whenever planning, designing, coding, or auditing publication-ready scientific figures.
+  (54 journals, 2,212 DOIs, 31/32 fine-grained archetypes, 192 centroids), 18 built-in
+  pure-Python figure templates (6 core + 12 V4 domain templates, plus optional OriginPro
+  UTF-8-SIG handoff), an anti-convergence rotation engine, and a local zero-account CPU
+  Critic (PyMuPDF vector OBB collision, box-overflow, glyph-tofu linter + <10 ms NumPy
+  V3 multi-scale Pixel Critic). Use whenever planning, designing, coding, or auditing
+  publication-ready scientific figures.
 ---
 
-# Top-Journal Scientific Figure Workflow (Self-Contained · V3.0)
+# Top-Journal Scientific Figure Workflow (Self-Contained · V4.0)
 
 This skill replaces ad-hoc generic plotting with a **self-contained, user-facing, anti-convergence 6-stage closed loop**:
 **Anti-Convergence Guard → Data Intake → Exemplar Retrieval → Spec Lock → Local 300 DPI Rendering → Adversarial Critic & Self-Check**.
@@ -20,12 +22,12 @@ No external accounts, API keys, freelance order templates, or cloud GPUs are req
 
 ## Included Self-Contained Package Contents
 - **5,600 verified CC-BY/CC0 top-journal figure records (`v0.3-corpus`)**: `700 × 8` disciplines, `2,212` unique articles/DOIs, `54` journals/collections (`registry/figures_metadata.parquet`, `registry/enriched_metadata.parquet` — 100% enriched, zero unindexed gap — `registry/canonical_exemplars.csv`, `registry/discipline_visual_dna.json`).
-- **Full Visual Index Metadata**: `110` canonical `discipline × chart_type` centroid exemplars indexed across all **5,600** figures via `ViT-SO400M-14-SigLIP-384` (optional full `visual_index_so400m_v0.3-corpus.npz`, `(5600, 1152)` float16, hosted on GitHub Releases).
+- **Full Fine-Grained Visual Index & Template Library (`corpus_library/`, V4.0)**: `110` coarse centroids + **`192` fine-grained `(discipline, fine_archetype)` centroids** across **`31/32` active fine archetypes** (`4,053` `seed_caption_siglip` + `1,547` `siglip_prototype`), mapped to all **`18` built-in templates** in `corpus_library/template_registry.json` (`python -m corpus_library.fetch_library --template <fn> | --fine-archetype <arch> | --fine-canonical-only`). Optional full `visual_index_so400m_v0.3-corpus.npz` (`(5600, 1152)` float16) is hosted on GitHub Releases.
 - **Local Zero-Account Critic**:
   - **Tier-1 (`critic/deterministic_audit.py`, ~15 ms CPU)**: `PyMuPDF` exact 2D oriented-bounding-box (OBB) vector text-collision detection, closed-box/bar text-overflow detection (`box_text_overflow_count`), TTF `cmap` missing-glyph/tofu check, `DejaVu` / `<6 pt` / ASCII minus checks, pure `#FFFFFF` canvas, full-resolution dark-ink contrast (`ink_p05_full`), and edge clipping.
   - **Tier-2 Local (`critic/weights/topjournal_pixel_critic_v1.npz`, <10 ms CPU, pure NumPy/SciPy)**: **V3 multi-scale** 48-dim OpenCV neural critic trained on **12,800 samples** (`5,600` CC-BY + `5,600` 6-axis defects + `640` symmetric dual-scale Matplotlib pairs + `160` native 300-DPI width-matched wide pairs at `2,280–2,760 px`): **`val_auc = 0.9718`**, **`journal_pair = 98.59%`**, **`real_mpl_pair = 100.0%`**, **`wide_mpl_pair = 100.0%`** (`100.0` clean vs `43.7` flawed), **`defect_acc = 91.92%`**, **`defect_f1 = 0.9097`**. Bit-exact NumPy export (`max_diff = 1.51e-05`); requires **zero PyTorch install**.
   - **Optional Cloud Tier-2B / Vision Review**: `topjournal_siglip_critic_v1.pt` (`SigLIP-SO400M` + OpenCV Fusion V3: `val_auc = 0.9879`, `defect_acc = 96.06%`, `defect_f1 = 0.9587`, `wide_mpl_pair = 100.0%`) is hosted on GitHub Releases. If you have access to any vision-capable model (e.g., an image-reading tool or a self-hosted GPU critic such as `Visual Jev 4B`), run one extra qualitative review pass on the rendered PNG; if unavailable, skip it cleanly and rely on Tier-1 + Tier-2.
-- **6 Built-In Publication Generators (`templates/topjournal_styles.py`)**: Self-contained 300 DPI PNG + Type-42 vector PDF builders (with optional bridge to an external template folder via `SCIENTIFIC_FIGURES_ROOT` if installed locally).
+- **18 Built-In Publication Generators (`templates/topjournal_styles.py` + `templates/extended_templates.py`)**: 6 core composites (`raincloud`, `pareto`, `polar_dna_ring`, `split_triangle`, `stage_architecture`, `forest_waterfall`) + 12 V4.0 domain templates (`kaplan_meier_survival`, `clustered_heatmap_annotated`, `volcano_differential`, `umap_embedding_density`, `event_study_did`, `roc_pr_calibration`, `sankey_alluvial_flow`, `ternary_phase_simplex`, `ridgeline_joyplot`, `timeseries_ci_ribbon`, `dumbbell_slope_paired`, `spectra_peak_deconv` for XPS/XRD/Raman/FTIR peak fitting). All run pure CPU Python/Matplotlib/SciPy, plus optional zero-license **OriginPro UTF-8-SIG handoff export** (`workflow/origin_handoff.py`) and optional external template folder bridge (`SCIENTIFIC_FIGURES_ROOT`).
 - **Runnable Examples (`examples/`)**: 3 self-contained scripts using clearly labeled **synthetic demonstration data** + pre-rendered sample PNG/PDF pairs (all **100.0 / 100 `PASS`** on V3 Critic):
   - [`examples/01_raincloud_paired_delta.py`](examples/01_raincloud_paired_delta.py)
   - [`examples/02_polar_dna_ring.py`](examples/02_polar_dna_ring.py)

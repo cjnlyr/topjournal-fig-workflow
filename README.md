@@ -1,4 +1,4 @@
-# Top-Journal Scientific Figure Workflow (`topjournal-fig-workflow` · V3.0)
+# Top-Journal Scientific Figure Workflow (`topjournal-fig-workflow` · V4.0)
 
 [![Release v0.3-corpus](https://img.shields.io/badge/GitHub%20Release-v0.3--corpus%20(5%2C600%20CC--BY%20Figs)-0072B2)](https://github.com/cjnlyr/topjournal-fig-workflow/releases/tag/v0.3-corpus)
 [![Cross-Platform CI](https://github.com/cjnlyr/topjournal-fig-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/cjnlyr/topjournal-fig-workflow/actions/workflows/ci.yml)
@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/Code%20License-MIT-009E73.svg)](LICENSE)
 [![Corpus License: CC-BY / CC0](https://img.shields.io/badge/Corpus-100%25%20Verified%20CC--BY%20%2F%20CC0-3C5488)](registry/dataset_stats.json)
 
-> **Self-contained, anti-convergence scientific figure workflow & AI Agent Skill** — backed by **5,600 dual-layer audited CC-BY/CC0 top-journal figures** across 8 disciplines (100% indexed via `SigLIP-SO400M-384`), an **Anti-Convergence Diversity Engine** (`6 palettes × 5 topologies × 8 encodings`), **6 curated & invented composite figure generators**, and a **local zero-account CPU Critic** (`PyMuPDF` vector OBB collision + box/bar border overflow + TTF glyph-tofu audit + `<10 ms` pure-NumPy 48-dim **V3 Multi-Scale** Neural Critic), with optional **`Visual Jev 4B`** shared-prefix semantic review on GPU.
+> **Self-contained, anti-convergence scientific figure workflow & AI Agent Skill** — backed by **5,600 dual-layer audited CC-BY/CC0 top-journal figures** across 8 disciplines (100% indexed via `SigLIP-SO400M-384` into **`31/32` fine-grained archetypes & `192` fine centroids**), an **Anti-Convergence Diversity Engine** (`6 palettes × 5 topologies × 8 encodings`), **18 built-in pure-Python figure templates** (`6` core composites + `12` V4.0 domain templates, plus optional **OriginPro UTF-8-SIG handoff export**), and a **local zero-account CPU Critic** (`PyMuPDF` vector OBB collision + box/bar border overflow + TTF glyph-tofu audit + `<10 ms` pure-NumPy 48-dim **V3 Multi-Scale** Neural Critic).
 
 ---
 
@@ -74,11 +74,12 @@ All **5,600 figures** (`700 × 8` balanced disciplines, `2,212` unique articles/
 | **Total** | **5,600** | **639.51 MB (8 shards) + 5 V3 Model Assets** | **`1.33` mean** | **`99.3%–100%` light/white bg** | **`2,212` unique DOIs** | **`CC-BY-4.0`: 5,585 · `CC-BY-3.0`: 7 · `CC-BY-2.0`: 3 · `CC0-1.0`: 5** |
 
 - **Heuristic Chart Coverage (`v0.3-corpus`)**: `architecture_workflow` (**1,800**), `distribution_violin_box` (**1,479**), `scatter_regression` (**743**), `spectra_phase_3d` (**625**), `network_graph_sankey` (**615**), `microscopy_imaging` (**513**), `timeseries_trajectory` (**468**), `omics_volcano_umap` (**404**), `heatmap_matrix` (**357**), `survival_forest_clinical` (**202**), `bar_grouped_stacked` (**171**), `geospatial_map` (**150**), `ternary_contour_phase` (**128**), `radar_polar_circos` (**90**).
-- **100% Visual Index Enrichment & Categorized Template Library (`corpus_library/`)**: `enriched_metadata.parquet`, `discipline_visual_dna.json`, and `visual_index_so400m_v0.3-corpus.npz` (`(5600, 1152)` float16) cover **all 5,600 / 5,600** figures with **0 unindexed rows** and **`110` canonical centroid exemplars**. Browse all **5,600 figures** directly in Git under [`corpus_library/`](corpus_library/README.md) (`8` discipline catalogs + `16` `SigLIP-SO400M` visual archetype catalogs) and pull any category on demand:
+- **100% Fine-Grained Visual Index & Categorized Template Library (`corpus_library/`, V4.0)**: `enriched_metadata.parquet`, `discipline_visual_dna.json`, `corpus_library/template_registry.json`, and `visual_index_so400m_v0.3-corpus.npz` (`(5600, 1152)` float16) classify **all 5,600 / 5,600** figures across **`31/32` active fine-grained archetypes** (`4,053` `seed_caption_siglip` + `1,547` `siglip_prototype`, **`192` fine canonical centroids** alongside **`110` coarse centroids**) and map every archetype to one of **`18` built-in Python templates**. Pull any category on demand:
   ```bash
   python -m corpus_library.fetch_library --list
-  python -m corpus_library.fetch_library --discipline econ_social --archetype violin_box_raincloud --limit 20 --out corpus_library/downloaded
-  python -m corpus_library.fetch_library --canonical-only --out corpus_library/downloaded
+  python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --limit 15 --out corpus_library/downloaded
+  python -m corpus_library.fetch_library --fine-archetype spectra_xrd_ftir_waveform --discipline chemistry_materials --limit 20 --out corpus_library/downloaded
+  python -m corpus_library.fetch_library --fine-canonical-only --out corpus_library/downloaded
   ```
 
 > **Scope & Limitations (Transparency)**: Because every figure in `v0.3-corpus` must carry a verified open `CC-BY` / `CC0` license, the corpus is skewed toward open-access Nature Portfolio, Springer Nature, Copernicus EGU, PLOS, and CC-BY arXiv papers (*Nature Communications* = 10%, 2026 = 35.6%) and does not include closed-access journals (*Science/AAAS*, *Cell*, *PNAS*, *NEJM*, *Lancet*, *IEEE*, *ACM*). Likewise, Tier-2A/2B scores reflect visual quality against corpus distributions and synthetic/scripted degradations — they do **not** replace human peer review for scientific correctness (axis zero-baseline integrity, dual-axis bias, SD vs. SEM labeling, or statistical validity).
@@ -123,6 +124,29 @@ Current verified gallery audit (`python -m templates.render_styles_gallery` — 
 | **6** | `plot_forest_waterfall_attribution(...)` | Standardized effect $\beta$ forest plot with aligned `[95% CI]` tabular column + cumulative ablation waterfall (handles inverted CIs & wide magnitudes). | **`PASS 94.4`** *(L1=100, L2=85.9)* |
 
 ![6 Curated and Invented Top-Journal Styles Gallery](docs/samples/invented_styles_gallery.jpg)
+
+#### V4.0 Extended Library: 12 New Domain Templates (`templates/extended_templates.py` — **18 Built-In Total**)
+
+All 12 new templates pass `python -m templates.render_v4_gallery` (**12/12 `PASS`, Mean `99.1/100`, `0` collisions, `0` box overflows, `0` `DejaVu`**):
+
+| # | Function in `templates.extended_templates` | Target Fine Archetype & Highlights | Latest V3 Critic Score |
+| :---: | :--- | :--- | :---: |
+| **7** | `plot_kaplan_meier_survival(...)` | Kaplan–Meier step survival curves + Greenwood 95% CI ribbons + censored ticks + aligned at-risk table. | **`PASS 100.0`** |
+| **8** | `plot_clustered_heatmap_annotated(...)` | Hierarchically clustered z-score heatmap with row/column dendrograms + group annotation strip. | **`PASS 100.0`** |
+| **9** | `plot_volcano_differential(...)` | Differential volcano plot with threshold crosshairs, counts, and greedy non-overlapping top-hit callouts. | **`PASS 100.0`** |
+| **10** | `plot_umap_embedding_density(...)` | 2D UMAP/t-SNE manifold scatter with soft KDE density contours, centroid labels & cluster composition bar. | **`PASS 99.9`** |
+| **11** | `plot_event_study_did(...)` | Difference-in-differences / event-study dynamic ATT curve with pre-trend shading & 95% CI bars. | **`PASS 100.0`** |
+| **12** | `plot_roc_pr_calibration(...)` | 3-panel clinical/ML benchmark: ROC (AUC) + Precision–Recall (AP) + Calibration reliability (Brier). | **`PASS 99.8`** |
+| **13** | `plot_sankey_alluvial_flow(...)` | Pure-Matplotlib multi-stage Bezier alluvial / Sankey flow diagram (zero Graphviz/Plotly binary deps). | **`PASS 91.2`** *(L1=100, L2 AR-guard)* |
+| **14** | `plot_ternary_phase_simplex(...)` | Equilateral ternary catalyst / phase simplex scatter with normalized axes & colorbar. | **`PASS 98.8`** |
+| **15** | `plot_ridgeline_joyplot(...)` | Stacked KDE ridgeline joyplot with NaN/zero-variance guards, median ticks & aligned labels. | **`PASS 100.0`** |
+| **16** | `plot_timeseries_ci_ribbon(...)` | Multi-series trajectory with CI ribbons, shaded event window & inset zoom region. | **`PASS 100.0`** |
+| **17** | `plot_dumbbell_slope_paired(...)` | Paired horizontal dumbbell benchmark + signed delta (`Δ`) lollipop readout strip. | **`PASS 100.0`** |
+| **18** | `plot_spectra_peak_deconv(...)` | XPS/XRD/Raman/FTIR Gaussian peak deconvolution + total fit + residual panel (pure-Python Origin niche). | **`PASS 100.0`** |
+
+![12 New V4.0 Extended Top-Journal Templates Gallery](docs/samples/v4_extended_templates_gallery.jpg)
+
+> **Why Python Matplotlib/SciPy Core + Optional OriginPro Handoff (Not Proprietary COM)?** Commercial OriginPro COM automation is Windows-only and requires a paid license, breaking open MIT reproducibility, Linux/macOS support, and headless CI. Keeping **Python Matplotlib/SciPy** as the deterministic cross-platform core (covering Origin's peak-fitting niche via `#18 plot_spectra_peak_deconv`) while offering the optional **`workflow/origin_handoff.py`** exporter (`UTF-8-SIG CSV` + `origin_style_guide.json` palette/axis specs) gives global researchers both reproducible automation and seamless manual GUI polish in OriginPro. *(R/`ggplot2` recipes are a natural community-friendly future extension.)*
 
 ---
 
@@ -183,6 +207,7 @@ python -u tests/stress_audit_wave3.py --batch all
 | **Wave 3 Discovery** | 160 new (`B10–B12`) | `152 / 160` (`95.0%`) | 0 | 2 | Exposed corrupted ledger JSON crashes (`{}`, `null`, non-dict items), unhandled corrupt-PDF `FileDataError`, `I;16` 16-bit PNG bleaching, 100-char `(a)` title collision into `(b)` |
 | **Wave 3 Verified** | **160 new (`B10–B12`)** | **`160 / 160` (`100.0%`)** | **0** | **0** | **Strict ledger dict filtering, graceful corrupt-PDF catch, `I;16`/`I`/`F` dynamic-range scaling, 2-line auto-wrapped panel titles (`560 / 560 = 100.0%` combined!)** |
 | **V3 Weight Full Rerun** | **All 12 (`B1–B12`)** | **`560 / 560` (`100.0%`)** | **0** | **0** | **Full `B1–B12` re-verified on V3 weights + `v0.3-corpus` (`5,600` figs); `0` regressions, `0` width shortcut (`40.2` stretched oval)** |
+| **V4.0 Integration Audit** | **24 new (`V4-01..24`)** | **`24 / 24` (`100.0%`)** | **0** | **0** | **All 12 new templates + NaN/zero-var guards + CJK XPS + `cp1252` console safety + `192` fine centroids + OriginPro handoff + L2 raw/effective transparency** |
 
 ---
 
@@ -248,30 +273,37 @@ topjournal-fig-workflow/
 │   ├── 02_train_critic_and_visual_jev.ipynb      # V2 Tier-2A/2B training (v0.2-corpus)
 │   ├── 03_visual_jev_4b_benchmark.ipynb          # Optional standalone L4 Visual Jev 4B 8-Q benchmark
 │   └── 04_retrain_critic_v3_multiscale.ipynb     # V3 full 5,600-fig SigLIP index + leakage-free multi-scale Critics
-├── corpus_library/                               # Browsable 5,600-fig catalog (8 disc x 16 arch) + on-demand fetcher
-│   ├── README.md                                 # Full 8 x 16 matrix & quick pull commands
+├── corpus_library/                               # Browsable 5,600-fig V4 catalog (8 disc x 31 fine arch -> 18 templates)
+│   ├── README.md                                 # Full matrix, 18-template map & quick pull commands
+│   ├── template_registry.json                    # 31 fine archetypes -> 18 built-in Python template bindings
+│   ├── build_fine_index.py                       # SigLIP-SO400M + caption fine-grained classifier & centroid builder
 │   ├── by_discipline/                            # 8 Markdown catalogs (700 figs each)
-│   ├── by_archetype/                             # 16 SigLIP-SO400M visual archetype catalogs
+│   ├── by_archetype/                             # 16 coarse SigLIP-SO400M visual archetype catalogs
+│   ├── by_fine_archetype/                        # 31 fine-grained archetype catalogs (192 centroids)
+│   ├── by_template/                              # 18 built-in Python template reference catalogs
 │   ├── catalog_index.json                        # Compact 5,600-record Release shard pointer index
-│   ├── build_catalog.py                          # Deterministic catalog generator
-│   └── fetch_library.py                          # Pull real WebPs by discipline/archetype/query/centroid
+│   ├── build_catalog.py                          # Deterministic V4 catalog generator
+│   └── fetch_library.py                          # Pull WebPs by discipline/archetype/fine-archetype/template/centroid
 ├── crawler/                                      # CC-BY/CC0 harvesters, dual-layer license guard & auditor
 ├── critic/
 │   ├── deterministic_audit.py                    # OBB collisions, box/bar overflow, glyph tofu, ink_p05_full
 │   ├── pixel_features.py                         # 48-dim OpenCV features w/ full-res ink & 2280 px scale cap
 │   ├── defect_generator.py                       # 6-axis controlled degradation generator
 │   ├── paired_matplotlib_generator.py            # Same-data flawed-vs-clean Matplotlib pair generator
-│   ├── score_figure.py                           # Unified CPU Critic CLI & API (NumPy exact + optional PyTorch)
+│   ├── score_figure.py                           # Unified CPU Critic CLI & API (NumPy exact + transparent L2 raw/effective)
 │   └── weights/                                  # Bundled 118 KB .npz + 129 KB .pt V3 Critic checkpoints
 ├── templates/
-│   ├── topjournal_styles.py                      # 6 hardened composite figure builders (300 DPI PNG + PDF)
-│   └── render_styles_gallery.py                  # Automated render + Critic verification gallery
+│   ├── topjournal_styles.py                      # 6 core composite figure builders (300 DPI PNG + PDF)
+│   ├── extended_templates.py                     # 12 V4.0 domain figure builders (18 total built-in)
+│   ├── render_styles_gallery.py                  # Automated 6-style render + Critic verification gallery
+│   └── render_v4_gallery.py                      # Automated V4 12-template render + Critic verification gallery
 ├── workflow/
 │   ├── diversity_engine.py                       # 6-palette x 5-topology x 8-encoding + MMR + ledger
 │   ├── template_matcher.py                       # Optional local template bridge (SCIENTIFIC_FIGURES_ROOT)
+│   ├── origin_handoff.py                         # Optional zero-license OriginPro UTF-8-SIG CSV + style guide exporter
 │   └── modex_loop.py                             # Resilient data intake (incl. nested JSON) + plan/run CLI
 ├── battle_test/                                  # Reproducible 3-round live v0.3-corpus battle test
-├── tests/                                        # 560-round (12-batch) multi-cycle adversarial suite
+├── tests/                                        # 560-round (B1-B12) + V4 24-round adversarial suites
 ├── registry/                                     # Metadata Parquet/JSONL, 100% enriched DNA, stats & metrics
 └── skill/topjournal-figure-workflow/             # Portable English-only Skill + references + 3 runnable examples
 ```

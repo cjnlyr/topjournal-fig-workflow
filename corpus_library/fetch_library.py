@@ -1,9 +1,10 @@
-"""On-demand categorized image fetcher for the 5,600-figure top-journal reference library.
+"""On-demand categorized image fetcher for the V4.0 5,600-figure fine-grained template library.
 
 Downloads ONLY the needed discipline shard(s) from GitHub Release `v0.3-corpus` (zero Git LFS,
 zero bloat inside the repo) and extracts selected figures organized cleanly as:
-    <out>/<discipline>/<chart_type_siglip>/<figure_id>.webp
-along with a `manifest.json` carrying full DOI, journal, license, aspect ratio, and palette metadata.
+    <out>/<discipline>/<fine_archetype>/<figure_id>.webp
+along with a `manifest.json` carrying full DOI, journal, license, aspect ratio, palette,
+fine archetype, and recommended built-in Python template function.
 """
 from __future__ import annotations
 
@@ -27,6 +28,17 @@ if str(SKILL_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SKILL_SCRIPTS))
 
 
+def _safe_star(is_canon: bool) -> str:
+    if not is_canon:
+        return " "
+    enc = getattr(sys.stdout, "encoding", None) or "ascii"
+    try:
+        "\u2605".encode(enc)
+        return "\u2605"
+    except Exception:
+        return "*"
+
+
 def load_catalog() -> Dict[str, Any]:
     if not CATALOG_PATH.exists():
         raise FileNotFoundError(
@@ -37,26 +49,35 @@ def load_catalog() -> Dict[str, Any]:
 
 def print_matrix(cat: Dict[str, Any]) -> None:
     discs = cat["disciplines"]
-    archs = cat["archetypes"]
-    mx = cat["matrix_discipline_x_archetype"]
-    print(f"=== TOP-JOURNAL TEMPLATE LIBRARY ({cat['total_figures']} figs | {cat['release_tag']} | {cat['n_canonical_centroids']} canonical centroids) ===")
+    fines = cat.get("fine_archetypes", cat["archetypes"])
+    mx_f = cat.get("matrix_discipline_x_fine", cat["matrix_discipline_x_archetype"])
+    print(
+        f"=== TOP-JOURNAL TEMPLATE LIBRARY {cat.get('version','V4.0')} "
+        f"({cat['total_figures']} figs | {cat['release_tag']} | "
+        f"{len(fines)} fine archetypes | {cat.get('n_builtin_templates', 18)} built-in templates | "
+        f"{cat.get('n_fine_canonical_centroids', cat['n_canonical_centroids'])} fine centroids) ==="
+    )
     print(f"Disciplines ({len(discs)}): {', '.join(discs)}")
-    print("\nCounts by Visual Archetype (SigLIP-SO400M):")
-    arch_totals = {a: sum(mx[d].get(a, 0) for d in discs) for a in archs}
-    for a, tot in sorted(arch_totals.items(), key=lambda kv: -kv[1]):
-        per_d = ", ".join(f"{d.split('_')[0]}={mx[d].get(a,0)}" for d in discs if mx[d].get(a, 0) > 0)
-        print(f"  - {a:28s}: {tot:4d}  ({per_d})")
-    print("\nCounts by Discipline:")
-    for d in discs:
-        print(f"  - {d:24s}: {sum(mx[d].values()):4d}")
+    print("\nCounts by Fine-Grained Archetype:")
+    totals = {a: sum(mx_f[d].get(a, 0) for d in discs) for a in fines}
+    for a, tot in sorted(totals.items(), key=lambda kv: -kv[1]):
+        tpl_hint = next((r.get("tpl", "") for r in cat["figures"] if r.get("fa", r["ct"]) == a), "")
+        print(f"  - {a:34s}: {tot:4d}  -> {tpl_hint}")
+    print("\nCounts by Built-In Python Template:")
+    t_cnt = Counter(r.get("tpl", "") for r in cat["figures"] if r.get("tpl"))
+    for tn, cnt in t_cnt.most_common():
+        print(f"  - {tn:36s}: {cnt:4d}")
 
 
 def filter_figures(
     cat: Dict[str, Any],
     discipline: Optional[str] = None,
     archetype: Optional[str] = None,
+    fine_archetype: Optional[str] = None,
+    template: Optional[str] = None,
     journal: Optional[str] = None,
     canonical_only: bool = False,
+    fine_canonical_only: bool = False,
     white_bg_min: Optional[float] = None,
     query: Optional[str] = None,
     limit: Optional[int] = None,
@@ -68,16 +89,24 @@ def filter_figures(
     if archetype:
         al = archetype.strip().lower()
         figs = [r for r in figs if r["ct"].lower() == al or al in r["ct"].lower()]
+    if fine_archetype:
+        fl = fine_archetype.strip().lower()
+        figs = [r for r in figs if r.get("fa", r["ct"]).lower() == fl or fl in r.get("fa", r["ct"]).lower()]
+    if template:
+        tl = template.strip().lower()
+        figs = [r for r in figs if r.get("tpl", "").lower() == tl or tl in r.get("tpl", "").lower()]
     if journal:
         jl = journal.strip().lower()
         figs = [r for r in figs if jl in r["j"].lower()]
     if canonical_only:
         figs = [r for r in figs if r["canon"]]
+    if fine_canonical_only:
+        figs = [r for r in figs if r.get("fcanon", r["canon"])]
     if white_bg_min is not None:
         figs = [r for r in figs if float(r["wb"]) >= white_bg_min]
 
     if query:
-        from retrieve_exemplars import retrieve  # lazy import keeps --list super fast
+        from retrieve_exemplars import retrieve
 
         k_fetch = max(50, (limit or 30) * 3)
         hits = retrieve(
@@ -88,10 +117,19 @@ def filter_figures(
             top_k=k_fetch,
         )
         by_id = {r["id"]: r for r in figs}
-        ordered = [by_id[h["figure_id"]] for h in hits if h["figure_id"] in by_id]
-        figs = ordered
+        figs = [by_id[h["figure_id"]] for h in hits if h["figure_id"] in by_id]
     else:
-        figs = sorted(figs, key=lambda r: (not r["canon"], -r["conf"], r["d"], r["ct"], r["id"]))
+        figs = sorted(
+            figs,
+            key=lambda r: (
+                not r.get("fcanon", r["canon"]),
+                r.get("fsrc", "") != "seed_caption_siglip",
+                -r.get("fconf", r["conf"]),
+                r["d"],
+                r.get("fa", r["ct"]),
+                r["id"],
+            ),
+        )
 
     if limit is not None and limit > 0:
         figs = figs[:limit]
@@ -152,7 +190,8 @@ def fetch_images(
                     m = members.get(mp)
                     if m is None:
                         continue
-                    dest = out_dir / rec["d"] / rec["ct"] / f"{rec['id']}.webp"
+                    sub_dir = rec.get("fa", rec["ct"])
+                    dest = out_dir / rec["d"] / sub_dir / f"{rec['id']}.webp"
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     src_f = tar.extractfile(m)
                     if src_f is None:
@@ -167,7 +206,8 @@ def fetch_images(
         "release_tag": cat["release_tag"],
         "count": len(extracted_manifest),
         "by_discipline": dict(Counter(r["d"] for r in extracted_manifest)),
-        "by_archetype": dict(Counter(r["ct"] for r in extracted_manifest)),
+        "by_fine_archetype": dict(Counter(r.get("fa", r["ct"]) for r in extracted_manifest)),
+        "by_template": dict(Counter(r.get("tpl", "") for r in extracted_manifest)),
         "figures": extracted_manifest,
     }
     manifest_p = out_dir / "manifest.json"
@@ -179,20 +219,23 @@ def fetch_images(
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Browse and pull categorized real CC-BY/CC0 top-journal figures from v0.3-corpus."
+        description="Browse and pull categorized real CC-BY/CC0 top-journal figures (V4.0: 31+ fine archetypes, 18 templates)."
     )
-    ap.add_argument("--list", action="store_true", help="Print the full 8-discipline x 16-archetype matrix and exit.")
-    ap.add_argument("--discipline", type=str, default=None, help="Filter by discipline (e.g., ai_cs, life_medicine).")
-    ap.add_argument("--archetype", type=str, default=None, help="Filter by SigLIP visual archetype (e.g., heatmap_clustermap).")
-    ap.add_argument("--journal", type=str, default=None, help="Case-insensitive substring match on journal name.")
-    ap.add_argument("--canonical-only", action="store_true", help="Select only the 110 canonical centroid exemplars.")
-    ap.add_argument("--white-bg-min", type=float, default=None, help="Minimum white background ratio (e.g., 0.65).")
-    ap.add_argument("--query", type=str, default=None, help="Rank matching figures by English/Chinese TF-IDF query.")
-    ap.add_argument("--limit", type=int, default=None, help="Max number of figures to pull.")
-    ap.add_argument("--dry-run", action="store_true", help="Print matched records & shards without downloading.")
-    ap.add_argument("--out", type=str, default="corpus_library/downloaded", help="Output directory for pulled WebP files.")
-    ap.add_argument("--cache-dir", type=str, default=None, help="Optional shard cache dir (defaults to temp or TOPJOURNAL_CACHE_DIR).")
-    ap.add_argument("--keep-cache", action="store_true", help="Keep downloaded shard tar.gz files in temp cache.")
+    ap.add_argument("--list", action="store_true", help="Print full fine-archetype & template count matrix.")
+    ap.add_argument("--discipline", type=str, default=None)
+    ap.add_argument("--archetype", type=str, default=None, help="Filter by coarse 16-class SigLIP archetype.")
+    ap.add_argument("--fine-archetype", type=str, default=None, help="Filter by fine 32-class archetype.")
+    ap.add_argument("--template", type=str, default=None, help="Filter by built-in Python template function name.")
+    ap.add_argument("--journal", type=str, default=None)
+    ap.add_argument("--canonical-only", action="store_true", help="Select only the 110 coarse canonical centroids.")
+    ap.add_argument("--fine-canonical-only", action="store_true", help="Select only the 192 fine canonical centroids.")
+    ap.add_argument("--white-bg-min", type=float, default=None)
+    ap.add_argument("--query", type=str, default=None)
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--out", type=str, default="corpus_library/downloaded")
+    ap.add_argument("--cache-dir", type=str, default=None)
+    ap.add_argument("--keep-cache", action="store_true")
     args = ap.parse_args()
 
     cat = load_catalog()
@@ -204,8 +247,11 @@ def main() -> None:
         cat,
         discipline=args.discipline,
         archetype=args.archetype,
+        fine_archetype=args.fine_archetype,
+        template=args.template,
         journal=args.journal,
         canonical_only=args.canonical_only,
+        fine_canonical_only=args.fine_canonical_only,
         white_bg_min=args.white_bg_min,
         query=args.query,
         limit=args.limit,
@@ -214,8 +260,11 @@ def main() -> None:
     print(f"[SELECT] Matched {len(selected)} figures across {len(shards_needed)} shard(s): {shards_needed}")
     if args.dry_run:
         for r in selected[:15]:
-            star = "★" if r["canon"] else " "
-            print(f"  {star} {r['d']}/{r['ct']}/{r['id']}.webp | {r['j']} ({r['y']}) | AR={r['ar']} | WB={r['wb']:.2f}")
+            star = _safe_star(bool(r.get("fcanon", r["canon"])))
+            print(
+                f"  {star} {r['d']}/{r.get('fa', r['ct'])}/{r['id']}.webp | "
+                f"tpl={r.get('tpl','')} | {r['j']} ({r['y']}) | AR={r['ar']}"
+            )
         if len(selected) > 15:
             print(f"  ... (+{len(selected) - 15} more)")
         return

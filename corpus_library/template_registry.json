@@ -1,0 +1,292 @@
+{
+  "version": "V4.0",
+  "release_tag": "v0.3-corpus",
+  "total_figures": 5600,
+  "n_fine_archetypes": 32,
+  "n_active_fine_archetypes": 31,
+  "n_builtin_templates": 18,
+  "n_coarse_canonical_centroids": 110,
+  "n_fine_canonical_centroids": 192,
+  "assignment_sources": {
+    "seed_caption_siglip": 4053,
+    "siglip_prototype": 1547
+  },
+  "builtin_templates": [
+    "plot_clustered_heatmap_annotated",
+    "plot_dumbbell_slope_paired",
+    "plot_event_study_did",
+    "plot_forest_waterfall_attribution",
+    "plot_kaplan_meier_survival",
+    "plot_nature_stage_architecture",
+    "plot_pareto_efficiency_frontier",
+    "plot_polar_dna_reference_ring",
+    "plot_raincloud_paired_delta",
+    "plot_ridgeline_joyplot",
+    "plot_roc_pr_calibration",
+    "plot_sankey_alluvial_flow",
+    "plot_spectra_peak_deconv",
+    "plot_split_triangle_dual_matrix",
+    "plot_ternary_phase_simplex",
+    "plot_timeseries_ci_ribbon",
+    "plot_umap_embedding_density",
+    "plot_volcano_differential"
+  ],
+  "archetypes": {
+    "survival_kaplan_meier": {
+      "count": 46,
+      "fine_canonical_count": 3,
+      "recommended_template": "plot_kaplan_meier_survival",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Kaplan-Meier step survival curves with 95% CI ribbon, censored ticks, and aligned at-risk table."
+    },
+    "forest_effect_size": {
+      "count": 143,
+      "fine_canonical_count": 6,
+      "recommended_template": "plot_forest_waterfall_attribution",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Forest plot with aligned [95% CI] tabular readout paired with attribution waterfall."
+    },
+    "roc_pr_calibration_curve": {
+      "count": 80,
+      "fine_canonical_count": 7,
+      "recommended_template": "plot_roc_pr_calibration",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Three-panel clinical/ML benchmark: ROC + Precision-Recall + Calibration reliability curve."
+    },
+    "volcano_manhattan_differential": {
+      "count": 140,
+      "fine_canonical_count": 6,
+      "recommended_template": "plot_volcano_differential",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Volcano differential plot with threshold crosshairs, counts, and non-overlapping top hits."
+    },
+    "umap_tsne_embedding": {
+      "count": 191,
+      "fine_canonical_count": 7,
+      "recommended_template": "plot_umap_embedding_density",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "2D embedding scatter with soft KDE contours, centroid labels, and cluster share strip."
+    },
+    "clustermap_dendrogram": {
+      "count": 23,
+      "fine_canonical_count": 3,
+      "recommended_template": "plot_clustered_heatmap_annotated",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Hierarchically clustered z-score heatmap with row/col dendrograms and group annotation strip."
+    },
+    "heatmap_correlation_matrix": {
+      "count": 224,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_split_triangle_dual_matrix",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Split-triangle dual matrix: shaded lower values + |r|-scaled upper significance bubbles."
+    },
+    "confusion_table_matrix": {
+      "count": 13,
+      "fine_canonical_count": 3,
+      "recommended_template": "plot_split_triangle_dual_matrix",
+      "match_quality": "companion_composite",
+      "module": "templates.topjournal_styles",
+      "description": "Structured matrix grid / normalized confusion matrix (pairs cleanly with split-triangle template)."
+    },
+    "event_study_did_trajectory": {
+      "count": 1,
+      "fine_canonical_count": 0,
+      "recommended_template": "plot_event_study_did",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "DID / event-study dynamic coefficient curve with pre-trend shading and 95% CI bars."
+    },
+    "waterfall_attribution_bridge": {
+      "count": 62,
+      "fine_canonical_count": 6,
+      "recommended_template": "plot_forest_waterfall_attribution",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Cumulative waterfall bridge / SHAP attribution chart with signed delta callouts."
+    },
+    "sankey_alluvial_flow": {
+      "count": 77,
+      "fine_canonical_count": 5,
+      "recommended_template": "plot_sankey_alluvial_flow",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Pure-Matplotlib Bezier alluvial/Sankey multi-stage flow diagram with exact percentages."
+    },
+    "network_graph_chord": {
+      "count": 48,
+      "fine_canonical_count": 7,
+      "recommended_template": "plot_sankey_alluvial_flow",
+      "match_quality": "companion_composite",
+      "module": "templates.extended_templates",
+      "description": "Relational flow / network topology (use Sankey/alluvial for staged flows)."
+    },
+    "phylogenetic_hierarchical_tree": {
+      "count": 36,
+      "fine_canonical_count": 6,
+      "recommended_template": "plot_nature_stage_architecture",
+      "match_quality": "companion_composite",
+      "module": "templates.topjournal_styles",
+      "description": "Hierarchical tree / lineage schematic (use 1:1 equal-aspect stage template)."
+    },
+    "ternary_simplex_contour": {
+      "count": 32,
+      "fine_canonical_count": 5,
+      "recommended_template": "plot_ternary_phase_simplex",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Equilateral ternary simplex scatter/contour diagram for 3-component compositions."
+    },
+    "spectra_xrd_ftir_waveform": {
+      "count": 483,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_spectra_peak_deconv",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Materials/chem spectroscopy curve with stacked peak deconvolution + residual strip."
+    },
+    "phase_diagram_3d_surface": {
+      "count": 201,
+      "fine_canonical_count": 7,
+      "recommended_template": "plot_ternary_phase_simplex",
+      "match_quality": "companion_composite",
+      "module": "templates.extended_templates",
+      "description": "Phase boundary / 2D contour landscape (companion to ternary/heatmap renderers)."
+    },
+    "polar_radar_circos": {
+      "count": 24,
+      "fine_canonical_count": 4,
+      "recommended_template": "plot_polar_dna_reference_ring",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Invented clutter-free Polar DNA IQR reference band + staggered dot-lollipops."
+    },
+    "raincloud_violin_distribution": {
+      "count": 115,
+      "fine_canonical_count": 7,
+      "recommended_template": "plot_raincloud_paired_delta",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Half-violin raincloud + raw replicates + 800-bootstrap paired delta 95% CI."
+    },
+    "ridgeline_density_ecdf": {
+      "count": 187,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_ridgeline_joyplot",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Stacked cohort/temporal KDE ridgelines with mean/median ticks and quantile shading."
+    },
+    "boxplot_jitter_swarm": {
+      "count": 218,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_raincloud_paired_delta",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Quartile distribution + raw individual replicate dots (upgraded to raincloud+delta)."
+    },
+    "bubble_pareto_frontier": {
+      "count": 37,
+      "fine_canonical_count": 5,
+      "recommended_template": "plot_pareto_efficiency_frontier",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Stepped Pareto efficiency frontier + open proportional bubbles + lollipop rank."
+    },
+    "scatter_ols_marginal": {
+      "count": 258,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_pareto_efficiency_frontier",
+      "match_quality": "companion_composite",
+      "module": "templates.topjournal_styles",
+      "description": "Scatter calibration / regression trade-off with direct non-overlapping labels."
+    },
+    "lollipop_dumbbell_slope": {
+      "count": 56,
+      "fine_canonical_count": 6,
+      "recommended_template": "plot_dumbbell_slope_paired",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Paired before/after dumbbell & sorted delta slope comparison with zero overlap."
+    },
+    "ablation_sensitivity_grid": {
+      "count": 69,
+      "fine_canonical_count": 6,
+      "recommended_template": "plot_forest_waterfall_attribution",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Factor impact forest + cumulative ablation waterfall synthesis."
+    },
+    "grouped_stacked_benchmark_bar": {
+      "count": 222,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_dumbbell_slope_paired",
+      "match_quality": "companion_composite",
+      "module": "templates.extended_templates",
+      "description": "Benchmark comparison chart (upgraded to paired lollipop/dumbbell + error bounds)."
+    },
+    "timeseries_ci_ribbon": {
+      "count": 407,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_timeseries_ci_ribbon",
+      "match_quality": "exact",
+      "module": "templates.extended_templates",
+      "description": "Multi-series temporal curve + shaded 95% CI ribbon + inset zoom + event window."
+    },
+    "geospatial_choropleth_map": {
+      "count": 266,
+      "fine_canonical_count": 7,
+      "recommended_template": "plot_clustered_heatmap_annotated",
+      "match_quality": "companion_composite",
+      "module": "templates.extended_templates",
+      "description": "Spatial grid / regional map (pair with matrix/trend companion panel; use cartopy/geopandas for polygons)."
+    },
+    "molecular_crystal_structure": {
+      "count": 176,
+      "fine_canonical_count": 6,
+      "recommended_template": "plot_spectra_peak_deconv",
+      "match_quality": "companion_composite",
+      "module": "templates.extended_templates",
+      "description": "3D molecular/crystal structure (render 3D atoms in PyMOL/VESTA; use spectra/peak template for companion curves)."
+    },
+    "microscopy_histology_imaging": {
+      "count": 316,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_raincloud_paired_delta",
+      "match_quality": "companion_composite",
+      "module": "templates.topjournal_styles",
+      "description": "Experimental microscopy/clinical imaging (pair raw image panel with raincloud quantification)."
+    },
+    "pipeline_architecture_schematic": {
+      "count": 1003,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_nature_stage_architecture",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Strict 1:1 equal-aspect multi-stage architecture with #232B33 micro-rounded boxes."
+    },
+    "mechanism_pathway_diagram": {
+      "count": 446,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_nature_stage_architecture",
+      "match_quality": "exact",
+      "module": "templates.topjournal_styles",
+      "description": "Conceptual mechanism/pathway schematic using flat pastel nodes and crisp arrows."
+    },
+    "multi_panel_composite_dashboard": {
+      "count": 0,
+      "fine_canonical_count": 0,
+      "recommended_template": "plot_raincloud_paired_delta",
+      "match_quality": "companion_composite",
+      "module": "templates.topjournal_styles",
+      "description": "Broad multi-panel synthesis combining complementary views (a)-(f)."
+    }
+  }
+}

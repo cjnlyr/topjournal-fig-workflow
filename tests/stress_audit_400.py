@@ -267,8 +267,8 @@ def run_batch_9(tmp: Path) -> List[Dict[str, Any]]:
                 facecolor=PASTELS[tones4[idx_s]], edgecolor=CHARCOAL, lw=1.05,
             )
             ax.add_patch(box)
-            ax.text(bx0 + 1.18, by0 + 0.82, f"核心模块 {idx_s+1}.{idx_n+1}", ha="center", va="center", fontsize=7.8, fontweight="bold", color=CHARCOAL)
-            ax.text(bx0 + 1.18, by0 + 0.36, "多表数据一致性校验\n双行居中无溢出排版", ha="center", va="center", fontsize=6.8, color=CHARCOAL)
+            ax.text(bx0 + 1.18, by0 + 0.84, f"核心模块 {idx_s+1}.{idx_n+1}", ha="center", va="center", fontsize=7.8, fontweight="bold", color=CHARCOAL)
+            ax.text(bx0 + 1.18, by0 + 0.34, "多表数据一致性校验\n双行居中无溢出排版", ha="center", va="center", fontsize=6.6, linespacing=1.45, color=CHARCOAL)
     p326_png, p326_pdf = stem326.with_suffix(".png"), stem326.with_suffix(".pdf")
     fig.savefig(p326_png, dpi=300, bbox_inches="tight", pad_inches=0.10, facecolor="#FFFFFF")
     fig.savefig(p326_pdf, bbox_inches="tight", pad_inches=0.10, facecolor="#FFFFFF")
