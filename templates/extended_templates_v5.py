@@ -98,7 +98,7 @@ def plot_enrichment_dotplot(
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="both", color="#EAEAEA", lw=0.65, zorder=0)
     cb = fig.colorbar(sc, ax=ax, fraction=0.042, pad=0.03)
-    cb.set_label("\u2212log$_{10}$(FDR)", fontsize=7.6); cb.ax.tick_params(labelsize=6.9)
+    cb.set_label("\u2212log$_{10}$(FDR)", fontsize=8.6); cb.ax.tick_params(labelsize=6.9)
     # Compact size legend using 3 representative counts
     for q in [cnt.min(), 0.5 * (cnt.min() + cnt.max()), cnt.max()]:
         sz = 42.0 + 230.0 * (q - cnt.min()) / max(float(cnt.max() - cnt.min()), 1.0)
@@ -156,7 +156,7 @@ def plot_manhattan_gwas(
     ax.axhline(sug_thresh, color="#7F8C9A", ls=":", lw=0.9, label=f"Suggestive ({sug_thresh:.1f})")
     ax.set_xticks(ticks); ax.set_xticklabels(tlbls, fontsize=7.0)
     ax.set_ylim(0, max(gw_thresh * 1.35, float(nlp.max()) * 1.18))
-    ax.set_xlabel("Chromosome", fontsize=8.5); ax.set_ylabel("\u2212log$_{10}$(p-value)", fontsize=8.5)
+    ax.set_xlabel("Chromosome", fontsize=8.6); ax.set_ylabel("\u2212log$_{10}$(p-value)", fontsize=8.6)
     ax.set_title(_ct(title, 54), fontsize=9.7, fontweight="bold", loc="left", pad=8)
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="#EAEAEA", lw=0.6)
@@ -202,7 +202,7 @@ def plot_dose_response_4pl(
     ax.set_title(_ct(title, 48), fontsize=9.7, fontweight="bold", loc="left", pad=8)
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(axis="y", color="#EAEAEA", lw=0.65)
-    ax.legend(loc="lower left", frameon=False, fontsize=7.5)
+    ax.legend(loc="lower left", frameon=False, fontsize=8.6)
     fig.subplots_adjust(left=0.10, right=0.96, top=0.89, bottom=0.14)
     return _save_pair(fig, out_stem)
 
