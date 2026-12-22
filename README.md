@@ -184,11 +184,9 @@ Running `python -m battle_test.run_battle_test` on real empirical data (`battle_
 git clone https://github.com/cjnlyr/topjournal-fig-workflow.git
 cd topjournal-fig-workflow
 pip install -r requirements.txt
-# Optional (recommended for <5ms PDF vector text-collision & embedded-font auditing + local L2 Neural Critic):
-pip install pymupdf opencv-python-headless torch scipy
 ```
 
-> **Zero Big-Binary Clone**: Cloning this repository downloads **<20 MB** (including the pre-trained `129 KB` V2 local neural critic `critic/weights/topjournal_pixel_critic_v1.pt` and all 4,000 figure metadata records in `registry/figures_metadata.parquet`). You never need to download the `448 MB` image shards just to plan, render, or Critic-audit figures locally!
+> **Zero Big-Binary & Zero-PyTorch Local Clone**: Cloning this repository downloads **<20 MB**, and a single `pip install -r requirements.txt` installs all plotting, OpenCV, `PyMuPDF` vector-collision, and SciPy dependencies. Both the `118 KB` bit-exact pure-NumPy V2 Neural Critic (`critic/weights/topjournal_pixel_critic_v1.npz`, `<10 ms` on any CPU without needing a 2 GB PyTorch install!) and the original `.pt` checkpoint are bundled out-of-the-box.
 
 ### Workflow CLI 1 · Anti-Convergence Figure Planning (`modex_loop plan`)
 

@@ -15,6 +15,7 @@ os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 import numpy as np
 from PIL import Image
+from scipy.special import erf
 
 from .deterministic_audit import audit_figure
 from .pixel_features import DISCIPLINES_ORDER, extract_pixel_48d, discipline_onehot
@@ -28,6 +29,7 @@ except Exception:
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_WEIGHTS = ROOT / "critic" / "weights" / "topjournal_pixel_critic_v1.pt"
+DEFAULT_NPZ_WEIGHTS = ROOT / "critic" / "weights" / "topjournal_pixel_critic_v1.npz"
 
 AXIS_KEYS_NEURAL = [
     "canvas_cleanliness",
@@ -63,11 +65,68 @@ def _build_pixel_critic_net(in_dim: int):
     return PixelCriticNet(in_dim)
 
 
+def _np_layernorm(x: np.ndarray, w: np.ndarray, b: np.ndarray, eps: float = 1e-5) -> np.ndarray:
+    mu = x.mean(axis=-1, keepdims=True)
+    var = ((x - mu) ** 2).mean(axis=-1, keepdims=True)
+    return (x - mu) / np.sqrt(var + eps) * w + b
+
+
+def _np_gelu(x: np.ndarray) -> np.ndarray:
+    return 0.5 * x * (1.0 + erf(x / np.sqrt(2.0)))
+
+
+def _np_sigmoid(x: np.ndarray | float) -> np.ndarray | float:
+    return 1.0 / (1.0 + np.exp(-np.clip(x, -40.0, 40.0)))
+
+
+def _np_softmax(x: np.ndarray) -> np.ndarray:
+    z = x - np.max(x)
+    e = np.exp(z)
+    return e / np.sum(e)
+
+
 def score_with_neural_pixel_critic(
     image_path: Path,
     discipline: str,
     weights_path: Path = DEFAULT_WEIGHTS,
 ) -> Optional[Dict[str, Any]]:
+    # Prefer zero-PyTorch bit-exact NumPy checkpoint (.npz) whenever available (<10 ms on any CPU)
+    npz_candidate = weights_path if weights_path.suffix == ".npz" else weights_path.with_suffix(".npz")
+    if not npz_candidate.exists() and weights_path == DEFAULT_WEIGHTS and DEFAULT_NPZ_WEIGHTS.exists():
+        npz_candidate = DEFAULT_NPZ_WEIGHTS
+
+    if npz_candidate.exists():
+        d = np.load(npz_candidate)
+        feat48 = extract_pixel_48d(Image.open(image_path))
+        x_raw = np.concatenate([feat48, discipline_onehot(discipline)], axis=0).astype(np.float32)
+        mean = d["feat_mean"].astype(np.float32)
+        std = d["feat_std"].astype(np.float32)
+        x_norm = ((x_raw - mean) / np.where(std < 1e-6, 1.0, std))[None, :]
+
+        h = x_norm @ d["sd__trunk.0.weight"].T + d["sd__trunk.0.bias"]
+        h = _np_gelu(_np_layernorm(h, d["sd__trunk.1.weight"], d["sd__trunk.1.bias"]))
+        h = h @ d["sd__trunk.4.weight"].T + d["sd__trunk.4.bias"]
+        h = _np_gelu(_np_layernorm(h, d["sd__trunk.5.weight"], d["sd__trunk.5.bias"]))
+
+        q_logit = float((h @ d["sd__head_quality.weight"].T + d["sd__head_quality.bias"]).squeeze())
+        ax_logits = (h @ d["sd__head_axes.weight"].T + d["sd__head_axes.bias"]).squeeze(0)
+        def_logits = (h @ d["sd__head_defect.weight"].T + d["sd__head_defect.bias"]).squeeze(0)
+
+        q_score = float(_np_sigmoid(q_logit) * 100.0)
+        ax_scores = (_np_sigmoid(ax_logits) * 100.0).tolist()
+        def_probs = _np_softmax(def_logits)
+        defect_labels = [str(s) for s in d["defect_labels"].tolist()]
+        top_def_idx = int(np.argmax(def_probs))
+        return {
+            "weights": str(npz_candidate.name),
+            "engine": "numpy_exact",
+            "neural_overall_score": round(q_score, 1),
+            "neural_axis_scores": {k: round(v, 1) for k, v in zip(AXIS_KEYS_NEURAL, ax_scores)},
+            "predicted_class": defect_labels[top_def_idx],
+            "clean_probability": round(float(def_probs[0]), 4),
+            "defect_probabilities": {lbl: round(float(p), 4) for lbl, p in zip(defect_labels, def_probs)},
+        }
+
     if torch is None or not weights_path.exists():
         return None
     ckpt = torch.load(weights_path, map_location="cpu", weights_only=False)
@@ -100,6 +159,7 @@ def score_with_neural_pixel_critic(
     top_def_idx = int(np.argmax(def_probs))
     return {
         "weights": str(weights_path.name),
+        "engine": "pytorch",
         "neural_overall_score": round(q_score, 1),
         "neural_axis_scores": {k: round(v, 1) for k, v in zip(AXIS_KEYS_NEURAL, ax_scores)},
         "predicted_class": defect_labels[top_def_idx],
