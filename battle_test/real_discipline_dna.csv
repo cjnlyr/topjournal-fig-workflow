@@ -1,0 +1,9 @@
+discipline,n_figures,unique_journals,median_ar,q25_ar,q75_ar,white_bg_pct,multi_panel_pct,median_saturation
+ai_cs,400,5,1.745,1.174,2.164,62.0,19.0,0.149
+chemistry_materials,400,7,1.38,1.041,1.887,72.2,30.2,0.152
+earth_climate,400,10,1.361,1.007,1.871,67.6,28.7,0.158
+econ_social,400,6,1.479,1.111,1.928,76.1,14.5,0.113
+engineering_agriculture,400,8,1.357,1.035,1.792,64.5,32.5,0.17
+life_medicine,400,9,1.151,0.856,1.711,68.5,58.0,0.158
+multidisciplinary,400,2,1.147,0.935,1.48,67.4,44.0,0.143
+physics_astronomy,400,6,1.453,1.085,2.049,69.3,42.8,0.153

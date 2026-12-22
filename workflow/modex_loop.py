@@ -22,9 +22,19 @@ sys.path.insert(0, str(ROOT / "skill" / "topjournal-figure-workflow" / "scripts"
 
 from critic.score_figure import evaluate_figure
 from retrieve_exemplars import retrieve
+from workflow.diversity_engine import append_ledger, load_ledger, mmr_select_exemplars, propose_divergent_options
 from workflow.template_matcher import search_local_templates
 
 DNA_PATH = ROOT / "registry" / "discipline_visual_dna.json"
+
+CURATED_NOVEL_STYLES = [
+    {"style_id": "raincloud_paired_delta", "module": "templates.topjournal_styles", "best_for": "group distributions + bootstrap paired effect size delta (Life/Med, Multidisciplinary, Econ)"},
+    {"style_id": "pareto_efficiency_frontier", "module": "templates.topjournal_styles", "best_for": "accuracy vs FLOPs/latency Pareto frontier + efficiency lollipop rank (AI/CS, Engineering)"},
+    {"style_id": "polar_dna_reference_ring", "module": "templates.topjournal_styles", "best_for": "[INVENTED] clutter-free polar dot-lollipop + IQR reference band replacing spider/radar charts"},
+    {"style_id": "split_triangle_dual_matrix", "module": "templates.topjournal_styles", "best_for": "dual-encoded correlation/agreement matrix (lower Blues values + upper proportional significance circles)"},
+    {"style_id": "nature_stage_architecture", "module": "templates.topjournal_styles", "best_for": "1:1 true-circular micro-rounded multi-stage pipeline/workflow diagram with dashed stage dividers"},
+    {"style_id": "forest_waterfall_attribution", "module": "templates.topjournal_styles", "best_for": "effect-size forest plot with tabular 95% CI column + cumulative ablation waterfall"},
+]
 
 
 def inspect_data_file(data_path: Optional[str]) -> Dict[str, Any]:
@@ -59,22 +69,31 @@ def cmd_plan(args: argparse.Namespace) -> None:
     dna = dna_all.get(args.discipline, {})
     data_profile = inspect_data_file(args.data)
 
-    exemplars = retrieve(
+    ledger_path = Path(args.ledger) if args.ledger else (Path(args.out).parent / "used_styles_ledger.json")
+    hist = load_ledger(ledger_path)
+    recent_dois = {h.get("exemplar_doi") for h in hist[-3:] if h.get("exemplar_doi")}
+    recent_types = {h.get("chart_type") for h in hist[-2:] if h.get("chart_type")}
+
+    raw_exemplars = retrieve(
         args.query,
         discipline=args.discipline,
         white_bg_only=True,
         canonical_only=args.canonical_only,
-        top_k=args.top_k,
+        top_k=max(12, args.top_k * 3),
     )
+    exemplars = mmr_select_exemplars(raw_exemplars, recent_dois, recent_types, top_k=args.top_k)
     templates = search_local_templates(args.query, top_k=args.top_k)
+    diversity_plan = propose_divergent_options(args.discipline, args.query, exemplars, ledger_path=ledger_path, n_options=3)
+    primary_opt = diversity_plan["divergent_options"][0] if diversity_plan["divergent_options"] else None
 
-    target_ar = float(dna.get("median_aspect_ratio", 1.45))
+    target_ar = float(primary_opt["recommended_ar"]) if primary_opt else float(dna.get("median_aspect_ratio", 1.45))
     col_w = 7.2 if args.layout == "double_col" else 3.5
     spec = {
-        "workflow": "topjournal-fig-workflow (Modex closed-loop)",
+        "workflow": "topjournal-fig-workflow (Modex closed-loop · Anti-Convergence V1.2)",
         "discipline": args.discipline,
         "query": args.query,
         "data_profile": data_profile,
+        "anti_convergence_plan": diversity_plan,
         "locked_visual_spec": {
             "canvas_facecolor": "#FFFFFF",
             "figsize_inches": [round(col_w, 2), round(col_w / max(0.8, min(2.2, target_ar)), 2)],
@@ -84,18 +103,34 @@ def cmd_plan(args: argparse.Namespace) -> None:
             "target_white_bg_ratio": dna.get("median_white_bg_ratio", 0.68),
             "target_saturation_ceiling": 0.35,
             "empirical_discipline_ar_iqr": [dna.get("q25_aspect_ratio"), dna.get("q75_aspect_ratio")],
-            "recommended_okabe_ito_palette": ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#7F7F7F"],
+            "selected_palette_family": primary_opt["palette_id"] if primary_opt else "okabe_ito_classic",
+            "selected_palette_accents": primary_opt["accents"] if primary_opt else ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#7F7F7F"],
+            "selected_topology": primary_opt["topology_id"] if primary_opt else "balanced_2x2_synthesis",
+            "selected_encoding": primary_opt["encoding_id"] if primary_opt else "open_markers_over_raw",
             "empirical_journal_swatches": dna.get("top_hex_swatches", [])[:6],
             "spines": "hide top & right; left/bottom #232B33 0.9pt",
             "typography": "Arial/Helvetica (or Times New Roman/Tinos) + SimSun/SimHei CJK fallback; body 7-9pt; floor >=6.0pt; true Unicode minus",
         },
         "retrieved_top_journal_exemplars": exemplars,
         "matched_local_code_templates": templates,
+        "curated_and_invented_styles": CURATED_NOVEL_STYLES,
     }
     out_p = Path(args.out)
     out_p.parent.mkdir(parents=True, exist_ok=True)
     out_p.write_text(json.dumps(spec, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"[PLAN] Locked figure spec -> {out_p}")
+    if args.record_ledger and primary_opt:
+        append_ledger(ledger_path, {
+            "query": args.query,
+            "discipline": args.discipline,
+            "palette_id": primary_opt["palette_id"],
+            "topology_id": primary_opt["topology_id"],
+            "encoding_id": primary_opt["encoding_id"],
+            "exemplar_doi": primary_opt["anchored_exemplar"]["doi"] if primary_opt.get("anchored_exemplar") else None,
+            "chart_type": primary_opt["anchored_exemplar"]["chart_type_siglip"] if primary_opt.get("anchored_exemplar") else None,
+        })
+    print(f"[PLAN] Locked anti-convergence figure spec -> {out_p} (Diversity Score: {diversity_plan['portfolio_diversity_score']}/100)")
+    for opt in diversity_plan["divergent_options"]:
+        print(f"  [{opt['option_id']}] Palette={opt['palette_id']} | Topology={opt['topology_id']} | Encoding={opt['encoding_id']}")
     print(f"  Discipline: {args.discipline} | Recommended figsize: {spec['locked_visual_spec']['figsize_inches']} in @ 300 DPI")
     print(f"  Retrieved real CC-BY exemplars : {len(exemplars)}")
     for e in exemplars[:3]:
@@ -146,6 +181,8 @@ def main() -> None:
     p_plan.add_argument("--layout", choices=["single_col", "double_col"], default="double_col")
     p_plan.add_argument("--canonical-only", action="store_true")
     p_plan.add_argument("--top-k", type=int, default=5)
+    p_plan.add_argument("--ledger", default=None, help="Path to used_styles_ledger.json for anti-convergence cooldown")
+    p_plan.add_argument("--record-ledger", action="store_true", help="Append Option_A to the anti-convergence ledger")
     p_plan.add_argument("--out", default="figure_spec.json")
     p_plan.set_defaults(func=cmd_plan)
 

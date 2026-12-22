@@ -1,0 +1,31 @@
+{
+  "release_tag": "v0.1-corpus",
+  "n_corpus_figures": 3200,
+  "n_real_mpl_pairs": 320,
+  "n_total_critic_samples": 7040,
+  "n_train_samples": 5634,
+  "n_val_samples": 1406,
+  "gpu": "NVIDIA L4",
+  "tier2_pixel_critic_48d": {
+    "epoch": 12,
+    "train_loss": 0.5146,
+    "val_auc": 0.9506,
+    "val_pair_acc_journal": 0.9859,
+    "val_pair_acc_real_mpl": 1.0,
+    "val_defect_acc": 0.8741,
+    "val_defect_f1": 0.8609
+  },
+  "tier2_siglip_fusion_critic": {
+    "epoch": 25,
+    "train_loss": 0.1962,
+    "val_auc": 0.9797,
+    "val_pair_acc_journal": 0.9859,
+    "val_pair_acc_real_mpl": 1.0,
+    "val_defect_acc": 0.9367,
+    "val_defect_f1": 0.9314
+  },
+  "tier3_visual_jev_4b": {
+    "status": "error",
+    "error": "'tuple' object has no attribute 'to'"
+  }
+}

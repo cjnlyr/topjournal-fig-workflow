@@ -7,8 +7,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 import numpy as np
 from PIL import Image
@@ -118,14 +121,14 @@ def evaluate_figure(
     neural = score_with_neural_pixel_critic(img_p, discipline=discipline, weights_path=weights_path)
 
     if neural is not None:
-        # Fuse deterministic physical/PDF audit (60%) + trained neural pixel critic (40%)
+        # Fuse deterministic physical/PDF audit (60%) + trained neural pairwise quality score (40%)
         # Hard deterministic high-severity defects still cap the score to prevent false passes!
         fused = 0.60 * det["overall_score"] + 0.40 * neural["neural_overall_score"]
         high_cnt = sum(1 for d in det["defects"] if d["severity"] == "high")
         if high_cnt > 0:
             fused = min(fused, 74.0)
         final_score = round(fused, 1)
-        verdict = "PASS" if (final_score >= pass_threshold and high_cnt == 0 and neural["clean_probability"] >= 0.60) else (
+        verdict = "PASS" if (final_score >= pass_threshold and high_cnt == 0 and neural["neural_overall_score"] >= 75.0) else (
             "WARN" if final_score >= 72.0 and high_cnt == 0 else "FAIL"
         )
     else:

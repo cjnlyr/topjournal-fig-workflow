@@ -21,7 +21,9 @@ CHART_TAXONOMY_RULES: List[Tuple[str, re.Pattern]] = [
     ("geospatial_map", re.compile(r"\b(spatial map|geographic|latitude|longitude|global map|regional map|catchment|basin|remote sensing|satellite|elevation)\b", re.I)),
     ("omics_volcano_umap", re.compile(r"\b(umap|t-sne|tsne|pca|volcano|manhattan|phylogen|cladogram|single-cell|scrna|enrichment|pathway|circos)\b", re.I)),
     ("survival_forest_clinical", re.compile(r"\b(kaplan-meier|survival|hazard ratio|forest plot|odds ratio|roc curve|auroc|auc|precision-recall)\b", re.I)),
-    ("network_graph_sankey", re.compile(r"\b(network|graph|sankey|alluvial|chord diagram|bipartite|interaction network|tree)\b", re.I)),
+    ("network_graph_sankey", re.compile(r"\b(network|graph|sankey|alluvial|chord diagram|bipartite|interaction network|tree|waterfall)\b", re.I)),
+    ("radar_polar_circos", re.compile(r"\b(radar|spider plot|polar plot|circos|radial|sunburst|donut|rose diagram)\b", re.I)),
+    ("ternary_contour_phase", re.compile(r"\b(ternary|contour|phase diagram|ashby|pareto frontier|iso-?line|surface plot)\b", re.I)),
     ("microscopy_imaging", re.compile(r"\b(microscopy|immunofluorescence|confocal|sem |tem |cryo-em|histolog|staining|scale bar|tomography|mri)\b", re.I)),
     ("spectra_phase_3d", re.compile(r"\b(spectrum|spectra|spectroscopy|diffraction|xrd|raman|nmr|phase diagram|band structure|surface plot|3d |contour)\b", re.I)),
 ]
