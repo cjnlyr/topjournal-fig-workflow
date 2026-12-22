@@ -25,21 +25,48 @@ _REJECT_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Per-figure third-party rights restriction inside a CC-BY article's caption
+# Per-figure third-party rights restriction or non-redistributable asset inside a CC-BY article's caption
 _CAPTION_RESTRICT_RE = re.compile(
-    r"(?:cc\s*by[\s\-]*n[cd]|cc\s*by[\s\-]*sa|reprinted\s+with\s+permission|"
-    r"reproduced\s+with\s+permission|adapted\s+with\s+permission|"
+    r"(?:cc[\s\-]*by[\s\-]*n[cd]|cc[\s\-]*by[\s\-]*sa|"
+    r"attribution[\s\-]*non[\s\-]*commercial|no[\s\-]*derivatives|"
+    r"reprint(?:ed)?\s+(?:with|by)\s+(?:kind\s+)?permission|"
+    r"reproduced\s+(?:with|by)\s+(?:kind\s+)?permission|"
+    r"adapted\s+(?:with|by)\s+(?:kind\s+)?permission|"
+    r"permission\s+(?:from|of)\s+(?:elsevier|springer|wiley|ieee|aaas|acs|rsc|royal\s+society|cell\s*press|nature|uk\s*biobank|publication|the\s+publisher|the\s+author)|"
+    r"with\s+(?:kind\s+)?permission\s+from\b|"
+    r"reproduced\s+from\s+ref\.?\s*\d+\s*,\s*(?:wiley|cell|elsevier|aaas|ieee|pnas)|"
+    r"copyright\s+(?:19|20)\d\d\s+(?:cell|elsevier|wiley|aaas|ieee|acs|rsc|springer|nature)|"
+    r"copyright\s+[A-Z][a-z]+|"
     r"reprinted\s+courtesy\s+of|courtesy\s+of\s*\[|all\s+rights\s+reserved|"
-    r"permission\s+from\s+(?:elsevier|springer|wiley|ieee|aaas|acs|rsc))",
+    r"\bbioren(?:der)?\b|"
+    r"\b(?:istock|shutterstock|alamy|getty\s*images|dreamstime|adobe\s+stock|123rf|depositphotos|freepik|freekpik|unsplash|pexels|pixabay|flaticon|vecteezy|thenounproject|noun\s+project|servier\s+medical|smart\.servier|canva(?:\s+pro)?|iconscout|pngtree|vectormine|stockcake)\b|"
+    r"\b(?:chicago|yale)\s+face\s+database\b|\bcourtesy\s+of\s+the\s+patient\b|\bwritten\s+(?:informed\s+)?consent\s+for\s+publication\b|"
+    r"\bphoto\s+credit\s*:|\billustration\s+by\s+[A-Z][a-z]+|\bcourtesy\s+of\s+[A-Z][a-z]+\s+[A-Z][a-z]+|"
+    r"\buk\s+biobank\s*©|\bgoogle\s+(?:earth|maps|satellite)\b|\bbing\s+satellite\b|\bcnes/airbus\b|\bmaxar\s+technolog\w*\b|"
+    r"\b(?:basemap\s*©\s*esri|©\s*esri|esri\s+world\s+(?:imagery|topographic)|powered\s+by\s+esri|basemap\s+sources?:\s*esri)\b)",
+    re.IGNORECASE,
+)
+
+# Restrictive standalone © markers (allow open-data attributions like OpenStreetMap ODbL / NASA / ECMWF)
+_SAFE_COPYRIGHT_CONTEXT_RE = re.compile(
+    r"(?:openstreetmap|odbl|natural\s*earth|nasa|ecmwf|copernicus|geobasis-de|dl-de|cc[\s\-]*by)",
     re.IGNORECASE,
 )
 
 
 def caption_has_third_party_restriction(caption: str | None) -> bool:
-    """Return True if a figure's own caption notes a restricted/ND/NC third-party sub-asset."""
+    """Return True if a figure's own caption notes a restricted/stock/BioRender/ND/NC/SA third-party asset."""
     if not caption:
         return False
-    return bool(_CAPTION_RESTRICT_RE.search(caption))
+    if _CAPTION_RESTRICT_RE.search(caption):
+        return True
+    if "©" in caption:
+        # Inspect local window around each © symbol; reject unless tied to an explicit open-data notice
+        for m in re.finditer("©", caption):
+            win = caption[max(0, m.start() - 35) : min(len(caption), m.end() + 55)]
+            if not _SAFE_COPYRIGHT_CONTEXT_RE.search(win):
+                return True
+    return False
 
 
 def normalize_open_license(raw: str | None) -> Optional[Tuple[str, str]]:

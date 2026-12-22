@@ -293,9 +293,65 @@ def _seed_label(row: pd.Series) -> Tuple[Optional[str], Optional[str]]:
     return primary, secondary
 
 
+def _build_all_50_template_map() -> Dict[str, str]:
+    import ast
+    mods = [
+        ("templates.topjournal_styles", ROOT / "templates" / "topjournal_styles.py"),
+        ("templates.extended_templates", ROOT / "templates" / "extended_templates.py"),
+        ("templates.extended_templates_v4b", ROOT / "templates" / "extended_templates_v4b.py"),
+        ("templates.extended_templates_v5", ROOT / "templates" / "extended_templates_v5.py"),
+    ]
+    out: Dict[str, str] = {}
+    for mod_name, p in mods:
+        if not p.exists():
+            continue
+        tree = ast.parse(p.read_text(encoding="utf-8"))
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name.startswith("plot_"):
+                out[node.name] = mod_name
+    return out
+
+
 def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
-    df = pd.read_parquet(ENRICHED_PATH).copy().reset_index(drop=True)
-    assert len(df) == 5600, f"Expected 5,600 enriched rows, got {len(df)}"
+    stats = json.loads((ROOT / "registry" / "dataset_stats.json").read_text(encoding="utf-8"))
+    release_tag = str(stats["release_tag"])
+    meta_df = pd.read_parquet(ROOT / "registry" / "figures_metadata.parquet").copy()
+    enr_df = pd.read_parquet(ENRICHED_PATH).copy()
+    # Keep only rows present in clean figures_metadata.parquet (purges all copyright-flagged IDs!)
+    keep_cols = [c for c in ("figure_id", "chart_type_siglip", "chart_type_siglip_top2", "chart_type_conf", "is_canonical_exemplar") if c in enr_df.columns]
+    enr_sub = enr_df[keep_cols].drop_duplicates(subset=["figure_id"])
+    df = meta_df.merge(enr_sub, on="figure_id", how="left").reset_index(drop=True)
+    # Fill coarse labels for freshly refilled clean figures via heuristic prior
+    _heur_to_coarse = {
+        "distribution_violin_box": "violin_box_raincloud",
+        "heatmap_matrix": "heatmap_clustermap",
+        "scatter_regression": "scatter_regression",
+        "bar_grouped_stacked": "bar_benchmark",
+        "timeseries_trajectory": "timeseries_curve",
+        "omics_volcano_umap": "omics_umap_volcano",
+        "survival_forest_clinical": "survival_forest_roc",
+        "network_graph_sankey": "network_sankey_tree",
+        "radar_polar_circos": "radar_polar_circos",
+        "ternary_contour_phase": "spectra_phase_3d",
+        "spectra_phase_3d": "spectra_phase_3d",
+        "geospatial_map": "geospatial_map",
+        "microscopy_imaging": "microscopy_imaging",
+        "architecture_workflow": "architecture_workflow",
+    }
+    def _fallback_coarse(row):
+        tags = row.get("chart_tags_heuristic")
+        if tags is not None and len(list(tags)) > 0:
+            for t in list(tags):
+                if str(t) in _heur_to_coarse:
+                    return _heur_to_coarse[str(t)]
+        return "multi_panel_statistical"
+    miss_ct = df["chart_type_siglip"].isna()
+    if miss_ct.any():
+        df.loc[miss_ct, "chart_type_siglip"] = df.loc[miss_ct].apply(_fallback_coarse, axis=1)
+        df.loc[miss_ct, "chart_type_siglip_top2"] = "multi_panel_statistical"
+        df.loc[miss_ct, "chart_type_conf"] = 0.72
+        df.loc[miss_ct, "is_canonical_exemplar"] = False
+    df["is_canonical_exemplar"] = df["is_canonical_exemplar"].astype("boolean").fillna(False).astype(bool)
 
     idx = np.load(visual_index_path)
     emb_ids = [str(x) for x in idx["figure_ids"].tolist()]
@@ -303,8 +359,13 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
     norms = np.linalg.norm(E_raw, axis=1, keepdims=True) + 1e-9
     E = E_raw / norms
     id_to_row = {fid: i for i, fid in enumerate(emb_ids)}
-    assert all(fid in id_to_row for fid in df["figure_id"].tolist()), "Embedding ID mismatch!"
-    E_aligned = np.vstack([E[id_to_row[fid]] for fid in df["figure_id"].tolist()])
+    has_emb = np.array([fid in id_to_row for fid in df["figure_id"].tolist()], dtype=bool)
+    d_emb = E.shape[1]
+    E_aligned = np.zeros((len(df), d_emb), dtype=np.float32)
+    for i, fid in enumerate(df["figure_id"].tolist()):
+        if has_emb[i]:
+            E_aligned[i] = E[id_to_row[fid]]
+    print(f"[ALIGN] {int(has_emb.sum())}/{len(df)} rows matched 1,152-d SigLIP embeddings ({int((~has_emb).sum())} newly refilled clean rows).")
 
     # Stage A: High-precision text seeds
     prim_seeds: List[Optional[str]] = []
@@ -323,7 +384,7 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
     proto_keys: List[str] = []
     proto_vecs: List[np.ndarray] = []
     for fk in SPECIFICITY_ORDER:
-        idxs = [i for i, s in enumerate(prim_seeds) if s == fk]
+        idxs = [i for i, s in enumerate(prim_seeds) if s == fk and has_emb[i]]
         if len(idxs) >= 5:
             c = E_aligned[idxs].mean(axis=0)
             c /= (np.linalg.norm(c) + 1e-9)
@@ -354,19 +415,21 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
 
         if s1 is not None:
             fine_prim.append(s1)
-            fine_sec.append(s2 if s2 else (vis_best_k if vis_best_k != s1 else vis_2nd_k))
-            fine_conf.append(round(float(max(0.55, min(0.99, vis_best_s + 0.15))), 4))
-            fine_src.append("seed_caption_siglip")
-        elif vis_best_s >= 0.36:
+            fine_sec.append(s2 if s2 else (vis_best_k if (has_emb[i] and vis_best_k != s1) else vis_2nd_k))
+            fine_conf.append(round(float(max(0.55, min(0.99, (vis_best_s + 0.15) if has_emb[i] else 0.78))), 4))
+            fine_src.append("seed_caption_siglip" if has_emb[i] else "seed_caption_clean_refill")
+        elif has_emb[i] and vis_best_s >= 0.36:
             fine_prim.append(vis_best_k)
             fine_sec.append(vis_2nd_k)
             fine_conf.append(round(float(max(0.35, min(0.95, vis_best_s))), 4))
             fine_src.append("siglip_prototype")
         else:
-            fine_prim.append("multi_panel_composite_dashboard")
-            fine_sec.append(vis_best_k)
-            fine_conf.append(round(float(max(0.20, vis_best_s)), 4))
-            fine_src.append("composite_dashboard")
+            # Map coarse fallback to a concrete statistical fine archetype for freshly refilled unembedded rows
+            fallback_fa = next((k for k, v in FINE_TAXONOMY.items() if coarse_ct in v[1]), "multi_panel_composite_dashboard")
+            fine_prim.append(fallback_fa)
+            fine_sec.append(vis_best_k if has_emb[i] else fallback_fa)
+            fine_conf.append(round(float(max(0.20, vis_best_s if has_emb[i] else 0.60)), 4))
+            fine_src.append("composite_dashboard" if has_emb[i] else "heuristic_clean_refill")
 
     df["fine_archetype"] = fine_prim
     df["fine_archetype_secondary"] = fine_sec
@@ -378,9 +441,9 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
     # Stage C: Recompute canonical centroid exemplar per (discipline, fine_archetype) in 1152-d SigLIP space
     fine_canon_set = set()
     for (disc_g, fa_g), grp in df.groupby(["discipline", "fine_archetype"]):
-        if len(grp) < 3:
+        idxs = [int(ix) for ix in grp.index.to_numpy() if has_emb[int(ix)]]
+        if len(idxs) < 3:
             continue
-        idxs = grp.index.to_numpy()
         mat = E_aligned[idxs]
         cent = mat.mean(axis=0)
         cent /= (np.linalg.norm(cent) + 1e-9)
@@ -394,7 +457,8 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
     # Refresh canonical_exemplars.csv with fine centroids (plus preserve coarse flag)
     df[df["is_canonical_exemplar"] | df["is_fine_canonical"]].to_csv(CANON_PATH, index=False)
 
-    # Build template_registry.json mapping 18 built-in templates <-> 32 fine archetypes
+    # Build template_registry.json registering ALL 50 built-in templates across all 4 template modules
+    tpl_mod_map = _build_all_50_template_map()
     src_counts = dict(Counter(fine_src))
     fa_counts = Counter(fine_prim)
     reg_entries: Dict[str, Any] = {}
@@ -404,18 +468,14 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
             "fine_canonical_count": int(((df["fine_archetype"] == fk) & df["is_fine_canonical"]).sum()),
             "recommended_template": tpl_fn,
             "match_quality": match_q,
-            "module": "templates.topjournal_styles" if tpl_fn in {
-                "plot_raincloud_paired_delta", "plot_pareto_efficiency_frontier",
-                "plot_polar_dna_reference_ring", "plot_split_triangle_dual_matrix",
-                "plot_nature_stage_architecture", "plot_forest_waterfall_attribution",
-            } else "templates.extended_templates",
+            "module": tpl_mod_map.get(tpl_fn, "templates.extended_templates"),
             "description": desc,
         }
 
-    unique_templates = sorted({v["recommended_template"] for v in reg_entries.values()})
+    unique_templates = sorted(tpl_mod_map.keys())
     tpl_payload = {
-        "version": "V4.0",
-        "release_tag": "v0.3-corpus",
+        "version": "V5.0",
+        "release_tag": release_tag,
         "total_figures": int(len(df)),
         "n_fine_archetypes": int(len(FINE_TAXONOMY)),
         "n_active_fine_archetypes": int(sum(1 for c in fa_counts.values() if c > 0)),
@@ -424,6 +484,7 @@ def build_fine_index(visual_index_path: Path) -> Dict[str, Any]:
         "n_fine_canonical_centroids": int(len(fine_canon_set)),
         "assignment_sources": src_counts,
         "builtin_templates": unique_templates,
+        "builtin_template_modules": tpl_mod_map,
         "archetypes": reg_entries,
     }
     TEMPLATE_REG_PATH.write_text(json.dumps(tpl_payload, indent=2, ensure_ascii=False), encoding="utf-8")

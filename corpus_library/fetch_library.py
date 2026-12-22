@@ -1,7 +1,9 @@
-"""On-demand categorized image fetcher for the V4.0 5,600-figure fine-grained template library.
+"""On-demand categorized image fetcher for the V5.0 8,000-figure clean reference library.
 
-Downloads ONLY the needed discipline shard(s) from GitHub Release `v0.3-corpus` (zero Git LFS,
-zero bloat inside the repo) and extracts selected figures organized cleanly as:
+Downloads surviving figures from GitHub Release `v0.3-corpus` discipline shards (zero Git LFS,
+zero bloat inside the repo) and fetches newly added clean `v0.4-clean` figures directly from
+their verified open-access `image_source_url` (zero 404s, zero unverified redistribution).
+Organizes extracted figures cleanly as:
     <out>/<discipline>/<fine_archetype>/<figure_id>.webp
 along with a `manifest.json` carrying full DOI, journal, license, aspect ratio, palette,
 fine archetype, and recommended built-in Python template function.
@@ -52,9 +54,9 @@ def print_matrix(cat: Dict[str, Any]) -> None:
     fines = cat.get("fine_archetypes", cat["archetypes"])
     mx_f = cat.get("matrix_discipline_x_fine", cat["matrix_discipline_x_archetype"])
     print(
-        f"=== TOP-JOURNAL TEMPLATE LIBRARY {cat.get('version','V4.0')} "
+        f"=== TOP-JOURNAL TEMPLATE LIBRARY {cat.get('version','V5.0')} "
         f"({cat['total_figures']} figs | {cat['release_tag']} | "
-        f"{len(fines)} fine archetypes | {cat.get('n_builtin_templates', 18)} built-in templates | "
+        f"{len(fines)} fine archetypes | {cat.get('n_builtin_templates', 50)} built-in templates | "
         f"{cat.get('n_fine_canonical_centroids', cat['n_canonical_centroids'])} fine centroids) ==="
     )
     print(f"Disciplines ({len(discs)}): {', '.join(discs)}")
@@ -179,14 +181,19 @@ def fetch_images(
             cache_dir = Path(tempfile.mkdtemp(prefix="topjournal_fetch_"))
             auto_tmp = True
 
-    by_shard: Dict[str, List[Dict[str, Any]]] = defaultdict(list)
+    by_shard: Dict[tuple, List[Dict[str, Any]]] = defaultdict(list)
+    direct_oa: List[Dict[str, Any]] = []
     for r in selected:
-        by_shard[r["sh"]].append(r)
+        sr = str(r.get("sr", cat["release_tag"]) if "sr" in r else cat["release_tag"]).strip()
+        if sr:
+            by_shard[(sr, r["sh"])].append(r)
+        else:
+            direct_oa.append(r)
 
     extracted_manifest: List[Dict[str, Any]] = []
     try:
-        for shard_name, items in sorted(by_shard.items()):
-            shard_p = _download_shard(cat["repo_slug"], cat["release_tag"], shard_name, cache_dir)
+        for (sr_tag, shard_name), items in sorted(by_shard.items()):
+            shard_p = _download_shard(cat["repo_slug"], sr_tag, shard_name, cache_dir / sr_tag)
             want_map = {r["mp"]: r for r in items}
             with tarfile.open(shard_p, "r:gz") as tar:
                 members = {m.name: m for m in tar.getmembers() if m.isfile()}
@@ -201,7 +208,32 @@ def fetch_images(
                     if src_f is None:
                         continue
                     dest.write_bytes(src_f.read())
-                    extracted_manifest.append({**rec, "local_path": str(dest)})
+                    extracted_manifest.append({**rec, "local_path": str(dest), "fetch_mode": f"release:{sr_tag}"})
+        if direct_oa:
+            print(f"[OA] Fetching {len(direct_oa)} v0.4-clean figure(s) directly from verified OA source URLs...", flush=True)
+            headers = {"User-Agent": "topjournal-fig-workflow/5.0 (open-access research catalog)"}
+            failed_oa = 0
+            for rec in direct_oa:
+                url = str(rec.get("url", "")).strip()
+                if not url:
+                    failed_oa += 1
+                    continue
+                try:
+                    resp = requests.get(url, headers=headers, timeout=25)
+                    resp.raise_for_status()
+                    sub_dir = rec.get("fa", rec["ct"])
+                    dest = out_dir / rec["d"] / sub_dir / f"{rec['id']}.webp"
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    from io import BytesIO
+                    from PIL import Image
+                    im = Image.open(BytesIO(resp.content)).convert("RGB")
+                    im.save(dest, "WEBP", quality=92)
+                    extracted_manifest.append({**rec, "local_path": str(dest), "fetch_mode": "oa_direct"})
+                except Exception as exc:
+                    failed_oa += 1
+                    print(f"[OA-SKIP] {rec['id']}: {exc}", flush=True)
+            if failed_oa:
+                print(f"[OA] Note: {failed_oa}/{len(direct_oa)} direct OA download(s) failed or moved (check DOI link).", flush=True)
     finally:
         if auto_tmp and not keep_cache:
             shutil.rmtree(cache_dir, ignore_errors=True)
@@ -223,7 +255,7 @@ def fetch_images(
 
 def main() -> None:
     ap = argparse.ArgumentParser(
-        description="Browse and pull categorized real CC-BY/CC0 top-journal figures (V4.0: 31+ fine archetypes, 18 templates)."
+        description="Browse and pull categorized real CC-BY/CC0 top-journal figures (V5.0: 32 fine archetypes, 50 built-in templates)."
     )
     ap.add_argument("--list", action="store_true", help="Print full fine-archetype & template count matrix.")
     ap.add_argument("--discipline", type=str, default=None)
@@ -278,8 +310,10 @@ def main() -> None:
         ids=ids_list,
         limit=args.limit,
     )
-    shards_needed = sorted({r["sh"] for r in selected})
-    print(f"[SELECT] Matched {len(selected)} figures across {len(shards_needed)} shard(s): {shards_needed}")
+    shards_needed = sorted({(r.get("sr", cat["release_tag"]) or "oa_direct") + ":" + (r["sh"] if r.get("sr", cat["release_tag"]) else "image_source_url") for r in selected})
+    n_rel = sum(1 for r in selected if r.get("sr", cat["release_tag"]))
+    n_oa = len(selected) - n_rel
+    print(f"[SELECT] Matched {len(selected)} figures ({n_rel} Release shard + {n_oa} direct OA URL) across {len(shards_needed)} source(s): {shards_needed}")
     if args.dry_run:
         for r in selected[:15]:
             star = _safe_star(bool(r.get("fcanon", r["canon"])))

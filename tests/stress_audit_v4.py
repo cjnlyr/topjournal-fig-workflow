@@ -1,8 +1,8 @@
-"""V4.0 Adversarial & Integration Audit Suite (24 brand-new rounds: V4-01..V4-24).
+"""V4.0/V5.0 Adversarial & Integration Audit Suite (24 rounds: V4-01..V4-24).
 
 Covers:
-  - All 12 NEW extended templates (clean renders + adverse NaN/Inf/edge-case fuzz + CJK labels)
-  - 32-class fine-grained SigLIP index integrity (`5,600/5,600`, `192` fine centroids, `template_registry.json`)
+  - All 12 V4.0 extended templates (clean renders + adverse NaN/Inf/edge-case fuzz + CJK labels)
+  - Clean 8,000-fig fine-grained SigLIP index integrity (`8,000/8,000`, `>=200` fine centroids, `50` templates in `template_registry.json`)
   - Categorized `corpus_library` filters (`--template`, `--fine-archetype`, `--fine-canonical-only`, cp1252-safe stdout!)
   - Optional `workflow.origin_handoff.export_origin_handoff_pack` UTF-8-SIG CSV + style guide
   - `critic.score_figure` transparent L2 AR-guard reporting (`l2_floor_applied`, `neural_overall_score_raw`)
@@ -163,12 +163,12 @@ def run_v4_audit() -> int:
         df = pd.read_parquet(ROOT / "registry" / "enriched_metadata.parquet")
         reg = json.loads((ROOT / "corpus_library" / "template_registry.json").read_text(encoding="utf-8"))
         errs = []
-        if len(df) != 5600: errs.append(f"rows={len(df)}")
+        if len(df) != 8000: errs.append(f"rows={len(df)}")
         if int(df["fine_archetype"].isna().sum()) != 0: errs.append("NaN fine_archetype")
-        if int(df["is_fine_canonical"].sum()) < 150: errs.append(f"too few fine centroids: {int(df['is_fine_canonical'].sum())}")
-        if reg["n_builtin_templates"] != 18: errs.append(f"templates={reg['n_builtin_templates']}")
+        if int(df["is_fine_canonical"].sum()) < 200: errs.append(f"too few fine centroids: {int(df['is_fine_canonical'].sum())}")
+        if reg["n_builtin_templates"] != 50: errs.append(f"templates={reg['n_builtin_templates']}")
         return errs
-    check("V4-19", "5,600 fine index + >=150 centroids + 18-template registry", _chk_idx)
+    check("V4-19", "8,000 clean fine index + >=200 centroids + 50-template registry", _chk_idx)
 
     def _chk_cat_filters():
         cat = load_catalog()
@@ -212,20 +212,25 @@ def run_v4_audit() -> int:
         return errs
     check("V4-23", "score_figure transparent L2 raw/effective/floor_applied keys", _chk_l2_transparency)
 
-    def _chk_all_18_importable():
+    def _chk_all_50_importable():
         import importlib
         reg = json.loads((ROOT / "corpus_library" / "template_registry.json").read_text(encoding="utf-8"))
         errs = []
         for fn_name in reg["builtin_templates"]:
             found = False
-            for mod_n in ("templates.topjournal_styles", "templates.extended_templates"):
+            for mod_n in (
+                "templates.topjournal_styles",
+                "templates.extended_templates",
+                "templates.extended_templates_v4b",
+                "templates.extended_templates_v5",
+            ):
                 m = importlib.import_module(mod_n)
                 if hasattr(m, fn_name):
                     found = True; break
             if not found:
                 errs.append(f"Missing template fn: {fn_name}")
         return errs
-    check("V4-24", "All 18 templates importable from template_registry.json", _chk_all_18_importable)
+    check("V4-24", "All 50 templates importable from template_registry.json", _chk_all_50_importable)
 
     shutil.rmtree(tmp, ignore_errors=True)
     n_pass = sum(1 for r in results if r["ok"])

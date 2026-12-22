@@ -323,6 +323,9 @@ HTML_TEMPLATE = r"""<!doctype html>
             <option value="">All</option>
             <option value="seed_caption_siglip">Caption + SigLIP seed</option>
             <option value="siglip_prototype">SigLIP visual prototype</option>
+            <option value="seed_caption_clean_refill">Caption seed (clean refill)</option>
+            <option value="heuristic_clean_refill">Heuristic (clean refill)</option>
+            <option value="composite_dashboard">Composite fallback</option>
           </select>
         </label>
         <label>AR:
@@ -387,6 +390,10 @@ HTML_TEMPLATE = r"""<!doctype html>
 
   <div id="resultsHost"></div>
   <div class="pager" id="pager"></div>
+  <footer style="margin-top:26px;padding-top:12px;border-top:1px solid var(--border-soft);font-size:11px;color:var(--ink-muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+    <span><b>CC-BY-4.0 &sect;3 Modification Notice:</b> Preview thumbnails are resized (&le;300&times;225 px) WebP derivatives created for visual browsing only. Original figures, authors, and license terms reside at each linked DOI.</span>
+    <span><a href="../NOTICE.md">NOTICE &amp; Attribution</a> &middot; <a href="../DATA_CARD.md">Data Card</a> &middot; <a href="https://github.com/cjnlyr/topjournal-fig-workflow/issues" target="_blank" rel="noopener">Takedown / Corrections</a></span>
+  </footer>
 </div>
 
 <div class="cart-bar" id="cartBar">
@@ -512,21 +519,23 @@ HTML_TEMPLATE = r"""<!doctype html>
 
   const seedPct = ((m.n_seed_caption / Math.max(m.total_figures, 1)) * 100).toFixed(1);
   const protoPct = ((m.n_siglip_proto / Math.max(m.total_figures, 1)) * 100).toFixed(1);
+  const refillN = m.n_clean_refill || 0;
   const pNodes = [
     { step: "STEP 1", cls: "bg-slate", name: "OA Discovery", metric: `${m.n_journals} journals`, sub: `${m.n_dois.toLocaleString()} unique DOIs` },
     { step: "STEP 2", cls: "bg-mint", name: "License Guard", metric: "100% CC-BY/CC0", sub: "Article + caption check" },
-    { step: "STEP 3", cls: "bg-white", name: "QC & Dedup", metric: "dHash-64 <= 4", sub: "0 exact duplicates" },
+    { step: "STEP 3", cls: "bg-white", name: "QC & Dedup", metric: "dHash-64 <= 4", sub: "0 flagged sub-assets" },
     { step: "STEP 4", cls: "bg-sky", name: "SigLIP-SO400M", metric: "1,152-d Embed", sub: `${m.n_coarse_archetypes} coarse classes` },
     { step: "STEP 5", cls: "bg-lav", name: "Fine Indexing", metric: `${m.n_fine_archetypes} archetypes`, sub: `${m.n_seed_caption} seed / ${m.n_siglip_proto} proto` },
     { step: "STEP 6", cls: "bg-amber", name: "Centroids", metric: `${m.n_fine_canonical} ★ exemplars`, sub: `${m.n_coarse_canonical} coarse retained` },
-    { step: "STEP 7", cls: "bg-coral", name: "Template Map", metric: `${m.n_builtin_templates} Py builders`, sub: `Pull from ${m.release_tag}` },
+    { step: "STEP 7", cls: "bg-coral", name: "Template Map", metric: `${m.n_builtin_templates} Py builders`, sub: `v0.3 shard + OA URL` },
   ];
   document.getElementById("pipelineNodes").innerHTML = pNodes.map(n =>
     `<div class="p-node ${n.cls}"><div class="step">${esc(n.step)}</div><div class="name">${esc(n.name)}</div><div class="metric">${esc(n.metric)}</div><div class="sub">${esc(n.sub)}</div></div>`
   ).join("");
   document.getElementById("provStrip").innerHTML =
-    `<span><span class="prov-dot" style="background:var(--mint)"></span><b>seed_caption_siglip</b>: ${m.n_seed_caption.toLocaleString()} (${seedPct}%) — matched by caption + SigLIP prior</span>` +
+    `<span><span class="prov-dot" style="background:var(--mint)"></span><b>seed_caption_siglip</b>: ${m.n_seed_caption.toLocaleString()} (${seedPct}%) — caption + SigLIP prior</span>` +
     `<span><span class="prov-dot" style="background:var(--lav)"></span><b>siglip_prototype</b>: ${m.n_siglip_proto.toLocaleString()} (${protoPct}%) — visual cosine similarity</span>` +
+    (refillN ? `<span><span class="prov-dot" style="background:var(--sky)"></span><b>clean_refill</b>: ${refillN.toLocaleString()} — freshly audited OA replacements (caption/heuristic)</span>` : "") +
     `<span><span class="prov-dot" style="background:var(--amber)"></span><b>&#9733; Fine Centroid</b>: closest prototype per (discipline &times; fine archetype)</span>`;
 
   // Populate selects
@@ -643,10 +652,10 @@ HTML_TEMPLATE = r"""<!doctype html>
     const bar = document.getElementById("cartBar"), n = state.selected.size;
     bar.classList.toggle("open", n > 0);
     if (!n) return;
-    const shards = new Set();
-    for (const id of state.selected) { const r = byId.get(id); if (r) shards.add(r.sh); }
+    const shards = new Set(); let oaCnt = 0;
+    for (const id of state.selected) { const r = byId.get(id); if (r) { if (r.sr) shards.add(r.sh); else oaCnt++; } }
     document.getElementById("cartInfo").textContent =
-      `${n} figure${n === 1 ? "" : "s"} selected across ${shards.size} Release shard${shards.size === 1 ? "" : "s"}` +
+      `${n} figure${n === 1 ? "" : "s"} selected (${shards.size} Release shard${shards.size === 1 ? "" : "s"}${oaCnt ? ` + ${oaCnt} direct OA` : ""})` +
       (n > 15 ? " (download selected_ids.txt)" : "");
   }
 
@@ -676,9 +685,10 @@ HTML_TEMPLATE = r"""<!doctype html>
     const slice = currentFiltered.slice(start, start + state.perPage);
 
     document.getElementById("filterCli").textContent = buildFilterCli();
-    const shards = new Set(currentFiltered.map(r => r.sh));
+    const shards = new Set(currentFiltered.filter(r => r.sr).map(r => r.sh));
+    const nOa = currentFiltered.filter(r => !r.sr).length;
     document.getElementById("shardHint").textContent =
-      `Matches ${total.toLocaleString()} figure(s) across ${shards.size} shard(s): ${Array.from(shards).sort().join(", ") || "none"}`;
+      `Matches ${total.toLocaleString()} figure(s) (${shards.size} v0.3 Release shard(s) + ${nOa.toLocaleString()} direct OA URL(s))`;
 
     const faCount = new Map();
     for (const r of currentFiltered) faCount.set(r.fa, (faCount.get(r.fa) || 0) + 1);
@@ -698,10 +708,14 @@ HTML_TEMPLATE = r"""<!doctype html>
         const sel = state.selected.has(r.id);
         const di = DISC_INFO[r.d] || { label: r.d, color: "var(--slate)" };
         const am = archMeta[r.fa] || {};
-        const srcCls = r.fsrc === "seed_caption_siglip" ? "tag-src-seed" : "tag-src-proto";
-        const srcShort = r.fsrc === "seed_caption_siglip" ? "seed" : "proto";
+        const isSeed = r.fsrc === "seed_caption_siglip" || r.fsrc === "seed_caption_clean_refill";
+        const srcCls = isSeed ? "tag-src-seed" : "tag-src-proto";
+        const srcShort = r.fsrc === "seed_caption_siglip" ? "seed" : (r.fsrc === "seed_caption_clean_refill" ? "refill" : (r.fsrc === "heuristic_clean_refill" ? "heur" : (r.fsrc === "composite_dashboard" ? "comp" : "proto")));
         const sw = (r.pal || []).slice(0, 5).map(h => `<span class="swatch" style="background:${esc(h)}" title="${esc(h)}"></span>`).join("");
-        const dlUrl = `https://github.com/${esc(m.repo_slug)}/releases/download/${esc(m.release_tag)}/${esc(r.sh)}`;
+        const dlUrl = r.sr
+          ? `https://github.com/${esc(m.repo_slug)}/releases/download/${esc(r.sr)}/${esc(r.sh)}`
+          : esc(r.url || `https://doi.org/${r.doi}`);
+        const dlLbl = r.sr ? esc(r.sh.replace("shard_","").replace(".tar.gz","")) : "OA image";
         const thumbPrimary = `thumbs/${esc(r.d)}/${esc(r.id)}.webp`;
         const thumbFallback = esc(r.turl || r.url || "");
         const capClean = r.cap ? (r.cap.length >= 118 ? r.cap.replace(/\s+\S*$/, "") + "..." : r.cap) : "";
@@ -735,7 +749,7 @@ HTML_TEMPLATE = r"""<!doctype html>
                 <span class="swatches">${sw}</span>
                 <span style="display:inline-flex;align-items:center;gap:5px;">
                   <button class="btn-mini" data-copy-one="${esc(r.id)}" title="Copy CLI to pull only this figure">pull CLI</button>
-                  <a href="${dlUrl}" target="_blank" rel="noopener" class="mono" style="font-size:9.5px;">${esc(r.sh.replace("shard_","").replace(".tar.gz",""))}</a>
+                  <a href="${dlUrl}" target="_blank" rel="noopener" class="mono" style="font-size:9.5px;">${dlLbl}</a>
                 </span>
               </div>
             </div>
@@ -757,7 +771,7 @@ HTML_TEMPLATE = r"""<!doctype html>
             <td><b>${esc(di.label)}</b></td>
             <td style="font-size:10.5px;">${r.fcanon ? "&#9733; " : ""}${esc(humanArchetype(r.fa))}</td>
             <td class="mono" style="font-size:10px;">${esc(r.tpl)}</td>
-            <td style="font-size:10px;">${r.fsrc === "seed_caption_siglip" ? "seed" : "proto"} ${Number(r.fconf).toFixed(2)}</td>
+            <td style="font-size:10px;">${r.fsrc === "seed_caption_siglip" ? "seed" : (r.fsrc === "seed_caption_clean_refill" ? "refill" : (r.fsrc === "heuristic_clean_refill" ? "heur" : "proto"))} ${Number(r.fconf).toFixed(2)}</td>
             <td>${esc(r.j)} (${r.y})</td>
             <td class="mono" style="font-size:10px;">${r.w}&times;${r.h} (${Number(r.ar).toFixed(2)})</td>
             <td class="mono" style="font-size:10px;">${(r.wb * 100).toFixed(0)}%</td>
@@ -910,6 +924,7 @@ def build_explorer() -> Dict[str, Any]:
             "wb": r["wb"],
             "pal": r.get("pal", [])[:5],
             "sh": r["sh"],
+            "sr": r.get("sr", ""),
             "mp": r["mp"],
             "url": r.get("url", ""),
             "turl": _make_oa_thumb_url(r.get("url", "")),
@@ -929,11 +944,14 @@ def build_explorer() -> Dict[str, Any]:
             "n_dois": len(dois),
             "n_coarse_archetypes": len(cat["archetypes"]),
             "n_fine_archetypes": len(cat.get("fine_archetypes", cat["archetypes"])),
-            "n_builtin_templates": len(cat.get("builtin_templates", [])),
+            "n_builtin_templates": int(tpl_reg.get("n_builtin_templates", len(cat.get("builtin_templates", [])))),
             "n_coarse_canonical": int(cat.get("n_canonical_centroids", 0)),
             "n_fine_canonical": int(cat.get("n_fine_canonical_centroids", 0)),
             "n_seed_caption": int(src_counts.get("seed_caption_siglip", 0)),
             "n_siglip_proto": int(src_counts.get("siglip_prototype", 0)),
+            "n_clean_refill": int(src_counts.get("seed_caption_clean_refill", 0) + src_counts.get("heuristic_clean_refill", 0)),
+            "n_in_v03_shards": int(cat.get("n_in_v03_shards", 0)),
+            "n_direct_oa_only": int(cat.get("n_direct_oa_only", 0)),
             "total_shards_mb": stats.get("total_shards_mb", 0),
         },
         "disciplines": cat["disciplines"],
@@ -958,7 +976,7 @@ def build_explorer() -> Dict[str, Any]:
     html_p.write_text(HTML_TEMPLATE, encoding="utf-8")
 
     print(
-        f"[EXPLORER V4.1] Built {html_p.name} ({html_p.stat().st_size/1024:.1f} KB) + "
+        f"[EXPLORER V5.0] Built {html_p.name} ({html_p.stat().st_size/1024:.1f} KB) + "
         f"{data_js.name} ({data_js.stat().st_size/(1024*1024):.2f} MiB) for {len(slim_figs)} figures."
     )
     return payload

@@ -1,14 +1,14 @@
-"""Generate a browsable, fine-grained categorized template catalog under `corpus_library/` (V4.0).
+"""Generate a browsable, fine-grained categorized template catalog under `corpus_library/` (V5.0).
 
-Reads `registry/enriched_metadata.parquet` (100% SigLIP-SO400M indexed + 32-class fine taxonomy
-+ 18 built-in Python template mappings) and builds lightweight Git-friendly indexes — zero WebP
-binaries committed to Git:
-  - corpus_library/README.md                         (8x16 + 32-archetype + 18-template overview)
-  - corpus_library/catalog_index.json                (compact records with Release shard pointers)
+Reads `registry/enriched_metadata.parquet` (clean 8,000-fig CC-BY/CC0 corpus with fine taxonomy
++ 50 built-in Python templates) and builds lightweight Git-friendly indexes — zero WebP binaries
+committed to Git:
+  - corpus_library/README.md                         (8x16 + 32-archetype + 50-template overview)
+  - corpus_library/catalog_index.json                (compact records with dual-source Release/OA pointers)
   - corpus_library/by_discipline/<discipline>.md     (8 discipline catalogs)
   - corpus_library/by_archetype/<coarse_type>.md     (16 coarse SigLIP archetype catalogs)
-  - corpus_library/by_fine_archetype/<fine_type>.md  (31+ fine-grained archetype catalogs)
-  - corpus_library/by_template/<template_fn>.md      (18 built-in Python template catalogs)
+  - corpus_library/by_fine_archetype/<fine_type>.md  (active fine-grained archetype catalogs)
+  - corpus_library/by_template/<template_fn>.md      (mapped built-in Python template catalogs)
 """
 from __future__ import annotations
 
@@ -46,6 +46,10 @@ def _md_escape(s: str) -> str:
 
 
 def build_catalog() -> Dict[str, Any]:
+    v03_ids_path = ROOT / "registry" / "v03_available_ids.txt"
+    v03_ids = set(
+        ln.strip() for ln in v03_ids_path.read_text(encoding="utf-8").splitlines() if ln.strip()
+    ) if v03_ids_path.exists() else set()
     df = pd.read_parquet(PARQUET_PATH)
     stats = json.loads(STATS_PATH.read_text(encoding="utf-8"))
     release_tag = str(stats["release_tag"])
@@ -98,6 +102,7 @@ def build_catalog() -> Dict[str, Any]:
             "wb": round(float(row["white_bg_ratio"]), 3),
             "pal": pal,
             "sh": str(row["shard_name"]),
+            "sr": "v0.3-corpus" if str(row["figure_id"]) in v03_ids else "",
             "mp": str(row["member_path"]),
             "url": str(row.get("image_source_url", "")),
             "cap": cap,
@@ -118,21 +123,28 @@ def build_catalog() -> Dict[str, Any]:
     n_canon = sum(1 for r in records if r["canon"])
     n_fcanon = sum(1 for r in records if r["fcanon"])
 
+    tpl_reg = json.loads(TPL_REG_PATH.read_text(encoding="utf-8")) if TPL_REG_PATH.exists() else {}
+    n_all_tpls = int(tpl_reg.get("n_builtin_templates", len(tpls)))
+    n_v03 = sum(1 for r in records if r["sr"] == "v0.3-corpus")
+    n_oa = len(records) - n_v03
     catalog_payload = {
-        "version": "V4.0" if has_fine else "V3.0",
+        "version": str(tpl_reg.get("version", "V5.0")) if has_fine else "V3.0",
         "release_tag": release_tag,
+        "shard_fallback_tag": "v0.3-corpus",
+        "n_in_v03_shards": n_v03,
+        "n_direct_oa_only": n_oa,
         "repo_slug": repo_slug,
         "total_figures": len(records),
         "n_disciplines": len(discs),
         "n_archetypes": len(archs),
         "n_fine_archetypes": len(fines),
-        "n_builtin_templates": len(tpls),
+        "n_builtin_templates": n_all_tpls,
         "n_canonical_centroids": n_canon,
         "n_fine_canonical_centroids": n_fcanon,
         "disciplines": discs,
         "archetypes": archs,
         "fine_archetypes": fines,
-        "builtin_templates": tpls,
+        "builtin_templates": tpl_reg.get("builtin_templates", tpls),
         "matrix_discipline_x_archetype": {d: dict(sorted(matrix[d].items())) for d in discs},
         "matrix_discipline_x_fine": {d: dict(sorted(fine_matrix[d].items())) for d in discs},
         "figures": records,
@@ -147,10 +159,12 @@ def build_catalog() -> Dict[str, Any]:
         sh = rows_d[0]["sh"]
         mb = stats["shards"][sh]["size_mb"]
         fa_cnt = Counter(r["fa"] for r in rows_d)
+        n_d_v03 = sum(1 for r in rows_d if r["sr"] == "v0.3-corpus")
+        n_d_oa = len(rows_d) - n_d_v03
         lines = [
-            f"# Discipline Reference Library: `{d}` ({len(rows_d)} Verified Figures · V4.0)",
+            f"# Discipline Reference Library: `{d}` ({len(rows_d)} Verified Figures · V5.0)",
             "",
-            f"- **Release Shard**: [`{sh}`](https://github.com/{repo_slug}/releases/download/{release_tag}/{sh}) (`{mb} MB`)",
+            f"- **Dual-Source Pull**: `{n_d_v03}` figures in [`v0.3-corpus/{sh}`](https://github.com/{repo_slug}/releases/download/v0.3-corpus/{sh}) + `{n_d_oa}` newly added clean figures pulled directly via verified OA `image_source_url` (zero 404s)",
             f"- **Fine Centroids ★**: `{sum(1 for r in rows_d if r['fcanon'])}` | **Coarse Centroids**: `{sum(1 for r in rows_d if r['canon'])}`",
             "```bash",
             f"python -m corpus_library.fetch_library --discipline {d} --out corpus_library/downloaded",
@@ -166,7 +180,7 @@ def build_catalog() -> Dict[str, Any]:
             lines.append(f"| [`{fa}`](../by_fine_archetype/{fa}.md) | **{cnt}** | [`{tpl_n}`](../by_template/{tpl_n}.md) |")
         lines += [
             "",
-            "## Figure Index (Fine Centroids ★ First; max 700 rows)",
+            f"## Figure Index (Fine Centroids ★ First; {len(rows_d)} rows)",
             "",
             "| ★ | Figure ID | Fine Archetype | Template | Journal (Year) | Size (AR) | WB | Palette |",
             "| :---: | :--- | :--- | :--- | :--- | :---: | :---: | :--- |",
@@ -242,23 +256,7 @@ def build_catalog() -> Dict[str, Any]:
     for tpl_n in tpls:
         rows_t = sorted(by_tpl[tpl_n], key=lambda r: (not r["fcanon"], r["mq"] != "exact", -r["fconf"], r["d"]))
         fa_cnt = Counter(r["fa"] for r in rows_t)
-        _CORE6 = {
-            "plot_raincloud_paired_delta", "plot_pareto_efficiency_frontier",
-            "plot_polar_dna_reference_ring", "plot_split_triangle_dual_matrix",
-            "plot_nature_stage_architecture", "plot_forest_waterfall_attribution",
-        }
-        _V4B12 = {
-            "plot_confusion_matrix_annotated", "plot_radar_spider_comparison",
-            "plot_stacked_area_composition", "plot_bubble_ashby_quadrant",
-            "plot_upset_intersection", "plot_bland_altman_agreement",
-            "plot_waterfall_shap_bridge", "plot_ecdf_qq_diagnostics",
-            "plot_violin_beeswarm_compact", "plot_dual_axis_lag_ccf",
-            "plot_phylogenetic_cladogram", "plot_taylor_diagram_skill",
-        }
-        mod_n = (
-            "templates.topjournal_styles" if tpl_n in _CORE6
-            else ("templates.extended_templates_v4b" if tpl_n in _V4B12 else "templates.extended_templates")
-        )
+        mod_n = tpl_reg.get("builtin_template_modules", {}).get(tpl_n, "templates.extended_templates")
         lines = [
             f"# Built-In Python Template: `{tpl_n}` ({len(rows_t)} Matched Corpus Figures)",
             "",
@@ -281,18 +279,18 @@ def build_catalog() -> Dict[str, Any]:
 
     # 5. Top-level corpus_library/README.md
     readme = [
-        f"# Top-Journal Fine-Grained Reference & Template Library (`{len(records):,}` Figures · `{release_tag}` · V4.0)",
+        f"# Top-Journal Fine-Grained Reference & Template Library (`{len(records):,}` Figures · `{release_tag}` · V5.0)",
         "",
-        f"Categorized browse & on-demand fetch index covering **all `{len(records):,}` verified CC-BY/CC0 top-journal figures** "
+        f"Categorized browse & on-demand fetch index covering **all `{len(records):,}` clean CC-BY/CC0 top-journal figures** "
         f"across **`{len(discs)}` disciplines × `{len(fines)}` active fine-grained archetypes** (`{len(archs)}` coarse SigLIP classes, "
-        f"**`{n_fcanon}` fine canonical centroids**), directly mapped to **`{len(tpls)}` built-in pure-Python templates**.",
+        f"**`{n_fcanon}` fine canonical centroids**), alongside **`{n_all_tpls}` built-in pure-Python templates** (`{len(tpls)}` directly mapped to corpus archetypes).",
         "",
-        f"> **Zero-Bloat Git Design**: Raw `.webp` images (`{stats['total_shards_mb']} MB`) remain on "
-        f"[GitHub Release `{release_tag}`](https://github.com/{repo_slug}/releases/tag/{release_tag}). "
-        "Lightweight indexes live right here in Git, and `fetch_library.py` pulls and auto-sorts **only what you ask for** "
-        "into `<out>/<discipline>/<fine_archetype>/<figure_id>.webp` plus a `manifest.json`.",
+        f"> **Zero-Bloat Git & Zero-404 Dual-Source Fetching**: Raw `.webp` images stay outside Git. "
+        f"`fetch_library.py` pulls `{n_v03:,}` surviving clean figures from [GitHub Release `v0.3-corpus`](https://github.com/{repo_slug}/releases/tag/v0.3-corpus) "
+        f"(only extracting whitelisted clean IDs) and fetches the `{n_oa:,}` newly added `v0.4-clean` figures directly from their verified open-access `image_source_url` "
+        "into `<out>/<discipline>/<fine_archetype>/<figure_id>.webp` plus a `manifest.json`. *(Bulk `v0.4-clean` tarballs are not yet mirrored to Releases.)*",
         "",
-        "> **Interactive HTML Explorer**: Open [`corpus_library/index.html`](index.html) directly in any browser (zero server, zero CDN, works offline via `file://` or GitHub Pages) to inspect the **7-step indexing pipeline**, filter live across discipline × fine archetype × template × provenance × aspect ratio × white canvas %, check figures into a **Selection Cart**, and copy exact `--ids` / `--ids-file` pull commands.",
+        "> **Interactive HTML Explorer**: Open [`corpus_library/index.html`](index.html) directly in any browser (zero server, zero CDN, works offline via `file://` or GitHub Pages) to browse thumbnails first, filter live across discipline × fine archetype × template × provenance × aspect ratio × white canvas %, check figures into a **Selection Cart**, and copy exact `--ids` / `--ids-file` pull commands.",
         "",
         "## Quick Pull Commands",
         "",
@@ -300,20 +298,20 @@ def build_catalog() -> Dict[str, Any]:
         "# 1. Print full discipline x fine-archetype x template matrix (offline, instant)",
         "python -m corpus_library.fetch_library --list",
         "",
-        "# 2. Pull figures matching ANY built-in Python template (e.g., Kaplan-Meier survival)",
+        "# 2. Pull figures matching ANY mapped Python template (e.g., Kaplan-Meier survival)",
         "python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --limit 15 --out corpus_library/downloaded",
         "",
         "# 3. Pull figures by fine-grained archetype (e.g., XPS/XRD/Raman spectra or DID event studies)",
         "python -m corpus_library.fetch_library --fine-archetype spectra_xrd_ftir_waveform --discipline chemistry_materials --limit 20 --out corpus_library/downloaded",
         "",
-        "# 4. Pull ALL 192 fine-grained canonical centroids across 8 disciplines",
+        f"# 4. Pull ALL {n_fcanon} fine-grained canonical centroids across 8 disciplines",
         "python -m corpus_library.fetch_library --fine-canonical-only --out corpus_library/downloaded",
         "",
         "# 5. Pull by English or Chinese keyword search",
         "python -m corpus_library.fetch_library --query \"volcano differential expression\" --discipline life_medicine --limit 10 --out corpus_library/downloaded",
         "```",
         "",
-        f"## 18 Built-In Python Templates Mapped to `{len(records):,}` Real Figures (`by_template/`)",
+        f"## Mapped Built-In Python Templates (`{len(tpls)}` mapped / `{n_all_tpls}` total in `templates/`)",
         "",
         "| Built-In Python Function | Matched Figs | Fine Centroids ★ | Catalog |",
         "| :--- | :---: | :---: | :--- |",
@@ -354,13 +352,13 @@ def build_catalog() -> Dict[str, Any]:
             f"| **`{d}`** | {len(rows_d)} | {sum(1 for r in rows_d if r['fcanon'])} | {mb} MB | [`by_discipline/{d}.md`](by_discipline/{d}.md) |"
         )
 
-    readme += ["", "## Rebuild Index & HTML Explorer", "", "```bash", "python -m corpus_library.build_fine_index --visual-index <path/to/visual_index_so400m_v0.3-corpus.npz>", "python -m corpus_library.build_catalog", "python -m corpus_library.build_explorer", "```"]
+    readme += ["", "## Rebuild Index & HTML Explorer", "", "```bash", "python -m corpus_library.build_fine_index --visual-index <path/to/visual_index_so400m_v0.4-corpus.npz>", "python -m corpus_library.build_catalog", "python -m corpus_library.build_explorer", "```"]
     (LIB_DIR / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
     total_bytes = sum(p.stat().st_size for p in LIB_DIR.rglob("*") if p.is_file() and p.suffix in {".md", ".json"})
     print(
-        f"[CATALOG V4] {len(records)} figs | {len(discs)} disc | {len(fines)} fine archetypes | "
-        f"{len(tpls)} templates | {n_fcanon} fine centroids | size = {total_bytes / (1024*1024):.2f} MiB"
+        f"[CATALOG V5] {len(records)} figs ({n_v03} v0.3 + {n_oa} OA) | {len(discs)} disc | {len(fines)} fine archetypes | "
+        f"{len(tpls)}/{n_all_tpls} templates | {n_fcanon} fine centroids | size = {total_bytes / (1024*1024):.2f} MiB"
     )
     return catalog_payload
 

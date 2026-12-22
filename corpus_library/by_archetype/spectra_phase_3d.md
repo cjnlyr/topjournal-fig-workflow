@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `spectra_phase_3d` (116 Figures)
+# Coarse Visual Archetype: `spectra_phase_3d` (217 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype spectra_phase_3d --limit 30 --out corpus_library/downloaded
@@ -6,13 +6,13 @@ python -m corpus_library.fetch_library --archetype spectra_phase_3d --limit 30 -
 
 | Discipline | Count |
 | :--- | :---: |
-| [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 50 |
-| [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 36 |
-| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 23 |
-| [`econ_social`](../by_discipline/econ_social.md) | 3 |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 2 |
-| [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 1 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 1 |
+| [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 67 |
+| [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 53 |
+| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 33 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 32 |
+| [`econ_social`](../by_discipline/econ_social.md) | 20 |
+| [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 9 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 3 |
 
 | ★ | Figure ID | Discipline | Fine Sub-Type | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -20,6 +20,107 @@ python -m corpus_library.fetch_library --archetype spectra_phase_3d --limit 30 -
 | ★ | [`communications_engin_10_1038_s44172_025_00512_4_fig_3_eb49f5`](https://doi.org/10.1038/s44172-025-00512-4) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | Communications Engineering (2025) | 1200×663 (1.81) |
 | ★ | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2506_16658_figure_3_baf515`](https://doi.org/10.48550/arxiv.2506.16658) | `econ_social` | `phase_diagram_3d_surface` | arXiv (Econ/Stat CC-BY) (2025) | 600×480 (1.25) |
 | ★ | [`communications_mater_10_1038_s43246_026_01234_6_fig_4_1fde79`](https://doi.org/10.1038/s43246-026-01234-6) | `chemistry_materials` | `microscopy_histology_imaging` | Communications Materials (2026) | 1200×696 (1.72) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02902_0_fig_4_3a6c6f`](https://doi.org/10.1038/s41746-026-02902-0) | `ai_cs` | `waterfall_attribution_bridge` | npj Digital Medicine (2026) | 1200×1000 (1.20) |
+|  | [`scientific_reports_10_1038_s41598_026_61438_1_fig_21_427813`](https://doi.org/10.1038/s41598-026-61438-1) | `ai_cs` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1200×853 (1.41) |
+|  | [`communications_chemi_10_1038_s42004_025_01682_0_fig_3_b62462`](https://doi.org/10.1038/s42004-025-01682-0) | `chemistry_materials` | `phase_diagram_3d_surface` | Communications Chemistry (2025) | 1000×796 (1.26) |
+|  | [`communications_chemi_10_1038_s42004_025_01716_7_fig_4_76b52b`](https://doi.org/10.1038/s42004-025-01716-7) | `chemistry_materials` | `phase_diagram_3d_surface` | Communications Chemistry (2025) | 1200×525 (2.29) |
+|  | [`communications_chemi_10_1038_s42004_025_01720_x_fig_4_4f3cb5`](https://doi.org/10.1038/s42004-025-01720-x) | `chemistry_materials` | `bubble_pareto_frontier` | Communications Chemistry (2025) | 1200×701 (1.71) |
+|  | [`communications_chemi_10_1038_s42004_026_02282_2_fig_1_54b006`](https://doi.org/10.1038/s42004-026-02282-2) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | Communications Chemistry (2026) | 1200×1272 (0.94) |
+|  | [`npj_computational_ma_10_1038_s41524_025_01543_3_fig_8_7b3501`](https://doi.org/10.1038/s41524-025-01543-3) | `chemistry_materials` | `ternary_simplex_contour` | npj Computational Materials (2025) | 1000×882 (1.13) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02117_7_fig_4_ec6678`](https://doi.org/10.1038/s41524-026-02117-7) | `chemistry_materials` | `ternary_simplex_contour` | npj Computational Materials (2026) | 1200×894 (1.34) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02156_0_fig_1_06e059`](https://doi.org/10.1038/s41524-026-02156-0) | `chemistry_materials` | `ternary_simplex_contour` | npj Computational Materials (2026) | 1200×684 (1.75) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02174_y_fig_7_e77f42`](https://doi.org/10.1038/s41524-026-02174-y) | `chemistry_materials` | `phase_diagram_3d_surface` | npj Computational Materials (2026) | 1200×990 (1.21) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02174_y_fig_8_452c8f`](https://doi.org/10.1038/s41524-026-02174-y) | `chemistry_materials` | `phase_diagram_3d_surface` | npj Computational Materials (2026) | 1200×796 (1.51) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02216_5_fig_3_928f8d`](https://doi.org/10.1038/s41524-026-02216-5) | `chemistry_materials` | `ternary_simplex_contour` | npj Computational Materials (2026) | 1200×934 (1.28) |
+|  | [`scientific_reports_10_1038_s41598_024_81178_4_fig_17_97b91d`](https://doi.org/10.1038/s41598-024-81178-4) | `chemistry_materials` | `phase_diagram_3d_surface` | Scientific Reports (2024) | 1200×919 (1.31) |
+|  | [`scientific_reports_10_1038_s41598_024_81178_4_fig_18_872c9f`](https://doi.org/10.1038/s41598-024-81178-4) | `chemistry_materials` | `phase_diagram_3d_surface` | Scientific Reports (2024) | 1200×914 (1.31) |
+|  | [`scientific_reports_10_1038_s41598_024_82861_2_fig_12_bbb228`](https://doi.org/10.1038/s41598-024-82861-2) | `chemistry_materials` | `ternary_simplex_contour` | Scientific Reports (2025) | 1200×467 (2.57) |
+|  | [`scientific_reports_10_1038_s41598_025_05597_7_fig_4_955163`](https://doi.org/10.1038/s41598-025-05597-7) | `chemistry_materials` | `ternary_simplex_contour` | Scientific Reports (2025) | 1200×1539 (0.78) |
+|  | [`scientific_reports_10_1038_s41598_025_12170_9_fig_4_801a04`](https://doi.org/10.1038/s41598-025-12170-9) | `chemistry_materials` | `ternary_simplex_contour` | Scientific Reports (2025) | 1200×1237 (0.97) |
+|  | [`scientific_reports_10_1038_s41598_026_44397_5_fig_4_8ba1f6`](https://doi.org/10.1038/s41598-026-44397-5) | `chemistry_materials` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1200×694 (1.73) |
+|  | [`scientific_reports_10_1038_s41598_026_49318_0_fig_12_68c173`](https://doi.org/10.1038/s41598-026-49318-0) | `chemistry_materials` | `bubble_pareto_frontier` | Scientific Reports (2026) | 1200×1012 (1.19) |
+|  | [`hydrology_and_earth__10_5194_hess_30_5245_2026_figure_4_a3d490`](https://doi.org/10.5194/hess-30-5245-2026) | `earth_climate` | `phase_diagram_3d_surface` | Hydrology and Earth System Sciences (2026) | 1600×933 (1.72) |
+|  | [`hydrology_and_earth__10_5194_hess_30_6531_2026_figure_2_521cba`](https://doi.org/10.5194/hess-30-6531-2026) | `earth_climate` | `pipeline_architecture_schematic` | Hydrology and Earth System Sciences (2026) | 1600×1513 (1.06) |
+|  | [`npj_climate_and_atmo_10_1038_s41612_024_00758_3_fig_2_5ba15c`](https://doi.org/10.1038/s41612-024-00758-3) | `earth_climate` | `ternary_simplex_contour` | npj Climate and Atmospheric Science (2024) | 1000×705 (1.42) |
+|  | [`npj_climate_and_atmo_10_1038_s41612_024_00758_3_fig_4_ba4626`](https://doi.org/10.1038/s41612-024-00758-3) | `earth_climate` | `ternary_simplex_contour` | npj Climate and Atmospheric Science (2024) | 1200×1265 (0.95) |
+|  | [`npj_climate_and_atmo_10_1038_s41612_024_00852_6_fig_6_74f00a`](https://doi.org/10.1038/s41612-024-00852-6) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2024) | 1200×770 (1.56) |
+|  | [`npj_climate_and_atmo_10_1038_s41612_024_00852_6_fig_7_76c8af`](https://doi.org/10.1038/s41612-024-00852-6) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2024) | 1200×761 (1.58) |
+|  | [`npj_climate_and_atmo_10_1038_s41612_024_00852_6_fig_8_8dfeaf`](https://doi.org/10.1038/s41612-024-00852-6) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2024) | 1200×784 (1.53) |
+|  | [`scientific_reports_10_1038_s41598_025_24665_6_fig_12_4b8bea`](https://doi.org/10.1038/s41598-025-24665-6) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2025) | 1200×885 (1.36) |
+|  | [`scientific_reports_10_1038_s41598_026_35983_8_fig_4_c4573f`](https://doi.org/10.1038/s41598-026-35983-8) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1178×913 (1.29) |
+|  | [`scientific_reports_10_1038_s41598_026_35983_8_fig_6_3d9799`](https://doi.org/10.1038/s41598-026-35983-8) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×786 (1.53) |
+|  | [`scientific_reports_10_1038_s41598_026_35983_8_fig_8_6543b7`](https://doi.org/10.1038/s41598-026-35983-8) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×702 (1.71) |
+|  | [`scientific_reports_10_1038_s41598_026_36903_6_fig_5_4990ff`](https://doi.org/10.1038/s41598-026-36903-6) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×1112 (1.08) |
+|  | [`scientific_reports_10_1038_s41598_026_39218_8_fig_7_2c5d28`](https://doi.org/10.1038/s41598-026-39218-8) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×761 (1.58) |
+|  | [`scientific_reports_10_1038_s41598_026_40859_y_fig_2_621590`](https://doi.org/10.1038/s41598-026-40859-y) | `earth_climate` | `geospatial_choropleth_map` | Scientific Reports (2026) | 1200×742 (1.62) |
+|  | [`scientific_reports_10_1038_s41598_026_41857_w_fig_6_ccb3c6`](https://doi.org/10.1038/s41598-026-41857-w) | `earth_climate` | `molecular_crystal_structure` | Scientific Reports (2026) | 1200×1522 (0.79) |
+|  | [`scientific_reports_10_1038_s41598_026_41857_w_fig_7_71595e`](https://doi.org/10.1038/s41598-026-41857-w) | `earth_climate` | `molecular_crystal_structure` | Scientific Reports (2026) | 1200×1543 (0.78) |
+|  | [`scientific_reports_10_1038_s41598_026_46324_0_fig_1_f5b83e`](https://doi.org/10.1038/s41598-026-46324-0) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×656 (1.83) |
+|  | [`scientific_reports_10_1038_s41598_026_46490_1_fig_7_7ce780`](https://doi.org/10.1038/s41598-026-46490-1) | `earth_climate` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1200×947 (1.27) |
+|  | [`scientific_reports_10_1038_s41598_026_46490_1_fig_8_c076fa`](https://doi.org/10.1038/s41598-026-46490-1) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×1052 (1.14) |
+|  | [`scientific_reports_10_1038_s41598_026_46876_1_fig_6_33cb05`](https://doi.org/10.1038/s41598-026-46876-1) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×1387 (0.86) |
+|  | [`scientific_reports_10_1038_s41598_026_49416_z_fig_10_f15fdf`](https://doi.org/10.1038/s41598-026-49416-z) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×465 (2.58) |
+|  | [`scientific_reports_10_1038_s41598_026_50411_7_fig_5_9f0970`](https://doi.org/10.1038/s41598-026-50411-7) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1150×1600 (0.72) |
+|  | [`scientific_reports_10_1038_s41598_026_50875_7_fig_13_cd8165`](https://doi.org/10.1038/s41598-026-50875-7) | `earth_climate` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 791×1600 (0.49) |
+|  | [`scientific_reports_10_1038_s41598_026_50875_7_fig_14_1c89e7`](https://doi.org/10.1038/s41598-026-50875-7) | `earth_climate` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1124×1600 (0.70) |
+|  | [`scientific_reports_10_1038_s41598_026_52936_3_fig_14_6fbffe`](https://doi.org/10.1038/s41598-026-52936-3) | `earth_climate` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1200×970 (1.24) |
+|  | [`scientific_reports_10_1038_s41598_026_59561_0_fig_4_abc10e`](https://doi.org/10.1038/s41598-026-59561-0) | `earth_climate` | `microscopy_histology_imaging` | Scientific Reports (2026) | 1200×1373 (0.87) |
+|  | [`scientific_reports_10_1038_s41598_026_61098_1_fig_9_85dca5`](https://doi.org/10.1038/s41598-026-61098-1) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1182×1386 (0.85) |
+|  | [`scientific_reports_10_1038_s41598_026_67979_9_fig_5_d9e2ce`](https://doi.org/10.1038/s41598-026-67979-9) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×1448 (0.83) |
+|  | [`scientific_reports_10_1038_s41598_026_67979_9_fig_6_a7049c`](https://doi.org/10.1038/s41598-026-67979-9) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×1064 (1.13) |
+|  | [`scientific_reports_10_1038_s41598_026_67979_9_fig_7_30c2d6`](https://doi.org/10.1038/s41598-026-67979-9) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×1071 (1.12) |
+|  | [`scientific_reports_10_1038_s41598_023_46511_3_fig_1_e37aba`](https://doi.org/10.1038/s41598-023-46511-3) | `econ_social` | `spectra_xrd_ftir_waveform` | Scientific Reports (2023) | 1200×709 (1.69) |
+|  | [`scientific_reports_10_1038_s41598_023_49290_z_fig_2_d6b5ac`](https://doi.org/10.1038/s41598-023-49290-z) | `econ_social` | `spectra_xrd_ftir_waveform` | Scientific Reports (2023) | 1200×738 (1.63) |
+|  | [`scientific_reports_10_1038_s41598_023_49290_z_fig_3_2ed537`](https://doi.org/10.1038/s41598-023-49290-z) | `econ_social` | `spectra_xrd_ftir_waveform` | Scientific Reports (2023) | 1200×572 (2.10) |
+|  | [`scientific_reports_10_1038_s41598_023_50159_4_fig_1_a71461`](https://doi.org/10.1038/s41598-023-50159-4) | `econ_social` | `mechanism_pathway_diagram` | Scientific Reports (2023) | 1200×1125 (1.07) |
+|  | [`scientific_reports_10_1038_s41598_024_76233_z_fig_3_64f197`](https://doi.org/10.1038/s41598-024-76233-z) | `econ_social` | `phase_diagram_3d_surface` | Scientific Reports (2024) | 1200×1426 (0.84) |
+|  | [`scientific_reports_10_1038_s41598_024_77403_9_fig_1_ff2c3d`](https://doi.org/10.1038/s41598-024-77403-9) | `econ_social` | `phase_diagram_3d_surface` | Scientific Reports (2024) | 1200×769 (1.56) |
+|  | [`scientific_reports_10_1038_s41598_025_02602_x_fig_13_776078`](https://doi.org/10.1038/s41598-025-02602-x) | `econ_social` | `phase_diagram_3d_surface` | Scientific Reports (2025) | 1200×1275 (0.94) |
+|  | [`scientific_reports_10_1038_s41598_025_02602_x_fig_17_7647ce`](https://doi.org/10.1038/s41598-025-02602-x) | `econ_social` | `timeseries_ci_ribbon` | Scientific Reports (2025) | 1004×624 (1.61) |
+|  | [`scientific_reports_10_1038_s41598_025_16822_8_fig_6_c7bf63`](https://doi.org/10.1038/s41598-025-16822-8) | `econ_social` | `phase_diagram_3d_surface` | Scientific Reports (2025) | 1200×1499 (0.80) |
+|  | [`scientific_reports_10_1038_s41598_025_24512_8_fig_6_7cc7f6`](https://doi.org/10.1038/s41598-025-24512-8) | `econ_social` | `phase_diagram_3d_surface` | Scientific Reports (2025) | 1200×313 (3.83) |
+|  | [`scientific_reports_10_1038_s41598_025_24512_8_fig_7_76a40f`](https://doi.org/10.1038/s41598-025-24512-8) | `econ_social` | `phase_diagram_3d_surface` | Scientific Reports (2025) | 1200×307 (3.91) |
+|  | [`scientific_reports_10_1038_s41598_025_97235_5_fig_7_a46fb5`](https://doi.org/10.1038/s41598-025-97235-5) | `econ_social` | `phase_diagram_3d_surface` | Scientific Reports (2025) | 1200×504 (2.38) |
+|  | [`scientific_reports_10_1038_s41598_025_99294_0_fig_13_a65990`](https://doi.org/10.1038/s41598-025-99294-0) | `econ_social` | `polar_radar_circos` | Scientific Reports (2025) | 1200×582 (2.06) |
+|  | [`scientific_reports_10_1038_s41598_025_99294_0_fig_18_305ecc`](https://doi.org/10.1038/s41598-025-99294-0) | `econ_social` | `phase_diagram_3d_surface` | Scientific Reports (2025) | 1200×587 (2.04) |
+|  | [`scientific_reports_10_1038_s41598_025_99294_0_fig_22_9ca607`](https://doi.org/10.1038/s41598-025-99294-0) | `econ_social` | `ternary_simplex_contour` | Scientific Reports (2025) | 1200×589 (2.04) |
+|  | [`scientific_reports_10_1038_s41598_026_43568_8_fig_6_b63147`](https://doi.org/10.1038/s41598-026-43568-8) | `econ_social` | `timeseries_ci_ribbon` | Scientific Reports (2026) | 1200×652 (1.84) |
+|  | [`scientific_reports_10_1038_s41598_026_49561_5_fig_4_ad3911`](https://doi.org/10.1038/s41598-026-49561-5) | `econ_social` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1159×1209 (0.96) |
+|  | [`communications_engin_10_1038_s44172_025_00386_6_fig_6_d2cec6`](https://doi.org/10.1038/s44172-025-00386-6) | `engineering_agriculture` | `phase_diagram_3d_surface` | Communications Engineering (2025) | 1200×715 (1.68) |
+|  | [`communications_engin_10_1038_s44172_025_00426_1_fig_4_0057e2`](https://doi.org/10.1038/s44172-025-00426-1) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | Communications Engineering (2025) | 1200×705 (1.70) |
+|  | [`communications_engin_10_1038_s44172_025_00448_9_fig_1_8fe961`](https://doi.org/10.1038/s44172-025-00448-9) | `engineering_agriculture` | `ternary_simplex_contour` | Communications Engineering (2025) | 1200×424 (2.83) |
+|  | [`communications_engin_10_1038_s44172_025_00458_7_fig_1_1e2628`](https://doi.org/10.1038/s44172-025-00458-7) | `engineering_agriculture` | `phase_diagram_3d_surface` | Communications Engineering (2025) | 1000×783 (1.28) |
+|  | [`scientific_reports_10_1038_s41598_026_58844_w_fig_10_db413f`](https://doi.org/10.1038/s41598-026-58844-w) | `engineering_agriculture` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1200×1471 (0.82) |
+|  | [`scientific_reports_10_1038_s41598_026_58844_w_fig_9_c881de`](https://doi.org/10.1038/s41598-026-58844-w) | `engineering_agriculture` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1200×1462 (0.82) |
+|  | [`scientific_reports_10_1038_s41598_026_59295_z_fig_25_9c9489`](https://doi.org/10.1038/s41598-026-59295-z) | `engineering_agriculture` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×924 (1.30) |
+|  | [`scientific_reports_10_1038_s41598_026_62229_4_fig_6_0cec4a`](https://doi.org/10.1038/s41598-026-62229-4) | `engineering_agriculture` | `pipeline_architecture_schematic` | Scientific Reports (2026) | 1200×434 (2.77) |
+|  | [`scientific_reports_10_1038_s41598_026_62387_5_fig_9_23ccb7`](https://doi.org/10.1038/s41598-026-62387-5) | `engineering_agriculture` | `bubble_pareto_frontier` | Scientific Reports (2026) | 1200×726 (1.65) |
+|  | [`scientific_reports_10_1038_s41598_026_62641_w_fig_9_12ac43`](https://doi.org/10.1038/s41598-026-62641-w) | `engineering_agriculture` | `bubble_pareto_frontier` | Scientific Reports (2026) | 1200×960 (1.25) |
+|  | [`nature_10_1038_s41586_026_11111_4_fig_2_e8199f`](https://doi.org/10.1038/s41586-026-11111-4) | `multidisciplinary` | `bubble_pareto_frontier` | Nature (2026) | 1200×534 (2.25) |
+|  | [`nature_communication_10_1038_s41467_026_77377_4_fig_2_f00628`](https://doi.org/10.1038/s41467-026-77377-4) | `multidisciplinary` | `ternary_simplex_contour` | Nature Communications (2026) | 1094×1600 (0.68) |
+|  | [`nature_communication_10_1038_s41467_026_77460_w_fig_4_479a0c`](https://doi.org/10.1038/s41467-026-77460-w) | `multidisciplinary` | `ternary_simplex_contour` | Nature Communications (2026) | 1200×426 (2.82) |
+|  | [`nature_communication_10_1038_s41467_026_77802_8_fig_1_01c3ad`](https://doi.org/10.1038/s41467-026-77802-8) | `multidisciplinary` | `ternary_simplex_contour` | Nature Communications (2026) | 1200×714 (1.68) |
+|  | [`nature_communication_10_1038_s41467_026_78066_y_fig_1_5118aa`](https://doi.org/10.1038/s41467-026-78066-y) | `multidisciplinary` | `ternary_simplex_contour` | Nature Communications (2026) | 1200×1334 (0.90) |
+|  | [`nature_communication_10_1038_s41467_026_78066_y_fig_3_108a46`](https://doi.org/10.1038/s41467-026-78066-y) | `multidisciplinary` | `ternary_simplex_contour` | Nature Communications (2026) | 1200×798 (1.50) |
+|  | [`nature_communication_10_1038_s41467_026_78144_1_fig_3_33337b`](https://doi.org/10.1038/s41467-026-78144-1) | `multidisciplinary` | `ternary_simplex_contour` | Nature Communications (2026) | 1200×505 (2.38) |
+|  | [`nature_communication_10_1038_s41467_026_78851_9_fig_2_9d0c7e`](https://doi.org/10.1038/s41467-026-78851-9) | `multidisciplinary` | `ternary_simplex_contour` | Nature Communications (2026) | 1200×486 (2.47) |
+|  | [`communications_physi_10_1038_s42005_021_00740_y_fig_3_41a8b2`](https://doi.org/10.1038/s42005-021-00740-y) | `physics_astronomy` | `phase_diagram_3d_surface` | Communications Physics (2021) | 1200×686 (1.75) |
+|  | [`communications_physi_10_1038_s42005_021_00740_y_fig_4_3624b7`](https://doi.org/10.1038/s42005-021-00740-y) | `physics_astronomy` | `phase_diagram_3d_surface` | Communications Physics (2021) | 1200×686 (1.75) |
+|  | [`communications_physi_10_1038_s42005_022_01055_2_fig_4_227a86`](https://doi.org/10.1038/s42005-022-01055-2) | `physics_astronomy` | `phase_diagram_3d_surface` | Communications Physics (2022) | 1200×987 (1.22) |
+|  | [`communications_physi_10_1038_s42005_023_01441_4_fig_1_bdcf05`](https://doi.org/10.1038/s42005-023-01441-4) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | Communications Physics (2023) | 1200×1077 (1.11) |
+|  | [`communications_physi_10_1038_s42005_024_01904_2_fig_2_66f1c1`](https://doi.org/10.1038/s42005-024-01904-2) | `physics_astronomy` | `ternary_simplex_contour` | Communications Physics (2024) | 1000×746 (1.34) |
+|  | [`communications_physi_10_1038_s42005_024_01904_2_fig_4_a5674d`](https://doi.org/10.1038/s42005-024-01904-2) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | Communications Physics (2024) | 1200×502 (2.39) |
+|  | [`communications_physi_10_1038_s42005_026_02514_w_fig_1_3c3e0b`](https://doi.org/10.1038/s42005-026-02514-w) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | Communications Physics (2026) | 1200×742 (1.62) |
+|  | [`nature_communication_10_1038_s41467_026_75930_9_fig_1_885b98`](https://doi.org/10.1038/s41467-026-75930-9) | `physics_astronomy` | `ternary_simplex_contour` | Nature Communications (2026) | 990×782 (1.27) |
+|  | [`nature_communication_10_1038_s41467_026_75930_9_fig_2_c692b4`](https://doi.org/10.1038/s41467-026-75930-9) | `physics_astronomy` | `ternary_simplex_contour` | Nature Communications (2026) | 1200×975 (1.23) |
+|  | [`scientific_reports_10_1038_s41598_026_54182_z_fig_4_e94909`](https://doi.org/10.1038/s41598-026-54182-z) | `physics_astronomy` | `ablation_sensitivity_grid` | Scientific Reports (2026) | 1200×1239 (0.97) |
+|  | [`scientific_reports_10_1038_s41598_026_57435_z_fig_1_745d56`](https://doi.org/10.1038/s41598-026-57435-z) | `physics_astronomy` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×298 (4.03) |
+|  | [`scientific_reports_10_1038_s41598_026_57447_9_fig_6_666102`](https://doi.org/10.1038/s41598-026-57447-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | Scientific Reports (2026) | 1200×1287 (0.93) |
+|  | [`scientific_reports_10_1038_s41598_026_57447_9_fig_7_e539c1`](https://doi.org/10.1038/s41598-026-57447-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | Scientific Reports (2026) | 1200×1180 (1.02) |
+|  | [`scientific_reports_10_1038_s41598_026_57857_9_fig_5_bc130f`](https://doi.org/10.1038/s41598-026-57857-9) | `physics_astronomy` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1200×894 (1.34) |
+|  | [`scientific_reports_10_1038_s41598_026_58983_0_fig_4_41d954`](https://doi.org/10.1038/s41598-026-58983-0) | `physics_astronomy` | `phase_diagram_3d_surface` | Scientific Reports (2026) | 1200×302 (3.97) |
+|  | [`scientific_reports_10_1038_s41598_026_60865_4_fig_5_7f873d`](https://doi.org/10.1038/s41598-026-60865-4) | `physics_astronomy` | `molecular_crystal_structure` | Scientific Reports (2026) | 1200×1159 (1.03) |
+|  | [`scientific_reports_10_1038_s41598_026_69103_3_fig_2_ea4af1`](https://doi.org/10.1038/s41598-026-69103-3) | `physics_astronomy` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×869 (1.38) |
 |  | [`communications_chemi_10_1038_s42004_026_02177_2_fig_4_fbcfcc`](https://doi.org/10.1038/s42004-026-02177-2) | `chemistry_materials` | `mechanism_pathway_diagram` | Communications Chemistry (2026) | 1200×1014 (1.18) |
 |  | [`communications_chemi_10_1038_s42004_026_02177_2_fig_1_3ccbe0`](https://doi.org/10.1038/s42004-026-02177-2) | `chemistry_materials` | `heatmap_correlation_matrix` | Communications Chemistry (2026) | 1200×971 (1.24) |
 |  | [`nature_communication_10_1038_s41467_026_78518_5_fig_2_d90544`](https://doi.org/10.1038/s41467-026-78518-5) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | Nature Communications (2026) | 1200×743 (1.61) |
@@ -93,7 +194,7 @@ python -m corpus_library.fetch_library --archetype spectra_phase_3d --limit 30 -
 |  | [`communications_physi_10_1038_s42005_026_02525_7_fig_1_68cd44`](https://doi.org/10.1038/s42005-026-02525-7) | `physics_astronomy` | `pipeline_architecture_schematic` | Communications Physics (2026) | 1000×769 (1.30) |
 |  | [`communications_chemi_10_1038_s42004_026_01954_3_fig_20_1fa766`](https://doi.org/10.1038/s42004-026-01954-3) | `chemistry_materials` | `mechanism_pathway_diagram` | Communications Chemistry (2026) | 1000×647 (1.55) |
 |  | [`npj_quantum_informat_10_1038_s41534_022_00611_6_fig_2_ae93ed`](https://doi.org/10.1038/s41534-022-00611-6) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | npj Quantum Information (2022) | 800×905 (0.88) |
-|  | [`nature_catalysis_10_1038_s41929_022_00760_z_fig_1_78df7c`](https://doi.org/10.1038/s41929-022-00760-z) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | Nature Catalysis (2022) | 1200×1056 (1.14) |
+|  | [`nature_catalysis_10_1038_s41929_022_00760_z_fig_1_78df7c`](https://doi.org/10.1038/s41929-022-00760-z) | `chemistry_materials` | `phase_diagram_3d_surface` | Nature Catalysis (2022) | 1200×1056 (1.14) |
 |  | [`nature_physics_10_1038_s41567_024_02400_8_fig_1_a5f28e`](https://doi.org/10.1038/s41567-024-02400-8) | `physics_astronomy` | `phase_diagram_3d_surface` | Nature Physics (2024) | 1061×506 (2.10) |
 |  | [`communications_engin_10_1038_s44172_025_00460_z_fig_2_3d7a6b`](https://doi.org/10.1038/s44172-025-00460-z) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | Communications Engineering (2025) | 1200×534 (2.25) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02267_8_fig_3_51a62a`](https://doi.org/10.1038/s41524-026-02267-8) | `chemistry_materials` | `pipeline_architecture_schematic` | npj Computational Materials (2026) | 1000×688 (1.45) |
@@ -110,9 +211,9 @@ python -m corpus_library.fetch_library --archetype spectra_phase_3d --limit 30 -
 |  | [`communications_physi_10_1038_s42005_026_02714_4_fig_4_86d96e`](https://doi.org/10.1038/s42005-026-02714-4) | `physics_astronomy` | `mechanism_pathway_diagram` | Communications Physics (2026) | 1200×786 (1.53) |
 |  | [`npj_computational_ma_10_1038_s41524_024_01500_6_fig_1_4f2d2b`](https://doi.org/10.1038/s41524-024-01500-6) | `chemistry_materials` | `phase_diagram_3d_surface` | npj Computational Materials (2025) | 1200×530 (2.26) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02267_8_fig_1_27fb0c`](https://doi.org/10.1038/s41524-026-02267-8) | `chemistry_materials` | `pipeline_architecture_schematic` | npj Computational Materials (2026) | 1000×689 (1.45) |
-|  | [`communications_chemi_10_1038_s42004_026_01980_1_fig_3_4da729`](https://doi.org/10.1038/s42004-026-01980-1) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | Communications Chemistry (2026) | 1200×980 (1.22) |
+|  | [`communications_chemi_10_1038_s42004_026_01980_1_fig_3_4da729`](https://doi.org/10.1038/s42004-026-01980-1) | `chemistry_materials` | `phase_diagram_3d_surface` | Communications Chemistry (2026) | 1200×980 (1.22) |
 |  | [`communications_chemi_10_1038_s42004_026_01954_3_fig_16_f930d2`](https://doi.org/10.1038/s42004-026-01954-3) | `chemistry_materials` | `mechanism_pathway_diagram` | Communications Chemistry (2026) | 1200×808 (1.49) |
-|  | [`humanities_and_socia_10_1057_s41599_024_02736_9_fig_2_27b891`](https://doi.org/10.1057/s41599-024-02736-9) | `econ_social` | `ternary_simplex_contour` | Humanities and Social Sciences Communications (2024) | 1200×720 (1.67) |
+|  | [`humanities_and_socia_10_1057_s41599_024_02736_9_fig_2_27b891`](https://doi.org/10.1057/s41599-024-02736-9) | `econ_social` | `phase_diagram_3d_surface` | Humanities and Social Sciences Communications (2024) | 1200×720 (1.67) |
 |  | [`npj_clean_water_10_1038_s41545_022_00178_x_fig_2_d2c0cc`](https://doi.org/10.1038/s41545-022-00178-x) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | npj Clean Water (2022) | 1179×1600 (0.74) |
 |  | [`communications_engin_10_1038_s44172_025_00502_6_fig_2_79a1c7`](https://doi.org/10.1038/s44172-025-00502-6) | `engineering_agriculture` | `phase_diagram_3d_surface` | Communications Engineering (2025) | 994×595 (1.67) |
 |  | [`nature_physics_10_1038_s41567_023_02011_9_fig_1_cea904`](https://doi.org/10.1038/s41567-023-02011-9) | `physics_astronomy` | `mechanism_pathway_diagram` | Nature Physics (2023) | 1057×974 (1.08) |

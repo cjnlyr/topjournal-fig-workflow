@@ -1,47 +1,133 @@
 {
-  "version": "V4.0",
-  "release_tag": "v0.3-corpus",
-  "total_figures": 5600,
+  "version": "V5.0",
+  "release_tag": "v0.4-clean",
+  "total_figures": 8000,
   "n_fine_archetypes": 32,
   "n_active_fine_archetypes": 31,
-  "n_builtin_templates": 18,
-  "n_coarse_canonical_centroids": 110,
-  "n_fine_canonical_centroids": 192,
+  "n_builtin_templates": 50,
+  "n_coarse_canonical_centroids": 109,
+  "n_fine_canonical_centroids": 226,
   "assignment_sources": {
-    "seed_caption_siglip": 4053,
-    "siglip_prototype": 1547
+    "seed_caption_siglip": 5788,
+    "siglip_prototype": 1953,
+    "seed_caption_clean_refill": 213,
+    "heuristic_clean_refill": 46
   },
   "builtin_templates": [
+    "plot_attention_token_map",
+    "plot_bland_altman_agreement",
+    "plot_bubble_ashby_quadrant",
     "plot_clustered_heatmap_annotated",
+    "plot_confusion_matrix_annotated",
+    "plot_cumulative_incidence",
+    "plot_dose_response_4pl",
+    "plot_dual_axis_lag_ccf",
+    "plot_dual_dist_box_ecdf",
     "plot_dumbbell_slope_paired",
+    "plot_ecdf_qq_diagnostics",
+    "plot_enrichment_dotplot",
     "plot_event_study_did",
     "plot_forest_waterfall_attribution",
+    "plot_hyperparam_sensitivity_grid",
     "plot_kaplan_meier_survival",
+    "plot_lorenz_gini",
+    "plot_loss_landscape_contour",
+    "plot_manhattan_gwas",
+    "plot_marginal_effects_hist",
     "plot_nature_stage_architecture",
     "plot_pareto_efficiency_frontier",
+    "plot_phylogenetic_cladogram",
     "plot_polar_dna_reference_ring",
+    "plot_radar_spider_comparison",
     "plot_raincloud_paired_delta",
+    "plot_rdd_discontinuity",
+    "plot_research_timeline_gantt",
     "plot_ridgeline_joyplot",
     "plot_roc_pr_calibration",
     "plot_sankey_alluvial_flow",
+    "plot_scaling_law_loglog",
+    "plot_scrna_dotplot_matrix",
+    "plot_spec_curve_coefplot",
     "plot_spectra_peak_deconv",
     "plot_split_triangle_dual_matrix",
+    "plot_stacked_area_composition",
+    "plot_stacked_spectra_waterfall",
+    "plot_streamplot_vector_field",
+    "plot_subgroup_forest_interaction",
+    "plot_taylor_diagram_skill",
+    "plot_ternary_contour_filled",
     "plot_ternary_phase_simplex",
     "plot_timeseries_ci_ribbon",
     "plot_umap_embedding_density",
-    "plot_volcano_differential"
+    "plot_upset_intersection",
+    "plot_violin_beeswarm_compact",
+    "plot_volcano_differential",
+    "plot_waterfall_shap_bridge",
+    "plot_wind_rose_polar"
   ],
+  "builtin_template_modules": {
+    "plot_raincloud_paired_delta": "templates.topjournal_styles",
+    "plot_pareto_efficiency_frontier": "templates.topjournal_styles",
+    "plot_polar_dna_reference_ring": "templates.topjournal_styles",
+    "plot_split_triangle_dual_matrix": "templates.topjournal_styles",
+    "plot_nature_stage_architecture": "templates.topjournal_styles",
+    "plot_forest_waterfall_attribution": "templates.topjournal_styles",
+    "plot_kaplan_meier_survival": "templates.extended_templates",
+    "plot_clustered_heatmap_annotated": "templates.extended_templates",
+    "plot_volcano_differential": "templates.extended_templates",
+    "plot_umap_embedding_density": "templates.extended_templates",
+    "plot_event_study_did": "templates.extended_templates",
+    "plot_roc_pr_calibration": "templates.extended_templates",
+    "plot_sankey_alluvial_flow": "templates.extended_templates",
+    "plot_ternary_phase_simplex": "templates.extended_templates",
+    "plot_ridgeline_joyplot": "templates.extended_templates",
+    "plot_timeseries_ci_ribbon": "templates.extended_templates",
+    "plot_dumbbell_slope_paired": "templates.extended_templates",
+    "plot_spectra_peak_deconv": "templates.extended_templates",
+    "plot_confusion_matrix_annotated": "templates.extended_templates_v4b",
+    "plot_radar_spider_comparison": "templates.extended_templates_v4b",
+    "plot_stacked_area_composition": "templates.extended_templates_v4b",
+    "plot_bubble_ashby_quadrant": "templates.extended_templates_v4b",
+    "plot_upset_intersection": "templates.extended_templates_v4b",
+    "plot_bland_altman_agreement": "templates.extended_templates_v4b",
+    "plot_waterfall_shap_bridge": "templates.extended_templates_v4b",
+    "plot_ecdf_qq_diagnostics": "templates.extended_templates_v4b",
+    "plot_violin_beeswarm_compact": "templates.extended_templates_v4b",
+    "plot_dual_axis_lag_ccf": "templates.extended_templates_v4b",
+    "plot_phylogenetic_cladogram": "templates.extended_templates_v4b",
+    "plot_taylor_diagram_skill": "templates.extended_templates_v4b",
+    "plot_enrichment_dotplot": "templates.extended_templates_v5",
+    "plot_manhattan_gwas": "templates.extended_templates_v5",
+    "plot_dose_response_4pl": "templates.extended_templates_v5",
+    "plot_cumulative_incidence": "templates.extended_templates_v5",
+    "plot_scrna_dotplot_matrix": "templates.extended_templates_v5",
+    "plot_spec_curve_coefplot": "templates.extended_templates_v5",
+    "plot_rdd_discontinuity": "templates.extended_templates_v5",
+    "plot_lorenz_gini": "templates.extended_templates_v5",
+    "plot_marginal_effects_hist": "templates.extended_templates_v5",
+    "plot_scaling_law_loglog": "templates.extended_templates_v5",
+    "plot_attention_token_map": "templates.extended_templates_v5",
+    "plot_loss_landscape_contour": "templates.extended_templates_v5",
+    "plot_hyperparam_sensitivity_grid": "templates.extended_templates_v5",
+    "plot_wind_rose_polar": "templates.extended_templates_v5",
+    "plot_stacked_spectra_waterfall": "templates.extended_templates_v5",
+    "plot_streamplot_vector_field": "templates.extended_templates_v5",
+    "plot_ternary_contour_filled": "templates.extended_templates_v5",
+    "plot_research_timeline_gantt": "templates.extended_templates_v5",
+    "plot_dual_dist_box_ecdf": "templates.extended_templates_v5",
+    "plot_subgroup_forest_interaction": "templates.extended_templates_v5"
+  },
   "archetypes": {
     "survival_kaplan_meier": {
-      "count": 46,
-      "fine_canonical_count": 3,
+      "count": 137,
+      "fine_canonical_count": 6,
       "recommended_template": "plot_kaplan_meier_survival",
       "match_quality": "exact",
       "module": "templates.extended_templates",
       "description": "Kaplan-Meier step survival curves with 95% CI ribbon, censored ticks, and aligned at-risk table."
     },
     "forest_effect_size": {
-      "count": 143,
+      "count": 173,
       "fine_canonical_count": 6,
       "recommended_template": "plot_forest_waterfall_attribution",
       "match_quality": "exact",
@@ -49,39 +135,39 @@
       "description": "Forest plot with aligned [95% CI] tabular readout paired with attribution waterfall."
     },
     "roc_pr_calibration_curve": {
-      "count": 80,
-      "fine_canonical_count": 7,
+      "count": 176,
+      "fine_canonical_count": 8,
       "recommended_template": "plot_roc_pr_calibration",
       "match_quality": "exact",
       "module": "templates.extended_templates",
       "description": "Three-panel clinical/ML benchmark: ROC + Precision-Recall + Calibration reliability curve."
     },
     "volcano_manhattan_differential": {
-      "count": 140,
-      "fine_canonical_count": 6,
+      "count": 323,
+      "fine_canonical_count": 7,
       "recommended_template": "plot_volcano_differential",
       "match_quality": "exact",
       "module": "templates.extended_templates",
       "description": "Volcano differential plot with threshold crosshairs, counts, and non-overlapping top hits."
     },
     "umap_tsne_embedding": {
-      "count": 191,
-      "fine_canonical_count": 7,
+      "count": 323,
+      "fine_canonical_count": 8,
       "recommended_template": "plot_umap_embedding_density",
       "match_quality": "exact",
       "module": "templates.extended_templates",
       "description": "2D embedding scatter with soft KDE contours, centroid labels, and cluster share strip."
     },
     "clustermap_dendrogram": {
-      "count": 23,
-      "fine_canonical_count": 3,
+      "count": 40,
+      "fine_canonical_count": 5,
       "recommended_template": "plot_clustered_heatmap_annotated",
       "match_quality": "exact",
       "module": "templates.extended_templates",
       "description": "Hierarchically clustered z-score heatmap with row/col dendrograms and group annotation strip."
     },
     "heatmap_correlation_matrix": {
-      "count": 224,
+      "count": 443,
       "fine_canonical_count": 8,
       "recommended_template": "plot_split_triangle_dual_matrix",
       "match_quality": "exact",
@@ -89,63 +175,63 @@
       "description": "Split-triangle dual matrix: shaded lower values + |r|-scaled upper significance bubbles."
     },
     "confusion_table_matrix": {
-      "count": 13,
-      "fine_canonical_count": 3,
-      "recommended_template": "plot_split_triangle_dual_matrix",
-      "match_quality": "companion_composite",
-      "module": "templates.topjournal_styles",
-      "description": "Structured matrix grid / normalized confusion matrix (pairs cleanly with split-triangle template)."
+      "count": 124,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_confusion_matrix_annotated",
+      "match_quality": "exact",
+      "module": "templates.extended_templates_v4b",
+      "description": "Normalized + raw-count confusion matrix with per-class precision & recall marginal bars."
     },
     "event_study_did_trajectory": {
-      "count": 1,
-      "fine_canonical_count": 0,
+      "count": 35,
+      "fine_canonical_count": 3,
       "recommended_template": "plot_event_study_did",
       "match_quality": "exact",
       "module": "templates.extended_templates",
       "description": "DID / event-study dynamic coefficient curve with pre-trend shading and 95% CI bars."
     },
     "waterfall_attribution_bridge": {
-      "count": 62,
+      "count": 71,
       "fine_canonical_count": 6,
-      "recommended_template": "plot_forest_waterfall_attribution",
+      "recommended_template": "plot_waterfall_shap_bridge",
       "match_quality": "exact",
-      "module": "templates.topjournal_styles",
-      "description": "Cumulative waterfall bridge / SHAP attribution chart with signed delta callouts."
+      "module": "templates.extended_templates_v4b",
+      "description": "Standalone cumulative SHAP / variance-decomposition waterfall bridge with signed delta callouts."
     },
     "sankey_alluvial_flow": {
-      "count": 77,
-      "fine_canonical_count": 5,
+      "count": 135,
+      "fine_canonical_count": 8,
       "recommended_template": "plot_sankey_alluvial_flow",
       "match_quality": "exact",
       "module": "templates.extended_templates",
       "description": "Pure-Matplotlib Bezier alluvial/Sankey multi-stage flow diagram with exact percentages."
     },
     "network_graph_chord": {
-      "count": 48,
-      "fine_canonical_count": 7,
+      "count": 123,
+      "fine_canonical_count": 8,
       "recommended_template": "plot_sankey_alluvial_flow",
       "match_quality": "companion_composite",
       "module": "templates.extended_templates",
       "description": "Relational flow / network topology (use Sankey/alluvial for staged flows)."
     },
     "phylogenetic_hierarchical_tree": {
-      "count": 36,
-      "fine_canonical_count": 6,
-      "recommended_template": "plot_nature_stage_architecture",
-      "match_quality": "companion_composite",
-      "module": "templates.topjournal_styles",
-      "description": "Hierarchical tree / lineage schematic (use 1:1 equal-aspect stage template)."
+      "count": 49,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_phylogenetic_cladogram",
+      "match_quality": "exact",
+      "module": "templates.extended_templates_v4b",
+      "description": "Rooted phylogenetic cladogram paired with an aligned z-score trait heatmap strip."
     },
     "ternary_simplex_contour": {
-      "count": 32,
-      "fine_canonical_count": 5,
+      "count": 135,
+      "fine_canonical_count": 7,
       "recommended_template": "plot_ternary_phase_simplex",
       "match_quality": "exact",
       "module": "templates.extended_templates",
       "description": "Equilateral ternary simplex scatter/contour diagram for 3-component compositions."
     },
     "spectra_xrd_ftir_waveform": {
-      "count": 483,
+      "count": 587,
       "fine_canonical_count": 8,
       "recommended_template": "plot_spectra_peak_deconv",
       "match_quality": "exact",
@@ -153,7 +239,7 @@
       "description": "Materials/chem spectroscopy curve with stacked peak deconvolution + residual strip."
     },
     "phase_diagram_3d_surface": {
-      "count": 201,
+      "count": 295,
       "fine_canonical_count": 7,
       "recommended_template": "plot_ternary_phase_simplex",
       "match_quality": "companion_composite",
@@ -161,47 +247,47 @@
       "description": "Phase boundary / 2D contour landscape (companion to ternary/heatmap renderers)."
     },
     "polar_radar_circos": {
-      "count": 24,
-      "fine_canonical_count": 4,
-      "recommended_template": "plot_polar_dna_reference_ring",
+      "count": 94,
+      "fine_canonical_count": 8,
+      "recommended_template": "plot_radar_spider_comparison",
       "match_quality": "exact",
-      "module": "templates.topjournal_styles",
-      "description": "Invented clutter-free Polar DNA IQR reference band + staggered dot-lollipops."
+      "module": "templates.extended_templates_v4b",
+      "description": "Multi-metric restrained radar comparison (pairs with novel Polar DNA IQR ring)."
     },
     "raincloud_violin_distribution": {
-      "count": 115,
-      "fine_canonical_count": 7,
+      "count": 147,
+      "fine_canonical_count": 8,
       "recommended_template": "plot_raincloud_paired_delta",
       "match_quality": "exact",
       "module": "templates.topjournal_styles",
       "description": "Half-violin raincloud + raw replicates + 800-bootstrap paired delta 95% CI."
     },
     "ridgeline_density_ecdf": {
-      "count": 187,
+      "count": 234,
       "fine_canonical_count": 8,
-      "recommended_template": "plot_ridgeline_joyplot",
+      "recommended_template": "plot_ecdf_qq_diagnostics",
       "match_quality": "exact",
-      "module": "templates.extended_templates",
-      "description": "Stacked cohort/temporal KDE ridgelines with mean/median ticks and quantile shading."
+      "module": "templates.extended_templates_v4b",
+      "description": "Two-panel ECDF (KS-test badge) + Normal Q-Q diagnostics (companion: ridgeline joyplot)."
     },
     "boxplot_jitter_swarm": {
-      "count": 218,
+      "count": 283,
       "fine_canonical_count": 8,
-      "recommended_template": "plot_raincloud_paired_delta",
+      "recommended_template": "plot_violin_beeswarm_compact",
       "match_quality": "exact",
-      "module": "templates.topjournal_styles",
-      "description": "Quartile distribution + raw individual replicate dots (upgraded to raincloud+delta)."
+      "module": "templates.extended_templates_v4b",
+      "description": "Compact violin + median/IQR + jittered beeswarm with pairwise p-value bracket."
     },
     "bubble_pareto_frontier": {
-      "count": 37,
-      "fine_canonical_count": 5,
-      "recommended_template": "plot_pareto_efficiency_frontier",
+      "count": 52,
+      "fine_canonical_count": 7,
+      "recommended_template": "plot_bubble_ashby_quadrant",
       "match_quality": "exact",
-      "module": "templates.topjournal_styles",
-      "description": "Stepped Pareto efficiency frontier + open proportional bubbles + lollipop rank."
+      "module": "templates.extended_templates_v4b",
+      "description": "Ashby / quadrant trade-off bubble chart with optimal-zone highlight (companion: Pareto frontier)."
     },
     "scatter_ols_marginal": {
-      "count": 258,
+      "count": 336,
       "fine_canonical_count": 8,
       "recommended_template": "plot_pareto_efficiency_frontier",
       "match_quality": "companion_composite",
@@ -209,23 +295,23 @@
       "description": "Scatter calibration / regression trade-off with direct non-overlapping labels."
     },
     "lollipop_dumbbell_slope": {
-      "count": 56,
-      "fine_canonical_count": 6,
+      "count": 67,
+      "fine_canonical_count": 7,
       "recommended_template": "plot_dumbbell_slope_paired",
       "match_quality": "exact",
       "module": "templates.extended_templates",
       "description": "Paired before/after dumbbell & sorted delta slope comparison with zero overlap."
     },
     "ablation_sensitivity_grid": {
-      "count": 69,
-      "fine_canonical_count": 6,
+      "count": 177,
+      "fine_canonical_count": 7,
       "recommended_template": "plot_forest_waterfall_attribution",
       "match_quality": "exact",
       "module": "templates.topjournal_styles",
       "description": "Factor impact forest + cumulative ablation waterfall synthesis."
     },
     "grouped_stacked_benchmark_bar": {
-      "count": 222,
+      "count": 288,
       "fine_canonical_count": 8,
       "recommended_template": "plot_dumbbell_slope_paired",
       "match_quality": "companion_composite",
@@ -233,7 +319,7 @@
       "description": "Benchmark comparison chart (upgraded to paired lollipop/dumbbell + error bounds)."
     },
     "timeseries_ci_ribbon": {
-      "count": 407,
+      "count": 475,
       "fine_canonical_count": 8,
       "recommended_template": "plot_timeseries_ci_ribbon",
       "match_quality": "exact",
@@ -241,7 +327,7 @@
       "description": "Multi-series temporal curve + shaded 95% CI ribbon + inset zoom + event window."
     },
     "geospatial_choropleth_map": {
-      "count": 266,
+      "count": 322,
       "fine_canonical_count": 7,
       "recommended_template": "plot_clustered_heatmap_annotated",
       "match_quality": "companion_composite",
@@ -249,15 +335,15 @@
       "description": "Spatial grid / regional map (pair with matrix/trend companion panel; use cartopy/geopandas for polygons)."
     },
     "molecular_crystal_structure": {
-      "count": 176,
-      "fine_canonical_count": 6,
+      "count": 212,
+      "fine_canonical_count": 7,
       "recommended_template": "plot_spectra_peak_deconv",
       "match_quality": "companion_composite",
       "module": "templates.extended_templates",
       "description": "3D molecular/crystal structure (render 3D atoms in PyMOL/VESTA; use spectra/peak template for companion curves)."
     },
     "microscopy_histology_imaging": {
-      "count": 316,
+      "count": 381,
       "fine_canonical_count": 8,
       "recommended_template": "plot_raincloud_paired_delta",
       "match_quality": "companion_composite",
@@ -265,7 +351,7 @@
       "description": "Experimental microscopy/clinical imaging (pair raw image panel with raincloud quantification)."
     },
     "pipeline_architecture_schematic": {
-      "count": 1003,
+      "count": 1240,
       "fine_canonical_count": 8,
       "recommended_template": "plot_nature_stage_architecture",
       "match_quality": "exact",
@@ -273,7 +359,7 @@
       "description": "Strict 1:1 equal-aspect multi-stage architecture with #232B33 micro-rounded boxes."
     },
     "mechanism_pathway_diagram": {
-      "count": 446,
+      "count": 523,
       "fine_canonical_count": 8,
       "recommended_template": "plot_nature_stage_architecture",
       "match_quality": "exact",

@@ -43,18 +43,18 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Audit CC-BY corpus metadata & V4 categorized template library
+      - name: Audit CC-BY corpus metadata & V5 categorized template library
         shell: bash
         run: |
           python -m crawler.audit_dataset --no-local-shards
           python -m corpus_library.fetch_library --list
-          python -m corpus_library.fetch_library --canonical-only --dry-run | grep -q "Matched 110 figures across 8 shard(s)"
-          PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --fine-canonical-only --dry-run | grep -q "Matched 192 figures across 8 shard(s)"
+          python -m corpus_library.fetch_library --canonical-only --dry-run | grep -q "Matched 109 figures"
+          PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --fine-canonical-only --dry-run | grep -q "Matched 226 figures"
           PYTHONIOENCODING=cp1252 python -m corpus_library.fetch_library --template plot_kaplan_meier_survival --limit 5 --dry-run | grep -q "Matched"
           python -m corpus_library.build_explorer
           test -s corpus_library/index.html && test -s corpus_library/explorer_data.js
 
-      - name: Verify full 5,600-row enrichment join & privacy hygiene
+      - name: Verify full 8,000-row clean join, zero license-guard hits & privacy hygiene
         shell: bash
         env:
           PYTHONIOENCODING: "utf-8"
@@ -62,11 +62,16 @@ jobs:
           python - <<'EOF'
           import pathlib, re, sys
           sys.path.insert(0, "skill/topjournal-figure-workflow/scripts")
+          sys.path.insert(0, ".")
           from retrieve_exemplars import load_corpus
+          from crawler.license_guard import caption_has_third_party_restriction
           df = load_corpus()
-          assert len(df) == 5600, len(df)
+          assert len(df) == 8000, len(df)
           assert int(df["chart_type_siglip"].isna().sum()) == 0
-          assert int(df["is_canonical_exemplar"].sum()) == 110
+          assert int(df["is_canonical_exemplar"].sum()) == 109
+          for r in df.itertuples(index=False):
+              hit = caption_has_third_party_restriction(str(getattr(r, "caption", "") or ""))
+              assert not hit, f"License guard hit in {r.figure_id}: {hit}"
           pat = re.compile(
               r"(?i)(20633|C:\\Users|D:\\topjournal|app\.notion\.com|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})"
               r"|\bsk-(?:proj-)?[A-Za-z0-9]{20,}\b"
@@ -80,7 +85,7 @@ jobs:
                   continue
               hits = pat.findall(p.read_text(encoding="utf-8", errors="ignore"))
               assert not hits, f"PII/path hit in {p}: {hits[:3]}"
-          print("Corpus join (5600/5600, 110 centroids) & privacy scan PASSED!")
+          print("Corpus join (8000/8000, 109 coarse centroids, 0 license hits) & privacy scan PASSED!")
           EOF
 
       - name: Run 3 runnable skill examples & Critic gate
@@ -95,7 +100,7 @@ jobs:
           python -m critic.score_figure skill/topjournal-figure-workflow/examples/02_polar_dna_ring.png --pdf skill/topjournal-figure-workflow/examples/02_polar_dna_ring.pdf --discipline multidisciplinary
           python -m critic.score_figure skill/topjournal-figure-workflow/examples/03_stage_architecture.png --pdf skill/topjournal-figure-workflow/examples/03_stage_architecture.pdf --discipline ai_cs
 
-      - name: Run 6-style gallery, V4 12-template gallery & 3-round battle test
+      - name: Run 50-template galleries (Core 6 + V4 + V4.1 + V5) & 3-round battle test
         shell: bash
         env:
           PYTHONIOENCODING: "utf-8"
@@ -104,6 +109,10 @@ jobs:
           grep -q "ALL_PASS=True" "${RUNNER_TEMP}/gallery.log"
           python -m templates.render_v4_gallery | tee "${RUNNER_TEMP}/v4_gallery.log"
           grep -q "ALL_PASS=True" "${RUNNER_TEMP}/v4_gallery.log"
+          python -m templates.render_v4b_gallery | tee "${RUNNER_TEMP}/v4b_gallery.log"
+          grep -q "ALL_PASS=True" "${RUNNER_TEMP}/v4b_gallery.log"
+          python -m templates.render_v5_gallery | tee "${RUNNER_TEMP}/v5_gallery.log"
+          grep -q "ALL_PASS=True" "${RUNNER_TEMP}/v5_gallery.log"
           python -m battle_test.run_battle_test | tee "${RUNNER_TEMP}/bt.log"
           grep -q "R2=" "${RUNNER_TEMP}/bt.log"
           grep -q "\[PASS\]$" "${RUNNER_TEMP}/bt.log"

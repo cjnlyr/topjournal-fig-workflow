@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `omics_umap_volcano` (97 Figures)
+# Coarse Visual Archetype: `omics_umap_volcano` (274 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype omics_umap_volcano --limit 30 --out corpus_library/downloaded
@@ -6,13 +6,14 @@ python -m corpus_library.fetch_library --archetype omics_umap_volcano --limit 30
 
 | Discipline | Count |
 | :--- | :---: |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 21 |
-| [`life_medicine`](../by_discipline/life_medicine.md) | 20 |
-| [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 16 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 16 |
-| [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 9 |
-| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 9 |
-| [`econ_social`](../by_discipline/econ_social.md) | 6 |
+| [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 58 |
+| [`life_medicine`](../by_discipline/life_medicine.md) | 43 |
+| [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 38 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 34 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 30 |
+| [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 27 |
+| [`econ_social`](../by_discipline/econ_social.md) | 23 |
+| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 21 |
 
 | ★ | Figure ID | Discipline | Fine Sub-Type | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :--- | :---: |
@@ -23,6 +24,186 @@ python -m corpus_library.fetch_library --archetype omics_umap_volcano --limit 30
 | ★ | [`nature_immunology_10_1038_s41590_022_01215_0_fig_2_0d5151`](https://doi.org/10.1038/s41590-022-01215-0) | `life_medicine` | `volcano_manhattan_differential` | Nature Immunology (2022) | 1200×1417 (0.85) |
 | ★ | [`nature_machine_intel_10_1038_s42256_021_00438_4_fig_3_873fe7`](https://doi.org/10.1038/s42256-021-00438-4) | `ai_cs` | `ablation_sensitivity_grid` | Nature Machine Intelligence (2022) | 1200×513 (2.34) |
 | ★ | [`nature_food_10_1038_s43016_024_00924_z_fig_2_da754c`](https://doi.org/10.1038/s43016-024-00924-z) | `engineering_agriculture` | `scatter_ols_marginal` | Nature Food (2024) | 1200×731 (1.64) |
+|  | [`nature_computational_10_1038_s43588_022_00263_8_fig_4_f21a2d`](https://doi.org/10.1038/s43588-022-00263-8) | `ai_cs` | `umap_tsne_embedding` | Nature Computational Science (2022) | 1200×1031 (1.16) |
+|  | [`nature_computational_10_1038_s43588_022_00352_8_fig_2_3c3c4f`](https://doi.org/10.1038/s43588-022-00352-8) | `ai_cs` | `boxplot_jitter_swarm` | Nature Computational Science (2022) | 1200×1190 (1.01) |
+|  | [`nature_computational_10_1038_s43588_025_00870_1_fig_4_cc6310`](https://doi.org/10.1038/s43588-025-00870-1) | `ai_cs` | `umap_tsne_embedding` | Nature Computational Science (2025) | 1200×945 (1.27) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02709_z_fig_4_57650d`](https://doi.org/10.1038/s41746-026-02709-z) | `ai_cs` | `survival_kaplan_meier` | npj Digital Medicine (2026) | 1200×732 (1.64) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02871_4_fig_1_0484eb`](https://doi.org/10.1038/s41746-026-02871-4) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1200×435 (2.76) |
+|  | [`npj_digital_medicine_10_1038_s41746_026_02931_9_fig_5_e79ca6`](https://doi.org/10.1038/s41746-026-02931-9) | `ai_cs` | `bubble_pareto_frontier` | npj Digital Medicine (2026) | 1200×1517 (0.79) |
+|  | [`scientific_reports_10_1038_s41598_026_58888_y_fig_5_d3e50a`](https://doi.org/10.1038/s41598-026-58888-y) | `ai_cs` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×623 (1.93) |
+|  | [`scientific_reports_10_1038_s41598_026_59983_w_fig_10_092081`](https://doi.org/10.1038/s41598-026-59983-w) | `ai_cs` | `forest_effect_size` | Scientific Reports (2026) | 1163×907 (1.28) |
+|  | [`scientific_reports_10_1038_s41598_026_59983_w_fig_8_d21126`](https://doi.org/10.1038/s41598-026-59983-w) | `ai_cs` | `lollipop_dumbbell_slope` | Scientific Reports (2026) | 1200×553 (2.17) |
+|  | [`scientific_reports_10_1038_s41598_026_61142_0_fig_4_189999`](https://doi.org/10.1038/s41598-026-61142-0) | `ai_cs` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×726 (1.65) |
+|  | [`scientific_reports_10_1038_s41598_026_64401_2_fig_4_46040b`](https://doi.org/10.1038/s41598-026-64401-2) | `ai_cs` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1103×1600 (0.69) |
+|  | [`scientific_reports_10_1038_s41598_026_64405_y_fig_3_858997`](https://doi.org/10.1038/s41598-026-64405-y) | `ai_cs` | `ablation_sensitivity_grid` | Scientific Reports (2026) | 1200×1406 (0.85) |
+|  | [`scientific_reports_10_1038_s41598_026_66202_z_fig_3_02d6d3`](https://doi.org/10.1038/s41598-026-66202-z) | `ai_cs` | `network_graph_chord` | Scientific Reports (2026) | 1129×1600 (0.71) |
+|  | [`scientific_reports_10_1038_s41598_026_67032_9_fig_1_6aeb31`](https://doi.org/10.1038/s41598-026-67032-9) | `ai_cs` | `boxplot_jitter_swarm` | Scientific Reports (2026) | 1200×1266 (0.95) |
+|  | [`communications_chemi_10_1038_s42004_025_01437_x_fig_6_d54c5f`](https://doi.org/10.1038/s42004-025-01437-x) | `chemistry_materials` | `pipeline_architecture_schematic` | Communications Chemistry (2025) | 1200×726 (1.65) |
+|  | [`communications_chemi_10_1038_s42004_025_01531_0_fig_3_1602cb`](https://doi.org/10.1038/s42004-025-01531-0) | `chemistry_materials` | `polar_radar_circos` | Communications Chemistry (2025) | 1200×631 (1.90) |
+|  | [`communications_chemi_10_1038_s42004_025_01568_1_fig_5_f58376`](https://doi.org/10.1038/s42004-025-01568-1) | `chemistry_materials` | `volcano_manhattan_differential` | Communications Chemistry (2025) | 1200×399 (3.01) |
+|  | [`communications_chemi_10_1038_s42004_025_01568_1_fig_6_0a0eba`](https://doi.org/10.1038/s42004-025-01568-1) | `chemistry_materials` | `pipeline_architecture_schematic` | Communications Chemistry (2025) | 1200×1009 (1.19) |
+|  | [`communications_chemi_10_1038_s42004_025_01651_7_fig_4_6f56f6`](https://doi.org/10.1038/s42004-025-01651-7) | `chemistry_materials` | `umap_tsne_embedding` | Communications Chemistry (2025) | 1200×1200 (1.00) |
+|  | [`communications_chemi_10_1038_s42004_025_01719_4_fig_5_bc41c5`](https://doi.org/10.1038/s42004-025-01719-4) | `chemistry_materials` | `volcano_manhattan_differential` | Communications Chemistry (2025) | 1200×664 (1.81) |
+|  | [`communications_chemi_10_1038_s42004_025_01732_7_fig_3_5b3c48`](https://doi.org/10.1038/s42004-025-01732-7) | `chemistry_materials` | `umap_tsne_embedding` | Communications Chemistry (2025) | 1200×617 (1.95) |
+|  | [`communications_chemi_10_1038_s42004_025_01732_7_fig_4_2dcae4`](https://doi.org/10.1038/s42004-025-01732-7) | `chemistry_materials` | `umap_tsne_embedding` | Communications Chemistry (2025) | 1200×572 (2.10) |
+|  | [`communications_chemi_10_1038_s42004_025_01754_1_fig_2_4df2ef`](https://doi.org/10.1038/s42004-025-01754-1) | `chemistry_materials` | `molecular_crystal_structure` | Communications Chemistry (2025) | 1200×679 (1.77) |
+|  | [`communications_chemi_10_1038_s42004_026_01894_y_fig_8_3edef0`](https://doi.org/10.1038/s42004-026-01894-y) | `chemistry_materials` | `molecular_crystal_structure` | Communications Chemistry (2026) | 1200×723 (1.66) |
+|  | [`communications_chemi_10_1038_s42004_026_01936_5_fig_4_a42024`](https://doi.org/10.1038/s42004-026-01936-5) | `chemistry_materials` | `molecular_crystal_structure` | Communications Chemistry (2026) | 1200×1270 (0.94) |
+|  | [`communications_chemi_10_1038_s42004_026_02165_6_fig_1_277214`](https://doi.org/10.1038/s42004-026-02165-6) | `chemistry_materials` | `mechanism_pathway_diagram` | Communications Chemistry (2026) | 1200×683 (1.76) |
+|  | [`communications_chemi_10_1038_s42004_026_02257_3_fig_10_e9cf03`](https://doi.org/10.1038/s42004-026-02257-3) | `chemistry_materials` | `molecular_crystal_structure` | Communications Chemistry (2026) | 1200×892 (1.34) |
+|  | [`npj_computational_ma_10_1038_s41524_025_01658_7_fig_4_08dbf3`](https://doi.org/10.1038/s41524-025-01658-7) | `chemistry_materials` | `umap_tsne_embedding` | npj Computational Materials (2025) | 1200×1379 (0.87) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02171_1_fig_2_5b1888`](https://doi.org/10.1038/s41524-026-02171-1) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | npj Computational Materials (2026) | 1200×1307 (0.92) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02171_1_fig_6_78127c`](https://doi.org/10.1038/s41524-026-02171-1) | `chemistry_materials` | `umap_tsne_embedding` | npj Computational Materials (2026) | 1200×1017 (1.18) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02185_9_fig_3_44c36a`](https://doi.org/10.1038/s41524-026-02185-9) | `chemistry_materials` | `phase_diagram_3d_surface` | npj Computational Materials (2026) | 1200×1055 (1.14) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02185_9_fig_4_d51647`](https://doi.org/10.1038/s41524-026-02185-9) | `chemistry_materials` | `phase_diagram_3d_surface` | npj Computational Materials (2026) | 1200×1095 (1.10) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02192_w_fig_4_5a383f`](https://doi.org/10.1038/s41524-026-02192-w) | `chemistry_materials` | `phase_diagram_3d_surface` | npj Computational Materials (2026) | 1200×468 (2.56) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02238_z_fig_5_c58336`](https://doi.org/10.1038/s41524-026-02238-z) | `chemistry_materials` | `molecular_crystal_structure` | npj Computational Materials (2026) | 1200×514 (2.33) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02238_z_fig_6_996923`](https://doi.org/10.1038/s41524-026-02238-z) | `chemistry_materials` | `ablation_sensitivity_grid` | npj Computational Materials (2026) | 1200×397 (3.02) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02260_1_fig_5_e2f031`](https://doi.org/10.1038/s41524-026-02260-1) | `chemistry_materials` | `molecular_crystal_structure` | npj Computational Materials (2026) | 1200×997 (1.20) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02271_y_fig_4_faa911`](https://doi.org/10.1038/s41524-026-02271-y) | `chemistry_materials` | `mechanism_pathway_diagram` | npj Computational Materials (2026) | 1200×871 (1.38) |
+|  | [`scientific_reports_10_1038_s41598_024_85062_z_fig_4_fb053c`](https://doi.org/10.1038/s41598-024-85062-z) | `chemistry_materials` | `umap_tsne_embedding` | Scientific Reports (2025) | 1200×975 (1.23) |
+|  | [`scientific_reports_10_1038_s41598_025_02844_9_fig_2_b8eb02`](https://doi.org/10.1038/s41598-025-02844-9) | `chemistry_materials` | `mechanism_pathway_diagram` | Scientific Reports (2025) | 1200×796 (1.51) |
+|  | [`scientific_reports_10_1038_s41598_025_24613_4_fig_5_5f59ec`](https://doi.org/10.1038/s41598-025-24613-4) | `chemistry_materials` | `scatter_ols_marginal` | Scientific Reports (2025) | 1200×1037 (1.16) |
+|  | [`scientific_reports_10_1038_s41598_025_34272_0_fig_9_f7a5ff`](https://doi.org/10.1038/s41598-025-34272-0) | `chemistry_materials` | `molecular_crystal_structure` | Scientific Reports (2026) | 1200×952 (1.26) |
+|  | [`scientific_reports_10_1038_s41598_026_45178_w_fig_11_cd95e6`](https://doi.org/10.1038/s41598-026-45178-w) | `chemistry_materials` | `molecular_crystal_structure` | Scientific Reports (2026) | 1200×1464 (0.82) |
+|  | [`scientific_reports_10_1038_s41598_026_55056_0_fig_13_665f4e`](https://doi.org/10.1038/s41598-026-55056-0) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | Scientific Reports (2026) | 1200×1550 (0.77) |
+|  | [`communications_earth_10_1038_s43247_026_03679_6_fig_6_b1a4d5`](https://doi.org/10.1038/s43247-026-03679-6) | `earth_climate` | `volcano_manhattan_differential` | Communications Earth & Environment (2026) | 1000×925 (1.08) |
+|  | [`earth_system_science_10_5194_essd_18_6667_2026_figure_20_8bf294`](https://doi.org/10.5194/essd-18-6667-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1447×760 (1.90) |
+|  | [`hydrology_and_earth__10_5194_hess_30_7319_2026_figure_5_0dd870`](https://doi.org/10.5194/hess-30-7319-2026) | `earth_climate` | `umap_tsne_embedding` | Hydrology and Earth System Sciences (2026) | 1140×1600 (0.71) |
+|  | [`hydrology_and_earth__10_5194_hess_30_7601_2026_figure_2_061bba`](https://doi.org/10.5194/hess-30-7601-2026) | `earth_climate` | `timeseries_ci_ribbon` | Hydrology and Earth System Sciences (2026) | 1600×632 (2.53) |
+|  | [`hydrology_and_earth__10_5194_hess_30_7601_2026_figure_3_deff63`](https://doi.org/10.5194/hess-30-7601-2026) | `earth_climate` | `timeseries_ci_ribbon` | Hydrology and Earth System Sciences (2026) | 1600×1410 (1.14) |
+|  | [`scientific_reports_10_1038_s41598_026_36547_6_fig_3_a3660f`](https://doi.org/10.1038/s41598-026-36547-6) | `earth_climate` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×429 (2.80) |
+|  | [`scientific_reports_10_1038_s41598_026_38757_4_fig_9_2b9a14`](https://doi.org/10.1038/s41598-026-38757-4) | `earth_climate` | `polar_radar_circos` | Scientific Reports (2026) | 1200×607 (1.98) |
+|  | [`scientific_reports_10_1038_s41598_026_46324_0_fig_2_471f36`](https://doi.org/10.1038/s41598-026-46324-0) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×1374 (0.87) |
+|  | [`scientific_reports_10_1038_s41598_026_46324_0_fig_3_6c82e7`](https://doi.org/10.1038/s41598-026-46324-0) | `earth_climate` | `ternary_simplex_contour` | Scientific Reports (2026) | 1200×1378 (0.87) |
+|  | [`scientific_reports_10_1038_s41598_026_51636_2_fig_6_8f50f1`](https://doi.org/10.1038/s41598-026-51636-2) | `earth_climate` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×1516 (0.79) |
+|  | [`scientific_reports_10_1038_s41598_026_52936_3_fig_1_8ab491`](https://doi.org/10.1038/s41598-026-52936-3) | `earth_climate` | `molecular_crystal_structure` | Scientific Reports (2026) | 1200×420 (2.86) |
+|  | [`scientific_reports_10_1038_s41598_026_54473_5_fig_8_2490a5`](https://doi.org/10.1038/s41598-026-54473-5) | `earth_climate` | `umap_tsne_embedding` | Scientific Reports (2026) | 1131×1600 (0.71) |
+|  | [`scientific_reports_10_1038_s41598_026_58692_8_fig_5_11e1e3`](https://doi.org/10.1038/s41598-026-58692-8) | `earth_climate` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×915 (1.31) |
+|  | [`nature_human_behavio_10_1038_s41562_021_01069_w_fig_2_6c67e3`](https://doi.org/10.1038/s41562-021-01069-w) | `econ_social` | `volcano_manhattan_differential` | Nature Human Behaviour (2021) | 1200×350 (3.43) |
+|  | [`nature_human_behavio_10_1038_s41562_024_01951_3_fig_2_bcbbcb`](https://doi.org/10.1038/s41562-024-01951-3) | `econ_social` | `volcano_manhattan_differential` | Nature Human Behaviour (2024) | 787×1600 (0.49) |
+|  | [`nature_human_behavio_10_1038_s41562_024_02051_y_fig_3_8d3644`](https://doi.org/10.1038/s41562-024-02051-y) | `econ_social` | `volcano_manhattan_differential` | Nature Human Behaviour (2025) | 1200×395 (3.04) |
+|  | [`nature_human_behavio_10_1038_s41562_024_02076_3_fig_2_4418ff`](https://doi.org/10.1038/s41562-024-02076-3) | `econ_social` | `volcano_manhattan_differential` | Nature Human Behaviour (2025) | 1200×616 (1.95) |
+|  | [`nature_human_behavio_10_1038_s41562_024_02080_7_fig_2_519891`](https://doi.org/10.1038/s41562-024-02080-7) | `econ_social` | `volcano_manhattan_differential` | Nature Human Behaviour (2025) | 1055×588 (1.79) |
+|  | [`nature_human_behavio_10_1038_s41562_025_02145_1_fig_1_16992f`](https://doi.org/10.1038/s41562-025-02145-1) | `econ_social` | `volcano_manhattan_differential` | Nature Human Behaviour (2025) | 1200×730 (1.64) |
+|  | [`nature_human_behavio_10_1038_s41562_025_02231_4_fig_5_d95955`](https://doi.org/10.1038/s41562-025-02231-4) | `econ_social` | `waterfall_attribution_bridge` | Nature Human Behaviour (2025) | 1200×628 (1.91) |
+|  | [`scientific_reports_10_1038_s41598_024_80677_8_fig_1_9b6197`](https://doi.org/10.1038/s41598-024-80677-8) | `econ_social` | `umap_tsne_embedding` | Scientific Reports (2024) | 1200×1492 (0.80) |
+|  | [`scientific_reports_10_1038_s41598_024_81509_5_fig_1_f2fe6e`](https://doi.org/10.1038/s41598-024-81509-5) | `econ_social` | `umap_tsne_embedding` | Scientific Reports (2024) | 1200×656 (1.83) |
+|  | [`scientific_reports_10_1038_s41598_024_81953_3_fig_5_29d359`](https://doi.org/10.1038/s41598-024-81953-3) | `econ_social` | `volcano_manhattan_differential` | Scientific Reports (2025) | 1200×1366 (0.88) |
+|  | [`scientific_reports_10_1038_s41598_024_81953_3_fig_6_c0a69f`](https://doi.org/10.1038/s41598-024-81953-3) | `econ_social` | `volcano_manhattan_differential` | Scientific Reports (2025) | 1200×1373 (0.87) |
+|  | [`scientific_reports_10_1038_s41598_025_13942_z_fig_4_224f4e`](https://doi.org/10.1038/s41598-025-13942-z) | `econ_social` | `volcano_manhattan_differential` | Scientific Reports (2025) | 1200×1478 (0.81) |
+|  | [`scientific_reports_10_1038_s41598_025_90082_4_fig_3_802243`](https://doi.org/10.1038/s41598-025-90082-4) | `econ_social` | `volcano_manhattan_differential` | Scientific Reports (2025) | 1200×881 (1.36) |
+|  | [`scientific_reports_10_1038_s41598_026_44946_y_fig_2_0ac6f8`](https://doi.org/10.1038/s41598-026-44946-y) | `econ_social` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1143×1600 (0.71) |
+|  | [`scientific_reports_10_1038_s41598_026_46460_7_fig_6_acfb8b`](https://doi.org/10.1038/s41598-026-46460-7) | `econ_social` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×491 (2.44) |
+|  | [`scientific_reports_10_1038_s41598_026_47974_w_fig_3_0a12c3`](https://doi.org/10.1038/s41598-026-47974-w) | `econ_social` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×987 (1.22) |
+|  | [`scientific_reports_10_1038_s41598_026_59597_2_fig_3_013a0e`](https://doi.org/10.1038/s41598-026-59597-2) | `econ_social` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×826 (1.45) |
+|  | [`communications_engin_10_1038_s44172_024_00322_0_fig_3_65c3a7`](https://doi.org/10.1038/s44172-024-00322-0) | `engineering_agriculture` | `umap_tsne_embedding` | Communications Engineering (2024) | 1200×459 (2.61) |
+|  | [`npj_sustainable_agri_10_1038_s44264_026_00185_2_fig_2_17dbe2`](https://doi.org/10.1038/s44264-026-00185-2) | `engineering_agriculture` | `timeseries_ci_ribbon` | npj Sustainable Agriculture (2026) | 1048×1600 (0.66) |
+|  | [`scientific_reports_10_1038_s41598_026_45073_4_fig_1_004280`](https://doi.org/10.1038/s41598-026-45073-4) | `engineering_agriculture` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×653 (1.84) |
+|  | [`scientific_reports_10_1038_s41598_026_45369_5_fig_2_711a25`](https://doi.org/10.1038/s41598-026-45369-5) | `engineering_agriculture` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×1037 (1.16) |
+|  | [`scientific_reports_10_1038_s41598_026_46085_w_fig_3_4545ab`](https://doi.org/10.1038/s41598-026-46085-w) | `engineering_agriculture` | `pipeline_architecture_schematic` | Scientific Reports (2026) | 1200×1404 (0.85) |
+|  | [`scientific_reports_10_1038_s41598_026_60094_9_fig_1_14f1c6`](https://doi.org/10.1038/s41598-026-60094-9) | `engineering_agriculture` | `molecular_crystal_structure` | Scientific Reports (2026) | 1200×985 (1.22) |
+|  | [`scientific_reports_10_1038_s41598_026_60975_z_fig_8_b4c119`](https://doi.org/10.1038/s41598-026-60975-z) | `engineering_agriculture` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×634 (1.89) |
+|  | [`scientific_reports_10_1038_s41598_026_65664_5_fig_4_431fe2`](https://doi.org/10.1038/s41598-026-65664-5) | `engineering_agriculture` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×430 (2.79) |
+|  | [`scientific_reports_10_1038_s41598_026_68186_2_fig_5_b4c8d6`](https://doi.org/10.1038/s41598-026-68186-2) | `engineering_agriculture` | `umap_tsne_embedding` | Scientific Reports (2026) | 962×734 (1.31) |
+|  | [`scientific_reports_10_1038_s41598_026_71077_1_fig_5_1a0275`](https://doi.org/10.1038/s41598-026-71077-1) | `engineering_agriculture` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×531 (2.26) |
+|  | [`scientific_reports_10_1038_s41598_026_71077_1_fig_6_5d7963`](https://doi.org/10.1038/s41598-026-71077-1) | `engineering_agriculture` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×972 (1.24) |
+|  | [`scientific_reports_10_1038_s41598_026_71077_1_fig_7_66d8b7`](https://doi.org/10.1038/s41598-026-71077-1) | `engineering_agriculture` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×974 (1.23) |
+|  | [`communications_biolo_10_1038_s42003_026_10498_0_fig_2_f654bf`](https://doi.org/10.1038/s42003-026-10498-0) | `life_medicine` | `umap_tsne_embedding` | Communications Biology (2026) | 1200×1224 (0.98) |
+|  | [`communications_biolo_10_1038_s42003_026_10613_1_fig_8_ef282f`](https://doi.org/10.1038/s42003-026-10613-1) | `life_medicine` | `volcano_manhattan_differential` | Communications Biology (2026) | 1200×1469 (0.82) |
+|  | [`communications_biolo_10_1038_s42003_026_10626_w_fig_4_4862f6`](https://doi.org/10.1038/s42003-026-10626-w) | `life_medicine` | `volcano_manhattan_differential` | Communications Biology (2026) | 1155×1600 (0.72) |
+|  | [`communications_biolo_10_1038_s42003_026_10702_1_fig_4_2ea6d5`](https://doi.org/10.1038/s42003-026-10702-1) | `life_medicine` | `microscopy_histology_imaging` | Communications Biology (2026) | 1200×1470 (0.82) |
+|  | [`communications_biolo_10_1038_s42003_026_10702_1_fig_5_907167`](https://doi.org/10.1038/s42003-026-10702-1) | `life_medicine` | `volcano_manhattan_differential` | Communications Biology (2026) | 1200×1555 (0.77) |
+|  | [`communications_biolo_10_1038_s42003_026_10708_9_fig_5_bc4f19`](https://doi.org/10.1038/s42003-026-10708-9) | `life_medicine` | `molecular_crystal_structure` | Communications Biology (2026) | 1200×1287 (0.93) |
+|  | [`communications_biolo_10_1038_s42003_026_10708_9_fig_7_17383a`](https://doi.org/10.1038/s42003-026-10708-9) | `life_medicine` | `microscopy_histology_imaging` | Communications Biology (2026) | 1200×855 (1.40) |
+|  | [`communications_biolo_10_1038_s42003_026_10777_w_fig_2_bc595c`](https://doi.org/10.1038/s42003-026-10777-w) | `life_medicine` | `umap_tsne_embedding` | Communications Biology (2026) | 1200×913 (1.31) |
+|  | [`communications_biolo_10_1038_s42003_026_10792_x_fig_2_5b8cba`](https://doi.org/10.1038/s42003-026-10792-x) | `life_medicine` | `volcano_manhattan_differential` | Communications Biology (2026) | 1200×382 (3.14) |
+|  | [`communications_biolo_10_1038_s42003_026_10869_7_fig_6_80c10f`](https://doi.org/10.1038/s42003-026-10869-7) | `life_medicine` | `grouped_stacked_benchmark_bar` | Communications Biology (2026) | 1200×1537 (0.78) |
+|  | [`communications_biolo_10_1038_s42003_026_10938_x_fig_7_831ec0`](https://doi.org/10.1038/s42003-026-10938-x) | `life_medicine` | `volcano_manhattan_differential` | Communications Biology (2026) | 1200×1464 (0.82) |
+|  | [`communications_biolo_10_1038_s42003_026_11074_2_fig_3_6d0da0`](https://doi.org/10.1038/s42003-026-11074-2) | `life_medicine` | `umap_tsne_embedding` | Communications Biology (2026) | 1200×687 (1.75) |
+|  | [`nature_medicine_10_1038_s41591_025_03647_1_fig_5_9016d4`](https://doi.org/10.1038/s41591-025-03647-1) | `life_medicine` | `survival_kaplan_meier` | Nature Medicine (2025) | 1026×1600 (0.64) |
+|  | [`nature_medicine_10_1038_s41591_025_03692_w_fig_3_fbb52b`](https://doi.org/10.1038/s41591-025-03692-w) | `life_medicine` | `volcano_manhattan_differential` | Nature Medicine (2025) | 1200×1035 (1.16) |
+|  | [`nature_medicine_10_1038_s41591_025_03699_3_fig_4_f982a1`](https://doi.org/10.1038/s41591-025-03699-3) | `life_medicine` | `umap_tsne_embedding` | Nature Medicine (2025) | 1200×794 (1.51) |
+|  | [`nature_medicine_10_1038_s41591_025_03699_3_fig_5_975aee`](https://doi.org/10.1038/s41591-025-03699-3) | `life_medicine` | `volcano_manhattan_differential` | Nature Medicine (2025) | 821×1600 (0.51) |
+|  | [`nature_medicine_10_1038_s41591_025_03799_0_fig_3_b03953`](https://doi.org/10.1038/s41591-025-03799-0) | `life_medicine` | `volcano_manhattan_differential` | Nature Medicine (2025) | 1200×1078 (1.11) |
+|  | [`nature_medicine_10_1038_s41591_025_04038_2_fig_4_463a93`](https://doi.org/10.1038/s41591-025-04038-2) | `life_medicine` | `umap_tsne_embedding` | Nature Medicine (2026) | 1200×1318 (0.91) |
+|  | [`nature_medicine_10_1038_s41591_025_04054_2_fig_3_29694f`](https://doi.org/10.1038/s41591-025-04054-2) | `life_medicine` | `volcano_manhattan_differential` | Nature Medicine (2026) | 985×1600 (0.62) |
+|  | [`nature_medicine_10_1038_s41591_026_04303_y_fig_3_065512`](https://doi.org/10.1038/s41591-026-04303-y) | `life_medicine` | `volcano_manhattan_differential` | Nature Medicine (2026) | 1200×1407 (0.85) |
+|  | [`nature_medicine_10_1038_s41591_026_04419_1_fig_5_e70418`](https://doi.org/10.1038/s41591-026-04419-1) | `life_medicine` | `volcano_manhattan_differential` | Nature Medicine (2026) | 1200×1212 (0.99) |
+|  | [`nature_methods_10_1038_s41592_023_01986_w_fig_2_2f38cc`](https://doi.org/10.1038/s41592-023-01986-w) | `life_medicine` | `microscopy_histology_imaging` | Nature Methods (2023) | 1200×866 (1.39) |
+|  | [`nature_methods_10_1038_s41592_024_02266_x_fig_2_d09714`](https://doi.org/10.1038/s41592-024-02266-x) | `life_medicine` | `umap_tsne_embedding` | Nature Methods (2024) | 1200×1103 (1.09) |
+|  | [`nature_methods_10_1038_s41592_024_02493_2_fig_1_2bc019`](https://doi.org/10.1038/s41592-024-02493-2) | `life_medicine` | `umap_tsne_embedding` | Nature Methods (2025) | 1200×1400 (0.86) |
+|  | [`nature_methods_10_1038_s41592_025_02903_z_fig_4_96ef3d`](https://doi.org/10.1038/s41592-025-02903-z) | `life_medicine` | `umap_tsne_embedding` | Nature Methods (2026) | 1200×1357 (0.88) |
+|  | [`nature_methods_10_1038_s41592_026_03005_0_fig_5_758769`](https://doi.org/10.1038/s41592-026-03005-0) | `life_medicine` | `phylogenetic_hierarchical_tree` | Nature Methods (2026) | 1200×1207 (0.99) |
+|  | [`nature_10_1038_s41586_026_10629_x_fig_1_3156af`](https://doi.org/10.1038/s41586-026-10629-x) | `multidisciplinary` | `umap_tsne_embedding` | Nature (2026) | 1200×1179 (1.02) |
+|  | [`nature_10_1038_s41586_026_10639_9_fig_4_6195ae`](https://doi.org/10.1038/s41586-026-10639-9) | `multidisciplinary` | `mechanism_pathway_diagram` | Nature (2026) | 1200×528 (2.27) |
+|  | [`nature_10_1038_s41586_026_10641_1_fig_1_2e4673`](https://doi.org/10.1038/s41586-026-10641-1) | `multidisciplinary` | `umap_tsne_embedding` | Nature (2026) | 1200×1232 (0.97) |
+|  | [`nature_10_1038_s41586_026_10641_1_fig_2_53a3b1`](https://doi.org/10.1038/s41586-026-10641-1) | `multidisciplinary` | `umap_tsne_embedding` | Nature (2026) | 1200×1546 (0.78) |
+|  | [`nature_10_1038_s41586_026_10718_x_fig_4_a4d483`](https://doi.org/10.1038/s41586-026-10718-x) | `multidisciplinary` | `boxplot_jitter_swarm` | Nature (2026) | 1200×819 (1.47) |
+|  | [`nature_10_1038_s41586_026_10744_9_fig_4_a40b33`](https://doi.org/10.1038/s41586-026-10744-9) | `multidisciplinary` | `pipeline_architecture_schematic` | Nature (2026) | 1200×722 (1.66) |
+|  | [`nature_10_1038_s41586_026_10940_7_fig_3_3bf0a9`](https://doi.org/10.1038/s41586-026-10940-7) | `multidisciplinary` | `volcano_manhattan_differential` | Nature (2026) | 1200×896 (1.34) |
+|  | [`nature_10_1038_s41586_026_10951_4_fig_2_dde307`](https://doi.org/10.1038/s41586-026-10951-4) | `multidisciplinary` | `umap_tsne_embedding` | Nature (2026) | 1200×792 (1.51) |
+|  | [`nature_10_1038_s41586_026_10954_1_fig_1_5f8273`](https://doi.org/10.1038/s41586-026-10954-1) | `multidisciplinary` | `survival_kaplan_meier` | Nature (2026) | 1200×1600 (0.75) |
+|  | [`nature_10_1038_s41586_026_11170_7_fig_1_7c1a03`](https://doi.org/10.1038/s41586-026-11170-7) | `multidisciplinary` | `volcano_manhattan_differential` | Nature (2026) | 1200×606 (1.98) |
+|  | [`nature_communication_10_1038_s41467_026_76065_7_fig_3_00a8e8`](https://doi.org/10.1038/s41467-026-76065-7) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1192 (1.01) |
+|  | [`nature_communication_10_1038_s41467_026_76102_5_fig_4_c58007`](https://doi.org/10.1038/s41467-026-76102-5) | `multidisciplinary` | `pipeline_architecture_schematic` | Nature Communications (2026) | 1200×911 (1.32) |
+|  | [`nature_communication_10_1038_s41467_026_76131_0_fig_3_635a0f`](https://doi.org/10.1038/s41467-026-76131-0) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1116×1600 (0.70) |
+|  | [`nature_communication_10_1038_s41467_026_76587_0_fig_4_831cc4`](https://doi.org/10.1038/s41467-026-76587-0) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1507 (0.80) |
+|  | [`nature_communication_10_1038_s41467_026_77116_9_fig_3_e9f551`](https://doi.org/10.1038/s41467-026-77116-9) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1366 (0.88) |
+|  | [`nature_communication_10_1038_s41467_026_77213_9_fig_10_20a921`](https://doi.org/10.1038/s41467-026-77213-9) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1200×739 (1.62) |
+|  | [`nature_communication_10_1038_s41467_026_77368_5_fig_5_554bf0`](https://doi.org/10.1038/s41467-026-77368-5) | `multidisciplinary` | `lollipop_dumbbell_slope` | Nature Communications (2026) | 1200×696 (1.72) |
+|  | [`nature_communication_10_1038_s41467_026_77751_2_fig_2_379b17`](https://doi.org/10.1038/s41467-026-77751-2) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1200×855 (1.40) |
+|  | [`nature_communication_10_1038_s41467_026_77827_z_fig_2_1baac3`](https://doi.org/10.1038/s41467-026-77827-z) | `multidisciplinary` | `polar_radar_circos` | Nature Communications (2026) | 1200×1238 (0.97) |
+|  | [`nature_communication_10_1038_s41467_026_78075_x_fig_4_938391`](https://doi.org/10.1038/s41467-026-78075-x) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1200×1260 (0.95) |
+|  | [`nature_communication_10_1038_s41467_026_78112_9_fig_4_531490`](https://doi.org/10.1038/s41467-026-78112-9) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1312 (0.92) |
+|  | [`nature_communication_10_1038_s41467_026_78133_4_fig_7_ff316e`](https://doi.org/10.1038/s41467-026-78133-4) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1352 (0.89) |
+|  | [`nature_communication_10_1038_s41467_026_78219_z_fig_3_878ead`](https://doi.org/10.1038/s41467-026-78219-z) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1360 (0.88) |
+|  | [`nature_communication_10_1038_s41467_026_78454_4_fig_2_3091a4`](https://doi.org/10.1038/s41467-026-78454-4) | `multidisciplinary` | `pipeline_architecture_schematic` | Nature Communications (2026) | 1200×1078 (1.11) |
+|  | [`nature_communication_10_1038_s41467_026_78454_4_fig_3_266f99`](https://doi.org/10.1038/s41467-026-78454-4) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1200×1418 (0.85) |
+|  | [`nature_communication_10_1038_s41467_026_78454_4_fig_4_404d7e`](https://doi.org/10.1038/s41467-026-78454-4) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1047×1600 (0.65) |
+|  | [`nature_communication_10_1038_s41467_026_78596_5_fig_3_4e8f8e`](https://doi.org/10.1038/s41467-026-78596-5) | `multidisciplinary` | `boxplot_jitter_swarm` | Nature Communications (2026) | 1200×873 (1.38) |
+|  | [`nature_communication_10_1038_s41467_026_78702_7_fig_3_43fd6f`](https://doi.org/10.1038/s41467-026-78702-7) | `multidisciplinary` | `forest_effect_size` | Nature Communications (2026) | 1200×976 (1.23) |
+|  | [`nature_communication_10_1038_s41467_026_78797_y_fig_3_45da3a`](https://doi.org/10.1038/s41467-026-78797-y) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×719 (1.67) |
+|  | [`nature_communication_10_1038_s41467_026_78797_y_fig_4_d5f999`](https://doi.org/10.1038/s41467-026-78797-y) | `multidisciplinary` | `network_graph_chord` | Nature Communications (2026) | 1200×628 (1.91) |
+|  | [`nature_communication_10_1038_s41467_026_78910_1_fig_2_200126`](https://doi.org/10.1038/s41467-026-78910-1) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1200×1109 (1.08) |
+|  | [`nature_communication_10_1038_s41467_026_78933_8_fig_2_26c348`](https://doi.org/10.1038/s41467-026-78933-8) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1200×1233 (0.97) |
+|  | [`nature_communication_10_1038_s41467_026_79051_1_fig_4_8959ea`](https://doi.org/10.1038/s41467-026-79051-1) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1270 (0.94) |
+|  | [`nature_communication_10_1038_s41467_026_79124_1_fig_6_e4eca2`](https://doi.org/10.1038/s41467-026-79124-1) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | Nature Communications (2026) | 1200×406 (2.96) |
+|  | [`nature_communication_10_1038_s41467_026_79210_4_fig_1_ffd781`](https://doi.org/10.1038/s41467-026-79210-4) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1213 (0.99) |
+|  | [`nature_communication_10_1038_s41467_026_79258_2_fig_1_d6e2c6`](https://doi.org/10.1038/s41467-026-79258-2) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1081 (1.11) |
+|  | [`nature_communication_10_1038_s41467_026_79414_8_fig_1_b2569d`](https://doi.org/10.1038/s41467-026-79414-8) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1200×1374 (0.87) |
+|  | [`nature_communication_10_1038_s41467_026_79519_0_fig_4_7c6f24`](https://doi.org/10.1038/s41467-026-79519-0) | `multidisciplinary` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1226 (0.98) |
+|  | [`nature_communication_10_1038_s41467_026_79671_7_fig_2_a9b92c`](https://doi.org/10.1038/s41467-026-79671-7) | `multidisciplinary` | `grouped_stacked_benchmark_bar` | Nature Communications (2026) | 1077×1600 (0.67) |
+|  | [`nature_communication_10_1038_s41467_026_79695_z_fig_3_851004`](https://doi.org/10.1038/s41467-026-79695-z) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1200×1312 (0.92) |
+|  | [`nature_communication_10_1038_s41467_026_79750_9_fig_1_825c19`](https://doi.org/10.1038/s41467-026-79750-9) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1200×1291 (0.93) |
+|  | [`nature_communication_10_1038_s41467_026_79849_z_fig_3_573ac2`](https://doi.org/10.1038/s41467-026-79849-z) | `multidisciplinary` | `grouped_stacked_benchmark_bar` | Nature Communications (2026) | 1200×1052 (1.14) |
+|  | [`communications_physi_10_1038_s42005_020_00439_6_fig_5_1d3514`](https://doi.org/10.1038/s42005-020-00439-6) | `physics_astronomy` | `mechanism_pathway_diagram` | Communications Physics (2020) | 1200×763 (1.57) |
+|  | [`communications_physi_10_1038_s42005_024_01748_w_fig_2_3cbc53`](https://doi.org/10.1038/s42005-024-01748-w) | `physics_astronomy` | `umap_tsne_embedding` | Communications Physics (2024) | 1200×1525 (0.79) |
+|  | [`communications_physi_10_1038_s42005_025_01936_2_fig_2_9e39bf`](https://doi.org/10.1038/s42005-025-01936-2) | `physics_astronomy` | `umap_tsne_embedding` | Communications Physics (2025) | 1200×1438 (0.83) |
+|  | [`nature_communication_10_1038_s41467_026_74567_y_fig_8_d1c0e2`](https://doi.org/10.1038/s41467-026-74567-y) | `physics_astronomy` | `mechanism_pathway_diagram` | Nature Communications (2026) | 1200×956 (1.25) |
+|  | [`nature_communication_10_1038_s41467_026_75013_9_fig_7_bf56c7`](https://doi.org/10.1038/s41467-026-75013-9) | `physics_astronomy` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1192 (1.01) |
+|  | [`nature_communication_10_1038_s41467_026_76889_3_fig_3_1ecb43`](https://doi.org/10.1038/s41467-026-76889-3) | `physics_astronomy` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1495 (0.80) |
+|  | [`nature_communication_10_1038_s41467_026_77624_8_fig_3_0f80d0`](https://doi.org/10.1038/s41467-026-77624-8) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | Nature Communications (2026) | 1200×1162 (1.03) |
+|  | [`nature_communication_10_1038_s41467_026_78457_1_fig_4_8813f8`](https://doi.org/10.1038/s41467-026-78457-1) | `physics_astronomy` | `microscopy_histology_imaging` | Nature Communications (2026) | 1200×1195 (1.00) |
+|  | [`nature_communication_10_1038_s41467_026_78993_w_fig_4_50149d`](https://doi.org/10.1038/s41467-026-78993-w) | `physics_astronomy` | `forest_effect_size` | Nature Communications (2026) | 1200×828 (1.45) |
+|  | [`nature_communication_10_1038_s41467_026_78993_w_fig_5_1e157e`](https://doi.org/10.1038/s41467-026-78993-w) | `physics_astronomy` | `volcano_manhattan_differential` | Nature Communications (2026) | 1200×1211 (0.99) |
+|  | [`scientific_reports_10_1038_s41598_026_53531_2_fig_1_f421b8`](https://doi.org/10.1038/s41598-026-53531-2) | `physics_astronomy` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×981 (1.22) |
+|  | [`scientific_reports_10_1038_s41598_026_54857_7_fig_2_57810c`](https://doi.org/10.1038/s41598-026-54857-7) | `physics_astronomy` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×1477 (0.81) |
+|  | [`scientific_reports_10_1038_s41598_026_54932_z_fig_5_005ec6`](https://doi.org/10.1038/s41598-026-54932-z) | `physics_astronomy` | `umap_tsne_embedding` | Scientific Reports (2026) | 968×772 (1.25) |
+|  | [`scientific_reports_10_1038_s41598_026_54932_z_fig_6_7687f7`](https://doi.org/10.1038/s41598-026-54932-z) | `physics_astronomy` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×528 (2.27) |
+|  | [`scientific_reports_10_1038_s41598_026_55009_7_fig_7_f06502`](https://doi.org/10.1038/s41598-026-55009-7) | `physics_astronomy` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×1090 (1.10) |
+|  | [`scientific_reports_10_1038_s41598_026_55188_3_fig_5_f7db4b`](https://doi.org/10.1038/s41598-026-55188-3) | `physics_astronomy` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×885 (1.36) |
+|  | [`scientific_reports_10_1038_s41598_026_56678_0_fig_9_b5ceba`](https://doi.org/10.1038/s41598-026-56678-0) | `physics_astronomy` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×1184 (1.01) |
+|  | [`scientific_reports_10_1038_s41598_026_57575_2_fig_2_0eaa2c`](https://doi.org/10.1038/s41598-026-57575-2) | `physics_astronomy` | `volcano_manhattan_differential` | Scientific Reports (2026) | 890×1600 (0.56) |
+|  | [`scientific_reports_10_1038_s41598_026_59030_8_fig_3_4e64ba`](https://doi.org/10.1038/s41598-026-59030-8) | `physics_astronomy` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×594 (2.02) |
+|  | [`scientific_reports_10_1038_s41598_026_59291_3_fig_4_1ed52b`](https://doi.org/10.1038/s41598-026-59291-3) | `physics_astronomy` | `scatter_ols_marginal` | Scientific Reports (2026) | 1200×473 (2.54) |
+|  | [`scientific_reports_10_1038_s41598_026_59445_3_fig_2_da4c76`](https://doi.org/10.1038/s41598-026-59445-3) | `physics_astronomy` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×702 (1.71) |
+|  | [`scientific_reports_10_1038_s41598_026_60827_w_fig_6_8df2fa`](https://doi.org/10.1038/s41598-026-60827-w) | `physics_astronomy` | `umap_tsne_embedding` | Scientific Reports (2026) | 1115×1600 (0.70) |
+|  | [`scientific_reports_10_1038_s41598_026_60976_y_fig_1_36b1db`](https://doi.org/10.1038/s41598-026-60976-y) | `physics_astronomy` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×1417 (0.85) |
+|  | [`scientific_reports_10_1038_s41598_026_61868_x_fig_4_6c87eb`](https://doi.org/10.1038/s41598-026-61868-x) | `physics_astronomy` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×771 (1.56) |
+|  | [`scientific_reports_10_1038_s41598_026_66403_6_fig_4_b37a0d`](https://doi.org/10.1038/s41598-026-66403-6) | `physics_astronomy` | `volcano_manhattan_differential` | Scientific Reports (2026) | 1200×1061 (1.13) |
+|  | [`scientific_reports_10_1038_s41598_026_66841_2_fig_4_f55c08`](https://doi.org/10.1038/s41598-026-66841-2) | `physics_astronomy` | `pipeline_architecture_schematic` | Scientific Reports (2026) | 1200×343 (3.50) |
+|  | [`scientific_reports_10_1038_s41598_026_70106_3_fig_2_98b666`](https://doi.org/10.1038/s41598-026-70106-3) | `physics_astronomy` | `umap_tsne_embedding` | Scientific Reports (2026) | 1200×891 (1.35) |
 |  | [`npj_computational_ma_10_1038_s41524_022_00906_4_fig_2_0ad6b2`](https://doi.org/10.1038/s41524-022-00906-4) | `chemistry_materials` | `umap_tsne_embedding` | npj Computational Materials (2022) | 1200×590 (2.03) |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00805_y_fig_2_5785d4`](https://doi.org/10.1038/s41746-023-00805-y) | `ai_cs` | `umap_tsne_embedding` | npj Digital Medicine (2023) | 950×800 (1.19) |
 |  | [`npj_digital_medicine_10_1038_s41746_022_00614_9_fig_1_97d715`](https://doi.org/10.1038/s41746-022-00614-9) | `ai_cs` | `umap_tsne_embedding` | npj Digital Medicine (2022) | 712×577 (1.23) |
@@ -39,18 +220,15 @@ python -m corpus_library.fetch_library --archetype omics_umap_volcano --limit 30
 |  | [`nature_biotechnology_10_1038_s41587_023_01676_0_fig_2_6e5f01`](https://doi.org/10.1038/s41587-023-01676-0) | `life_medicine` | `umap_tsne_embedding` | Nature Biotechnology (2023) | 1200×908 (1.32) |
 |  | [`communications_chemi_10_1038_s42004_023_00825_5_fig_2_0c9122`](https://doi.org/10.1038/s42004-023-00825-5) | `chemistry_materials` | `umap_tsne_embedding` | Communications Chemistry (2023) | 1200×871 (1.38) |
 |  | [`nature_10_1038_s41586_022_05688_9_fig_1_973287`](https://doi.org/10.1038/s41586-022-05688-9) | `multidisciplinary` | `umap_tsne_embedding` | Nature (2023) | 1200×1039 (1.16) |
-|  | [`nature_immunology_10_1038_s41590_022_01327_7_fig_2_a43d12`](https://doi.org/10.1038/s41590-022-01327-7) | `life_medicine` | `umap_tsne_embedding` | Nature Immunology (2022) | 1200×1413 (0.85) |
 |  | [`nature_ecology_evolu_10_1038_s41559_023_02027_7_fig_1_523f06`](https://doi.org/10.1038/s41559-023-02027-7) | `earth_climate` | `boxplot_jitter_swarm` | Nature Ecology & Evolution (2023) | 1200×853 (1.41) |
 |  | [`nature_immunology_10_1038_s41590_023_01527_9_fig_3_e1704b`](https://doi.org/10.1038/s41590-023-01527-9) | `life_medicine` | `umap_tsne_embedding` | Nature Immunology (2023) | 1200×1188 (1.01) |
 |  | [`communications_engin_10_1038_s44172_026_00585_9_fig_1_2a5458`](https://doi.org/10.1038/s44172-026-00585-9) | `engineering_agriculture` | `geospatial_choropleth_map` | Communications Engineering (2026) | 1200×1479 (0.81) |
 |  | [`communications_earth_10_1038_s43247_025_02369_z_fig_1_67d1ff`](https://doi.org/10.1038/s43247-025-02369-z) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2025) | 1200×730 (1.64) |
 |  | [`nature_communication_10_1038_s41467_026_79549_8_fig_5_aaf760`](https://doi.org/10.1038/s41467-026-79549-8) | `multidisciplinary` | `umap_tsne_embedding` | Nature Communications (2026) | 1157×1600 (0.72) |
-|  | [`nature_medicine_10_1038_s41591_026_04738_3_fig_1_40a301`](https://doi.org/10.1038/s41591-026-04738-3) | `life_medicine` | `microscopy_histology_imaging` | Nature Medicine (2026) | 1200×1315 (0.91) |
 |  | [`npj_digital_medicine_10_1038_s41746_022_00613_w_fig_2_37ac0e`](https://doi.org/10.1038/s41746-022-00613-w) | `ai_cs` | `umap_tsne_embedding` | npj Digital Medicine (2022) | 1200×828 (1.45) |
-|  | [`nature_10_1038_s41586_022_05688_9_fig_3_bccecf`](https://doi.org/10.1038/s41586-022-05688-9) | `multidisciplinary` | `volcano_manhattan_differential` | Nature (2023) | 1200×673 (1.78) |
+|  | [`nature_10_1038_s41586_022_05688_9_fig_3_bccecf`](https://doi.org/10.1038/s41586-022-05688-9) | `multidisciplinary` | `umap_tsne_embedding` | Nature (2023) | 1200×673 (1.78) |
 |  | [`nature_communication_10_1038_s41467_022_28020_5_fig_2_bd071d`](https://doi.org/10.1038/s41467-022-28020-5) | `multidisciplinary` | `scatter_ols_marginal` | Nature Communications (2022) | 1200×915 (1.31) |
 |  | [`communications_biolo_10_1038_s42003_022_04056_7_fig_2_087f4b`](https://doi.org/10.1038/s42003-022-04056-7) | `life_medicine` | `umap_tsne_embedding` | Communications Biology (2022) | 1200×1579 (0.76) |
-|  | [`nature_immunology_10_1038_s41590_022_01327_7_fig_1_529fe8`](https://doi.org/10.1038/s41590-022-01327-7) | `life_medicine` | `umap_tsne_embedding` | Nature Immunology (2022) | 1200×1144 (1.05) |
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2607_07663_figure_2_a422af`](https://doi.org/10.48550/arxiv.2607.07663) | `ai_cs` | `umap_tsne_embedding` | arXiv (Multimodal/Agents CC-BY) (2026) | 1600×1045 (1.53) |
 |  | [`nature_10_1038_s41586_025_09064_1_fig_2_fb8d7f`](https://doi.org/10.1038/s41586-025-09064-1) | `multidisciplinary` | `geospatial_choropleth_map` | Nature (2026) | 1039×1600 (0.65) |
 |  | [`nature_genetics_10_1038_s41588_022_01024_z_fig_3_582f09`](https://doi.org/10.1038/s41588-022-01024-z) | `life_medicine` | `volcano_manhattan_differential` | Nature Genetics (2022) | 1200×906 (1.32) |
@@ -68,7 +246,7 @@ python -m corpus_library.fetch_library --archetype omics_umap_volcano --limit 30
 |  | [`npj_digital_medicine_10_1038_s41746_026_03136_w_fig_4_12eb0a`](https://doi.org/10.1038/s41746-026-03136-w) | `ai_cs` | `bubble_pareto_frontier` | npj Digital Medicine (2026) | 1200×785 (1.53) |
 |  | [`humanities_and_socia_10_1057_s41599_023_01559_4_fig_1_023663`](https://doi.org/10.1057/s41599-023-01559-4) | `econ_social` | `geospatial_choropleth_map` | Humanities and Social Sciences Communications (2023) | 1200×953 (1.26) |
 |  | [`communications_earth_10_1038_s43247_024_01495_4_fig_2_cb72c9`](https://doi.org/10.1038/s43247-024-01495-4) | `earth_climate` | `ternary_simplex_contour` | Communications Earth & Environment (2024) | 1000×645 (1.55) |
-|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2409_15790_figure_2_bf0e8f`](https://doi.org/10.48550/arxiv.2409.15790) | `ai_cs` | `bubble_pareto_frontier` | arXiv (AI/CS CC-BY) (2024) | 659×455 (1.45) |
+|  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2409_15790_figure_2_bf0e8f`](https://doi.org/10.48550/arxiv.2409.15790) | `ai_cs` | `ablation_sensitivity_grid` | arXiv (AI/CS CC-BY) (2024) | 659×455 (1.45) |
 |  | [`nature_communication_10_1038_s41467_026_76809_5_fig_2_9bcdda`](https://doi.org/10.1038/s41467-026-76809-5) | `multidisciplinary` | `raincloud_violin_distribution` | Nature Communications (2026) | 1200×666 (1.80) |
 |  | [`nature_cities_10_1038_s44284_024_00074_0_fig_1_0809be`](https://doi.org/10.1038/s44284-024-00074-0) | `econ_social` | `timeseries_ci_ribbon` | Nature Cities (2024) | 1200×526 (2.28) |
 |  | [`nature_cities_10_1038_s44284_026_00537_6_fig_1_7cb226`](https://doi.org/10.1038/s44284-026-00537-6) | `econ_social` | `geospatial_choropleth_map` | Nature Cities (2026) | 1200×839 (1.43) |
@@ -86,11 +264,11 @@ python -m corpus_library.fetch_library --archetype omics_umap_volcano --limit 30
 |  | [`nature_cities_10_1038_s44284_024_00088_8_fig_3_1f671f`](https://doi.org/10.1038/s44284-024-00088-8) | `econ_social` | `geospatial_choropleth_map` | Nature Cities (2024) | 969×1600 (0.61) |
 |  | [`atmospheric_chemistr_10_5194_acp_22_15035_2022_figure_3_4be9f1`](https://doi.org/10.5194/acp-22-15035-2022) | `earth_climate` | `ternary_simplex_contour` | Atmospheric Chemistry and Physics (2022) | 1600×660 (2.42) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02370_w_fig_3_74b9d8`](https://doi.org/10.1038/s41524-026-02370-w) | `chemistry_materials` | `molecular_crystal_structure` | npj Computational Materials (2026) | 1000×602 (1.66) |
-|  | [`communications_engin_10_1038_s44172_024_00296_z_fig_3_085eec`](https://doi.org/10.1038/s44172-024-00296-z) | `engineering_agriculture` | `ablation_sensitivity_grid` | Communications Engineering (2024) | 1200×295 (4.07) |
+|  | [`communications_engin_10_1038_s44172_024_00296_z_fig_3_085eec`](https://doi.org/10.1038/s44172-024-00296-z) | `engineering_agriculture` | `confusion_table_matrix` | Communications Engineering (2024) | 1200×295 (4.07) |
 |  | [`npj_sustainable_agri_10_1038_s44264_023_00001_1_fig_3_02742e`](https://doi.org/10.1038/s44264-023-00001-1) | `engineering_agriculture` | `network_graph_chord` | npj Sustainable Agriculture (2023) | 1200×615 (1.95) |
 |  | [`communications_chemi_10_1038_s42004_026_02038_y_fig_3_4f5940`](https://doi.org/10.1038/s42004-026-02038-y) | `chemistry_materials` | `pipeline_architecture_schematic` | Communications Chemistry (2026) | 1000×1137 (0.88) |
 |  | [`communications_earth_10_1038_s43247_026_03915_z_fig_1_32fc1a`](https://doi.org/10.1038/s43247-026-03915-z) | `earth_climate` | `scatter_ols_marginal` | Communications Earth & Environment (2026) | 1200×1184 (1.01) |
-|  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2502_07641_figure_5_16e416`](https://doi.org/10.48550/arxiv.2502.07641) | `econ_social` | `ablation_sensitivity_grid` | arXiv (Econ/Stat CC-BY) (2025) | 1600×774 (2.07) |
+|  | [`arxiv_econ_stat_cc_b_10_48550_arxiv_2502_07641_figure_5_16e416`](https://doi.org/10.48550/arxiv.2502.07641) | `econ_social` | `confusion_table_matrix` | arXiv (Econ/Stat CC-BY) (2025) | 1600×774 (2.07) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01507_4_fig_1_fa5399`](https://doi.org/10.1038/s41612-026-01507-4) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2026) | 1163×1600 (0.73) |
 |  | [`nature_climate_chang_10_1038_s41558_022_01282_z_fig_2_744c30`](https://doi.org/10.1038/s41558-022-01282-z) | `earth_climate` | `scatter_ols_marginal` | Nature Climate Change (2022) | 1200×934 (1.28) |
 |  | [`communications_engin_10_1038_s44172_026_00585_9_fig_2_d4be91`](https://doi.org/10.1038/s44172-026-00585-9) | `engineering_agriculture` | `geospatial_choropleth_map` | Communications Engineering (2026) | 1200×1479 (0.81) |

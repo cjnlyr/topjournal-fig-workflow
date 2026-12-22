@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `molecular_crystal_structure` (54 Figures)
+# Coarse Visual Archetype: `molecular_crystal_structure` (53 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype molecular_crystal_structure --limit 30 --out corpus_library/downloaded
@@ -10,7 +10,7 @@ python -m corpus_library.fetch_library --archetype molecular_crystal_structure -
 | [`life_medicine`](../by_discipline/life_medicine.md) | 6 |
 | [`ai_cs`](../by_discipline/ai_cs.md) | 6 |
 | [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 4 |
-| [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 3 |
+| [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 2 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 2 |
 | [`earth_climate`](../by_discipline/earth_climate.md) | 1 |
 
@@ -33,7 +33,6 @@ python -m corpus_library.fetch_library --archetype molecular_crystal_structure -
 |  | [`npj_computational_ma_10_1038_s41524_026_02346_w_fig_1_1998e6`](https://doi.org/10.1038/s41524-026-02346-w) | `chemistry_materials` | `molecular_crystal_structure` | npj Computational Materials (2026) | 1200×803 (1.49) |
 |  | [`nature_computational_10_1038_s43588_026_01058_x_fig_4_910a99`](https://doi.org/10.1038/s43588-026-01058-x) | `ai_cs` | `pipeline_architecture_schematic` | Nature Computational Science (2026) | 1200×664 (1.81) |
 |  | [`nature_machine_intel_10_1038_s42256_021_00438_4_fig_2_2b05dc`](https://doi.org/10.1038/s42256-021-00438-4) | `ai_cs` | `pipeline_architecture_schematic` | Nature Machine Intelligence (2022) | 1200×667 (1.80) |
-|  | [`communications_physi_10_1038_s42005_022_00881_8_fig_1_7b25c8`](https://doi.org/10.1038/s42005-022-00881-8) | `physics_astronomy` | `mechanism_pathway_diagram` | Communications Physics (2022) | 788×1600 (0.49) |
 |  | [`communications_chemi_10_1038_s42004_023_00998_z_fig_2_d9cc8c`](https://doi.org/10.1038/s42004-023-00998-z) | `chemistry_materials` | `molecular_crystal_structure` | Communications Chemistry (2023) | 1200×689 (1.74) |
 |  | [`nature_synthesis_10_1038_s44160_024_00531_7_fig_2_1aabe3`](https://doi.org/10.1038/s44160-024-00531-7) | `chemistry_materials` | `molecular_crystal_structure` | Nature Synthesis (2024) | 1057×765 (1.38) |
 |  | [`nature_materials_10_1038_s41563_022_01237_x_fig_1_29650d`](https://doi.org/10.1038/s41563-022-01237-x) | `chemistry_materials` | `mechanism_pathway_diagram` | Nature Materials (2022) | 1200×965 (1.24) |

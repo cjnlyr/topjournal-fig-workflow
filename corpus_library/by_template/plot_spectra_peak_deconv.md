@@ -1,35 +1,49 @@
-# Built-In Python Template: `plot_spectra_peak_deconv` (659 Matched Corpus Figures)
+# Built-In Python Template: `plot_spectra_peak_deconv` (799 Matched Corpus Figures)
 
 - **Import**: `from templates.extended_templates import plot_spectra_peak_deconv`
-- **Mapped Fine Archetypes**: `spectra_xrd_ftir_waveform` (483), `molecular_crystal_structure` (176)
+- **Mapped Fine Archetypes**: `spectra_xrd_ftir_waveform` (587), `molecular_crystal_structure` (212)
 ```bash
 python -m corpus_library.fetch_library --template plot_spectra_peak_deconv --limit 20 --out corpus_library/downloaded
 ```
 
 | ★ | Figure ID | Discipline | Fine Archetype | Match | Journal (Year) | AR |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| ★ | [`npj_digital_medicine_10_1038_s41746_026_03173_5_fig_4_136245`](https://doi.org/10.1038/s41746-026-03173-5) | `ai_cs` | `spectra_xrd_ftir_waveform` | `exact` | npj Digital Medicine (2026) | 0.78 |
 | ★ | [`communications_mater_10_1038_s43246_025_01019_3_fig_3_ce5890`](https://doi.org/10.1038/s43246-025-01019-3) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Materials (2026) | 0.75 |
 | ★ | [`nature_energy_10_1038_s41560_022_01078_7_fig_3_b0ca9d`](https://doi.org/10.1038/s41560-022-01078-7) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Nature Energy (2022) | 1.26 |
 | ★ | [`nature_methods_10_1038_s41592_026_03065_2_fig_1_db17f6`](https://doi.org/10.1038/s41592-026-03065-2) | `life_medicine` | `spectra_xrd_ftir_waveform` | `exact` | Nature Methods (2026) | 1.03 |
 | ★ | [`nature_communication_10_1038_s41467_026_78613_7_fig_3_60de08`](https://doi.org/10.1038/s41467-026-78613-7) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.31 |
 | ★ | [`nature_physics_10_1038_s41567_022_01857_9_fig_3_0a329e`](https://doi.org/10.1038/s41567-022-01857-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Physics (2023) | 1.38 |
 | ★ | [`communications_earth_10_1038_s43247_023_01196_4_fig_2_d55418`](https://doi.org/10.1038/s43247-023-01196-4) | `earth_climate` | `spectra_xrd_ftir_waveform` | `exact` | Communications Earth & Environment (2024) | 1.84 |
-| ★ | [`communications_psych_10_1038_s44271_025_00334_2_fig_2_eeb2ef`](https://doi.org/10.1038/s44271-025-00334-2) | `econ_social` | `spectra_xrd_ftir_waveform` | `exact` | Communications Psychology (2025) | 1.14 |
-| ★ | [`arxiv_multimodal_age_10_48550_arxiv_2509_17765_figure_2_685440`](https://doi.org/10.48550/arxiv.2509.17765) | `ai_cs` | `spectra_xrd_ftir_waveform` | `exact` | arXiv (Multimodal/Agents CC-BY) (2025) | 0.95 |
+| ★ | [`scientific_reports_10_1038_s41598_023_49290_z_fig_2_d6b5ac`](https://doi.org/10.1038/s41598-023-49290-z) | `econ_social` | `spectra_xrd_ftir_waveform` | `exact` | Scientific Reports (2023) | 1.63 |
 | ★ | [`nature_computational_10_1038_s43588_023_00526_y_fig_2_ae0274`](https://doi.org/10.1038/s43588-023-00526-y) | `ai_cs` | `molecular_crystal_structure` | `companion_composite` | Nature Computational Science (2023) | 0.83 |
 | ★ | [`nature_photonics_10_1038_s41566_023_01189_x_fig_2_250871`](https://doi.org/10.1038/s41566-023-01189-x) | `physics_astronomy` | `molecular_crystal_structure` | `companion_composite` | Nature Photonics (2023) | 0.83 |
+| ★ | [`scientific_reports_10_1038_s41598_026_41857_w_fig_6_ccb3c6`](https://doi.org/10.1038/s41598-026-41857-w) | `earth_climate` | `molecular_crystal_structure` | `companion_composite` | Scientific Reports (2026) | 0.79 |
 | ★ | [`nature_10_1038_s41586_022_04980_y_fig_1_517def`](https://doi.org/10.1038/s41586-022-04980-y) | `multidisciplinary` | `molecular_crystal_structure` | `companion_composite` | Nature (2022) | 1.95 |
 | ★ | [`nature_chemistry_10_1038_s41557_023_01165_6_fig_3_8008a2`](https://doi.org/10.1038/s41557-023-01165-6) | `chemistry_materials` | `molecular_crystal_structure` | `companion_composite` | Nature Chemistry (2023) | 1.43 |
 | ★ | [`nature_energy_10_1038_s41560_023_01405_6_fig_3_f2ee8e`](https://doi.org/10.1038/s41560-023-01405-6) | `engineering_agriculture` | `molecular_crystal_structure` | `companion_composite` | Nature Energy (2023) | 1.58 |
 | ★ | [`nature_methods_10_1038_s41592_022_01685_y_fig_3_72fee0`](https://doi.org/10.1038/s41592-022-01685-y) | `life_medicine` | `molecular_crystal_structure` | `companion_composite` | Nature Methods (2023) | 2.41 |
-|  | [`npj_digital_medicine_10_1038_s41746_026_03173_5_fig_4_136245`](https://doi.org/10.1038/s41746-026-03173-5) | `ai_cs` | `spectra_xrd_ftir_waveform` | `exact` | npj Digital Medicine (2026) | 0.78 |
+|  | [`nature_computational_10_1038_s43588_023_00568_2_fig_4_3a72f4`](https://doi.org/10.1038/s43588-023-00568-2) | `ai_cs` | `spectra_xrd_ftir_waveform` | `exact` | Nature Computational Science (2023) | 0.73 |
+|  | [`nature_computational_10_1038_s43588_022_00370_6_fig_2_2be3a8`](https://doi.org/10.1038/s43588-022-00370-6) | `ai_cs` | `spectra_xrd_ftir_waveform` | `exact` | Nature Computational Science (2022) | 2.37 |
 |  | [`nature_synthesis_10_1038_s44160_022_00167_5_fig_2_10fe64`](https://doi.org/10.1038/s44160-022-00167-5) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Synthesis (2022) | 1.34 |
+|  | [`communications_chemi_10_1038_s42004_025_01875_7_fig_5_65575f`](https://doi.org/10.1038/s42004-025-01875-7) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2026) | 1.01 |
+|  | [`npj_computational_ma_10_1038_s41524_026_02171_1_fig_2_5b1888`](https://doi.org/10.1038/s41524-026-02171-1) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | npj Computational Materials (2026) | 0.92 |
+|  | [`npj_computational_ma_10_1038_s41524_026_02171_1_fig_5_826aa9`](https://doi.org/10.1038/s41524-026-02171-1) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | npj Computational Materials (2026) | 1.08 |
+|  | [`npj_computational_ma_10_1038_s41524_026_02238_z_fig_3_e8ad2f`](https://doi.org/10.1038/s41524-026-02238-z) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | npj Computational Materials (2026) | 0.83 |
+|  | [`communications_chemi_10_1038_s42004_025_01473_7_fig_2_847478`](https://doi.org/10.1038/s42004-025-01473-7) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2025) | 1.14 |
+|  | [`communications_chemi_10_1038_s42004_025_01541_y_fig_1_d6918a`](https://doi.org/10.1038/s42004-025-01541-y) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2025) | 0.77 |
+|  | [`communications_chemi_10_1038_s42004_025_01541_y_fig_2_4c3742`](https://doi.org/10.1038/s42004-025-01541-y) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2025) | 0.75 |
+|  | [`communications_chemi_10_1038_s42004_025_01634_8_fig_4_9a4263`](https://doi.org/10.1038/s42004-025-01634-8) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2025) | 1.36 |
+|  | [`communications_chemi_10_1038_s42004_025_01634_8_fig_5_cf457f`](https://doi.org/10.1038/s42004-025-01634-8) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2025) | 2.20 |
+|  | [`communications_chemi_10_1038_s42004_025_01656_2_fig_5_580389`](https://doi.org/10.1038/s42004-025-01656-2) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2025) | 1.57 |
+|  | [`scientific_reports_10_1038_s41598_025_20035_4_fig_11_3805d0`](https://doi.org/10.1038/s41598-025-20035-4) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Scientific Reports (2025) | 1.81 |
 |  | [`communications_chemi_10_1038_s42004_026_01949_0_fig_1_f17932`](https://doi.org/10.1038/s42004-026-01949-0) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2026) | 1.42 |
 |  | [`communications_chemi_10_1038_s42004_026_01970_3_fig_1_366b4b`](https://doi.org/10.1038/s42004-026-01970-3) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2026) | 0.68 |
 |  | [`nature_catalysis_10_1038_s41929_023_01008_0_fig_3_9bd596`](https://doi.org/10.1038/s41929-023-01008-0) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Catalysis (2023) | 1.88 |
 |  | [`nature_catalysis_10_1038_s41929_024_01147_y_fig_3_b58d5a`](https://doi.org/10.1038/s41929-024-01147-y) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Catalysis (2024) | 0.75 |
 |  | [`nature_materials_10_1038_s41563_023_01580_7_fig_1_dcf836`](https://doi.org/10.1038/s41563-023-01580-7) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Materials (2023) | 1.17 |
 |  | [`nature_catalysis_10_1038_s41929_023_01008_0_fig_1_83d0bd`](https://doi.org/10.1038/s41929-023-01008-0) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Catalysis (2023) | 1.00 |
+|  | [`nature_synthesis_10_1038_s44160_022_00235_w_fig_1_b75b27`](https://doi.org/10.1038/s44160-022-00235-w) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Synthesis (2023) | 1.69 |
 |  | [`communications_mater_10_1038_s43246_026_01169_y_fig_4_9782a5`](https://doi.org/10.1038/s43246-026-01169-y) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Materials (2026) | 1.07 |
 |  | [`nature_chemistry_10_1038_s41557_023_01289_9_fig_1_91f609`](https://doi.org/10.1038/s41557-023-01289-9) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Chemistry (2023) | 1.14 |
 |  | [`nature_catalysis_10_1038_s41929_023_01005_3_fig_2_fac473`](https://doi.org/10.1038/s41929-023-01005-3) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Catalysis (2023) | 1.79 |
@@ -77,14 +91,20 @@ python -m corpus_library.fetch_library --template plot_spectra_peak_deconv --lim
 |  | [`nature_catalysis_10_1038_s41929_022_00796_1_fig_1_749f79`](https://doi.org/10.1038/s41929-022-00796-1) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Catalysis (2022) | 0.74 |
 |  | [`nature_chemistry_10_1038_s41557_023_01199_w_fig_2_14957a`](https://doi.org/10.1038/s41557-023-01199-w) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Chemistry (2023) | 1.03 |
 |  | [`nature_chemistry_10_1038_s41557_024_01476_2_fig_3_9a4563`](https://doi.org/10.1038/s41557-024-01476-2) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Chemistry (2024) | 1.15 |
+|  | [`nature_synthesis_10_1038_s44160_026_01053_0_fig_2_0e15ec`](https://doi.org/10.1038/s44160-026-01053-0) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Synthesis (2026) | 1.25 |
 |  | [`nature_materials_10_1038_s41563_021_01168_z_fig_3_110506`](https://doi.org/10.1038/s41563-021-01168-z) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Nature Materials (2022) | 1.84 |
 |  | [`communications_chemi_10_1038_s42004_021_00613_z_fig_3_1a2195`](https://doi.org/10.1038/s42004-021-00613-z) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2022) | 2.58 |
 |  | [`communications_chemi_10_1038_s42004_026_02027_1_fig_5_88a0d5`](https://doi.org/10.1038/s42004-026-02027-1) | `chemistry_materials` | `spectra_xrd_ftir_waveform` | `exact` | Communications Chemistry (2026) | 1.30 |
 |  | [`communications_earth_10_1038_s43247_024_01983_7_fig_4_8ba614`](https://doi.org/10.1038/s43247-024-01983-7) | `earth_climate` | `spectra_xrd_ftir_waveform` | `exact` | Communications Earth & Environment (2025) | 1.97 |
 |  | [`nature_geoscience_10_1038_s41561_023_01237_9_fig_2_1e808d`](https://doi.org/10.1038/s41561-023-01237-9) | `earth_climate` | `spectra_xrd_ftir_waveform` | `exact` | Nature Geoscience (2023) | 0.79 |
+|  | [`scientific_reports_10_1038_s41598_025_13942_z_fig_2_e31a87`](https://doi.org/10.1038/s41598-025-13942-z) | `econ_social` | `spectra_xrd_ftir_waveform` | `exact` | Scientific Reports (2025) | 0.82 |
 |  | [`nature_cities_10_1038_s44284_026_00474_4_fig_2_60a758`](https://doi.org/10.1038/s44284-026-00474-4) | `econ_social` | `spectra_xrd_ftir_waveform` | `exact` | Nature Cities (2026) | 0.87 |
 |  | [`communications_engin_10_1038_s44172_025_00512_4_fig_3_eb49f5`](https://doi.org/10.1038/s44172-025-00512-4) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Communications Engineering (2025) | 1.81 |
 |  | [`nature_energy_10_1038_s41560_023_01317_5_fig_2_e7b122`](https://doi.org/10.1038/s41560-023-01317-5) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Nature Energy (2023) | 0.87 |
+|  | [`communications_engin_10_1038_s44172_025_00445_y_fig_1_701c87`](https://doi.org/10.1038/s44172-025-00445-y) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Communications Engineering (2025) | 2.19 |
+|  | [`communications_engin_10_1038_s44172_025_00446_x_fig_6_2004f8`](https://doi.org/10.1038/s44172-025-00446-x) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Communications Engineering (2025) | 1.22 |
+|  | [`communications_engin_10_1038_s44172_024_00227_y_fig_5_795c9f`](https://doi.org/10.1038/s44172-024-00227-y) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Communications Engineering (2024) | 0.76 |
+|  | [`communications_engin_10_1038_s44172_024_00233_0_fig_5_7166c5`](https://doi.org/10.1038/s44172-024-00233-0) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Communications Engineering (2024) | 1.62 |
 |  | [`nature_electronics_10_1038_s41928_022_00859_y_fig_2_c2b802`](https://doi.org/10.1038/s41928-022-00859-y) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Nature Electronics (2022) | 3.37 |
 |  | [`nature_energy_10_1038_s41560_022_01059_w_fig_1_b938fd`](https://doi.org/10.1038/s41560-022-01059-w) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Nature Energy (2022) | 1.28 |
 |  | [`nature_electronics_10_1038_s41928_023_00950_y_fig_1_bc7fcb`](https://doi.org/10.1038/s41928-023-00950-y) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Nature Electronics (2023) | 0.85 |
@@ -120,6 +140,8 @@ python -m corpus_library.fetch_library --template plot_spectra_peak_deconv --lim
 |  | [`nature_food_10_1038_s43016_026_01295_3_fig_2_2178c6`](https://doi.org/10.1038/s43016-026-01295-3) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Nature Food (2026) | 1.21 |
 |  | [`nature_electronics_10_1038_s41928_022_00911_x_fig_3_6516b8`](https://doi.org/10.1038/s41928-022-00911-x) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Nature Electronics (2023) | 0.92 |
 |  | [`nature_electronics_10_1038_s41928_022_00712_2_fig_2_98116b`](https://doi.org/10.1038/s41928-022-00712-2) | `engineering_agriculture` | `spectra_xrd_ftir_waveform` | `exact` | Nature Electronics (2022) | 1.74 |
+|  | [`nature_methods_10_1038_s41592_026_03025_w_fig_4_b5fc26`](https://doi.org/10.1038/s41592-026-03025-w) | `life_medicine` | `spectra_xrd_ftir_waveform` | `exact` | Nature Methods (2026) | 0.82 |
+|  | [`nature_methods_10_1038_s41592_021_01277_2_fig_3_21d66e`](https://doi.org/10.1038/s41592-021-01277-2) | `life_medicine` | `spectra_xrd_ftir_waveform` | `exact` | Nature Methods (2021) | 1.51 |
 |  | [`nature_methods_10_1038_s41592_026_03065_2_fig_2_35c42c`](https://doi.org/10.1038/s41592-026-03065-2) | `life_medicine` | `spectra_xrd_ftir_waveform` | `exact` | Nature Methods (2026) | 0.73 |
 |  | [`nature_genetics_10_1038_s41588_022_01043_w_fig_3_3b8eaa`](https://doi.org/10.1038/s41588-022-01043-w) | `life_medicine` | `spectra_xrd_ftir_waveform` | `exact` | Nature Genetics (2022) | 1.29 |
 |  | [`nature_neuroscience_10_1038_s41593_023_01316_5_fig_2_6576ef`](https://doi.org/10.1038/s41593-023-01316-5) | `life_medicine` | `spectra_xrd_ftir_waveform` | `exact` | Nature Neuroscience (2023) | 1.22 |
@@ -127,6 +149,11 @@ python -m corpus_library.fetch_library --template plot_spectra_peak_deconv --lim
 |  | [`nature_biotechnology_10_1038_s41587_022_01278_2_fig_1_018835`](https://doi.org/10.1038/s41587-022-01278-2) | `life_medicine` | `spectra_xrd_ftir_waveform` | `exact` | Nature Biotechnology (2022) | 0.67 |
 |  | [`nature_genetics_10_1038_s41588_022_01043_w_fig_2_54803a`](https://doi.org/10.1038/s41588-022-01043-w) | `life_medicine` | `spectra_xrd_ftir_waveform` | `exact` | Nature Genetics (2022) | 2.46 |
 |  | [`nature_methods_10_1038_s41592_026_03301_9_fig_1_dbc090`](https://doi.org/10.1038/s41592-026-03301-9) | `life_medicine` | `spectra_xrd_ftir_waveform` | `exact` | Nature Methods (2026) | 1.72 |
+|  | [`nature_10_1038_s41586_026_10821_z_fig_3_2be8d5`](https://doi.org/10.1038/s41586-026-10821-z) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature (2026) | 1.57 |
+|  | [`nature_10_1038_s41586_026_11046_w_fig_2_8ae00a`](https://doi.org/10.1038/s41586-026-11046-w) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature (2026) | 0.65 |
+|  | [`nature_communication_10_1038_s41467_026_77751_2_fig_3_003de8`](https://doi.org/10.1038/s41467-026-77751-2) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 0.74 |
+|  | [`nature_communication_10_1038_s41467_026_77802_8_fig_2_6935e3`](https://doi.org/10.1038/s41467-026-77802-8) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.06 |
+|  | [`nature_communication_10_1038_s41467_026_79167_4_fig_1_52af40`](https://doi.org/10.1038/s41467-026-79167-4) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.07 |
 |  | [`nature_communication_10_1038_s41467_026_78410_2_fig_2_1f0475`](https://doi.org/10.1038/s41467-026-78410-2) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 0.90 |
 |  | [`nature_communication_10_1038_s41467_023_35828_2_fig_1_3463af`](https://doi.org/10.1038/s41467-023-35828-2) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2023) | 1.25 |
 |  | [`nature_10_1038_s41586_023_06415_8_fig_2_3af3e1`](https://doi.org/10.1038/s41586-023-06415-8) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature (2023) | 1.05 |
@@ -141,8 +168,20 @@ python -m corpus_library.fetch_library --template plot_spectra_peak_deconv --lim
 |  | [`nature_10_1038_s41586_022_05473_8_fig_3_0923b7`](https://doi.org/10.1038/s41586-022-05473-8) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature (2023) | 1.14 |
 |  | [`nature_communication_10_1038_s41467_026_78464_2_fig_2_e6653a`](https://doi.org/10.1038/s41467-026-78464-2) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.26 |
 |  | [`nature_communication_10_1038_s41467_026_79376_x_fig_3_5c8aaf`](https://doi.org/10.1038/s41467-026-79376-x) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 0.92 |
+|  | [`nature_10_1038_s41586_022_05644_7_fig_1_a7e5c9`](https://doi.org/10.1038/s41586-022-05644-7) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature (2023) | 2.23 |
 |  | [`nature_communication_10_1038_s41467_026_78352_9_fig_2_dd6d9e`](https://doi.org/10.1038/s41467-026-78352-9) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 2.41 |
 |  | [`nature_10_1038_s41586_023_06832_9_fig_3_364a06`](https://doi.org/10.1038/s41586-023-06832-9) | `multidisciplinary` | `spectra_xrd_ftir_waveform` | `exact` | Nature (2024) | 1.84 |
+|  | [`nature_communication_10_1038_s41467_026_74573_0_fig_2_604828`](https://doi.org/10.1038/s41467-026-74573-0) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.34 |
+|  | [`nature_communication_10_1038_s41467_026_74936_7_fig_4_e228f9`](https://doi.org/10.1038/s41467-026-74936-7) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.90 |
+|  | [`nature_communication_10_1038_s41467_026_75018_4_fig_4_e7e613`](https://doi.org/10.1038/s41467-026-75018-4) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.60 |
+|  | [`nature_communication_10_1038_s41467_026_75048_y_fig_5_4fb366`](https://doi.org/10.1038/s41467-026-75048-y) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.08 |
+|  | [`nature_communication_10_1038_s41467_026_75781_4_fig_4_7453e0`](https://doi.org/10.1038/s41467-026-75781-4) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.25 |
+|  | [`nature_communication_10_1038_s41467_026_77430_2_fig_7_662b8a`](https://doi.org/10.1038/s41467-026-77430-2) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 0.87 |
+|  | [`nature_communication_10_1038_s41467_026_77624_8_fig_3_0f80d0`](https://doi.org/10.1038/s41467-026-77624-8) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.03 |
+|  | [`nature_communication_10_1038_s41467_026_79476_8_fig_3_f6c194`](https://doi.org/10.1038/s41467-026-79476-8) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.07 |
+|  | [`scientific_reports_10_1038_s41598_026_57327_2_fig_3_b4b180`](https://doi.org/10.1038/s41598-026-57327-2) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Scientific Reports (2026) | 1.57 |
+|  | [`scientific_reports_10_1038_s41598_026_57447_9_fig_16_e46aa2`](https://doi.org/10.1038/s41598-026-57447-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Scientific Reports (2026) | 1.85 |
+|  | [`scientific_reports_10_1038_s41598_026_57447_9_fig_7_e539c1`](https://doi.org/10.1038/s41598-026-57447-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Scientific Reports (2026) | 1.02 |
 |  | [`nature_photonics_10_1038_s41566_023_01244_7_fig_2_11423e`](https://doi.org/10.1038/s41566-023-01244-7) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2023) | 1.12 |
 |  | [`nature_physics_10_1038_s41567_022_01541_y_fig_1_8fae48`](https://doi.org/10.1038/s41567-022-01541-y) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Physics (2022) | 1.42 |
 |  | [`nature_communication_10_1038_s41467_026_78960_5_fig_1_c06ba7`](https://doi.org/10.1038/s41467-026-78960-5) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 0.97 |
@@ -168,45 +207,6 @@ python -m corpus_library.fetch_library --template plot_spectra_peak_deconv --lim
 |  | [`communications_physi_10_1038_s42005_026_02943_7_fig_1_67b3fa`](https://doi.org/10.1038/s42005-026-02943-7) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2026) | 3.85 |
 |  | [`nature_communication_10_1038_s41467_026_79021_7_fig_4_def511`](https://doi.org/10.1038/s41467-026-79021-7) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 2.91 |
 |  | [`nature_photonics_10_1038_s41566_022_01024_9_fig_1_4865cb`](https://doi.org/10.1038/s41566-022-01024-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2022) | 1.88 |
-|  | [`nature_communication_10_1038_s41467_026_77617_7_fig_1_2161e3`](https://doi.org/10.1038/s41467-026-77617-7) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 2.25 |
 |  | [`nature_photonics_10_1038_s41566_025_01791_1_fig_3_b8b39f`](https://doi.org/10.1038/s41566-025-01791-1) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2025) | 1.92 |
-|  | [`nature_communication_10_1038_s41467_026_78660_0_fig_5_82d93b`](https://doi.org/10.1038/s41467-026-78660-0) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 0.91 |
-|  | [`communications_physi_10_1038_s42005_024_01838_9_fig_2_719d93`](https://doi.org/10.1038/s42005-024-01838-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2024) | 1.88 |
-|  | [`nature_photonics_10_1038_s41566_023_01280_3_fig_3_66ac5a`](https://doi.org/10.1038/s41566-023-01280-3) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2023) | 1.07 |
-|  | [`nature_photonics_10_1038_s41566_023_01158_4_fig_3_25c939`](https://doi.org/10.1038/s41566-023-01158-4) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2023) | 1.03 |
-|  | [`nature_astronomy_10_1038_s41550_023_02153_z_fig_2_b007a4`](https://doi.org/10.1038/s41550-023-02153-z) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Astronomy (2024) | 3.31 |
-|  | [`nature_communication_10_1038_s41467_026_78164_x_fig_4_f3e5c5`](https://doi.org/10.1038/s41467-026-78164-x) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 2.86 |
-|  | [`nature_communication_10_1038_s41467_026_78740_1_fig_2_77db51`](https://doi.org/10.1038/s41467-026-78740-1) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.46 |
-|  | [`nature_photonics_10_1038_s41566_023_01189_x_fig_3_50f51c`](https://doi.org/10.1038/s41566-023-01189-x) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2023) | 1.50 |
-|  | [`nature_photonics_10_1038_s41566_022_01141_5_fig_2_eb9023`](https://doi.org/10.1038/s41566-022-01141-5) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2023) | 1.76 |
-|  | [`nature_physics_10_1038_s41567_023_01948_1_fig_1_1a8c7c`](https://doi.org/10.1038/s41567-023-01948-1) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Physics (2023) | 2.29 |
-|  | [`communications_physi_10_1038_s42005_023_01137_9_fig_2_1d00af`](https://doi.org/10.1038/s42005-023-01137-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2023) | 1.32 |
-|  | [`communications_physi_10_1038_s42005_026_02665_w_fig_2_e543e5`](https://doi.org/10.1038/s42005-026-02665-w) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2026) | 1.81 |
-|  | [`nature_photonics_10_1038_s41566_023_01158_4_fig_2_eaf569`](https://doi.org/10.1038/s41566-023-01158-4) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2023) | 1.37 |
-|  | [`communications_physi_10_1038_s42005_026_02665_w_fig_3_a79338`](https://doi.org/10.1038/s42005-026-02665-w) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2026) | 1.86 |
-|  | [`nature_astronomy_10_1038_s41550_022_01745_5_fig_3_c19da7`](https://doi.org/10.1038/s41550-022-01745-5) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Astronomy (2022) | 0.91 |
-|  | [`nature_physics_10_1038_s41567_024_02659_x_fig_2_4f8d3a`](https://doi.org/10.1038/s41567-024-02659-x) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Physics (2024) | 2.88 |
-|  | [`nature_communication_10_1038_s41467_026_78940_9_fig_1_848822`](https://doi.org/10.1038/s41467-026-78940-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.61 |
-|  | [`communications_physi_10_1038_s42005_023_01130_2_fig_3_ec1781`](https://doi.org/10.1038/s42005-023-01130-2) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2023) | 1.08 |
-|  | [`communications_physi_10_1038_s42005_023_01372_0_fig_2_f51124`](https://doi.org/10.1038/s42005-023-01372-0) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2023) | 1.32 |
-|  | [`communications_physi_10_1038_s42005_025_02180_4_fig_2_9d8c73`](https://doi.org/10.1038/s42005-025-02180-4) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2025) | 1.41 |
-|  | [`nature_photonics_10_1038_s41566_023_01351_5_fig_1_61689d`](https://doi.org/10.1038/s41566-023-01351-5) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2024) | 1.86 |
-|  | [`nature_communication_10_1038_s41467_026_79538_x_fig_5_fcfc9a`](https://doi.org/10.1038/s41467-026-79538-x) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.50 |
-|  | [`nature_physics_10_1038_s41567_024_02754_z_fig_2_afd9e0`](https://doi.org/10.1038/s41567-024-02754-z) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Physics (2025) | 1.12 |
-|  | [`nature_communication_10_1038_s41467_026_78107_6_fig_5_4e2df1`](https://doi.org/10.1038/s41467-026-78107-6) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 2.34 |
-|  | [`communications_physi_10_1038_s42005_026_02939_3_fig_1_31c90b`](https://doi.org/10.1038/s42005-026-02939-3) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2026) | 1.76 |
-|  | [`nature_photonics_10_1038_s41566_022_01024_9_fig_2_262c33`](https://doi.org/10.1038/s41566-022-01024-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Photonics (2022) | 1.38 |
-|  | [`nature_communication_10_1038_s41467_026_78519_4_fig_2_73405c`](https://doi.org/10.1038/s41467-026-78519-4) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.53 |
-|  | [`nature_communication_10_1038_s41467_026_78164_x_fig_2_2d280d`](https://doi.org/10.1038/s41467-026-78164-x) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.86 |
-|  | [`communications_physi_10_1038_s42005_025_02456_9_fig_3_86678e`](https://doi.org/10.1038/s42005-025-02456-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2026) | 1.59 |
-|  | [`nature_communication_10_1038_s41467_026_78194_5_fig_5_7f7676`](https://doi.org/10.1038/s41467-026-78194-5) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.36 |
-|  | [`nature_communication_10_1038_s41467_026_78940_9_fig_2_b304ac`](https://doi.org/10.1038/s41467-026-78940-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.35 |
-|  | [`nature_communication_10_1038_s41467_026_78519_4_fig_3_9fd0b6`](https://doi.org/10.1038/s41467-026-78519-4) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 1.46 |
-|  | [`nature_communication_10_1038_s41467_026_78660_0_fig_2_0661aa`](https://doi.org/10.1038/s41467-026-78660-0) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 0.88 |
-|  | [`nature_astronomy_10_1038_s41550_024_02472_9_fig_2_5465e7`](https://doi.org/10.1038/s41550-024-02472-9) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Astronomy (2025) | 0.84 |
-|  | [`nature_communication_10_1038_s41467_026_78518_5_fig_3_cc51d8`](https://doi.org/10.1038/s41467-026-78518-5) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Communications (2026) | 3.96 |
-|  | [`communications_physi_10_1038_s42005_025_02039_8_fig_2_7faf9b`](https://doi.org/10.1038/s42005-025-02039-8) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Communications Physics (2025) | 0.83 |
-|  | [`nature_physics_10_1038_s41567_022_01512_3_fig_3_ccd4a5`](https://doi.org/10.1038/s41567-022-01512-3) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Physics (2022) | 1.48 |
-|  | [`nature_physics_10_1038_s41567_022_01790_x_fig_2_cc1532`](https://doi.org/10.1038/s41567-022-01790-x) | `physics_astronomy` | `spectra_xrd_ftir_waveform` | `exact` | Nature Physics (2022) | 0.98 |
 
-> Showing top 200 of 659 figures; all 659 are indexed in `catalog_index.json`.
+> Showing top 200 of 799 figures; all 799 are indexed in `catalog_index.json`.

@@ -1,0 +1,73 @@
+# Benchmarks, Critic Training & Audit Records
+
+This page collects detailed engineering metrics, training curves, and reproducible stress-test records moved out of the main [`README.md`](../README.md) so the front page stays concise and practical.
+
+> **Important Caveat**: All automated Critic scores (`0–100`) are **internal rule + neural consistency metrics** trained against this repository's CC-BY corpus and synthetic/scripted degradations. They do **not** represent journal peer-review verdicts and do **not** detect statistical mistakes (e.g., wrong hypothesis tests, SD vs. SEM mislabeling, or cherry-picked baselines).
+
+---
+
+## 1. Local & Cloud Critic Models (`V4` vs `V3`)
+
+Trained on **Google Colab Pro+ NVIDIA L4 (`1.71` compute units)** using a strict DOI-disjoint and pair-disjoint 80/20 split across **`18,080` total samples** (`8,000` CC-BY figures + `8,000` 6-axis controlled degradations + `800` symmetric dual-scale Matplotlib pairs + `240` native 300-DPI wide pairs across **4 distinct layout families**: trajectory+bar, ROC/PR/calibration, heatmap+grouped bar, and 3-stage workflow+gains). Color defect cross-entropy loss was upweighted `1.45×`.
+
+| Model | Training Data | Holdout ROC-AUC | Journal Pair | Real-MPL Pair | Wide 300-DPI Pair | 7-Class Acc / Macro-F1 | Latency / Fig |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Tier-1 · Deterministic + PyMuPDF** | Zero-training rules | — | — | `8/8` flawed caught, `0/8` FP | — | — | `~15 ms` (CPU) |
+| **Tier-2A · 48d Pixel Critic V3** (`118 KB` `.npz`) | `12,800` (`v0.3`) | `0.9718` | `98.59%` | `100.0%` | `100.0%` (`100.0` vs `43.7`) | `91.92% / 0.9097` | `<10 ms` (NumPy) |
+| **Tier-2A · 48d Pixel Critic V4** (`118 KB` `.npz`, bundled) | `18,080` (`v0.4`) | **`0.9719`** | `98.55%` | `100.0%` | **`100.0%` (`100.0` vs `42.5`)** | **`92.15% / 0.9126`** | `<10 ms` (NumPy) |
+| **Tier-2B · SigLIP-SO400M Fusion V3** | `12,800` (`v0.3`) | `0.9879` | `99.38%` | `100.0%` | `100.0%` (`100.0` vs `45.3`) | `96.06% / 0.9587` | `~120 ms` (GPU) |
+| **Tier-2B · SigLIP-SO400M Fusion V4** | `18,080` (`v0.4`) | **`0.9896`** | `99.37%` | `100.0%` | **`100.0%` (`100.0` vs `45.1`)** | `95.74% / 0.9530` | `~120 ms` (GPU) |
+| **Tier-3 · Optional Visual Jev 4B** (`zero-shot`) | 96 held-out (`v0.2`) | `0.9819` | — | `100.0%` (`32/32`) | — | — | `0.45 s` (L4) |
+
+- **NumPy `.npz` vs PyTorch `.pt` parity (V4)**: `max_diff = 1.565e-05` (`< 1e-4` gate).
+- **Color defect recall (Tier-2B, V3 → V4)**: `85% → 89%` (`+4 pts`).
+- Per-class recall (V4 Fusion): `Clean 96%`, `Canvas 99%`, `Color 89%`, `Blur/Font 100%`, `Clip/Col 92%`, `Aspect/Leg 92%`, `Contrast/Toy 98%`.
+- Exact machine-readable metrics: [`registry/critic_metrics_v04.json`](../registry/critic_metrics_v04.json).
+
+![V4 Multi-Layout Critic ROC, Separation and Defect Recall](samples/critic_benchmark_curves_v04.png)
+
+![Zero-Shot Visual Jev 4B Benchmark](samples/visual_jev_4b_benchmark.png)
+
+---
+
+## 2. Built-In Template Gallery Verification (50 Templates)
+
+All 50 built-in templates were rendered from synthetic data, checked by the local Tier-1 + Tier-2A Critic (`0` text collisions, `0` box/bar overflows, `0` `DejaVu` fallbacks), and visually inspected:
+
+- **Core 6** (`templates/topjournal_styles.py`): `6/6 PASS` (V4 Critic mean `99.9/100`; Forest+Waterfall L2 rose from `85.9` on V3 to `98.9` on V4).
+- **V4.0 `#7–#18`** (`templates/extended_templates.py`): `12/12 PASS` (V3 mean `99.1/100`).
+- **V4.1 `#19–#30`** (`templates/extended_templates_v4b.py`): `12/12 PASS` (V3 mean `99.9/100`).
+- **V5.0 `#31–#50`** (`templates/extended_templates_v5.py`): `20/20 PASS` (V3 mean `99.0/100`).
+- **Multi-Panel Composer `2×2` demo** (`workflow/panel_composer.py`): `PASS 91.2` (`L1 = 100.0`).
+- **3-Round Battle Test** (`battle_test/run_battle_test.py` on real discipline DNA CSV, V4 Critic): `R0 = 53.8 [FAIL]` → `R1 = 91.2 [PASS]` (raw L2 `70.4`, transparently flagged AR-guard) → `R2 = 100.0 [PASS]` (`p_clean = 0.982`).
+
+---
+
+## 3. Reproducible Stress-Test Suites (`tests/`)
+
+```bash
+python -u tests/stress_audit_400.py --batch all
+python -u tests/stress_audit_wave3.py --batch all
+python -u tests/stress_audit_v4.py
+```
+
+| Suite | Scope | Verified Result | Notes |
+| :--- | :---: | :---: | :--- |
+| `tests/stress_audit_100.py` | `R001–R120` (4 batches) | `120/120` (after fixes; baseline was `84/120`) | Adverse distributions, Linux fonts, CJK labels, Critic FP/FN checks |
+| `tests/stress_audit_320.py` | `R121–R320` (4 batches) | `200/200` (baseline `246/320` combined) | `N=1` edge cases, fuzzing, hostile CSV/GB18030/JSON, rotated OBB |
+| `tests/stress_audit_400.py` | `R321–R400` (Batch 9) | `80/80` (Ubuntu + Windows CI) | Nested multi-table JSON, box/narrow-bar overflow, high-pastel contrast |
+| `tests/stress_audit_wave3.py` | `R401–R560` (Batches 10–12) | `160/160` | Subprocess CLIs, non-ASCII paths, corrupt ledger/PDF, `I;16`/CMYK modes |
+| `tests/stress_audit_v4.py` | `V4-01..V4-24` | `24/24` (Ubuntu + Windows CI) | Extended templates, NaN guards, `cp1252` console safety, Origin handoff |
+
+Note: Cross-OS GitHub Actions CI (`ubuntu-latest` + `windows-latest` × Python `3.11` / `3.12`) caught two real bugs invisible on local Windows Anaconda: `cp1252` stdout `UnicodeEncodeError` on `★` and taller `Noto Sans CJK SC` bounding boxes in `R326` on Ubuntu. Both were fixed and verified green.
+
+---
+
+## 4. Corpus Scope, Visual DNA & Licensing
+
+See [`DATA_CARD.md`](../DATA_CARD.md) and [`NOTICE.md`](../NOTICE.md) for full details on:
+- Open-access publisher skew (Springer Nature / Nature Portfolio, Copernicus EGU, PLOS, CC-BY arXiv; no closed-access *Science*/*Cell*/*PNAS*/*NEJM*/*Lancet*/*IEEE*/*ACM*)
+- Per-figure third-party copyright audit (`259` flagged items purged across Passes 1–3 — stock photos, reprinted panels, `CC-BY-NC`/`SA`, `Chicago`/`Yale Face Database`, `Photo credit`/`Illustration by`/`courtesy of`, proprietary `Google`/`Maxar`/`Esri` basemaps, `BioRender.com` gray-zone icons — and replaced with native statistical figures; enforced in CI)
+- Mandatory `CC-BY-4.0 §3` derivative thumbnail modification disclosure and takedown policy.
+
+![Empirical Archetypes Across 8 Disciplines](samples/discipline_archetype_heatmap.png)
