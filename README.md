@@ -21,7 +21,7 @@
   - [Engine C · 6 Curated & Invented Composite Styles (`templates/topjournal_styles.py`)](#engine-c--6-curated--invented-composite-styles-templatestopjournal_stylespy)
   - [Engine D · 3-Tier Hybrid Critic & Live `Visual Jev 4B` Benchmark (`critic/`)](#engine-d--3-tier-hybrid-critic--live-visual-jev-4b-benchmark-critic)
   - [Engine E · Closed-Loop Controller & 3-Round Battle Test (`workflow/modex_loop.py`)](#engine-e--closed-loop-controller--3-round-battle-test-workflowmodex_looppy)
-- [4. Hardening & Multi-Cycle 400-Round Adversarial Audit](#4-hardening--multi-cycle-400-round-adversarial-audit)
+- [4. Hardening & Multi-Cycle 560-Round Adversarial Audit](#4-hardening--multi-cycle-560-round-adversarial-audit)
 - [5. Quickstart, CLI & Python API](#5-quickstart-cli--python-api)
 - [6. Portable Self-Contained AI Agent Skill](#6-portable-self-contained-ai-agent-skill)
 - [7. Repository Structure & Cloud Colab Pipeline](#7-repository-structure--cloud-colab-pipeline)
