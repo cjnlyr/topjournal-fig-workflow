@@ -1,4 +1,4 @@
-# Coarse Visual Archetype: `geospatial_map` (248 Figures)
+# Coarse Visual Archetype: `geospatial_map` (265 Figures)
 
 ```bash
 python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --out corpus_library/downloaded
@@ -6,13 +6,12 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 
 | Discipline | Count |
 | :--- | :---: |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 139 |
-| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 44 |
-| [`econ_social`](../by_discipline/econ_social.md) | 35 |
-| [`life_medicine`](../by_discipline/life_medicine.md) | 11 |
-| [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 10 |
-| [`ai_cs`](../by_discipline/ai_cs.md) | 6 |
-| [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 2 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 144 |
+| [`econ_social`](../by_discipline/econ_social.md) | 45 |
+| [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 45 |
+| [`life_medicine`](../by_discipline/life_medicine.md) | 12 |
+| [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 11 |
+| [`ai_cs`](../by_discipline/ai_cs.md) | 7 |
 | [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 1 |
 
 | ★ | Figure ID | Discipline | Fine Sub-Type | Journal (Year) | Size (AR) |
@@ -21,36 +20,10 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 | ★ | [`nature_machine_intel_10_1038_s42256_024_00878_8_fig_3_b063f1`](https://doi.org/10.1038/s42256-024-00878-8) | `ai_cs` | `heatmap_correlation_matrix` | Nature Machine Intelligence (2024) | 1200×671 (1.79) |
 | ★ | [`communications_biolo_10_1038_s42003_022_03638_9_fig_3_b3b6d1`](https://doi.org/10.1038/s42003-022-03638-9) | `life_medicine` | `geospatial_choropleth_map` | Communications Biology (2022) | 1200×1086 (1.10) |
 | ★ | [`nature_climate_chang_10_1038_s41558_022_01403_8_fig_2_031601`](https://doi.org/10.1038/s41558-022-01403-8) | `earth_climate` | `timeseries_ci_ribbon` | Nature Climate Change (2022) | 1200×872 (1.38) |
+| ★ | [`nature_food_10_1038_s43016_025_01135_w_fig_5_3ddebc`](https://doi.org/10.1038/s43016-025-01135-w) | `engineering_agriculture` | `grouped_stacked_benchmark_bar` | Nature Food (2025) | 1200×936 (1.28) |
 | ★ | [`nature_10_1038_s41586_026_11199_8_fig_2_6bcb98`](https://doi.org/10.1038/s41586-026-11199-8) | `multidisciplinary` | `geospatial_choropleth_map` | Nature (2026) | 1200×852 (1.41) |
-| ★ | [`nature_water_10_1038_s44221_024_00367_7_fig_3_e14570`](https://doi.org/10.1038/s44221-024-00367-7) | `engineering_agriculture` | `timeseries_ci_ribbon` | Nature Water (2025) | 1200×1040 (1.15) |
-|  | [`scientific_reports_10_1038_s41598_025_26400_7_fig_1_0a58eb`](https://doi.org/10.1038/s41598-025-26400-7) | `chemistry_materials` | `geospatial_choropleth_map` | Scientific Reports (2025) | 1200×767 (1.56) |
-|  | [`scientific_reports_10_1038_s41598_026_51564_1_fig_17_2b416d`](https://doi.org/10.1038/s41598-026-51564-1) | `chemistry_materials` | `polar_radar_circos` | Scientific Reports (2026) | 965×1497 (0.65) |
-|  | [`communications_earth_10_1038_s43247_026_03818_z_fig_1_395928`](https://doi.org/10.1038/s43247-026-03818-z) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 1200×1135 (1.06) |
-|  | [`communications_earth_10_1038_s43247_026_03925_x_fig_1_2dac36`](https://doi.org/10.1038/s43247-026-03925-x) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 1200×834 (1.44) |
-|  | [`communications_earth_10_1038_s43247_026_03930_0_fig_3_8e21f8`](https://doi.org/10.1038/s43247-026-03930-0) | `earth_climate` | `microscopy_histology_imaging` | Communications Earth & Environment (2026) | 1200×944 (1.27) |
-|  | [`earth_system_science_10_5194_essd_18_6763_2026_figure_1_cb5feb`](https://doi.org/10.5194/essd-18-6763-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1600×698 (2.29) |
-|  | [`earth_system_science_10_5194_essd_18_7043_2026_figure_2_c14858`](https://doi.org/10.5194/essd-18-7043-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1600×1146 (1.40) |
-|  | [`earth_system_science_10_5194_essd_18_7645_2026_figure_6_4bc403`](https://doi.org/10.5194/essd-18-7645-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1070×1506 (0.71) |
-|  | [`earth_system_science_10_5194_essd_18_7981_2026_figure_4_8da0d5`](https://doi.org/10.5194/essd-18-7981-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1600×837 (1.91) |
-|  | [`earth_system_science_10_5194_essd_18_9269_2026_figure_1_0535a3`](https://doi.org/10.5194/essd-18-9269-2026) | `earth_climate` | `spectra_xrd_ftir_waveform` | Earth System Science Data (2026) | 1600×849 (1.89) |
-|  | [`hydrology_and_earth__10_5194_hess_30_5297_2026_figure_4_7c3915`](https://doi.org/10.5194/hess-30-5297-2026) | `earth_climate` | `timeseries_ci_ribbon` | Hydrology and Earth System Sciences (2026) | 1600×814 (1.97) |
-|  | [`hydrology_and_earth__10_5194_hess_30_5491_2026_figure_2_013a92`](https://doi.org/10.5194/hess-30-5491-2026) | `earth_climate` | `network_graph_chord` | Hydrology and Earth System Sciences (2026) | 747×517 (1.45) |
-|  | [`hydrology_and_earth__10_5194_hess_30_5571_2026_figure_5_7c4b7a`](https://doi.org/10.5194/hess-30-5571-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×1378 (1.16) |
-|  | [`hydrology_and_earth__10_5194_hess_30_5685_2026_figure_3_5b107f`](https://doi.org/10.5194/hess-30-5685-2026) | `earth_climate` | `timeseries_ci_ribbon` | Hydrology and Earth System Sciences (2026) | 1600×903 (1.77) |
-|  | [`hydrology_and_earth__10_5194_hess_30_5833_2026_figure_1_d8143c`](https://doi.org/10.5194/hess-30-5833-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×927 (1.73) |
-|  | [`hydrology_and_earth__10_5194_hess_30_6821_2026_figure_1_2b925b`](https://doi.org/10.5194/hess-30-6821-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×1133 (1.41) |
-|  | [`hydrology_and_earth__10_5194_hess_30_7377_2026_figure_4_445e34`](https://doi.org/10.5194/hess-30-7377-2026) | `earth_climate` | `ternary_simplex_contour` | Hydrology and Earth System Sciences (2026) | 1600×1252 (1.28) |
-|  | [`hydrology_and_earth__10_5194_hess_30_7571_2026_figure_1_13b473`](https://doi.org/10.5194/hess-30-7571-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×1173 (1.36) |
-|  | [`hydrology_and_earth__10_5194_hess_30_7571_2026_figure_2_bf56eb`](https://doi.org/10.5194/hess-30-7571-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×471 (3.40) |
-|  | [`hydrology_and_earth__10_5194_hess_30_7601_2026_figure_1_a243e1`](https://doi.org/10.5194/hess-30-7601-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×1012 (1.58) |
-|  | [`scientific_reports_10_1038_s41598_025_98990_1_fig_1_d3ee28`](https://doi.org/10.1038/s41598-025-98990-1) | `econ_social` | `geospatial_choropleth_map` | Scientific Reports (2025) | 1200×558 (2.15) |
-|  | [`scientific_reports_10_1038_s41598_026_56847_1_fig_4_0e954a`](https://doi.org/10.1038/s41598-026-56847-1) | `econ_social` | `timeseries_ci_ribbon` | Scientific Reports (2026) | 1020×1020 (1.00) |
-|  | [`communications_engin_10_1038_s44172_026_00614_7_fig_2_148592`](https://doi.org/10.1038/s44172-026-00614-7) | `engineering_agriculture` | `geospatial_choropleth_map` | Communications Engineering (2026) | 1200×520 (2.31) |
-|  | [`scientific_reports_10_1038_s41598_026_60792_4_fig_2_bb2fbf`](https://doi.org/10.1038/s41598-026-60792-4) | `engineering_agriculture` | `geospatial_choropleth_map` | Scientific Reports (2026) | 1200×845 (1.42) |
-|  | [`nature_communication_10_1038_s41467_026_76433_3_fig_1_d044ea`](https://doi.org/10.1038/s41467-026-76433-3) | `multidisciplinary` | `geospatial_choropleth_map` | Nature Communications (2026) | 1200×1191 (1.01) |
-|  | [`nature_communication_10_1038_s41467_026_78689_1_fig_1_7238e9`](https://doi.org/10.1038/s41467-026-78689-1) | `multidisciplinary` | `geospatial_choropleth_map` | Nature Communications (2026) | 1200×1463 (0.82) |
-|  | [`nature_communication_10_1038_s41467_026_79886_8_fig_3_79d47a`](https://doi.org/10.1038/s41467-026-79886-8) | `multidisciplinary` | `geospatial_choropleth_map` | Nature Communications (2026) | 1200×1361 (0.88) |
 |  | [`nature_cities_10_1038_s44284_026_00498_w_fig_2_7a78be`](https://doi.org/10.1038/s44284-026-00498-w) | `econ_social` | `geospatial_choropleth_map` | Nature Cities (2026) | 1200×859 (1.40) |
+|  | [`scientific_reports_10_1038_s41598_023_49853_0_fig_1_18d6d1`](https://doi.org/10.1038/s41598-023-49853-0) | `econ_social` | `event_study_did_trajectory` | Scientific Reports (2023) | 1200×445 (2.70) |
 |  | [`nature_water_10_1038_s44221_024_00206_9_fig_1_7077c0`](https://doi.org/10.1038/s44221-024-00206-9) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Water (2024) | 1200×621 (1.93) |
 |  | [`npj_sustainable_agri_10_1038_s44264_023_00002_0_fig_2_f80abe`](https://doi.org/10.1038/s44264-023-00002-0) | `engineering_agriculture` | `geospatial_choropleth_map` | npj Sustainable Agriculture (2023) | 1200×1409 (0.85) |
 |  | [`nature_genetics_10_1038_s41588_022_01033_y_fig_3_4c2a06`](https://doi.org/10.1038/s41588-022-01033-y) | `life_medicine` | `timeseries_ci_ribbon` | Nature Genetics (2022) | 1200×510 (2.35) |
@@ -58,6 +31,7 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`nature_food_10_1038_s43016_024_01087_7_fig_1_873ad8`](https://doi.org/10.1038/s43016-024-01087-7) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Food (2025) | 1200×880 (1.36) |
 |  | [`nature_food_10_1038_s43016_022_00594_9_fig_2_abfc2c`](https://doi.org/10.1038/s43016-022-00594-9) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Food (2022) | 1200×632 (1.90) |
 |  | [`communications_biolo_10_1038_s42003_022_03638_9_fig_2_d0a356`](https://doi.org/10.1038/s42003-022-03638-9) | `life_medicine` | `geospatial_choropleth_map` | Communications Biology (2022) | 1200×1090 (1.10) |
+|  | [`nature_medicine_10_1038_s41591_025_03974_3_fig_2_00ca86`](https://doi.org/10.1038/s41591-025-03974-3) | `life_medicine` | `geospatial_choropleth_map` | Nature Medicine (2025) | 1200×293 (4.10) |
 |  | [`nature_water_10_1038_s44221_024_00206_9_fig_3_e872e8`](https://doi.org/10.1038/s44221-024-00206-9) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Water (2024) | 1200×932 (1.29) |
 |  | [`nature_geoscience_10_1038_s41561_023_01125_2_fig_1_079de1`](https://doi.org/10.1038/s41561-023-01125-2) | `earth_climate` | `geospatial_choropleth_map` | Nature Geoscience (2023) | 1200×1191 (1.01) |
 |  | [`nature_geoscience_10_1038_s41561_024_01402_8_fig_1_a49de6`](https://doi.org/10.1038/s41561-024-01402-8) | `earth_climate` | `geospatial_choropleth_map` | Nature Geoscience (2024) | 1200×1201 (1.00) |
@@ -75,6 +49,7 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`nature_human_behavio_10_1038_s41562_025_02394_0_fig_2_580edb`](https://doi.org/10.1038/s41562-025-02394-0) | `econ_social` | `forest_effect_size` | Nature Human Behaviour (2026) | 1200×777 (1.54) |
 |  | [`nature_food_10_1038_s43016_024_00952_9_fig_1_0689ff`](https://doi.org/10.1038/s43016-024-00952-9) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Food (2024) | 1200×849 (1.41) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_021_00224_4_fig_1_af76b7`](https://doi.org/10.1038/s41612-021-00224-4) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2022) | 1200×943 (1.27) |
+|  | [`nature_communication_10_1038_s41467_026_76433_3_fig_1_d044ea`](https://doi.org/10.1038/s41467-026-76433-3) | `multidisciplinary` | `geospatial_choropleth_map` | Nature Communications (2026) | 1200×1191 (1.01) |
 |  | [`nature_human_behavio_10_1038_s41562_023_01689_4_fig_1_5f766a`](https://doi.org/10.1038/s41562-023-01689-4) | `econ_social` | `mechanism_pathway_diagram` | Nature Human Behaviour (2023) | 1012×1600 (0.63) |
 |  | [`nature_food_10_1038_s43016_024_00979_y_fig_2_bf0e13`](https://doi.org/10.1038/s43016-024-00979-y) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Food (2024) | 1200×701 (1.71) |
 |  | [`earth_system_science_10_5194_essd_17_1873_2025_figure_3_a1436b`](https://doi.org/10.5194/essd-17-1873-2025) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2025) | 1600×787 (2.03) |
@@ -84,6 +59,7 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`nature_sustainabilit_10_1038_s41893_024_01433_4_fig_1_f8fecc`](https://doi.org/10.1038/s41893-024-01433-4) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Sustainability (2024) | 1200×1469 (0.82) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_024_00708_z_fig_3_2eeb57`](https://doi.org/10.1038/s41612-024-00708-z) | `earth_climate` | `boxplot_jitter_swarm` | npj Climate and Atmospheric Science (2024) | 1200×1141 (1.05) |
 |  | [`nature_food_10_1038_s43016_023_00844_4_fig_1_0cf07a`](https://doi.org/10.1038/s43016-023-00844-4) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Food (2023) | 1200×1399 (0.86) |
+|  | [`scientific_reports_10_1038_s41598_023_49970_w_fig_1_0ce2a1`](https://doi.org/10.1038/s41598-023-49970-w) | `econ_social` | `geospatial_choropleth_map` | Scientific Reports (2023) | 1200×1000 (1.20) |
 |  | [`communications_earth_10_1038_s43247_026_04012_x_fig_3_27414d`](https://doi.org/10.1038/s43247-026-04012-x) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 1200×1140 (1.05) |
 |  | [`nature_climate_chang_10_1038_s41558_022_01309_5_fig_2_665f5d`](https://doi.org/10.1038/s41558-022-01309-5) | `earth_climate` | `geospatial_choropleth_map` | Nature Climate Change (2022) | 1013×1392 (0.73) |
 |  | [`nature_sustainabilit_10_1038_s41893_022_00997_3_fig_2_bd2ccc`](https://doi.org/10.1038/s41893-022-00997-3) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Sustainability (2022) | 1200×935 (1.28) |
@@ -91,6 +67,7 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`nature_food_10_1038_s43016_023_00749_2_fig_3_b0ec7e`](https://doi.org/10.1038/s43016-023-00749-2) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Food (2023) | 1200×539 (2.23) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00365_8_fig_1_57bbd3`](https://doi.org/10.1038/s41612-023-00365-8) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2023) | 1200×525 (2.29) |
 |  | [`nature_cities_10_1038_s44284_026_00511_2_fig_3_7eceea`](https://doi.org/10.1038/s44284-026-00511-2) | `econ_social` | `geospatial_choropleth_map` | Nature Cities (2026) | 1200×404 (2.97) |
+|  | [`nature_communication_10_1038_s41467_026_75625_1_fig_4_431025`](https://doi.org/10.1038/s41467-026-75625-1) | `multidisciplinary` | `geospatial_choropleth_map` | Nature Communications (2026) | 919×1600 (0.57) |
 |  | [`npj_sustainable_agri_10_1038_s44264_024_00019_z_fig_2_e5ab55`](https://doi.org/10.1038/s44264-024-00019-z) | `engineering_agriculture` | `timeseries_ci_ribbon` | npj Sustainable Agriculture (2024) | 1200×826 (1.45) |
 |  | [`npj_clean_water_10_1038_s41545_023_00265_7_fig_2_87678a`](https://doi.org/10.1038/s41545-023-00265-7) | `engineering_agriculture` | `geospatial_choropleth_map` | npj Clean Water (2023) | 1200×683 (1.76) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00401_7_fig_2_3e5793`](https://doi.org/10.1038/s41612-023-00401-7) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2023) | 1200×1107 (1.08) |
@@ -113,6 +90,7 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`nature_ecology_evolu_10_1038_s41559_024_02564_9_fig_3_22235a`](https://doi.org/10.1038/s41559-024-02564-9) | `earth_climate` | `geospatial_choropleth_map` | Nature Ecology & Evolution (2024) | 1200×1327 (0.90) |
 |  | [`nature_cities_10_1038_s44284_026_00511_2_fig_1_8daad0`](https://doi.org/10.1038/s44284-026-00511-2) | `econ_social` | `geospatial_choropleth_map` | Nature Cities (2026) | 1200×492 (2.44) |
 |  | [`nature_food_10_1038_s43016_023_00913_8_fig_2_d16924`](https://doi.org/10.1038/s43016-023-00913-8) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Food (2024) | 1200×607 (1.98) |
+|  | [`nature_communication_10_1038_s41467_026_78689_1_fig_1_7238e9`](https://doi.org/10.1038/s41467-026-78689-1) | `multidisciplinary` | `geospatial_choropleth_map` | Nature Communications (2026) | 1200×1463 (0.82) |
 |  | [`atmospheric_chemistr_10_5194_acp_23_1511_2023_figure_1_9f899c`](https://doi.org/10.5194/acp-23-1511-2023) | `earth_climate` | `timeseries_ci_ribbon` | Atmospheric Chemistry and Physics (2023) | 1600×981 (1.63) |
 |  | [`humanities_and_socia_10_1057_s41599_024_04319_0_fig_3_7bad47`](https://doi.org/10.1057/s41599-024-04319-0) | `econ_social` | `geospatial_choropleth_map` | Humanities and Social Sciences Communications (2025) | 1200×669 (1.79) |
 |  | [`humanities_and_socia_10_1057_s41599_024_04319_0_fig_2_f439f7`](https://doi.org/10.1057/s41599-024-04319-0) | `econ_social` | `pipeline_architecture_schematic` | Humanities and Social Sciences Communications (2025) | 1200×926 (1.30) |
@@ -128,7 +106,9 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`nature_geoscience_10_1038_s41561_022_00942_1_fig_2_9eb358`](https://doi.org/10.1038/s41561-022-00942-1) | `earth_climate` | `timeseries_ci_ribbon` | Nature Geoscience (2022) | 1200×710 (1.69) |
 |  | [`biogeosciences_10_5194_bg_19_4671_2022_figure_1_d1f1b1`](https://doi.org/10.5194/bg-19-4671-2022) | `earth_climate` | `geospatial_choropleth_map` | Biogeosciences (2022) | 1600×836 (1.91) |
 |  | [`nature_10_1038_s41586_026_11156_5_fig_3_2cc3bc`](https://doi.org/10.1038/s41586-026-11156-5) | `multidisciplinary` | `geospatial_choropleth_map` | Nature (2026) | 1200×558 (2.15) |
+|  | [`nature_water_10_1038_s44221_024_00367_7_fig_3_e14570`](https://doi.org/10.1038/s44221-024-00367-7) | `engineering_agriculture` | `timeseries_ci_ribbon` | Nature Water (2025) | 1200×1040 (1.15) |
 |  | [`geoscientific_model__10_5194_gmd_16_3873_2023_figure_2_52fbe6`](https://doi.org/10.5194/gmd-16-3873-2023) | `earth_climate` | `geospatial_choropleth_map` | Geoscientific Model Development (2023) | 1600×800 (2.00) |
+|  | [`earth_system_science_10_5194_essd_18_7593_2026_figure_15_0fb43a`](https://doi.org/10.5194/essd-18-7593-2026) | `earth_climate` | `grouped_stacked_benchmark_bar` | Earth System Science Data (2026) | 1600×1251 (1.28) |
 |  | [`nature_geoscience_10_1038_s41561_022_00935_0_fig_1_9e2d02`](https://doi.org/10.1038/s41561-022-00935-0) | `earth_climate` | `ridgeline_density_ecdf` | Nature Geoscience (2022) | 1200×1061 (1.13) |
 |  | [`nature_climate_chang_10_1038_s41558_021_01265_6_fig_3_e5779d`](https://doi.org/10.1038/s41558-021-01265-6) | `earth_climate` | `geospatial_choropleth_map` | Nature Climate Change (2022) | 1050×1600 (0.66) |
 |  | [`communications_earth_10_1038_s43247_022_00500_y_fig_3_70ca96`](https://doi.org/10.1038/s43247-022-00500-y) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2022) | 1200×808 (1.49) |
@@ -151,6 +131,9 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`nature_cities_10_1038_s44284_024_00180_z_fig_1_a51c99`](https://doi.org/10.1038/s44284-024-00180-z) | `econ_social` | `geospatial_choropleth_map` | Nature Cities (2024) | 1200×598 (2.01) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_022_00248_4_fig_2_e4d7eb`](https://doi.org/10.1038/s41612-022-00248-4) | `earth_climate` | `timeseries_ci_ribbon` | npj Climate and Atmospheric Science (2022) | 1200×417 (2.88) |
 |  | [`nature_cities_10_1038_s44284_024_00052_6_fig_1_387097`](https://doi.org/10.1038/s44284-024-00052-6) | `econ_social` | `geospatial_choropleth_map` | Nature Cities (2024) | 1200×795 (1.51) |
+|  | [`scientific_reports_10_1038_s41598_025_11639_x_fig_2_899022`](https://doi.org/10.1038/s41598-025-11639-x) | `econ_social` | `geospatial_choropleth_map` | Scientific Reports (2025) | 1200×821 (1.46) |
+|  | [`scientific_reports_10_1038_s41598_025_11639_x_fig_3_612a92`](https://doi.org/10.1038/s41598-025-11639-x) | `econ_social` | `geospatial_choropleth_map` | Scientific Reports (2025) | 1200×821 (1.46) |
+|  | [`communications_earth_10_1038_s43247_026_03930_0_fig_3_8e21f8`](https://doi.org/10.1038/s43247-026-03930-0) | `earth_climate` | `microscopy_histology_imaging` | Communications Earth & Environment (2026) | 1200×944 (1.27) |
 |  | [`nature_geoscience_10_1038_s41561_022_00935_0_fig_3_52f123`](https://doi.org/10.1038/s41561-022-00935-0) | `earth_climate` | `boxplot_jitter_swarm` | Nature Geoscience (2022) | 1200×369 (3.25) |
 |  | [`nature_sustainabilit_10_1038_s41893_023_01100_0_fig_1_e30864`](https://doi.org/10.1038/s41893-023-01100-0) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Sustainability (2023) | 1200×582 (2.06) |
 |  | [`nature_cities_10_1038_s44284_024_00088_8_fig_2_8c0ad5`](https://doi.org/10.1038/s44284-024-00088-8) | `econ_social` | `geospatial_choropleth_map` | Nature Cities (2024) | 1200×908 (1.32) |
@@ -179,20 +162,25 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`nature_machine_intel_10_1038_s42256_023_00652_2_fig_2_cb9673`](https://doi.org/10.1038/s42256-023-00652-2) | `ai_cs` | `geospatial_choropleth_map` | Nature Machine Intelligence (2023) | 1200×470 (2.55) |
 |  | [`hydrology_and_earth__10_5194_hess_27_139_2023_figure_1_a7a449`](https://doi.org/10.5194/hess-27-139-2023) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2023) | 1600×1131 (1.42) |
 |  | [`nature_geoscience_10_1038_s41561_022_00972_9_fig_1_003811`](https://doi.org/10.1038/s41561-022-00972-9) | `earth_climate` | `geospatial_choropleth_map` | Nature Geoscience (2022) | 1200×528 (2.27) |
+|  | [`npj_climate_and_atmo_10_1038_s41612_026_01348_1_fig_1_2bb7ec`](https://doi.org/10.1038/s41612-026-01348-1) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2026) | 1200×747 (1.61) |
+|  | [`scientific_reports_10_1038_s41598_023_41675_4_fig_2_16bc3e`](https://doi.org/10.1038/s41598-023-41675-4) | `econ_social` | `event_study_did_trajectory` | Scientific Reports (2023) | 1200×1353 (0.89) |
 |  | [`plos_biology_10_1371_journal_pbio_3001721_fig_3_c6967e`](https://doi.org/10.1371/journal.pbio.3001721) | `life_medicine` | `geospatial_choropleth_map` | PLOS Biology (2022) | 1418×1600 (0.89) |
 |  | [`nature_10_1038_s41586_025_09064_1_fig_1_f5bbce`](https://doi.org/10.1038/s41586-025-09064-1) | `multidisciplinary` | `geospatial_choropleth_map` | Nature (2026) | 1200×604 (1.99) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00512_1_fig_3_ef545f`](https://doi.org/10.1038/s41612-023-00512-1) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2023) | 1200×1162 (1.03) |
 |  | [`geoscientific_model__10_5194_gmd_16_3873_2023_figure_1_209aaf`](https://doi.org/10.5194/gmd-16-3873-2023) | `earth_climate` | `geospatial_choropleth_map` | Geoscientific Model Development (2023) | 1600×1531 (1.04) |
 |  | [`humanities_and_socia_10_1057_s41599_023_01559_4_fig_2_1f028a`](https://doi.org/10.1057/s41599-023-01559-4) | `econ_social` | `geospatial_choropleth_map` | Humanities and Social Sciences Communications (2023) | 1200×574 (2.09) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00486_0_fig_2_80d71e`](https://doi.org/10.1038/s41612-023-00486-0) | `earth_climate` | `waterfall_attribution_bridge` | npj Climate and Atmospheric Science (2023) | 1200×1051 (1.14) |
+|  | [`scientific_reports_10_1038_s41598_023_49650_9_fig_1_cd975a`](https://doi.org/10.1038/s41598-023-49650-9) | `econ_social` | `geospatial_choropleth_map` | Scientific Reports (2023) | 1200×869 (1.38) |
 |  | [`atmospheric_chemistr_10_5194_acp_26_18159_2026_figure_5_d99887`](https://doi.org/10.5194/acp-26-18159-2026) | `earth_climate` | `geospatial_choropleth_map` | Atmospheric Chemistry and Physics (2026) | 537×726 (0.74) |
 |  | [`communications_earth_10_1038_s43247_026_03833_0_fig_2_63c154`](https://doi.org/10.1038/s43247-026-03833-0) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 1200×964 (1.25) |
 |  | [`nature_ecology_evolu_10_1038_s41559_021_01652_4_fig_2_56d662`](https://doi.org/10.1038/s41559-021-01652-4) | `earth_climate` | `geospatial_choropleth_map` | Nature Ecology & Evolution (2022) | 1034×941 (1.10) |
 |  | [`communications_earth_10_1038_s43247_026_04033_6_fig_1_387566`](https://doi.org/10.1038/s43247-026-04033-6) | `earth_climate` | `ridgeline_density_ecdf` | Communications Earth & Environment (2026) | 1200×826 (1.45) |
 |  | [`communications_earth_10_1038_s43247_026_04191_7_fig_5_30dcdc`](https://doi.org/10.1038/s43247-026-04191-7) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 897×1600 (0.56) |
+|  | [`earth_system_science_10_5194_essd_18_6763_2026_figure_1_cb5feb`](https://doi.org/10.5194/essd-18-6763-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1600×698 (2.29) |
 |  | [`communications_earth_10_1038_s43247_026_04040_7_fig_1_cbc9ee`](https://doi.org/10.1038/s43247-026-04040-7) | `earth_climate` | `scatter_ols_marginal` | Communications Earth & Environment (2026) | 1200×1533 (0.78) |
 |  | [`humanities_and_socia_10_1057_s41599_022_01483_z_fig_1_d319fc`](https://doi.org/10.1057/s41599-022-01483-z) | `econ_social` | `geospatial_choropleth_map` | Humanities and Social Sciences Communications (2023) | 1200×946 (1.27) |
 |  | [`communications_earth_10_1038_s43247_024_01813_w_fig_2_b97d8f`](https://doi.org/10.1038/s43247-024-01813-w) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2024) | 1200×412 (2.91) |
+|  | [`communications_earth_10_1038_s43247_026_04182_8_fig_3_e252c1`](https://doi.org/10.1038/s43247-026-04182-8) | `earth_climate` | `timeseries_ci_ribbon` | Communications Earth & Environment (2026) | 1200×654 (1.83) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00468_2_fig_2_32b0c8`](https://doi.org/10.1038/s41612-023-00468-2) | `earth_climate` | `timeseries_ci_ribbon` | npj Climate and Atmospheric Science (2023) | 1200×945 (1.27) |
 |  | [`atmospheric_chemistr_10_5194_acp_22_8935_2022_figure_1_bdeb1f`](https://doi.org/10.5194/acp-22-8935-2022) | `earth_climate` | `timeseries_ci_ribbon` | Atmospheric Chemistry and Physics (2022) | 1600×534 (3.00) |
 |  | [`biogeosciences_10_5194_bg_20_27_2023_figure_1_3d3bc1`](https://doi.org/10.5194/bg-20-27-2023) | `earth_climate` | `geospatial_choropleth_map` | Biogeosciences (2023) | 1600×649 (2.46) |
@@ -204,64 +192,92 @@ python -m corpus_library.fetch_library --archetype geospatial_map --limit 30 --o
 |  | [`atmospheric_chemistr_10_5194_acp_26_18027_2026_figure_1_66926e`](https://doi.org/10.5194/acp-26-18027-2026) | `earth_climate` | `timeseries_ci_ribbon` | Atmospheric Chemistry and Physics (2026) | 1600×747 (2.14) |
 |  | [`communications_earth_10_1038_s43247_026_04032_7_fig_1_0dbeaa`](https://doi.org/10.1038/s43247-026-04032-7) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 1200×1600 (0.75) |
 |  | [`atmospheric_chemistr_10_5194_acp_23_1511_2023_figure_3_356d3e`](https://doi.org/10.5194/acp-23-1511-2023) | `earth_climate` | `timeseries_ci_ribbon` | Atmospheric Chemistry and Physics (2023) | 1498×1600 (0.94) |
+|  | [`scientific_reports_10_1038_s41598_023_48390_0_fig_2_fe42c4`](https://doi.org/10.1038/s41598-023-48390-0) | `econ_social` | `geospatial_choropleth_map` | Scientific Reports (2023) | 944×1172 (0.81) |
 |  | [`humanities_and_socia_10_1057_s41599_026_09687_3_fig_1_4532e2`](https://doi.org/10.1057/s41599-026-09687-3) | `econ_social` | `geospatial_choropleth_map` | Humanities and Social Sciences Communications (2026) | 1200×721 (1.66) |
 |  | [`nature_genetics_10_1038_s41588_022_01033_y_fig_2_808a4b`](https://doi.org/10.1038/s41588-022-01033-y) | `life_medicine` | `geospatial_choropleth_map` | Nature Genetics (2022) | 1200×1157 (1.04) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00458_4_fig_1_fc5d3b`](https://doi.org/10.1038/s41612-023-00458-4) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2023) | 1200×679 (1.77) |
+|  | [`hydrology_and_earth__10_5194_hess_30_5455_2026_figure_1_485fc8`](https://doi.org/10.5194/hess-30-5455-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1264×999 (1.26) |
 |  | [`nature_climate_chang_10_1038_s41558_022_01287_8_fig_3_767300`](https://doi.org/10.1038/s41558-022-01287-8) | `earth_climate` | `geospatial_choropleth_map` | Nature Climate Change (2022) | 1200×525 (2.29) |
 |  | [`nature_food_10_1038_s43016_025_01130_1_fig_1_0bb524`](https://doi.org/10.1038/s43016-025-01130-1) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Food (2025) | 1200×788 (1.52) |
+|  | [`hydrology_and_earth__10_5194_hess_30_7257_2026_figure_1_e5d23e`](https://doi.org/10.5194/hess-30-7257-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×1514 (1.06) |
 |  | [`communications_earth_10_1038_s43247_025_02674_7_fig_3_4127a3`](https://doi.org/10.1038/s43247-025-02674-7) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2025) | 1200×854 (1.41) |
+|  | [`hydrology_and_earth__10_5194_hess_30_5833_2026_figure_3_1b2aca`](https://doi.org/10.5194/hess-30-5833-2026) | `earth_climate` | `scatter_ols_marginal` | Hydrology and Earth System Sciences (2026) | 1600×1490 (1.07) |
 |  | [`humanities_and_socia_10_1057_s41599_022_01483_z_fig_2_10f41e`](https://doi.org/10.1057/s41599-022-01483-z) | `econ_social` | `geospatial_choropleth_map` | Humanities and Social Sciences Communications (2023) | 1200×690 (1.74) |
 |  | [`communications_earth_10_1038_s43247_026_03720_8_fig_2_a68662`](https://doi.org/10.1038/s43247-026-03720-8) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 1200×518 (2.32) |
 |  | [`nature_sustainabilit_10_1038_s41893_024_01320_y_fig_1_fda4b2`](https://doi.org/10.1038/s41893-024-01320-y) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Sustainability (2024) | 1200×1033 (1.16) |
 |  | [`communications_earth_10_1038_s43247_022_00603_6_fig_1_361510`](https://doi.org/10.1038/s43247-022-00603-6) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2022) | 997×758 (1.31) |
+|  | [`earth_system_science_10_5194_essd_18_7981_2026_figure_4_8da0d5`](https://doi.org/10.5194/essd-18-7981-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1600×837 (1.91) |
 |  | [`communications_earth_10_1038_s43247_024_01442_3_fig_2_6ab609`](https://doi.org/10.1038/s43247-024-01442-3) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2024) | 953×1600 (0.60) |
 |  | [`communications_earth_10_1038_s43247_026_04013_w_fig_2_4728b9`](https://doi.org/10.1038/s43247-026-04013-w) | `earth_climate` | `mechanism_pathway_diagram` | Communications Earth & Environment (2026) | 1200×739 (1.62) |
+|  | [`scientific_reports_10_1038_s41598_026_59518_3_fig_6_1a9f10`](https://doi.org/10.1038/s41598-026-59518-3) | `engineering_agriculture` | `pipeline_architecture_schematic` | Scientific Reports (2026) | 1200×1535 (0.78) |
 |  | [`nature_communication_10_1038_s41467_026_78654_y_fig_2_ec4bd7`](https://doi.org/10.1038/s41467-026-78654-y) | `multidisciplinary` | `geospatial_choropleth_map` | Nature Communications (2026) | 1200×755 (1.59) |
 |  | [`nature_geoscience_10_1038_s41561_024_01559_2_fig_2_cbd3f7`](https://doi.org/10.1038/s41561-024-01559-2) | `earth_climate` | `timeseries_ci_ribbon` | Nature Geoscience (2024) | 1200×1172 (1.02) |
 |  | [`communications_biolo_10_1038_s42003_022_03107_3_fig_2_1ab864`](https://doi.org/10.1038/s42003-022-03107-3) | `life_medicine` | `geospatial_choropleth_map` | Communications Biology (2022) | 1200×672 (1.79) |
+|  | [`hydrology_and_earth__10_5194_hess_30_6189_2026_figure_6_e02f29`](https://doi.org/10.5194/hess-30-6189-2026) | `earth_climate` | `roc_pr_calibration_curve` | Hydrology and Earth System Sciences (2026) | 1594×1052 (1.51) |
+|  | [`scientific_reports_10_1038_s41598_026_63402_5_fig_3_3bf202`](https://doi.org/10.1038/s41598-026-63402-5) | `ai_cs` | `sankey_alluvial_flow` | Scientific Reports (2026) | 1200×709 (1.69) |
 |  | [`atmospheric_chemistr_10_5194_acp_22_8935_2022_figure_2_1d41e9`](https://doi.org/10.5194/acp-22-8935-2022) | `earth_climate` | `geospatial_choropleth_map` | Atmospheric Chemistry and Physics (2022) | 1600×1013 (1.58) |
 |  | [`nature_climate_chang_10_1038_s41558_022_01287_8_fig_2_e8400f`](https://doi.org/10.1038/s41558-022-01287-8) | `earth_climate` | `ridgeline_density_ecdf` | Nature Climate Change (2022) | 1200×1066 (1.13) |
 |  | [`communications_earth_10_1038_s43247_026_04331_z_fig_5_49db0e`](https://doi.org/10.1038/s43247-026-04331-z) | `earth_climate` | `waterfall_attribution_bridge` | Communications Earth & Environment (2026) | 1200×978 (1.23) |
+|  | [`earth_system_science_10_5194_essd_18_6667_2026_figure_20_8bf294`](https://doi.org/10.5194/essd-18-6667-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1447×760 (1.90) |
 |  | [`nature_geoscience_10_1038_s41561_023_01126_1_fig_1_1da33d`](https://doi.org/10.1038/s41561-023-01126-1) | `earth_climate` | `timeseries_ci_ribbon` | Nature Geoscience (2023) | 1200×704 (1.70) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_03527_z_fig_4_8c3674`](https://doi.org/10.1038/s41746-026-03527-z) | `ai_cs` | `pipeline_architecture_schematic` | npj Digital Medicine (2026) | 1000×1396 (0.72) |
 |  | [`communications_biolo_10_1038_s42003_022_03107_3_fig_3_b44f7c`](https://doi.org/10.1038/s42003-022-03107-3) | `life_medicine` | `geospatial_choropleth_map` | Communications Biology (2022) | 751×845 (0.89) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_024_00575_8_fig_1_1edb2d`](https://doi.org/10.1038/s41612-024-00575-8) | `earth_climate` | `timeseries_ci_ribbon` | npj Climate and Atmospheric Science (2024) | 1200×1056 (1.14) |
+|  | [`communications_earth_10_1038_s43247_023_01053_4_fig_3_c896af`](https://doi.org/10.1038/s43247-023-01053-4) | `earth_climate` | `timeseries_ci_ribbon` | Communications Earth & Environment (2023) | 1164×1600 (0.73) |
 |  | [`nature_food_10_1038_s43016_023_00844_4_fig_3_7e7ad4`](https://doi.org/10.1038/s43016-023-00844-4) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Food (2023) | 1200×1552 (0.77) |
 |  | [`nature_water_10_1038_s44221_023_00057_w_fig_2_2d9200`](https://doi.org/10.1038/s44221-023-00057-w) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Water (2023) | 1056×1427 (0.74) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01578_3_fig_5_47f8f9`](https://doi.org/10.1038/s41612-026-01578-3) | `earth_climate` | `mechanism_pathway_diagram` | npj Climate and Atmospheric Science (2026) | 1200×873 (1.38) |
+|  | [`earth_system_science_10_5194_essd_18_9031_2026_figure_6_79f346`](https://doi.org/10.5194/essd-18-9031-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1600×1161 (1.38) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01528_z_fig_1_d1293c`](https://doi.org/10.1038/s41612-026-01528-z) | `earth_climate` | `geospatial_choropleth_map` | npj Climate and Atmospheric Science (2026) | 1200×571 (2.10) |
 |  | [`scientific_data_10_1038_s41597_026_09143_6_fig_6_1ca398`](https://doi.org/10.1038/s41597-026-09143-6) | `ai_cs` | `geospatial_choropleth_map` | Scientific Data (2026) | 1200×733 (1.64) |
 |  | [`atmospheric_chemistr_10_5194_acp_22_4615_2022_figure_3_eb2cea`](https://doi.org/10.5194/acp-22-4615-2022) | `earth_climate` | `geospatial_choropleth_map` | Atmospheric Chemistry and Physics (2022) | 1033×738 (1.40) |
 |  | [`nature_cities_10_1038_s44284_024_00038_4_fig_3_6cf97f`](https://doi.org/10.1038/s44284-024-00038-4) | `econ_social` | `geospatial_choropleth_map` | Nature Cities (2024) | 1200×1233 (0.97) |
+|  | [`earth_system_science_10_5194_essd_18_9223_2026_figure_17_503514`](https://doi.org/10.5194/essd-18-9223-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1600×439 (3.65) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01606_2_fig_2_c2bcfa`](https://doi.org/10.1038/s41612-026-01606-2) | `earth_climate` | `ablation_sensitivity_grid` | npj Climate and Atmospheric Science (2026) | 1200×861 (1.39) |
+|  | [`scientific_reports_10_1038_s41598_023_48390_0_fig_3_61ea91`](https://doi.org/10.1038/s41598-023-48390-0) | `econ_social` | `scatter_ols_marginal` | Scientific Reports (2023) | 1200×1115 (1.08) |
+|  | [`hydrology_and_earth__10_5194_hess_30_5833_2026_figure_a1_1a68dd`](https://doi.org/10.5194/hess-30-5833-2026) | `earth_climate` | `scatter_ols_marginal` | Hydrology and Earth System Sciences (2026) | 1116×758 (1.47) |
 |  | [`communications_earth_10_1038_s43247_026_03975_1_fig_2_d5461e`](https://doi.org/10.1038/s43247-026-03975-1) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 940×1600 (0.59) |
 |  | [`nature_genetics_10_1038_s41588_022_01043_w_fig_2_54803a`](https://doi.org/10.1038/s41588-022-01043-w) | `life_medicine` | `spectra_xrd_ftir_waveform` | Nature Genetics (2022) | 1200×487 (2.46) |
 |  | [`biogeosciences_10_5194_bg_20_27_2023_figure_3_23c2ec`](https://doi.org/10.5194/bg-20-27-2023) | `earth_climate` | `geospatial_choropleth_map` | Biogeosciences (2023) | 1600×1208 (1.32) |
 |  | [`arxiv_multimodal_age_10_48550_arxiv_2406_12793_figure_2_f2f008`](https://doi.org/10.48550/arxiv.2406.12793) | `ai_cs` | `pipeline_architecture_schematic` | arXiv (Multimodal/Agents CC-BY) (2024) | 1600×777 (2.06) |
+|  | [`hydrology_and_earth__10_5194_hess_30_5833_2026_figure_1_d8143c`](https://doi.org/10.5194/hess-30-5833-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×927 (1.73) |
 |  | [`nature_10_1038_s41586_023_05964_2_fig_3_f7b8b0`](https://doi.org/10.1038/s41586-023-05964-2) | `multidisciplinary` | `raincloud_violin_distribution` | Nature (2023) | 1200×674 (1.78) |
+|  | [`hydrology_and_earth__10_5194_hess_30_7571_2026_figure_2_bf56eb`](https://doi.org/10.5194/hess-30-7571-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×471 (3.40) |
+|  | [`nature_human_behavio_10_1038_s41562_024_02072_7_fig_2_f07367`](https://doi.org/10.1038/s41562-024-02072-7) | `econ_social` | `scatter_ols_marginal` | Nature Human Behaviour (2025) | 1200×847 (1.42) |
 |  | [`nature_cities_10_1038_s44284_026_00518_9_fig_3_f1e26d`](https://doi.org/10.1038/s44284-026-00518-9) | `econ_social` | `waterfall_attribution_bridge` | Nature Cities (2026) | 1200×820 (1.46) |
 |  | [`nature_water_10_1038_s44221_024_00239_0_fig_1_13d5b5`](https://doi.org/10.1038/s44221-024-00239-0) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Water (2024) | 1200×690 (1.74) |
 |  | [`nature_food_10_1038_s43016_025_01222_y_fig_2_0f8abb`](https://doi.org/10.1038/s43016-025-01222-y) | `engineering_agriculture` | `raincloud_violin_distribution` | Nature Food (2025) | 715×1600 (0.45) |
 |  | [`nature_ecology_evolu_10_1038_s41559_022_01934_5_fig_2_a1b7ed`](https://doi.org/10.1038/s41559-022-01934-5) | `earth_climate` | `geospatial_choropleth_map` | Nature Ecology & Evolution (2022) | 1065×916 (1.16) |
 |  | [`communications_physi_10_1038_s42005_025_01985_7_fig_5_7d7d4e`](https://doi.org/10.1038/s42005-025-01985-7) | `physics_astronomy` | `geospatial_choropleth_map` | Communications Physics (2025) | 1200×374 (3.21) |
+|  | [`nature_communication_10_1038_s41467_026_79361_4_fig_1_76291a`](https://doi.org/10.1038/s41467-026-79361-4) | `multidisciplinary` | `pipeline_architecture_schematic` | Nature Communications (2026) | 1200×527 (2.28) |
 |  | [`communications_earth_10_1038_s43247_025_03038_x_fig_2_a36a9d`](https://doi.org/10.1038/s43247-025-03038-x) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2025) | 1200×1536 (0.78) |
 |  | [`nature_food_10_1038_s43016_025_01222_y_fig_3_b03772`](https://doi.org/10.1038/s43016-025-01222-y) | `engineering_agriculture` | `raincloud_violin_distribution` | Nature Food (2025) | 893×1600 (0.56) |
+|  | [`earth_system_science_10_5194_essd_18_9137_2026_figure_1_ffedfc`](https://doi.org/10.5194/essd-18-9137-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1600×945 (1.69) |
 |  | [`communications_earth_10_1038_s43247_025_02435_6_fig_4_cbc086`](https://doi.org/10.1038/s43247-025-02435-6) | `earth_climate` | `grouped_stacked_benchmark_bar` | Communications Earth & Environment (2025) | 1200×558 (2.15) |
 |  | [`nature_water_10_1038_s44221_023_00092_7_fig_3_9fb715`](https://doi.org/10.1038/s44221-023-00092-7) | `engineering_agriculture` | `geospatial_choropleth_map` | Nature Water (2023) | 1200×756 (1.59) |
 |  | [`communications_earth_10_1038_s43247_026_04077_8_fig_3_2d378c`](https://doi.org/10.1038/s43247-026-04077-8) | `earth_climate` | `timeseries_ci_ribbon` | Communications Earth & Environment (2026) | 1200×485 (2.47) |
+|  | [`communications_earth_10_1038_s43247_026_03818_z_fig_1_395928`](https://doi.org/10.1038/s43247-026-03818-z) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 1200×1135 (1.06) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_023_00386_3_fig_1_f42ea1`](https://doi.org/10.1038/s41612-023-00386-3) | `earth_climate` | `timeseries_ci_ribbon` | npj Climate and Atmospheric Science (2023) | 1200×1286 (0.93) |
+|  | [`hydrology_and_earth__10_5194_hess_30_7571_2026_figure_1_13b473`](https://doi.org/10.5194/hess-30-7571-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×1173 (1.36) |
+|  | [`nature_human_behavio_10_1038_s41562_024_02072_7_fig_3_2d3369`](https://doi.org/10.1038/s41562-024-02072-7) | `econ_social` | `scatter_ols_marginal` | Nature Human Behaviour (2025) | 1200×1010 (1.19) |
+|  | [`communications_engin_10_1038_s44172_025_00388_4_fig_1_604088`](https://doi.org/10.1038/s44172-025-00388-4) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2025) | 1200×668 (1.80) |
 |  | [`biogeosciences_10_5194_bg_19_1087_2022_figure_1_2c1eb6`](https://doi.org/10.5194/bg-19-1087-2022) | `earth_climate` | `pipeline_architecture_schematic` | Biogeosciences (2022) | 1600×755 (2.12) |
 |  | [`nature_climate_chang_10_1038_s41558_021_01272_7_fig_1_05b00f`](https://doi.org/10.1038/s41558-021-01272-7) | `earth_climate` | `timeseries_ci_ribbon` | Nature Climate Change (2022) | 1200×1320 (0.91) |
 |  | [`communications_earth_10_1038_s43247_026_03897_y_fig_4_6feb1b`](https://doi.org/10.1038/s43247-026-03897-y) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2026) | 1200×1088 (1.10) |
 |  | [`communications_earth_10_1038_s43247_026_03991_1_fig_3_290d10`](https://doi.org/10.1038/s43247-026-03991-1) | `earth_climate` | `timeseries_ci_ribbon` | Communications Earth & Environment (2026) | 1200×781 (1.54) |
 |  | [`communications_earth_10_1038_s43247_025_02224_1_fig_1_b04664`](https://doi.org/10.1038/s43247-025-02224-1) | `earth_climate` | `geospatial_choropleth_map` | Communications Earth & Environment (2025) | 1200×849 (1.41) |
+|  | [`earth_system_science_10_5194_essd_18_7181_2026_figure_9_87f1fd`](https://doi.org/10.5194/essd-18-7181-2026) | `earth_climate` | `timeseries_ci_ribbon` | Earth System Science Data (2026) | 1600×1246 (1.28) |
+|  | [`hydrology_and_earth__10_5194_hess_30_6661_2026_figure_b1_c84369`](https://doi.org/10.5194/hess-30-6661-2026) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2026) | 1600×1104 (1.45) |
 |  | [`npj_clean_water_10_1038_s41545_023_00260_y_fig_3_b12560`](https://doi.org/10.1038/s41545-023-00260-y) | `engineering_agriculture` | `scatter_ols_marginal` | npj Clean Water (2023) | 1073×1600 (0.67) |
 |  | [`arxiv_social_network_10_48550_arxiv_2504_04257_figure_3_ef0fb7`](https://doi.org/10.48550/arxiv.2504.04257) | `econ_social` | `geospatial_choropleth_map` | arXiv (Social/Network CC-BY) (2025) | 797×630 (1.26) |
 |  | [`npj_climate_and_atmo_10_1038_s41612_026_01623_1_fig_2_810eab`](https://doi.org/10.1038/s41612-026-01623-1) | `earth_climate` | `forest_effect_size` | npj Climate and Atmospheric Science (2026) | 1200×490 (2.45) |
 |  | [`npj_sustainable_agri_10_1038_s44264_023_00006_w_fig_2_5828c6`](https://doi.org/10.1038/s44264-023-00006-w) | `engineering_agriculture` | `timeseries_ci_ribbon` | npj Sustainable Agriculture (2023) | 1200×474 (2.53) |
 |  | [`nature_ecology_evolu_10_1038_s41559_022_01737_8_fig_3_4dcb41`](https://doi.org/10.1038/s41559-022-01737-8) | `earth_climate` | `geospatial_choropleth_map` | Nature Ecology & Evolution (2022) | 790×1600 (0.49) |
+|  | [`earth_system_science_10_5194_essd_18_7021_2026_figure_5_8789dc`](https://doi.org/10.5194/essd-18-7021-2026) | `earth_climate` | `geospatial_choropleth_map` | Earth System Science Data (2026) | 1364×1600 (0.85) |
 |  | [`nature_geoscience_10_1038_s41561_022_01111_0_fig_1_08cb25`](https://doi.org/10.1038/s41561-022-01111-0) | `earth_climate` | `timeseries_ci_ribbon` | Nature Geoscience (2023) | 1200×1186 (1.01) |
+|  | [`scientific_reports_10_1038_s41598_025_98990_1_fig_1_d3ee28`](https://doi.org/10.1038/s41598-025-98990-1) | `econ_social` | `geospatial_choropleth_map` | Scientific Reports (2025) | 1200×558 (2.15) |
 |  | [`communications_engin_10_1038_s44172_026_00647_y_fig_2_33b543`](https://doi.org/10.1038/s44172-026-00647-y) | `engineering_agriculture` | `pipeline_architecture_schematic` | Communications Engineering (2026) | 1200×1105 (1.09) |
 |  | [`hydrology_and_earth__10_5194_hess_26_4345_2022_figure_1_0cc5eb`](https://doi.org/10.5194/hess-26-4345-2022) | `earth_climate` | `geospatial_choropleth_map` | Hydrology and Earth System Sciences (2022) | 1600×424 (3.77) |
 |  | [`humanities_and_socia_10_1057_s41599_024_02639_9_fig_2_fca67a`](https://doi.org/10.1057/s41599-024-02639-9) | `econ_social` | `geospatial_choropleth_map` | Humanities and Social Sciences Communications (2024) | 1200×653 (1.84) |
 |  | [`arxiv_social_network_10_48550_arxiv_2609_17320_figure_2_2299dc`](https://doi.org/10.48550/arxiv.2609.17320) | `econ_social` | `pipeline_architecture_schematic` | arXiv (Social/Network CC-BY) (2026) | 1600×799 (2.00) |
+|  | [`scientific_reports_10_1038_s41598_026_48662_5_fig_3_fcc424`](https://doi.org/10.1038/s41598-026-48662-5) | `econ_social` | `geospatial_choropleth_map` | Scientific Reports (2026) | 1200×765 (1.57) |

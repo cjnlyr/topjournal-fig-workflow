@@ -113,7 +113,7 @@ Rendered from clearly labeled **synthetic demo data** (MIT-licensed original cod
 
 ## Further Reading & Records
 
-- **[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)** — Critic training details, V3/V4 ROC-AUC tables, cross-OS CI status, and stress-test logs
+- **[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md)** — Critic training details, V3/V4/V5 Clean ROC-AUC tables, cross-OS CI status, and stress-test logs
 - **[`DATA_CARD.md`](DATA_CARD.md)** — Corpus composition, publisher skew, and compliance cleanup log
 - **[`NOTICE.md`](NOTICE.md)** — MIT vs. CC-BY-4.0 attribution, thumbnail modification notice, and takedown policy
 - **[`colab/`](colab/)** — Optional notebooks to rebuild embeddings or retrain the Critic on GPU

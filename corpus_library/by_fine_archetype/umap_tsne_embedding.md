@@ -1,22 +1,22 @@
-# Fine Archetype: `umap_tsne_embedding` (323 Verified Figures)
+# Fine Archetype: `umap_tsne_embedding` (327 Verified Figures)
 
 - **Recommended Template**: [`plot_umap_embedding_density`](../by_template/plot_umap_embedding_density.md) (`templates.extended_templates`, match=`exact`)
 - **Summary**: 2D embedding scatter with soft KDE contours, centroid labels, and cluster share strip.
-- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `284` / `32`
+- **Fine Centroids ★**: `8` | **Seed / SigLIP-Proto**: `291` / `36`
 ```bash
 python -m corpus_library.fetch_library --fine-archetype umap_tsne_embedding --limit 25 --out corpus_library/downloaded
 ```
 
 | Discipline | Count |
 | :--- | :---: |
-| [`life_medicine`](../by_discipline/life_medicine.md) | 95 |
-| [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 80 |
+| [`life_medicine`](../by_discipline/life_medicine.md) | 96 |
+| [`multidisciplinary`](../by_discipline/multidisciplinary.md) | 82 |
 | [`ai_cs`](../by_discipline/ai_cs.md) | 39 |
-| [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 33 |
+| [`physics_astronomy`](../by_discipline/physics_astronomy.md) | 34 |
 | [`chemistry_materials`](../by_discipline/chemistry_materials.md) | 32 |
 | [`engineering_agriculture`](../by_discipline/engineering_agriculture.md) | 17 |
-| [`econ_social`](../by_discipline/econ_social.md) | 15 |
-| [`earth_climate`](../by_discipline/earth_climate.md) | 12 |
+| [`econ_social`](../by_discipline/econ_social.md) | 16 |
+| [`earth_climate`](../by_discipline/earth_climate.md) | 11 |
 
 | ★ | Figure ID | Discipline | Source | Conf | Journal (Year) | Size (AR) |
 | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
@@ -48,6 +48,7 @@ python -m corpus_library.fetch_library --fine-archetype umap_tsne_embedding --li
 |  | [`communications_chemi_10_1038_s42004_026_02173_6_fig_2_ed9ddb`](https://doi.org/10.1038/s42004-026-02173-6) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | Communications Chemistry (2026) | 1200×1118 (1.07) |
 |  | [`nature_materials_10_1038_s41563_024_01833_z_fig_2_7ab9eb`](https://doi.org/10.1038/s41563-024-01833-z) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | Nature Materials (2024) | 1200×1342 (0.89) |
 |  | [`npj_computational_ma_10_1038_s41524_023_01016_5_fig_3_9f19d3`](https://doi.org/10.1038/s41524-023-01016-5) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | npj Computational Materials (2023) | 1200×1274 (0.94) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02167_x_fig_5_68dd75`](https://doi.org/10.1038/s41524-026-02167-x) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | npj Computational Materials (2026) | 1060×1600 (0.66) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02171_1_fig_6_78127c`](https://doi.org/10.1038/s41524-026-02171-1) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | npj Computational Materials (2026) | 1200×1017 (1.18) |
 |  | [`npj_computational_ma_10_1038_s41524_026_02263_y_fig_3_52d596`](https://doi.org/10.1038/s41524-026-02263-y) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | npj Computational Materials (2026) | 1200×1219 (0.98) |
 |  | [`communications_earth_10_1038_s43247_023_00787_5_fig_2_f4ed7d`](https://doi.org/10.1038/s43247-023-00787-5) | `earth_climate` | `seed_caption_siglip` | 0.99 | Communications Earth & Environment (2023) | 860×1600 (0.54) |
@@ -112,6 +113,7 @@ python -m corpus_library.fetch_library --fine-archetype umap_tsne_embedding --li
 |  | [`nature_methods_10_1038_s41592_024_02500_6_fig_3_3f61f9`](https://doi.org/10.1038/s41592-024-02500-6) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2024) | 1200×1029 (1.17) |
 |  | [`nature_methods_10_1038_s41592_024_02500_6_fig_4_7d15f7`](https://doi.org/10.1038/s41592-024-02500-6) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2024) | 1200×1243 (0.96) |
 |  | [`nature_methods_10_1038_s41592_025_02617_2_fig_1_242257`](https://doi.org/10.1038/s41592-025-02617-2) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2025) | 1200×1491 (0.81) |
+|  | [`nature_methods_10_1038_s41592_025_02896_9_fig_5_0b735d`](https://doi.org/10.1038/s41592-025-02896-9) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2026) | 1200×901 (1.33) |
 |  | [`nature_methods_10_1038_s41592_025_02909_7_fig_2_ea670e`](https://doi.org/10.1038/s41592-025-02909-7) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2026) | 1200×1111 (1.08) |
 |  | [`nature_methods_10_1038_s41592_025_02948_0_fig_2_48b5aa`](https://doi.org/10.1038/s41592-025-02948-0) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2026) | 1200×1484 (0.81) |
 |  | [`nature_methods_10_1038_s41592_026_03089_8_fig_2_3f4fb4`](https://doi.org/10.1038/s41592-026-03089-8) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2026) | 1200×1115 (1.08) |
@@ -125,7 +127,6 @@ python -m corpus_library.fetch_library --fine-archetype umap_tsne_embedding --li
 |  | [`plos_biology_10_1371_journal_pbio_3001532_fig_1_ffdc59`](https://doi.org/10.1371/journal.pbio.3001532) | `life_medicine` | `seed_caption_siglip` | 0.99 | PLOS Biology (2022) | 1009×1600 (0.63) |
 |  | [`plos_computational_b_10_1371_journal_pcbi_1010483_fig_2_7a2a34`](https://doi.org/10.1371/journal.pcbi.1010483) | `life_medicine` | `seed_caption_siglip` | 0.99 | PLOS Computational Biology (2022) | 1068×1600 (0.67) |
 |  | [`plos_computational_b_10_1371_journal_pcbi_1010483_fig_3_c89567`](https://doi.org/10.1371/journal.pcbi.1010483) | `life_medicine` | `seed_caption_siglip` | 0.99 | PLOS Computational Biology (2022) | 1458×1600 (0.91) |
-|  | [`plos_computational_b_10_1371_journal_pcbi_1010492_fig_1_85a281`](https://doi.org/10.1371/journal.pcbi.1010492) | `life_medicine` | `seed_caption_siglip` | 0.99 | PLOS Computational Biology (2022) | 1600×521 (3.07) |
 |  | [`nature_10_1038_s41586_021_04385_3_fig_1_f19a91`](https://doi.org/10.1038/s41586-021-04385-3) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2022) | 1200×837 (1.43) |
 |  | [`nature_10_1038_s41586_022_05435_0_fig_3_352b63`](https://doi.org/10.1038/s41586-022-05435-0) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2022) | 1200×1059 (1.13) |
 |  | [`nature_10_1038_s41586_022_05688_9_fig_1_973287`](https://doi.org/10.1038/s41586-022-05688-9) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2023) | 1200×1039 (1.16) |
@@ -141,7 +142,6 @@ python -m corpus_library.fetch_library --fine-archetype umap_tsne_embedding --li
 |  | [`nature_10_1038_s41586_026_10641_1_fig_1_2e4673`](https://doi.org/10.1038/s41586-026-10641-1) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×1232 (0.97) |
 |  | [`nature_10_1038_s41586_026_10641_1_fig_2_53a3b1`](https://doi.org/10.1038/s41586-026-10641-1) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×1546 (0.78) |
 |  | [`nature_10_1038_s41586_026_10778_z_fig_3_9d189b`](https://doi.org/10.1038/s41586-026-10778-z) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1195×1600 (0.75) |
-|  | [`nature_10_1038_s41586_026_10884_y_fig_2_7a9877`](https://doi.org/10.1038/s41586-026-10884-y) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×908 (1.32) |
 |  | [`nature_10_1038_s41586_026_10951_4_fig_2_dde307`](https://doi.org/10.1038/s41586-026-10951-4) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×792 (1.51) |
 |  | [`nature_10_1038_s41586_026_11181_4_fig_3_9c0af1`](https://doi.org/10.1038/s41586-026-11181-4) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×1552 (0.77) |
 |  | [`nature_10_1038_s41586_026_11224_w_fig_3_edd95e`](https://doi.org/10.1038/s41586-026-11224-w) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×1086 (1.10) |
@@ -174,11 +174,17 @@ python -m corpus_library.fetch_library --fine-archetype umap_tsne_embedding --li
 |  | [`nature_communication_10_1038_s41467_026_78596_5_fig_2_bdcc68`](https://doi.org/10.1038/s41467-026-78596-5) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×753 (1.59) |
 |  | [`nature_communication_10_1038_s41467_026_78876_0_fig_1_c5a5e2`](https://doi.org/10.1038/s41467-026-78876-0) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1562 (0.77) |
 |  | [`nature_communication_10_1038_s41467_026_78876_0_fig_2_f546e2`](https://doi.org/10.1038/s41467-026-78876-0) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×990 (1.21) |
+|  | [`nature_communication_10_1038_s41467_026_78910_1_fig_2_200126`](https://doi.org/10.1038/s41467-026-78910-1) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1109 (1.08) |
 |  | [`nature_communication_10_1038_s41467_026_78928_5_fig_2_e7729e`](https://doi.org/10.1038/s41467-026-78928-5) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×655 (1.83) |
 |  | [`nature_communication_10_1038_s41467_026_78933_8_fig_2_26c348`](https://doi.org/10.1038/s41467-026-78933-8) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1233 (0.97) |
 |  | [`nature_communication_10_1038_s41467_026_79009_3_fig_2_90c253`](https://doi.org/10.1038/s41467-026-79009-3) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×909 (1.32) |
+|  | [`nature_communication_10_1038_s41467_026_79124_1_fig_2_ac9484`](https://doi.org/10.1038/s41467-026-79124-1) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×950 (1.26) |
+|  | [`nature_communication_10_1038_s41467_026_79218_w_fig_2_e2ed72`](https://doi.org/10.1038/s41467-026-79218-w) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1560 (0.77) |
 |  | [`nature_communication_10_1038_s41467_026_79380_1_fig_2_bb18b6`](https://doi.org/10.1038/s41467-026-79380-1) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1140 (1.05) |
+|  | [`nature_communication_10_1038_s41467_026_79414_8_fig_1_b2569d`](https://doi.org/10.1038/s41467-026-79414-8) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1374 (0.87) |
 |  | [`nature_communication_10_1038_s41467_026_79549_8_fig_5_aaf760`](https://doi.org/10.1038/s41467-026-79549-8) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1157×1600 (0.72) |
+|  | [`nature_communication_10_1038_s41467_026_79621_3_fig_1_3dc61b`](https://doi.org/10.1038/s41467-026-79621-3) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×675 (1.78) |
+|  | [`nature_communication_10_1038_s41467_026_79695_z_fig_3_851004`](https://doi.org/10.1038/s41467-026-79695-z) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1312 (0.92) |
 |  | [`nature_communication_10_1038_s41467_026_79795_w_fig_1_390ab5`](https://doi.org/10.1038/s41467-026-79795-w) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1200×1035 (1.16) |
 |  | [`nature_communication_10_1038_s41467_026_79869_9_fig_3_f2dd2f`](https://doi.org/10.1038/s41467-026-79869-9) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature Communications (2026) | 1157×1600 (0.72) |
 |  | [`communications_physi_10_1038_s42005_024_01748_w_fig_2_3cbc53`](https://doi.org/10.1038/s42005-024-01748-w) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Communications Physics (2024) | 1200×1525 (0.79) |
@@ -191,84 +197,78 @@ python -m corpus_library.fetch_library --fine-archetype umap_tsne_embedding --li
 |  | [`scientific_reports_10_1038_s41598_026_59291_3_fig_2_5531a2`](https://doi.org/10.1038/s41598-026-59291-3) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1131×1600 (0.71) |
 |  | [`scientific_reports_10_1038_s41598_026_70626_y_fig_4_cc90d8`](https://doi.org/10.1038/s41598-026-70626-y) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×1570 (0.76) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02913_x_fig_3_da5237`](https://doi.org/10.1038/s41746-026-02913-x) | `ai_cs` | `seed_caption_siglip` | 0.99 | npj Digital Medicine (2026) | 1200×1560 (0.77) |
+|  | [`plos_computational_b_10_1371_journal_pcbi_1010492_fig_1_85a281`](https://doi.org/10.1371/journal.pcbi.1010492) | `life_medicine` | `seed_caption_siglip` | 0.99 | PLOS Computational Biology (2022) | 1600×521 (3.07) |
+|  | [`nature_10_1038_s41586_026_10884_y_fig_2_7a9877`](https://doi.org/10.1038/s41586-026-10884-y) | `multidisciplinary` | `seed_caption_siglip` | 0.99 | Nature (2026) | 1200×908 (1.32) |
+|  | [`npj_computational_ma_10_1038_s41524_025_01701_7_fig_5_58e6a7`](https://doi.org/10.1038/s41524-025-01701-7) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | npj Computational Materials (2025) | 1200×1162 (1.03) |
 |  | [`communications_engin_10_1038_s44172_026_00603_w_fig_6_974e22`](https://doi.org/10.1038/s44172-026-00603-w) | `engineering_agriculture` | `seed_caption_siglip` | 0.99 | Communications Engineering (2026) | 1200×591 (2.03) |
 |  | [`nature_methods_10_1038_s41592_025_02896_9_fig_6_fa0914`](https://doi.org/10.1038/s41592-025-02896-9) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2026) | 1200×817 (1.47) |
 |  | [`scientific_reports_10_1038_s41598_026_51636_2_fig_4_4c9c86`](https://doi.org/10.1038/s41598-026-51636-2) | `earth_climate` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 984×1600 (0.61) |
-|  | [`npj_computational_ma_10_1038_s41524_026_02167_x_fig_5_68dd75`](https://doi.org/10.1038/s41524-026-02167-x) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | npj Computational Materials (2026) | 1060×1600 (0.66) |
-|  | [`npj_computational_ma_10_1038_s41524_025_01701_7_fig_5_58e6a7`](https://doi.org/10.1038/s41524-025-01701-7) | `chemistry_materials` | `seed_caption_siglip` | 0.99 | npj Computational Materials (2025) | 1200×1162 (1.03) |
+|  | [`scientific_reports_10_1038_s41598_026_57575_2_fig_1_8867af`](https://doi.org/10.1038/s41598-026-57575-2) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×766 (1.57) |
 |  | [`nature_computational_10_1038_s43588_023_00429_y_fig_3_966056`](https://doi.org/10.1038/s43588-023-00429-y) | `ai_cs` | `seed_caption_siglip` | 0.99 | Nature Computational Science (2023) | 1200×794 (1.51) |
+|  | [`nature_medicine_10_1038_s41591_026_04393_8_fig_2_213220`](https://doi.org/10.1038/s41591-026-04393-8) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Medicine (2026) | 1200×826 (1.45) |
 |  | [`nature_methods_10_1038_s41592_023_02059_8_fig_1_52ae93`](https://doi.org/10.1038/s41592-023-02059-8) | `life_medicine` | `seed_caption_siglip` | 0.99 | Nature Methods (2023) | 1200×691 (1.74) |
 |  | [`scientific_reports_10_1038_s41598_026_56678_0_fig_9_b5ceba`](https://doi.org/10.1038/s41598-026-56678-0) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×1184 (1.01) |
+|  | [`scientific_reports_10_1038_s41598_026_58692_8_fig_5_11e1e3`](https://doi.org/10.1038/s41598-026-58692-8) | `earth_climate` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×915 (1.31) |
+|  | [`scientific_reports_10_1038_s41598_026_57028_w_fig_4_025171`](https://doi.org/10.1038/s41598-026-57028-w) | `physics_astronomy` | `seed_caption_siglip` | 0.99 | Scientific Reports (2026) | 1200×894 (1.34) |
 |  | [`nature_human_behavio_10_1038_s41562_021_01097_6_fig_2_0557e7`](https://doi.org/10.1038/s41562-021-01097-6) | `econ_social` | `seed_caption_siglip` | 0.98 | Nature Human Behaviour (2021) | 1200×859 (1.40) |
-|  | [`scientific_reports_10_1038_s41598_026_57575_2_fig_1_8867af`](https://doi.org/10.1038/s41598-026-57575-2) | `physics_astronomy` | `seed_caption_siglip` | 0.98 | Scientific Reports (2026) | 1200×766 (1.57) |
 |  | [`nature_methods_10_1038_s41592_025_02903_z_fig_4_96ef3d`](https://doi.org/10.1038/s41592-025-02903-z) | `life_medicine` | `seed_caption_siglip` | 0.98 | Nature Methods (2026) | 1200×1357 (0.88) |
+|  | [`nature_communication_10_1038_s41467_022_32521_8_fig_3_39745b`](https://doi.org/10.1038/s41467-022-32521-8) | `multidisciplinary` | `seed_caption_siglip` | 0.98 | Nature Communications (2022) | 1200×1380 (0.87) |
 |  | [`nature_biotechnology_10_1038_s41587_021_01001_7_fig_1_512cc8`](https://doi.org/10.1038/s41587-021-01001-7) | `life_medicine` | `seed_caption_siglip` | 0.98 | Nature Biotechnology (2022) | 1200×938 (1.28) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02648_9_fig_2_c2b410`](https://doi.org/10.1038/s41746-026-02648-9) | `ai_cs` | `seed_caption_siglip` | 0.98 | npj Digital Medicine (2026) | 1200×1345 (0.89) |
 |  | [`npj_computational_ma_10_1038_s41524_025_01658_7_fig_4_08dbf3`](https://doi.org/10.1038/s41524-025-01658-7) | `chemistry_materials` | `seed_caption_siglip` | 0.98 | npj Computational Materials (2025) | 1200×1379 (0.87) |
-|  | [`nature_communication_10_1038_s41467_022_32521_8_fig_3_39745b`](https://doi.org/10.1038/s41467-022-32521-8) | `multidisciplinary` | `seed_caption_siglip` | 0.98 | Nature Communications (2022) | 1200×1380 (0.87) |
 |  | [`nature_machine_intel_10_1038_s42256_026_01283_z_fig_4_d57aa9`](https://doi.org/10.1038/s42256-026-01283-z) | `ai_cs` | `seed_caption_siglip` | 0.98 | Nature Machine Intelligence (2026) | 1200×1158 (1.04) |
-|  | [`nature_medicine_10_1038_s41591_026_04393_8_fig_2_213220`](https://doi.org/10.1038/s41591-026-04393-8) | `life_medicine` | `seed_caption_siglip` | 0.98 | Nature Medicine (2026) | 1200×826 (1.45) |
 |  | [`nature_methods_10_1038_s41592_024_02303_9_fig_2_3ddc69`](https://doi.org/10.1038/s41592-024-02303-9) | `life_medicine` | `seed_caption_siglip` | 0.98 | Nature Methods (2024) | 1200×438 (2.74) |
 |  | [`nature_computational_10_1038_s43588_023_00429_y_fig_2_1b5d00`](https://doi.org/10.1038/s43588-023-00429-y) | `ai_cs` | `seed_caption_siglip` | 0.98 | Nature Computational Science (2023) | 1200×562 (2.13) |
 |  | [`nature_10_1038_s41586_023_06957_x_fig_2_ffffb7`](https://doi.org/10.1038/s41586-023-06957-x) | `multidisciplinary` | `seed_caption_siglip` | 0.98 | Nature (2024) | 1037×1586 (0.65) |
-|  | [`nature_computational_10_1038_s43588_023_00406_5_fig_2_28f40c`](https://doi.org/10.1038/s43588-023-00406-5) | `ai_cs` | `seed_caption_siglip` | 0.98 | Nature Computational Science (2023) | 1200×750 (1.60) |
 |  | [`nature_10_1038_s41586_023_05769_3_fig_1_213e7d`](https://doi.org/10.1038/s41586-023-05769-3) | `multidisciplinary` | `seed_caption_siglip` | 0.98 | Nature (2023) | 1200×525 (2.29) |
+|  | [`nature_computational_10_1038_s43588_023_00406_5_fig_2_28f40c`](https://doi.org/10.1038/s43588-023-00406-5) | `ai_cs` | `seed_caption_siglip` | 0.98 | Nature Computational Science (2023) | 1200×750 (1.60) |
 |  | [`communications_chemi_10_1038_s42004_026_02092_6_fig_3_422bbd`](https://doi.org/10.1038/s42004-026-02092-6) | `chemistry_materials` | `seed_caption_siglip` | 0.98 | Communications Chemistry (2026) | 1200×920 (1.30) |
 |  | [`nature_computational_10_1038_s43588_025_00858_x_fig_3_196104`](https://doi.org/10.1038/s43588-025-00858-x) | `ai_cs` | `seed_caption_siglip` | 0.98 | Nature Computational Science (2025) | 1200×1290 (0.93) |
-|  | [`nature_methods_10_1038_s41592_025_02896_9_fig_5_0b735d`](https://doi.org/10.1038/s41592-025-02896-9) | `life_medicine` | `seed_caption_siglip` | 0.98 | Nature Methods (2026) | 1200×901 (1.33) |
-|  | [`scientific_reports_10_1038_s41598_026_57028_w_fig_4_025171`](https://doi.org/10.1038/s41598-026-57028-w) | `physics_astronomy` | `seed_caption_siglip` | 0.98 | Scientific Reports (2026) | 1200×894 (1.34) |
-|  | [`npj_computational_ma_10_1038_s41524_026_02125_7_fig_10_86afff`](https://doi.org/10.1038/s41524-026-02125-7) | `chemistry_materials` | `seed_caption_siglip` | 0.97 | npj Computational Materials (2026) | 1200×835 (1.44) |
-|  | [`nature_10_1038_s41586_023_06812_z_fig_2_849996`](https://doi.org/10.1038/s41586-023-06812-z) | `multidisciplinary` | `seed_caption_siglip` | 0.97 | Nature (2023) | 1200×1198 (1.00) |
+|  | [`npj_computational_ma_10_1038_s41524_026_02125_7_fig_10_86afff`](https://doi.org/10.1038/s41524-026-02125-7) | `chemistry_materials` | `seed_caption_siglip` | 0.98 | npj Computational Materials (2026) | 1200×835 (1.44) |
 |  | [`nature_communication_10_1038_s41467_026_77751_2_fig_2_379b17`](https://doi.org/10.1038/s41467-026-77751-2) | `multidisciplinary` | `seed_caption_siglip` | 0.97 | Nature Communications (2026) | 1200×855 (1.40) |
-|  | [`nature_human_behavio_10_1038_s41562_025_02324_0_fig_3_f30968`](https://doi.org/10.1038/s41562-025-02324-0) | `econ_social` | `seed_caption_siglip` | 0.97 | Nature Human Behaviour (2026) | 1200×889 (1.35) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02783_3_fig_3_b75e24`](https://doi.org/10.1038/s41746-026-02783-3) | `ai_cs` | `seed_caption_siglip` | 0.97 | npj Digital Medicine (2026) | 1200×368 (3.26) |
+|  | [`nature_10_1038_s41586_023_06812_z_fig_2_849996`](https://doi.org/10.1038/s41586-023-06812-z) | `multidisciplinary` | `seed_caption_siglip` | 0.97 | Nature (2023) | 1200×1198 (1.00) |
+|  | [`nature_human_behavio_10_1038_s41562_025_02324_0_fig_3_f30968`](https://doi.org/10.1038/s41562-025-02324-0) | `econ_social` | `seed_caption_siglip` | 0.97 | Nature Human Behaviour (2026) | 1200×889 (1.35) |
 |  | [`scientific_reports_10_1038_s41598_026_57959_4_fig_3_29e16d`](https://doi.org/10.1038/s41598-026-57959-4) | `physics_astronomy` | `seed_caption_siglip` | 0.97 | Scientific Reports (2026) | 1200×756 (1.59) |
+|  | [`nature_methods_10_1038_s41592_025_02896_9_fig_1_8114d5`](https://doi.org/10.1038/s41592-025-02896-9) | `life_medicine` | `seed_caption_siglip` | 0.97 | Nature Methods (2026) | 1200×673 (1.78) |
 |  | [`npj_quantum_informat_10_1038_s41534_025_01040_x_fig_7_78da60`](https://doi.org/10.1038/s41534-025-01040-x) | `physics_astronomy` | `seed_caption_siglip` | 0.97 | npj Quantum Information (2025) | 1200×768 (1.56) |
-|  | [`scientific_reports_10_1038_s41598_026_58692_8_fig_5_11e1e3`](https://doi.org/10.1038/s41598-026-58692-8) | `earth_climate` | `seed_caption_siglip` | 0.97 | Scientific Reports (2026) | 1200×915 (1.31) |
-|  | [`nature_methods_10_1038_s41592_025_02896_9_fig_1_8114d5`](https://doi.org/10.1038/s41592-025-02896-9) | `life_medicine` | `seed_caption_siglip` | 0.96 | Nature Methods (2026) | 1200×673 (1.78) |
 |  | [`npj_computational_ma_10_1038_s41524_022_00906_4_fig_2_0ad6b2`](https://doi.org/10.1038/s41524-022-00906-4) | `chemistry_materials` | `seed_caption_siglip` | 0.96 | npj Computational Materials (2022) | 1200×590 (2.03) |
-|  | [`nature_computational_10_1038_s43588_022_00352_8_fig_4_6f113c`](https://doi.org/10.1038/s43588-022-00352-8) | `ai_cs` | `seed_caption_siglip` | 0.96 | Nature Computational Science (2022) | 1200×849 (1.41) |
-|  | [`nature_methods_10_1038_s41592_026_03310_8_fig_4_d267af`](https://doi.org/10.1038/s41592-026-03310-8) | `life_medicine` | `seed_caption_siglip` | 0.96 | Nature Methods (2026) | 1200×1477 (0.81) |
-|  | [`nature_computational_10_1038_s43588_024_00602_x_fig_2_b9741a`](https://doi.org/10.1038/s43588-024-00602-x) | `ai_cs` | `seed_caption_siglip` | 0.96 | Nature Computational Science (2024) | 1200×1140 (1.05) |
 |  | [`npj_digital_medicine_10_1038_s41746_026_02913_x_fig_1_43ed8e`](https://doi.org/10.1038/s41746-026-02913-x) | `ai_cs` | `seed_caption_siglip` | 0.96 | npj Digital Medicine (2026) | 1200×1318 (0.91) |
+|  | [`nature_methods_10_1038_s41592_026_03310_8_fig_4_d267af`](https://doi.org/10.1038/s41592-026-03310-8) | `life_medicine` | `seed_caption_siglip` | 0.96 | Nature Methods (2026) | 1200×1477 (0.81) |
+|  | [`nature_computational_10_1038_s43588_022_00352_8_fig_4_6f113c`](https://doi.org/10.1038/s43588-022-00352-8) | `ai_cs` | `seed_caption_siglip` | 0.96 | Nature Computational Science (2022) | 1200×849 (1.41) |
+|  | [`nature_computational_10_1038_s43588_024_00602_x_fig_2_b9741a`](https://doi.org/10.1038/s43588-024-00602-x) | `ai_cs` | `seed_caption_siglip` | 0.96 | Nature Computational Science (2024) | 1200×1140 (1.05) |
 |  | [`nature_methods_10_1038_s41592_026_03310_8_fig_3_4a3399`](https://doi.org/10.1038/s41592-026-03310-8) | `life_medicine` | `seed_caption_siglip` | 0.96 | Nature Methods (2026) | 1200×1182 (1.01) |
 |  | [`npj_digital_medicine_10_1038_s41746_022_00613_w_fig_2_37ac0e`](https://doi.org/10.1038/s41746-022-00613-w) | `ai_cs` | `seed_caption_siglip` | 0.96 | npj Digital Medicine (2022) | 1200×828 (1.45) |
 |  | [`scientific_reports_10_1038_s41598_026_66841_2_fig_3_39ea12`](https://doi.org/10.1038/s41598-026-66841-2) | `physics_astronomy` | `seed_caption_siglip` | 0.96 | Scientific Reports (2026) | 1200×705 (1.70) |
 |  | [`communications_earth_10_1038_s43247_025_02899_6_fig_4_c52e13`](https://doi.org/10.1038/s43247-025-02899-6) | `earth_climate` | `seed_caption_siglip` | 0.96 | Communications Earth & Environment (2025) | 1200×1212 (0.99) |
-|  | [`nature_communication_10_1038_s41467_026_78928_5_fig_4_00ae4a`](https://doi.org/10.1038/s41467-026-78928-5) | `multidisciplinary` | `seed_caption_siglip` | 0.96 | Nature Communications (2026) | 1200×667 (1.80) |
-|  | [`nature_medicine_10_1038_s41591_025_04038_2_fig_4_463a93`](https://doi.org/10.1038/s41591-025-04038-2) | `life_medicine` | `seed_caption_siglip` | 0.96 | Nature Medicine (2026) | 1200×1318 (0.91) |
 |  | [`nature_communication_10_1038_s41467_026_75576_7_fig_3_a91e42`](https://doi.org/10.1038/s41467-026-75576-7) | `physics_astronomy` | `seed_caption_siglip` | 0.96 | Nature Communications (2026) | 1114×1600 (0.70) |
-|  | [`communications_mater_10_1038_s43246_022_00319_2_fig_2_974aea`](https://doi.org/10.1038/s43246-022-00319-2) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | Communications Materials (2022) | 745×999 (0.75) |
-|  | [`scientific_reports_10_1038_s41598_026_56151_y_fig_3_c494a4`](https://doi.org/10.1038/s41598-026-56151-y) | `physics_astronomy` | `seed_caption_siglip` | 0.95 | Scientific Reports (2026) | 1200×753 (1.59) |
-|  | [`npj_computational_ma_10_1038_s41524_024_01278_7_fig_3_16aa68`](https://doi.org/10.1038/s41524-024-01278-7) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | npj Computational Materials (2024) | 1200×1222 (0.98) |
-|  | [`scientific_reports_10_1038_s41598_026_56151_y_fig_1_657797`](https://doi.org/10.1038/s41598-026-56151-y) | `physics_astronomy` | `seed_caption_siglip` | 0.95 | Scientific Reports (2026) | 1200×1282 (0.94) |
+|  | [`nature_medicine_10_1038_s41591_025_04038_2_fig_4_463a93`](https://doi.org/10.1038/s41591-025-04038-2) | `life_medicine` | `seed_caption_siglip` | 0.96 | Nature Medicine (2026) | 1200×1318 (0.91) |
+|  | [`nature_communication_10_1038_s41467_026_78928_5_fig_4_00ae4a`](https://doi.org/10.1038/s41467-026-78928-5) | `multidisciplinary` | `seed_caption_siglip` | 0.96 | Nature Communications (2026) | 1200×667 (1.80) |
 |  | [`nature_human_behavio_10_1038_s41562_025_02153_1_fig_5_69e557`](https://doi.org/10.1038/s41562-025-02153-1) | `econ_social` | `seed_caption_siglip` | 0.95 | Nature Human Behaviour (2025) | 1057×1416 (0.75) |
+|  | [`scientific_reports_10_1038_s41598_026_56151_y_fig_3_c494a4`](https://doi.org/10.1038/s41598-026-56151-y) | `physics_astronomy` | `seed_caption_siglip` | 0.95 | Scientific Reports (2026) | 1200×753 (1.59) |
+|  | [`communications_mater_10_1038_s43246_022_00319_2_fig_2_974aea`](https://doi.org/10.1038/s43246-022-00319-2) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | Communications Materials (2022) | 745×999 (0.75) |
+|  | [`scientific_reports_10_1038_s41598_026_56151_y_fig_1_657797`](https://doi.org/10.1038/s41598-026-56151-y) | `physics_astronomy` | `seed_caption_siglip` | 0.95 | Scientific Reports (2026) | 1200×1282 (0.94) |
+|  | [`npj_computational_ma_10_1038_s41524_024_01278_7_fig_3_16aa68`](https://doi.org/10.1038/s41524-024-01278-7) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | npj Computational Materials (2024) | 1200×1222 (0.98) |
 |  | [`plos_computational_b_10_1371_journal_pcbi_1010378_fig_2_b81af7`](https://doi.org/10.1371/journal.pcbi.1010378) | `life_medicine` | `seed_caption_siglip` | 0.95 | PLOS Computational Biology (2022) | 1600×1591 (1.01) |
 |  | [`scientific_reports_10_1038_s41598_026_45369_5_fig_1_e16461`](https://doi.org/10.1038/s41598-026-45369-5) | `engineering_agriculture` | `seed_caption_siglip` | 0.95 | Scientific Reports (2026) | 1200×519 (2.31) |
 |  | [`scientific_reports_10_1038_s41598_024_85062_z_fig_4_fb053c`](https://doi.org/10.1038/s41598-024-85062-z) | `chemistry_materials` | `seed_caption_siglip` | 0.95 | Scientific Reports (2025) | 1200×975 (1.23) |
-|  | [`scientific_reports_10_1038_s41598_026_58888_y_fig_5_d3e50a`](https://doi.org/10.1038/s41598-026-58888-y) | `ai_cs` | `seed_caption_siglip` | 0.95 | Scientific Reports (2026) | 1200×623 (1.93) |
+|  | [`nature_methods_10_1038_s41592_024_02266_x_fig_2_d09714`](https://doi.org/10.1038/s41592-024-02266-x) | `life_medicine` | `seed_caption_siglip` | 0.95 | Nature Methods (2024) | 1200×1103 (1.09) |
 |  | [`communications_psych_10_1038_s44271_023_00022_z_fig_2_6069f7`](https://doi.org/10.1038/s44271-023-00022-z) | `econ_social` | `seed_caption_siglip` | 0.95 | Communications Psychology (2023) | 1200×1089 (1.10) |
+|  | [`scientific_reports_10_1038_s41598_026_58888_y_fig_5_d3e50a`](https://doi.org/10.1038/s41598-026-58888-y) | `ai_cs` | `seed_caption_siglip` | 0.95 | Scientific Reports (2026) | 1200×623 (1.93) |
+|  | [`scientific_reports_10_1038_s41598_026_53531_2_fig_1_f421b8`](https://doi.org/10.1038/s41598-026-53531-2) | `physics_astronomy` | `seed_caption_siglip` | 0.95 | Scientific Reports (2026) | 1200×981 (1.22) |
 |  | [`scientific_reports_10_1038_s41598_026_56151_y_fig_5_de5d61`](https://doi.org/10.1038/s41598-026-56151-y) | `physics_astronomy` | `seed_caption_siglip` | 0.94 | Scientific Reports (2026) | 1200×1111 (1.08) |
-|  | [`nature_methods_10_1038_s41592_024_02266_x_fig_2_d09714`](https://doi.org/10.1038/s41592-024-02266-x) | `life_medicine` | `seed_caption_siglip` | 0.94 | Nature Methods (2024) | 1200×1103 (1.09) |
+|  | [`scientific_reports_10_1038_s41598_026_59597_2_fig_3_013a0e`](https://doi.org/10.1038/s41598-026-59597-2) | `econ_social` | `seed_caption_siglip` | 0.94 | Scientific Reports (2026) | 1200×826 (1.45) |
 |  | [`npj_digital_medicine_10_1038_s41746_022_00614_9_fig_1_97d715`](https://doi.org/10.1038/s41746-022-00614-9) | `ai_cs` | `seed_caption_siglip` | 0.94 | npj Digital Medicine (2022) | 712×577 (1.23) |
+|  | [`communications_chemi_10_1038_s42004_025_01881_9_fig_1_f4f717`](https://doi.org/10.1038/s42004-025-01881-9) | `chemistry_materials` | `seed_caption_siglip` | 0.94 | Communications Chemistry (2026) | 1200×1348 (0.89) |
 |  | [`npj_digital_medicine_10_1038_s41746_023_00805_y_fig_2_5785d4`](https://doi.org/10.1038/s41746-023-00805-y) | `ai_cs` | `seed_caption_siglip` | 0.94 | npj Digital Medicine (2023) | 950×800 (1.19) |
-|  | [`communications_biolo_10_1038_s42003_022_04080_7_fig_3_4411d7`](https://doi.org/10.1038/s42003-022-04080-7) | `life_medicine` | `seed_caption_siglip` | 0.94 | Communications Biology (2022) | 1200×950 (1.26) |
 |  | [`nature_communication_10_1038_s41467_023_39762_1_fig_1_66c338`](https://doi.org/10.1038/s41467-023-39762-1) | `multidisciplinary` | `seed_caption_siglip` | 0.94 | Nature Communications (2023) | 1200×576 (2.08) |
+|  | [`communications_biolo_10_1038_s42003_022_04080_7_fig_3_4411d7`](https://doi.org/10.1038/s42003-022-04080-7) | `life_medicine` | `seed_caption_siglip` | 0.94 | Communications Biology (2022) | 1200×950 (1.26) |
 |  | [`nature_computational_10_1038_s43588_022_00249_6_fig_1_cf01bc`](https://doi.org/10.1038/s43588-022-00249-6) | `ai_cs` | `seed_caption_siglip` | 0.94 | Nature Computational Science (2022) | 1035×879 (1.18) |
-|  | [`nature_human_behavio_10_1038_s41562_023_01799_z_fig_3_f86a60`](https://doi.org/10.1038/s41562-023-01799-z) | `econ_social` | `seed_caption_siglip` | 0.94 | Nature Human Behaviour (2024) | 1053×1115 (0.94) |
 |  | [`nature_communication_10_1038_s41467_026_79708_x_fig_1_b7e5cb`](https://doi.org/10.1038/s41467-026-79708-x) | `multidisciplinary` | `seed_caption_siglip` | 0.94 | Nature Communications (2026) | 1148×1600 (0.72) |
-|  | [`communications_psych_10_1038_s44271_026_00509_5_fig_1_7c53c8`](https://doi.org/10.1038/s44271-026-00509-5) | `econ_social` | `seed_caption_siglip` | 0.94 | Communications Psychology (2026) | 1200×1477 (0.81) |
+|  | [`nature_human_behavio_10_1038_s41562_023_01799_z_fig_3_f86a60`](https://doi.org/10.1038/s41562-023-01799-z) | `econ_social` | `seed_caption_siglip` | 0.94 | Nature Human Behaviour (2024) | 1053×1115 (0.94) |
 |  | [`arxiv_ai_cs_cc_by_10_48550_arxiv_2603_19312_figure_4_cfaad0`](https://doi.org/10.48550/arxiv.2603.19312) | `ai_cs` | `seed_caption_siglip` | 0.94 | arXiv (AI/CS CC-BY) (2026) | 1260×305 (4.13) |
-|  | [`scientific_reports_10_1038_s41598_026_53531_2_fig_1_f421b8`](https://doi.org/10.1038/s41598-026-53531-2) | `physics_astronomy` | `seed_caption_siglip` | 0.93 | Scientific Reports (2026) | 1200×981 (1.22) |
-|  | [`communications_physi_10_1038_s42005_025_01936_2_fig_1_41181f`](https://doi.org/10.1038/s42005-025-01936-2) | `physics_astronomy` | `seed_caption_siglip` | 0.93 | Communications Physics (2025) | 1200×812 (1.48) |
+|  | [`communications_psych_10_1038_s44271_026_00509_5_fig_1_7c53c8`](https://doi.org/10.1038/s44271-026-00509-5) | `econ_social` | `seed_caption_siglip` | 0.94 | Communications Psychology (2026) | 1200×1477 (0.81) |
 |  | [`npj_computational_ma_10_1038_s41524_022_00876_7_fig_1_40ad47`](https://doi.org/10.1038/s41524-022-00876-7) | `chemistry_materials` | `seed_caption_siglip` | 0.93 | npj Computational Materials (2022) | 1200×1200 (1.00) |
-|  | [`scientific_reports_10_1038_s41598_026_59597_2_fig_3_013a0e`](https://doi.org/10.1038/s41598-026-59597-2) | `econ_social` | `seed_caption_siglip` | 0.93 | Scientific Reports (2026) | 1200×826 (1.45) |
-|  | [`scientific_reports_10_1038_s41598_026_71077_1_fig_6_5d7963`](https://doi.org/10.1038/s41598-026-71077-1) | `engineering_agriculture` | `seed_caption_siglip` | 0.93 | Scientific Reports (2026) | 1200×972 (1.24) |
-|  | [`communications_chemi_10_1038_s42004_025_01881_9_fig_1_f4f717`](https://doi.org/10.1038/s42004-025-01881-9) | `chemistry_materials` | `seed_caption_siglip` | 0.93 | Communications Chemistry (2026) | 1200×1348 (0.89) |
-|  | [`communications_engin_10_1038_s44172_024_00322_0_fig_3_65c3a7`](https://doi.org/10.1038/s44172-024-00322-0) | `engineering_agriculture` | `seed_caption_siglip` | 0.93 | Communications Engineering (2024) | 1200×459 (2.61) |
-|  | [`nature_biotechnology_10_1038_s41587_022_01302_5_fig_1_6804e8`](https://doi.org/10.1038/s41587-022-01302-5) | `life_medicine` | `seed_caption_siglip` | 0.92 | Nature Biotechnology (2022) | 1200×835 (1.44) |
-|  | [`nature_computational_10_1038_s43588_024_00746_w_fig_4_307e8a`](https://doi.org/10.1038/s43588-024-00746-w) | `ai_cs` | `seed_caption_siglip` | 0.92 | Nature Computational Science (2025) | 1200×696 (1.72) |
-|  | [`communications_chemi_10_1038_s42004_023_01054_6_fig_3_f55157`](https://doi.org/10.1038/s42004-023-01054-6) | `chemistry_materials` | `seed_caption_siglip` | 0.92 | Communications Chemistry (2023) | 1200×657 (1.83) |
-|  | [`npj_computational_ma_10_1038_s41524_025_01538_0_fig_2_e0732d`](https://doi.org/10.1038/s41524-025-01538-0) | `chemistry_materials` | `seed_caption_siglip` | 0.92 | npj Computational Materials (2025) | 1200×679 (1.77) |
+|  | [`communications_physi_10_1038_s42005_025_01936_2_fig_1_41181f`](https://doi.org/10.1038/s42005-025-01936-2) | `physics_astronomy` | `seed_caption_siglip` | 0.93 | Communications Physics (2025) | 1200×812 (1.48) |
 
-> Showing top 250 of 323 figures for fast web preview; all 323 are in `catalog_index.json`.
+> Showing top 250 of 327 figures for fast web preview; all 327 are in `catalog_index.json`.

@@ -5,9 +5,9 @@ description: >-
   agents. Includes 50 built-in pure-Python publication templates (6 core + 12 V4.0 +
   12 V4.1 + 20 V5.0 orthogonal domain templates), a multi-panel `(a)–(f)` composer,
   an anti-convergence rotation engine, a local zero-account CPU Critic (PyMuPDF vector
-  OBB collision, box-overflow, glyph-tofu linter + <10 ms NumPy V4 multi-layout Pixel
+  OBB collision, box-overflow, glyph-tofu linter + <10 ms NumPy V5 Clean multi-layout Pixel
   Critic, 118 KB), and an optional 8,000-figure clean CC-BY/CC0 reference library
-  (8 disciplines, 55 journals, 3,547 DOIs, 31/32 fine archetypes, 226 fine centroids,
+  (8 disciplines, 55 journals, 3,558 DOIs, 31/32 fine archetypes, 223 fine centroids,
   plus optional OriginPro UTF-8-SIG handoff). Use whenever planning, designing, coding,
   or auditing publication-ready scientific figures.
 ---
@@ -31,10 +31,10 @@ Start **lightweight (Tier 1: Templates + Local Checker)**: no PyTorch, no GPU, n
   - Optional zero-license **OriginPro UTF-8-SIG handoff export** (`workflow/origin_handoff.py`).
 - **Local Zero-Account Critic**:
   - **Tier-1 (`critic/deterministic_audit.py`, ~15 ms CPU)**: `PyMuPDF` exact 2D oriented-bounding-box (OBB) vector text-collision detection, closed-box/bar text-overflow detection (`box_text_overflow_count`), TTF `cmap` missing-glyph/tofu check, `DejaVu` / `<6 pt` / ASCII minus checks, pure `#FFFFFF` canvas, full-resolution dark-ink contrast (`ink_p05_full`), and edge clipping.
-  - **Tier-2A Local (`critic/weights/topjournal_pixel_critic_v1.npz`, 118 KB, <10 ms CPU, pure NumPy/SciPy)**: **V4 multi-layout** 48-dim OpenCV neural critic trained on **18,080 samples** (`8,000` CC-BY + `8,000` 6-axis defects + `800` symmetric dual-scale Matplotlib pairs + `240` native 300-DPI width-matched wide pairs across 4 distinct layout families; `1.45×` Color loss weight): **`val_auc = 0.9719`**, **`journal_pair = 98.55%`**, **`real_mpl_pair = 100.0%`**, **`wide_mpl_pair = 100.0%`** (`100.0` clean vs `42.5` flawed), **`defect_acc = 92.15%`**, **`defect_f1 = 0.9126`**. Bit-exact NumPy export (`max_diff = 1.565e-05`); requires **zero PyTorch install**.
-  - **Optional Cloud Tier-2B / Vision Review**: `topjournal_siglip_critic_v1.pt` (`SigLIP-SO400M` + OpenCV Fusion V4: `val_auc = 0.9896`, `journal_pair = 99.37%`, `defect_acc = 95.74%`, `defect_f1 = 0.9530`, Color recall `85% → 89%`, `wide_mpl_pair = 100.0%`). If a vision-capable model is available, run one extra qualitative visual review pass on the rendered PNG; otherwise rely on Tier-1 + Tier-2A + human eye check.
+  - **Tier-2A Local (`critic/weights/topjournal_pixel_critic_v1.npz`, 118 KB, <10 ms CPU, pure NumPy/SciPy)**: **V5 Clean multi-layout** 48-dim OpenCV neural critic trained strictly on the **`8,000` audited clean `v0.4-clean` figures** (`18,080` samples total: `8,000` CC-BY + `8,000` 6-axis defects + `800` symmetric dual-scale Matplotlib pairs + `240` native 300-DPI width-matched wide pairs across 4 distinct layout families; `1.45×` Color loss weight): **`val_auc = 0.9724`**, **`journal_pair = 98.59%`**, **`real_mpl_pair = 100.0%`**, **`wide_mpl_pair = 100.0%`** (`100.0` clean vs `45.3` flawed), **`defect_acc = 91.92%`**, **`defect_f1 = 0.9109`**. Bit-exact NumPy export (`max_diff = 1.821e-05`); requires **zero PyTorch install**.
+  - **Optional Cloud Tier-2B / Vision Review**: `topjournal_siglip_critic_v1.pt` (`SigLIP-SO400M` + OpenCV Fusion V5 Clean: **`val_auc = 0.9903`**, **`journal_pair = 99.27%`**, **`defect_acc = 96.21%`**, **`defect_f1 = 0.9601`**, Color recall **`90%`**). If a vision-capable model is available, run one extra qualitative visual review pass on the rendered PNG; otherwise rely on Tier-1 + Tier-2A + human eye check.
 - **Optional 8,000 Clean CC-BY/CC0 Reference Figure Corpus (`v0.4-clean`)**: `1,000 × 8` disciplines, `3,558` unique DOIs, `55` journals/collections (`registry/figures_metadata.parquet`, `registry/enriched_metadata.parquet`, `registry/canonical_exemplars.csv`, `registry/discipline_visual_dna.json`). Purged `273` items total (`259` third-party/BioRender/stock/consent/basemap + `14` non-chart AI demo/screenshot images) and refilled with audited native figures (`0` audit errors). Browse thumbnails online via **GitHub Pages** (`https://cjnlyr.github.io/topjournal-fig-workflow/corpus_library/`) and pull only selected items via `corpus_library/fetch_library.py` (dual-source: `5,429` surviving clean IDs from `v0.3-corpus` Release shards + `2,571` newly added `v0.4-clean` figures directly via verified OA `image_source_url`, zero 404s).
-- **Fine-Grained Index (`corpus_library/`, V5.0)**: `108` coarse centroids + **`225` fine-grained `(discipline, fine_archetype)` centroids** (`0` low-WB non-imaging centroids; `WB >= 0.35` + `seed_caption_siglip` guard) across **`31/32` active fine archetypes** (`5,785` `seed_caption_siglip` + `1,942` `siglip_prototype` + `223` `seed_caption_clean_refill` + `50` `heuristic_clean_refill`), registering all **`50` built-in templates** (`23` directly mapped to fine archetypes) in `corpus_library/template_registry.json`.
+- **Fine-Grained Index (`corpus_library/`, V5.0)**: `118` coarse centroids + **`223` fine-grained `(discipline, fine_archetype)` centroids** (`0/223` low-WB non-imaging centroids; `WB >= 0.35` + `seed_caption_siglip` guard) across **`31/32` active fine archetypes** with **`8,000/8,000` (100.0%) clean SigLIP-SO400M coverage** (`6,008` `seed_caption_siglip` + `1,992` `siglip_prototype`), registering all **`50` built-in templates** (`23` directly mapped to fine archetypes) in `corpus_library/template_registry.json`.
 - **Runnable Examples (`examples/`)**: 3 self-contained scripts using clearly labeled **synthetic demonstration data** + pre-rendered sample PNG/PDF pairs:
   - [`examples/01_raincloud_paired_delta.py`](examples/01_raincloud_paired_delta.py)
   - [`examples/02_polar_dna_ring.py`](examples/02_polar_dna_ring.py)
@@ -62,7 +62,7 @@ python -m workflow.modex_loop plan \
   --record-ledger \
   --out figure_spec.json
 ```
-Consult [`references/discipline_style_guide.md`](references/discipline_style_guide.md) to align target **aspect ratio**, **whitespace (`64.7%–75.5%`)**, **saturation (`0.107–0.158`)**, and **multi-panel structure**.
+Consult [`references/discipline_style_guide.md`](references/discipline_style_guide.md) to align target **aspect ratio**, **whitespace (`64.5%–74.7%`)**, **saturation (`0.118–0.167`)**, and **multi-panel structure**.
 
 ## Stage 3 · Lock the Figure Spec (Before Coding)
 - **Dimensions**: `(width_in, height_in)` matched to discipline AR & column width, `DPI >= 300`.

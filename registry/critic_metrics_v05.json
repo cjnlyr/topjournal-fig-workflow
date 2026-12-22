@@ -1,0 +1,37 @@
+{
+  "release_tag": "v0.4-clean",
+  "n_corpus_figures": 8000,
+  "n_enriched_figures": 8000,
+  "n_canonical_centroids": 118,
+  "n_real_mpl_pairs": 800,
+  "n_wide_mpl_pairs": 240,
+  "feat_mean_eff_width_px": 1188.1,
+  "n_total_critic_samples": 18080,
+  "n_train_samples": 14390,
+  "n_val_samples": 3690,
+  "gpu": "NVIDIA L4",
+  "tier2_pixel_critic_48d": {
+    "epoch": 16,
+    "train_loss": 0.4119,
+    "val_auc": 0.9724,
+    "val_pair_acc_journal": 0.9859,
+    "val_pair_acc_real_mpl": 1.0,
+    "val_pair_acc_wide_mpl": 1.0,
+    "val_wide_clean_mean_q": 100.0,
+    "val_wide_flawed_mean_q": 45.3,
+    "val_defect_acc": 0.9192,
+    "val_defect_f1": 0.9109
+  },
+  "tier2_siglip_fusion_critic": {
+    "epoch": 27,
+    "val_auc": 0.9903,
+    "val_pair_acc_journal": 0.9927,
+    "val_pair_acc_real_mpl": 1.0,
+    "val_pair_acc_wide_mpl": 1.0,
+    "val_wide_clean_mean_q": 100.0,
+    "val_wide_flawed_mean_q": 44.4,
+    "val_defect_acc": 0.9621,
+    "val_defect_f1": 0.9601
+  },
+  "numpy_npz_max_diff": 1.821e-05
+}
