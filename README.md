@@ -4,11 +4,21 @@
 [![Cross-Platform CI](https://github.com/cjnlyr/topjournal-fig-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/cjnlyr/topjournal-fig-workflow/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-0072B2.svg)](LICENSE)
 
-**Publication-style Python plotting templates, a multi-panel figure composer, and a fast local PDF/PNG quality checker — no PyTorch, no GPU, and no corpus download required.**
+**Publication-style Python plotting templates, a multi-panel figure composer, a fast local PDF/PNG quality checker, and an independent aesthetic scorer — no PyTorch, no GPU, and no corpus download required.**
 
 Most researchers just want clean, colorblind-safe Matplotlib figures without overlapping labels, tiny fonts, or gray backgrounds. Start with **Tier 1** below in under a minute; the full workflow and reference figure library are strictly optional.
 
 ![Before and After: Default Matplotlib vs Multi-Panel Composition](docs/samples/modex_closed_loop_before_after.jpg)
+
+## Aesthetic Scorer (Independent from the Compliance Gate)
+
+`aesthetic/` scores composition on a 0–10 scale across five explainable axes (visual balance, data-ink restraint, type hierarchy, palette harmony, narrative richness), pure CPU, no PyTorch/GPU. It is **strictly isolated** from the `critic/` PASS/FAIL gate: the critic enforces hard standards, the aesthetic scorer only ranks craft among figures that already pass. Optional L2 pairwise ranker weights (SigLIP-based, OOF AUC 0.9052 on 137 figures) ship in `aesthetic/weights/` as an experimental component, not wired into the default path.
+
+```bash
+python -m aesthetic.score_aesthetic path/to/figure.png
+```
+
+See [`aesthetic/README.md`](aesthetic/README.md) for details.
 
 ---
 
@@ -100,19 +110,6 @@ Rendered from clearly labeled **synthetic demo data** (MIT-licensed original cod
   ```
 - **Portable AI Agent Skill**: copy [`skill/topjournal-figure-workflow/`](skill/topjournal-figure-workflow/) (pure English, self-contained, 3 runnable synthetic examples) into your agent's skills folder.
 - **Anti-convergence CLI** (`workflow/modex_loop.py`): rotate palettes/layouts across consecutive figures in a manuscript when planning a multi-figure paper.
-
----
-
-## Experimental: Isolated Aesthetic Scorer (`aesthetic/`)
-
-To keep compliance checking and visual taste strictly separated, [`aesthetic/`](aesthetic/) lives in its own module with **zero shared weights, labels, or exit codes** with `critic/`.
-
-- **L1 (pure CPU, no PyTorch)**: 5-axis composition score (`0–10`) for balance, data-ink restraint, hierarchy, palette harmony, and narrative richness:
-  ```bash
-  python -m aesthetic.score_aesthetic my_survival.png
-  ```
-- **L2 (optional weights bundled)**: `aesthetic/weights/aesthetic_ranker_v1.npz` (`13.8 KB`, trained independently on Colab T4 via [`colab/04_train_aesthetic_ranker_v1.ipynb`](colab/04_train_aesthetic_ranker_v1.ipynb) on frozen `SigLIP-SO400M` embeddings). Early v1 checkpoint (`137` compliant items: `93` CC-BY 4.0 Gold vs. `44` plain/borderline controls across `105` unique DOI/source groups) achieves **`OOF DOI-grouped ROC-AUC = 0.9052`** (`90.52%` pairwise preference accuracy).
-- **Dataset expansion ongoing**: this is an **initial v1 release** — `24` of the `44` controls are default-Matplotlib baselines, and the dataset will continue growing with more real-world CC-BY 4.0 journal figures and compliant-but-plain controls across disciplines.
 
 ---
 
