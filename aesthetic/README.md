@@ -38,4 +38,4 @@ Trained independently on Google Colab T4 GPU via `colab/04_train_aesthetic_ranke
   - **OOF DOI-grouped ROC-AUC**: **`0.9052`**
   - **OOF Pairwise Preference Accuracy**: **`90.52%`**
 
-*(Caveat: 24 of the 44 controls are clean default-Matplotlib baselines; re-evaluation with additional real-world compliant-but-plain journal figures is recommended before treating L2 scores as a universal cross-journal standard.)*
+*(Work-in-progress v1: the curated dataset will continue expanding with more real-world CC-BY 4.0 figures and compliant-but-plain journal controls across disciplines. Currently `24` of the `44` controls are clean default-Matplotlib baselines.)*

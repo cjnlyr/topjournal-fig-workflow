@@ -103,6 +103,19 @@ Rendered from clearly labeled **synthetic demo data** (MIT-licensed original cod
 
 ---
 
+## Experimental: Isolated Aesthetic Scorer (`aesthetic/`)
+
+To keep compliance checking and visual taste strictly separated, [`aesthetic/`](aesthetic/) lives in its own module with **zero shared weights, labels, or exit codes** with `critic/`.
+
+- **L1 (pure CPU, no PyTorch)**: 5-axis composition score (`0–10`) for balance, data-ink restraint, hierarchy, palette harmony, and narrative richness:
+  ```bash
+  python -m aesthetic.score_aesthetic my_survival.png
+  ```
+- **L2 (optional weights bundled)**: `aesthetic/weights/aesthetic_ranker_v1.npz` (`13.8 KB`, trained independently on Colab T4 via [`colab/04_train_aesthetic_ranker_v1.ipynb`](colab/04_train_aesthetic_ranker_v1.ipynb) on frozen `SigLIP-SO400M` embeddings). Early v1 checkpoint (`137` compliant items: `93` CC-BY 4.0 Gold vs. `44` plain/borderline controls across `105` unique DOI/source groups) achieves **`OOF DOI-grouped ROC-AUC = 0.9052`** (`90.52%` pairwise preference accuracy).
+- **Dataset expansion ongoing**: this is an **initial v1 release** — `24` of the `44` controls are default-Matplotlib baselines, and the dataset will continue growing with more real-world CC-BY 4.0 journal figures and compliant-but-plain controls across disciplines.
+
+---
+
 ## Honest Limitations
 
 - **Not a scientific or statistical reviewer**: The automated score (`0–100`) only reflects visual/layout rules and consistency with our open-access reference corpus. It does **not** verify hypothesis tests, sample sizes, SD vs. SEM labels, dual-axis interpretation, or data honesty.
