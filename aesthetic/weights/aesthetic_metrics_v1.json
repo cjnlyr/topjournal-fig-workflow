@@ -1,0 +1,12 @@
+{
+  "model_name": "aesthetic_ranker_v1",
+  "backbone": "google/siglip-so400m-patch14-384",
+  "isolated_from_critic": true,
+  "n_items": 137,
+  "n_gold": 93,
+  "n_control": 44,
+  "n_unique_dois": 105,
+  "oof_doi_grouped_roc_auc": 0.9052,
+  "oof_pairwise_pref_acc": 0.9052,
+  "C": 0.05
+}
