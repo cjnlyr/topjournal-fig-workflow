@@ -12,13 +12,19 @@ Most researchers just want clean, colorblind-safe Matplotlib figures without ove
 
 ## Aesthetic Scorer (Independent from the Compliance Gate)
 
-`aesthetic/` scores composition on a 0–10 scale across five explainable axes (visual balance, data-ink restraint, type hierarchy, palette harmony, narrative richness), pure CPU, no PyTorch/GPU. It is **strictly isolated** from the `critic/` PASS/FAIL gate: the critic enforces hard standards, the aesthetic scorer only ranks craft among figures that already pass. Optional L2 pairwise ranker weights (SigLIP-based, OOF AUC 0.9052 on 137 figures) ship in `aesthetic/weights/` as an experimental component, not wired into the default path.
+`aesthetic/` scores composition on a 0–10 scale across five explainable axes (visual balance, data-ink restraint, type hierarchy, palette harmony, narrative richness), pure CPU, no PyTorch/GPU. It is **strictly isolated** from the `critic/` PASS/FAIL gate: the critic enforces hard standards, the aesthetic scorer only ranks craft and "anti-default" polish among figures that already pass.
+
+![Live Before and After: Default Matplotlib vs Top-Journal + De-AI Rules](docs/samples/v61_deai_before_after.jpg)
+
+Optional experimental L2 ranker weights ship in `aesthetic/weights/` (not wired into the default path; dataset expansion ongoing):
+- **`v1`** (`13.8 KB`, `137` items): `SigLIP-SO400M`, `OOF DOI-grouped ROC-AUC = 0.9052`
+- **`v2`** (`14.9 KB`, `159` resolution-normalized `<=1280 px` multi-publisher items across *SpringerNature*, *PLOS*, *Copernicus GMD*, and *OWID*, incl. **`30` real non-synthetic controls**): fusing **12 De-AI visual features** with `SigLIP-SO400M` improved both `ALL` (`0.8143 → 0.8226`) and **`REAL-ONLY` (`0.6746 → 0.6886`)**.
 
 ```bash
 python -m aesthetic.score_aesthetic path/to/figure.png
 ```
 
-See [`aesthetic/README.md`](aesthetic/README.md) for details.
+See [`aesthetic/README.md`](aesthetic/README.md) for the full A/B ablation and caveats.
 
 ---
 
