@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>topjournal · Interactive Figure Studio</title>
+<style>
+  :root {
+    --bg:#f3f5f8; --panel:#ffffff; --ink:#11161c; --muted:#52606d;
+    --line:#d5dce4; --accent:#0b4f8a; --ok:#137333; --warn:#b26a00; --bad:#b91c1c;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); font-size:13px; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  header h1 { margin:0; font-size:15px; font-weight:700; letter-spacing:-0.01em; }
+  header .tag { font-size:11px; color:var(--muted); background:#eef2f6; padding:3px 8px; border-radius:999px; }
+  .layout { display:grid; grid-template-columns:300px 1fr 290px; gap:14px; padding:14px; min-height:calc(100vh - 52px); }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:13px; display:flex; flex-direction:column; gap:10px; }
+  .card h2 { margin:0 0 2px; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  label { display:flex; flex-direction:column; gap:3px; font-size:12px; color:#232b33; font-weight:600; }
+  input[type=text], select, textarea { width:100%; border:1px solid var(--line); border-radius:6px; padding:6px 8px; font-size:12px; font-family:inherit; background:#fff; color:var(--ink); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .check { flex-direction:row; align-items:center; gap:6px; font-weight:500; cursor:pointer; }
+  .btn { border:1px solid var(--line); background:#fff; color:var(--ink); padding:6px 10px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; }
+  .btn:hover { background:#f0f4f8; }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn.ok { background:#e6f4ea; color:var(--ok); border-color:#a8dab5; }
+  .btn.bad { background:#fce8e6; color:var(--bad); border-color:#f6b7b2; }
+  .canvas-wrap { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; display:flex; align-items:center; justify-content:center; min-height:380px; }
+  .canvas-wrap img { max-width:100%; max-height:520px; border:1px solid #eef2f6; border-radius:4px; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+  .meter { background:#f7f9fb; border:1px solid #e3e8ee; border-radius:8px; padding:9px 10px; }
+  .meter-title { font-size:11px; color:var(--muted); display:flex; justify-content:space-between; }
+  .meter-val { font-size:19px; font-weight:700; margin-top:2px; }
+  .pill { display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px; font-weight:700; }
+  .pill.pass { background:#e6f4ea; color:var(--ok); }
+  .pill.warn { background:#fef3c7; color:var(--warn); }
+  .pill.fail { background:#fce8e6; color:var(--bad); }
+  .kv { display:grid; grid-template-columns:1fr auto; gap:3px 8px; font-size:11.5px; margin-top:4px; }
+  .kv span:nth-child(odd) { color:var(--muted); }
+  .tags { display:flex; flex-wrap:wrap; gap:5px; }
+  .tagbtn { border:1px solid var(--line); background:#fff; border-radius:999px; padding:2px 8px; font-size:11px; cursor:pointer; }
+  .tagbtn.on { background:#1e293b; color:#fff; border-color:#1e293b; }
+  .warnbox { font-size:11.5px; line-height:1.45; background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:8px 10px; border-radius:7px; }
+  .guidebox { font-family:ui-monospace, Consolas, monospace; font-size:10.5px; white-space:pre-wrap; background:#f8fafc; border:1px solid var(--line); border-radius:6px; padding:8px; max-height:170px; overflow:auto; }
+  .status { font-size:11.5px; color:var(--muted); }
+  @media (max-width:1050px) { .layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <h1>topjournal · Interactive Figure Studio</h1>
+    <span class="tag">100% Offline · Zero PyTorch · Isolated critic/ + aesthetic/</span>
+  </div>
+  <div class="status" id="status">Ready</div>
+</header>
+
+<div class="layout">
+  <!-- Left: Declarative Controls + CSV Upload -->
+  <div class="card">
+    <h2>1. Data & Advisor</h2>
+    <input type="file" id="csvFile" accept=".csv,.tsv,.txt">
+    <div id="advisorBox"></div>
+
+    <h2>2. Layout & Style</h2>
+    <label>Chart Type
+      <select id="chart_type">
+        <option value="trajectory_focus_grey">Trajectory (Focus-Grey + Direct Labels)</option>
+        <option value="bar_dot_delta">Bar + Raw Points (mean ± SD)</option>
+        <option value="dot_ci_forest">Dot-and-95% CI Forest</option>
+        <option value="grouped_comparison">Grouped Bar (mean ± SD)</option>
+        <option value="scatter_ols">Scatter + OLS Fit</option>
+      </select>
+    </label>
+    <label>Palette
+      <select id="palette">
+        <option value="focus_grey_blue">Focus-Grey + Steel Blue (De-AI)</option>
+        <option value="okabe_ito">Okabe–Ito (Colorblind Safe)</option>
+        <option value="nature_muted">Nature Muted</option>
+        <option value="lancet_slate">Lancet Clinical Slate</option>
+        <option value="copernicus_earth">Copernicus Earth</option>
+        <option value="monochrome_ink">Monochrome Ink</option>
+        <option value="default_mpl_compare">Default Matplotlib (Compare Bad!)</option>
+      </select>
+    </label>
+    <div class="row2">
+      <label>Column Width
+        <select id="width_mm">
+          <option value="89">89 mm (1-col)</option>
+          <option value="120">120 mm (1.5-col)</option>
+          <option value="183" selected>183 mm (2-col)</option>
+        </select>
+      </label>
+      <label>Font (pt) <span id="fontVal">8.0</span>
+        <input type="range" id="font_pt" min="6.5" max="10.5" step="0.5" value="8.0">
+      </label>
+    </div>
+    <label>Aspect Ratio <span id="aspectVal">1.85</span>
+      <input type="range" id="aspect" min="1.0" max="2.2" step="0.05" value="1.85">
+    </label>
+    <label>Hero Series Index (Focus)
+      <select id="hero_index">
+        <option value="0">0 (1st)</option>
+        <option value="1">1 (2nd)</option>
+        <option value="2">2 (3rd)</option>
+        <option value="3">3 (4th)</option>
+      </select>
+    </label>
+
+    <h2>3. Copy & Toggles</h2>
+    <label>Headline / Conclusion Title <input type="text" id="title"></label>
+    <label>Subtitle (n / units) <input type="text" id="subtitle"></label>
+    <div class="row2">
+      <label>X Label <input type="text" id="xlabel"></label>
+      <label>Y Label <input type="text" id="ylabel"></label>
+    </div>
+    <label>Source Note <input type="text" id="source_note"></label>
+    <label class="check"><input type="checkbox" id="direct_labels" checked> Direct Labels (no floating legend)</label>
+    <label class="check"><input type="checkbox" id="show_grid" checked> Subtle Gridlines</label>
+    <label class="check"><input type="checkbox" id="keep_box_spines"> Keep Top/Right Box Spines</label>
+    <label class="check"><input type="checkbox" id="show_raw_points" checked> Show Raw Points (small n)</label>
+    <label class="check"><input type="checkbox" id="grayscale_preview"> Grayscale Print Preview</label>
+    <button class="btn primary" id="renderBtn">Re-render & Audit</button>
+  </div>
+
+  <!-- Center: Preview + Export -->
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="canvas-wrap"><span id="loadingMsg" style="color:var(--muted);font-size:12.5px;">Rendering initial figure…</span><img id="previewImg" alt="Figure preview" style="display:none;"></div>
+    <div class="card">
+      <div class="toolbar">
+        <span style="font-weight:700;">Export Camera-Ready Artifacts</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" onclick="doExport('png')">PNG (300 DPI)</button>
+          <button class="btn" onclick="doExport('pdf')">Vector PDF (Type-42)</button>
+          <button class="btn" onclick="doExport('svg')">Editable SVG</button>
+          <button class="btn primary" onclick="doExport('py')">Reproducible .py</button>
+        </div>
+      </div>
+      <div id="tipsBox" style="font-size:11.5px;color:var(--muted);"></div>
+    </div>
+  </div>
+
+  <!-- Right: Isolated Meters + Taste Memory -->
+  <div class="card">
+    <h2>Live Dual Audit (Isolated)</h2>
+    <div class="meter">
+      <div class="meter-title"><span>critic/ Compliance Gate</span><span id="critPill" class="pill">—</span></div>
+      <div class="meter-val" id="critScore">—</div>
+    </div>
+    <div class="meter">
+      <div class="meter-title"><span>aesthetic/ L1 Craft Score</span><span id="aesPill" class="pill">—</span></div>
+      <div class="meter-val" id="aesScore">—</div>
+      <div class="kv" id="aesAxes"></div>
+    </div>
+    <div class="meter">
+      <div class="meter-title"><span>12-d De-AI Signal</span><span>target</span></div>
+      <div class="kv" id="deaiKv"></div>
+    </div>
+
+    <h2>Taste Memory (~/.topjournal)</h2>
+    <div class="tags" id="tagBar">
+      <button class="tagbtn" data-t="clean_hierarchy">+clean_hierarchy</button>
+      <button class="tagbtn" data-t="focus_grey">+focus_grey</button>
+      <button class="tagbtn" data-t="tab10_default">-tab10_default</button>
+      <button class="tagbtn" data-t="too_crowded">-too_crowded</button>
+      <button class="tagbtn" data-t="too_sparse">-too_sparse</button>
+      <button class="tagbtn" data-t="color_clash">-color_clash</button>
+    </div>
+    <input type="text" id="fbReason" placeholder="Optional reason note...">
+    <div class="row2">
+      <button class="btn ok" onclick="sendFeedback('approve')">👍 Approve (Gold)</button>
+      <button class="btn bad" onclick="sendFeedback('reject')">👎 Reject</button>
+    </div>
+    <div class="guidebox" id="guideBox">Loading LIVING_STYLE_GUIDE.md…</div>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let selectedTags = new Set();
+let timer = null;
+let renderSeq = 0;
+
+const DEFAULT_LABELS = {
+  trajectory_focus_grey: ["Training epoch", "Validation score (%)"],
+  bar_dot_delta: ["Group", "Measured value"],
+  dot_ci_forest: ["Estimate (mean & 95% CI)", "Group"],
+  grouped_comparison: ["Group", "Measured value"],
+  scatter_ols: ["Feature X", "Feature Y"],
+};
+const KNOWN_AUTO_X = new Set(Object.values(DEFAULT_LABELS).map(v => v[0]));
+const KNOWN_AUTO_Y = new Set(Object.values(DEFAULT_LABELS).map(v => v[1]));
+
+const SPEC_FIELDS = ["chart_type","palette","width_mm","font_pt","aspect","hero_index","title","subtitle","xlabel","ylabel","source_note","direct_labels","show_grid","keep_box_spines","show_raw_points","grayscale_preview"];
+
+function readSpec() {
+  return {
+    chart_type: el("chart_type").value,
+    palette: el("palette").value,
+    width_mm: Number(el("width_mm").value),
+    font_pt: Number(el("font_pt").value),
+    aspect: Number(el("aspect").value),
+    hero_index: Number(el("hero_index").value),
+    title: el("title").value,
+    subtitle: el("subtitle").value,
+    xlabel: el("xlabel").value,
+    ylabel: el("ylabel").value,
+    source_note: el("source_note").value,
+    direct_labels: el("direct_labels").checked,
+    show_grid: el("show_grid").checked,
+    keep_box_spines: el("keep_box_spines").checked,
+    show_raw_points: el("show_raw_points").checked,
+    grayscale_preview: el("grayscale_preview").checked,
+  };
+}
+function el(id) { return document.getElementById(id); }
+
+function writeSpec(s) {
+  for (const k of SPEC_FIELDS) {
+    const node = el(k);
+    if (!node || s[k] === undefined) continue;
+    if (node.type === "checkbox") node.checked = Boolean(s[k]);
+    else node.value = s[k];
+  }
+  el("fontVal").textContent = el("font_pt").value;
+  el("aspectVal").textContent = el("aspect").value;
+}
+
+async function renderNow() {
+  const seq = ++renderSeq;
+  const spec = readSpec();
+  el("status").textContent = "Rendering preview…";
+  try {
+    // Stage 1: fast instant preview (<1 s, no subprocess wait)
+    const r1 = await fetch("/api/render", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({spec, data: DATA, run_audit: false})
+    });
+    const d1 = await r1.json();
+    if (seq !== renderSeq) return;
+    if (!r1.ok) { el("status").textContent = "Error: " + (d1.error || r1.status); return; }
+    el("loadingMsg").style.display = "none";
+    el("previewImg").style.display = "block";
+    el("previewImg").src = "data:image/png;base64," + d1.image_b64;
+
+    // Stage 2: isolated dual audit in background
+    el("status").textContent = "Auditing critic/ + aesthetic/…";
+    const r2 = await fetch("/api/render", {
+      method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({spec, data: DATA, run_audit: true})
+    });
+    const d = await r2.json();
+    if (seq !== renderSeq) return;
+    if (!r2.ok) { el("status").textContent = "Audit error: " + (d.error || r2.status); return; }
+    if (d.critic) {
+      el("critScore").textContent = d.critic.score !== null ? d.critic.score.toFixed(1) + " / 100" : "N/A";
+      const v = d.critic.verdict || "FAIL";
+      el("critPill").textContent = v;
+      el("critPill").className = "pill " + (v === "PASS" ? "pass" : (v === "WARN" ? "warn" : "fail"));
+    }
+    if (d.aesthetic) {
+      el("aesScore").textContent = d.aesthetic.score_0_10.toFixed(2) + " / 10";
+      const b = d.aesthetic.band;
+      el("aesPill").textContent = b;
+      el("aesPill").className = "pill " + (b === "exemplary" ? "pass" : (b === "polished" ? "warn" : "fail"));
+      el("aesAxes").innerHTML = Object.entries(d.aesthetic.axes).map(([k,v]) => `<span>${k}</span><b>${Number(v).toFixed(1)}</b>`).join("");
+      el("tipsBox").textContent = d.aesthetic.recommendations.length ? "Tips: " + d.aesthetic.recommendations.join(" | ") : "No composition warnings.";
+    }
+    if (d.deai) {
+      const m = d.deai;
+      el("deaiKv").innerHTML = [
+        ["tab10_hit", (m.tab10_hit*100).toFixed(1) + "% (want low)"],
+        ["long_lines", (m.long_lines*100).toFixed(2) + "% (want <3%)"],
+        ["gray_wash", (m.gray_wash*100).toFixed(1) + "% (want low)"],
+        ["white_ratio", (m.white_ratio*100).toFixed(1) + "% (45-92%)"],
+        ["accent_ratio", (m.accent_ratio*100).toFixed(2) + "% (focal)"],
+        ["med_sat", m.med_sat.toFixed(2) + " (muted)"],
+      ].map(([k,v]) => `<span>${k}</span><b>${v}</b>`).join("");
+    }
+    el("status").textContent = "Updated";
+  } catch (e) {
+    if (seq === renderSeq) el("status").textContent = "Failed: " + e;
+  }
+}
+
+function scheduleRender() {
+  el("fontVal").textContent = el("font_pt").value;
+  el("aspectVal").textContent = el("aspect").value;
+  clearTimeout(timer);
+  timer = setTimeout(renderNow, 180);
+}
+
+async function doExport(fmt) {
+  el("status").textContent = "Exporting " + fmt.toUpperCase() + "…";
+  const r = await fetch("/api/export/" + fmt, {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({spec: readSpec(), data: DATA})
+  });
+  if (!r.ok) { el("status").textContent = "Export failed"; return; }
+  const blob = await r.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "topjournal_figure." + fmt;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  el("status").textContent = "Exported topjournal_figure." + fmt;
+}
+
+async function sendFeedback(verdict) {
+  const s = readSpec();
+  const r = await fetch("/api/feedback", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({verdict, chart_type:s.chart_type, palette:s.palette, tags:[...selectedTags], reason:el("fbReason").value, spec:s})
+  });
+  const d = await r.json();
+  if (d.markdown) el("guideBox").textContent = d.markdown;
+  el("fbReason").value = "";
+  el("status").textContent = `Saved ${verdict} (${d.total_entries} total)`;
+}
+
+el("csvFile").onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const text = await f.text();
+  const r = await fetch("/api/advise", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({csv_text: text, filename: f.name, intent: "auto"})
+  });
+  const d = await r.json();
+  if (!r.ok) { el("advisorBox").innerHTML = `<div class="warnbox">${d.error}</div>`; return; }
+  DATA = { ...DATA, ...d.data };
+  const rep = d.report;
+  let html = "";
+  for (const w of rep.warnings || []) html += `<div class="warnbox"><b>${w.code}:</b> ${w.message}</div>`;
+  if (rep.recommendations && rep.recommendations.length) {
+    el("chart_type").value = rep.recommendations[0].studio_type;
+    html += `<div style="font-size:11px;color:var(--muted);margin-top:4px;"><b>Recommended:</b> ${rep.recommendations[0].chart}<br><b>Rejected:</b> ${(rep.rejected||[]).map(x=>x.chart).join(", ")}</div>`;
+  }
+  el("advisorBox").innerHTML = html;
+  renderNow();
+};
+
+document.querySelectorAll(".tagbtn").forEach(btn => btn.onclick = () => {
+  const t = btn.dataset.t;
+  if (selectedTags.has(t)) { selectedTags.delete(t); btn.classList.remove("on"); }
+  else { selectedTags.add(t); btn.classList.add("on"); }
+});
+for (const id of SPEC_FIELDS) el(id).addEventListener("input", scheduleRender);
+el("chart_type").addEventListener("change", () => {
+  const defs = DEFAULT_LABELS[el("chart_type").value];
+  if (defs) {
+    if (KNOWN_AUTO_X.has(el("xlabel").value)) el("xlabel").value = defs[0];
+    if (KNOWN_AUTO_Y.has(el("ylabel").value)) el("ylabel").value = defs[1];
+  }
+});
+el("renderBtn").onclick = renderNow;
+
+(async () => {
+  const demo = await (await fetch("/api/demo")).json();
+  DATA = demo.data;
+  writeSpec(demo.spec);
+  const g = await (await fetch("/api/style-guide")).json();
+  el("guideBox").textContent = g.markdown || "";
+  renderNow();
+})();
+</script>
+</body>
+</html>

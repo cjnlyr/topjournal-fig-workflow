@@ -28,6 +28,26 @@ See [`aesthetic/README.md`](aesthetic/README.md) for the full A/B ablation and c
 
 ---
 
+## Interactive Figure Studio, Data Advisor & Taste Memory (V6.2 · Offline)
+
+Zero Electron, zero Node, zero PyTorch — runs locally in `<0.5 s` from the same lightweight install:
+
+```bash
+# 1. Interactive browser Studio (edit chart type, palette, mm width, fonts, grayscale, dual live meters, export PNG/PDF/SVG/.py)
+python -m studio.server
+
+# 2. Pre-plot data profiler, n<10 bar trap guard & stats/AI-disclosure checklist
+python -m workflow.data_advisor your_data.csv
+
+# 3. Persistent local taste memory (~/.topjournal/LIVING_STYLE_GUIDE.md, outside git)
+python -m aesthetic.taste_memory --verdict approve --chart-type trajectory_focus_grey --palette focus_grey_blue --tags focus_grey clean_hierarchy
+
+# 4. Standalone aesthetic + 12-d De-AI feature CLI (isolated from critic/)
+python -m aesthetic.score_aesthetic path/to/figure.png --deai
+```
+
+---
+
 ## Pick Only What You Need (3 Lightweight Tiers)
 
 | Tier | What It Gives You | Download / Dependencies |
