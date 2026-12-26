@@ -142,3 +142,12 @@ jobs:
           grep -q "50/50 (100.0%)" "${RUNNER_TEMP}/b10.log"
           python -u tests/stress_audit_v4.py | tee "${RUNNER_TEMP}/v4.log"
           grep -q "24/24 (100.0%)" "${RUNNER_TEMP}/v4.log"
+
+      - name: Run V6.2/V6.2.2 bilingual Studio, De-AI, Data Advisor & Taste Memory suite
+        shell: bash
+        env:
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          python -u -m aesthetic.score_aesthetic docs/samples/v61_deai_before_after.jpg --deai --json | grep -q '"isolated_from_critic": true'
+          python -u -m tests.test_v62_studio_advisor_memory | tee "${RUNNER_TEMP}/v62.log"
+          grep -q "ALL V6.2 TESTS PASSED" "${RUNNER_TEMP}/v62.log"

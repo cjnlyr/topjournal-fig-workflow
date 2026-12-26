@@ -128,6 +128,8 @@ def record_feedback(
     if v not in VALID_VERDICTS:
         raise ValueError(f"verdict must be one of {VALID_VERDICTS}, got {verdict!r}")
     pdir = profile_dir or get_profile_dir()
+    if isinstance(tags, str):
+        tags = [tags]
     clean_tags = [str(t).strip() for t in (tags or []) if str(t).strip()]
     entry: Dict[str, Any] = {
         "ts": datetime.now(timezone.utc).isoformat(),

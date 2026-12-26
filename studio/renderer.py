@@ -26,6 +26,11 @@ from PIL import Image
 
 from aesthetic import score_aesthetic_image
 from aesthetic.deai_features import extract_deai_dict
+from templates.topjournal_styles import (
+    _ensure_glyph_font,
+    _resolve_publication_sans_chain,
+    _sanitize_scripts_for_active_font,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 _RENDER_LOCK = threading.Lock()
@@ -119,10 +124,62 @@ def _safe_float(value: Any, default: float, lo: float, hi: float) -> float:
         v = float(value)
     except Exception:
         return default
+    if not np.isfinite(v):
+        return default
     return float(np.clip(v, lo, hi))
 
 
+def _safe_int(value: Any, default: int = 0) -> int:
+    try:
+        return int(value)
+    except Exception:
+        return default
+
+
+def _has_cjk(*texts: object) -> bool:
+    for t in texts:
+        if t is None:
+            continue
+        if isinstance(t, str):
+            for ch in t:
+                code = ord(ch)
+                if 0x2E80 <= code <= 0x9FFF or 0xAC00 <= code <= 0xD7AF or 0xF900 <= code <= 0xFAFF or 0x3000 <= code <= 0x303F or 0xFF00 <= code <= 0xFFEF:
+                    return True
+        elif isinstance(t, (list, tuple)):
+            if _has_cjk(*t):
+                return True
+        elif isinstance(t, dict):
+            if _has_cjk(*t.values()):
+                return True
+    return False
+
+
+def _fmt_num(val: float, span: float, unicode_minus: bool = True) -> str:
+    if span < 0.05:
+        s = f"{val:.4f}"
+    elif span < 1.0:
+        s = f"{val:.3f}"
+    elif span < 10.0:
+        s = f"{val:.2f}"
+    else:
+        s = f"{val:.1f}"
+    if unicode_minus and s.startswith("-"):
+        # Avoid "-0.0" displaying with a minus sign
+        if float(val) != 0.0 and s.lstrip("-") != "0" and float(s) != 0.0:
+            return "\u2212" + s[1:]
+        return s[1:]
+    return s
+
+
+def _draw_empty_notice(ax: plt.Axes, message: str = "No finite data points to display", font_pt: float = 8.0) -> None:
+    ax.text(0.5, 0.5, message, transform=ax.transAxes, ha="center", va="center", fontsize=font_pt, color="#616E7C")
+    ax.set_xticks([])
+    ax.set_yticks([])
+
+
 def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
+    spec = spec if isinstance(spec, dict) else {}
+    data = data if isinstance(data, dict) else {}
     chart_type = str(spec.get("chart_type", "trajectory_focus_grey"))
     if chart_type not in CHART_TYPES:
         chart_type = "trajectory_focus_grey"
@@ -134,7 +191,7 @@ def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
     font_pt = _safe_float(spec.get("font_pt", 8.0), 8.0, 6.0, 12.0)
 
     palette_name = str(spec.get("palette", "focus_grey_blue"))
-    hero_idx = int(spec.get("hero_index", 0) or 0)
+    hero_idx = _safe_int(spec.get("hero_index", 0), 0)
     direct_labels = bool(spec.get("direct_labels", True))
     show_grid = bool(spec.get("show_grid", True))
     keep_box_spines = bool(spec.get("keep_box_spines", False))
@@ -146,22 +203,41 @@ def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
     ylabel = str(spec.get("ylabel", "Y")).strip()
     source_note = str(spec.get("source_note", "")).strip()
 
+    defaults = demo_payload()["data"]
+    series = data["series"] if isinstance(data.get("series"), list) else defaults["series"]
+    groups = data["groups"] if isinstance(data.get("groups"), list) else defaults["groups"]
+    scat = data["scatter"] if isinstance(data.get("scatter"), dict) else defaults["scatter"]
+
     plt.rcdefaults()
     is_default_cmp = palette_name == "default_mpl_compare"
+    base_chain = ["DejaVu Sans"] if is_default_cmp else list(_resolve_publication_sans_chain())
     plt.rcParams.update(
         {
-            "font.family": ["DejaVu Sans"] if is_default_cmp else ["Arial", "DejaVu Sans"],
+            "font.family": "sans-serif",
+            "font.sans-serif": base_chain,
+            "mathtext.fontset": "stixsans",
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
-            "axes.unicode_minus": False,
+            "axes.unicode_minus": False if is_default_cmp else True,
             "axes.linewidth": 0.9 if is_default_cmp else 0.8,
             "axes.edgecolor": "#11161C" if is_default_cmp else "#232B33",
         }
     )
 
+    # Promote a glyph-complete CJK/Unicode font to index 0 so PNG, SVG, and Type-42 PDF
+    # render Chinese, English, symbols (e.g. +/-, degrees, Greek), and scripts with zero tofu.
+    active_names = [s.get("name", "") for s in series if isinstance(s, dict)] + [
+        g.get("name", "") for g in groups if isinstance(g, dict)
+    ]
+    _ensure_glyph_font(title, subtitle, xlabel, ylabel, source_note, active_names)
+    title, subtitle, xlabel, ylabel, source_note = _sanitize_scripts_for_active_font(
+        title, subtitle, xlabel, ylabel, source_note
+    )
+    cjk_active = _has_cjk(title, subtitle, xlabel, ylabel, source_note, active_names)
+
     fig, ax = plt.subplots(figsize=(w_in, h_in), dpi=300, facecolor="#FFFFFF")
-    left_margin = 0.19 if chart_type == "dot_ci_forest" else 0.14
-    right_margin = 0.83 if (direct_labels and chart_type == "trajectory_focus_grey") else 0.96
+    left_margin = 0.21 if (chart_type == "dot_ci_forest" and cjk_active) else (0.19 if chart_type == "dot_ci_forest" else 0.14)
+    right_margin = (0.80 if cjk_active else 0.83) if (direct_labels and chart_type == "trajectory_focus_grey") else 0.96
     top_margin = 0.80 if (title and subtitle) else (0.86 if title else 0.94)
     fig.subplots_adjust(left=left_margin, right=right_margin, top=top_margin, bottom=0.19)
 
@@ -173,126 +249,212 @@ def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
     if source_note:
         fig.text(title_x, 0.035, source_note, fontsize=max(6.0, font_pt - 1.6), color="#616E7C", va="bottom")
 
-    series = data.get("series") or demo_payload()["data"]["series"]
-    groups = data.get("groups") or demo_payload()["data"]["groups"]
-    scat = data.get("scatter") or demo_payload()["data"]["scatter"]
-
     if chart_type == "trajectory_focus_grey":
-        colors = _build_colors(palette_name, len(series), hero_idx)
+        valid_series = []
         for i, s in enumerate(series):
+            if not isinstance(s, dict):
+                continue
             xs = np.asarray(s.get("x", []), dtype=float)
             ys = np.asarray(s.get("y", []), dtype=float)
             if len(xs) == 0 or len(xs) != len(ys):
                 continue
-            is_hero = i == hero_idx
-            lw = 2.0 if (is_hero and not is_default_cmp) else 1.25
-            lbl = str(s.get("name", f"S{i+1}"))
-            ax.plot(xs, ys, color=colors[i], linewidth=lw, marker="o" if is_hero else None, markersize=3.8, label=lbl, zorder=4 if is_hero else 2)
-            if direct_labels:
-                dx = max(0.3, (float(xs.max()) - float(xs.min())) * 0.02)
-                ax.text(
-                    float(xs[-1]) + dx,
-                    float(ys[-1]),
-                    f"{lbl} ({ys[-1]:.1f})",
-                    va="center",
-                    ha="left",
-                    fontsize=max(6.1, font_pt - 0.8),
-                    fontweight="bold" if is_hero else "normal",
-                    color=colors[i] if is_hero else "#52606D",
-                )
-        if not direct_labels:
-            ax.legend(frameon=True, framealpha=1.0, edgecolor="#CBD5E1", fontsize=max(6.0, font_pt - 0.9))
+            mask = np.isfinite(xs) & np.isfinite(ys)
+            if not np.any(mask):
+                continue
+            valid_series.append((i, str(s.get("name", f"S{i+1}")), xs[mask], ys[mask]))
+        if not valid_series:
+            _draw_empty_notice(ax, font_pt=font_pt)
+        else:
+            hero_pos = next((j for j, (oi, *_) in enumerate(valid_series) if oi == hero_idx), -1)
+            colors = _build_colors(palette_name, len(valid_series), hero_pos)
+            all_y = np.concatenate([yv for _, _, _, yv in valid_series])
+            y_span = float(np.ptp(all_y)) if len(all_y) else 1.0
+            for j, (orig_i, lbl, xs, ys) in enumerate(valid_series):
+                lbl = _sanitize_scripts_for_active_font(lbl)[0]
+                is_hero = orig_i == hero_idx
+                lw = 2.0 if (is_hero and not is_default_cmp) else 1.25
+                ax.plot(xs, ys, color=colors[j], linewidth=lw, marker="o" if is_hero else None, markersize=3.8, label=lbl, zorder=4 if is_hero else 2)
+                if direct_labels:
+                    x_span = float(np.ptp(xs))
+                    dx = max(1e-3, x_span * 0.02) if x_span > 0 else 0.1
+                    ax.text(
+                        float(xs[-1]) + dx,
+                        float(ys[-1]),
+                        f"{lbl} ({_fmt_num(float(ys[-1]), y_span, unicode_minus=not is_default_cmp)})",
+                        va="center",
+                        ha="left",
+                        fontsize=max(6.1, font_pt - 0.8),
+                        fontweight="bold" if is_hero else "normal",
+                        color=colors[j] if is_hero else "#52606D",
+                    )
+            if not direct_labels:
+                ax.legend(frameon=True, framealpha=1.0, edgecolor="#CBD5E1", fontsize=max(6.0, font_pt - 0.9))
 
     elif chart_type == "bar_dot_delta":
-        colors = _build_colors(palette_name, len(groups), hero_idx)
-        rng = np.random.default_rng(42)
-        xpos = np.arange(len(groups))
-        means, sds, labels = [], [], []
+        valid_groups = []
         for i, g in enumerate(groups):
+            if not isinstance(g, dict):
+                continue
             vals = np.asarray(g.get("values", []), dtype=float)
+            vals = vals[np.isfinite(vals)]
             if len(vals) == 0:
-                vals = np.array([0.0])
-            means.append(float(np.mean(vals)))
-            sds.append(float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0)
-            labels.append(str(g.get("name", f"G{i+1}")))
-            if show_raw:
-                jit = rng.uniform(-0.14, 0.14, size=len(vals))
-                ax.scatter(xpos[i] + jit, vals, color=colors[i], s=22, alpha=0.88, edgecolor="#FFFFFF", linewidth=0.5, zorder=4)
-        ax.bar(
-            xpos,
-            means,
-            color=colors,
-            alpha=0.28 if show_raw else 0.88,
-            edgecolor=colors if not is_default_cmp else "#232B33",
-            linewidth=0.8,
-            width=0.56,
-            zorder=2,
-        )
-        ax.errorbar(xpos, means, yerr=sds, fmt="none", ecolor="#232B33", elinewidth=1.0, capsize=2.8, zorder=5)
-        ax.set_xticks(xpos)
-        ax.set_xticklabels(labels, fontsize=max(6.2, font_pt - 0.4))
-        ax.set_ylim(bottom=0.0, top=max(1.0, max(m + s for m, s in zip(means, sds)) * 1.18))
-        if direct_labels:
-            for i, (m_v, s_v) in enumerate(zip(means, sds)):
-                ax.text(xpos[i], m_v + s_v + max(means) * 0.025, f"{m_v:.1f}", ha="center", va="bottom", fontsize=max(6.0, font_pt - 0.9), color="#11161C")
+                continue
+            valid_groups.append((str(g.get("name", f"G{i+1}")), vals))
+        if not valid_groups:
+            _draw_empty_notice(ax, font_pt=font_pt)
+        else:
+            colors = _build_colors(palette_name, len(valid_groups), hero_idx)
+            rng = np.random.default_rng(42)
+            xpos = np.arange(len(valid_groups))
+            means, sds, labels = [], [], []
+            for i, (gname, vals) in enumerate(valid_groups):
+                gname = _sanitize_scripts_for_active_font(gname)[0]
+                means.append(float(np.mean(vals)))
+                sds.append(float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0)
+                labels.append(gname)
+                if show_raw:
+                    jit = rng.uniform(-0.14, 0.14, size=len(vals))
+                    ax.scatter(xpos[i] + jit, vals, color=colors[i], s=22, alpha=0.88, edgecolor="#FFFFFF", linewidth=0.5, zorder=4)
+            ax.bar(
+                xpos,
+                means,
+                color=colors,
+                alpha=0.28 if show_raw else 0.88,
+                edgecolor=colors if not is_default_cmp else "#232B33",
+                linewidth=0.8,
+                width=0.56,
+                zorder=2,
+            )
+            ax.errorbar(xpos, means, yerr=sds, fmt="none", ecolor="#232B33", elinewidth=1.0, capsize=2.8, zorder=5)
+            ax.set_xticks(xpos)
+            ax.set_xticklabels(labels, fontsize=max(6.2, font_pt - 0.4))
+            hi = max(m + s for m, s in zip(means, sds))
+            lo = min(min(m - s for m, s in zip(means, sds)), 0.0)
+            span = max(1e-6, hi - lo)
+            top_pad = max(hi * 1.18, hi + span * 0.16) if hi > 0 else max(0.5, span * 0.18)
+            bot_pad = 0.0 if lo >= 0 else lo - span * (0.20 if direct_labels else 0.14)
+            ax.set_ylim(bottom=bot_pad, top=top_pad)
+            if direct_labels:
+                for i, (m_v, s_v) in enumerate(zip(means, sds)):
+                    if m_v < 0:
+                        ax.text(xpos[i], m_v - s_v - span * 0.032, _fmt_num(m_v, span, unicode_minus=not is_default_cmp), ha="center", va="top", fontsize=max(6.0, font_pt - 0.9), color="#11161C")
+                    else:
+                        ax.text(xpos[i], m_v + s_v + span * 0.028, _fmt_num(m_v, span, unicode_minus=not is_default_cmp), ha="center", va="bottom", fontsize=max(6.0, font_pt - 0.9), color="#11161C")
 
     elif chart_type == "dot_ci_forest":
-        colors = _build_colors(palette_name, len(groups), hero_idx)
-        markers = ["o", "s", "D", "^", "v", "P", "X", "*"]
-        ypos = np.arange(len(groups))[::-1]
-        labels = []
-        lo_all, hi_all = [], []
+        valid_groups = []
         for i, g in enumerate(groups):
+            if not isinstance(g, dict):
+                continue
             vals = np.asarray(g.get("values", []), dtype=float)
+            vals = vals[np.isfinite(vals)]
             if len(vals) == 0:
-                vals = np.array([0.0])
+                continue
             mu = float(np.mean(vals))
             se = float(np.std(vals, ddof=1) / np.sqrt(len(vals))) if len(vals) > 1 else 0.0
             ci = 1.96 * se
-            lo_all.append(mu - ci)
-            hi_all.append(mu + ci)
-            labels.append(f"{g.get('name', f'G{i+1}')} (n={len(vals)})")
-            is_hero = i == hero_idx
-            ax.plot([mu - ci, mu + ci], [ypos[i], ypos[i]], color=colors[i], linewidth=2.2 if is_hero else 1.5, zorder=3)
-            ax.scatter([mu], [ypos[i]], color=colors[i], marker=markers[i % len(markers)], s=60 if is_hero else 42, edgecolor="#FFFFFF", linewidth=0.7, zorder=4)
-            if direct_labels:
-                ax.text(mu + ci + 0.6, ypos[i], f"{mu:.1f} [{mu-ci:.1f}, {mu+ci:.1f}]", va="center", ha="left", fontsize=max(6.0, font_pt - 0.9), color="#11161C")
-        span = max(1.0, max(hi_all) - min(lo_all))
-        ax.set_xlim(min(lo_all) - span * 0.12, max(hi_all) + span * (0.44 if direct_labels else 0.12))
-        ax.set_yticks(ypos)
-        ax.set_yticklabels(labels, fontsize=max(6.4, font_pt - 0.2))
-        # Redundant y-axis label avoided when row names carry units/n
-        if ylabel.lower() == "group":
-            ylabel = ""
+            valid_groups.append((str(g.get("name", f"G{i+1}")), len(vals), mu, ci))
+        if not valid_groups:
+            _draw_empty_notice(ax, font_pt=font_pt)
+        else:
+            colors = _build_colors(palette_name, len(valid_groups), hero_idx)
+            markers = ["o", "s", "D", "^", "v", "P", "X", "*"]
+            ypos = np.arange(len(valid_groups))[::-1]
+            lo_all = [mu - ci for _, _, mu, ci in valid_groups]
+            hi_all = [mu + ci for _, _, mu, ci in valid_groups]
+            span = max(1e-6, max(hi_all) - min(lo_all))
+            labels = []
+            for i, (gname, n_val, mu, ci) in enumerate(valid_groups):
+                gname = _sanitize_scripts_for_active_font(gname)[0]
+                labels.append(f"{gname} (n={n_val})")
+                is_hero = i == hero_idx
+                ax.plot([mu - ci, mu + ci], [ypos[i], ypos[i]], color=colors[i], linewidth=2.2 if is_hero else 1.5, zorder=3)
+                ax.scatter([mu], [ypos[i]], color=colors[i], marker=markers[i % len(markers)], s=60 if is_hero else 42, edgecolor="#FFFFFF", linewidth=0.7, zorder=4)
+                if direct_labels:
+                    um = not is_default_cmp
+                    ax.text(
+                        mu + ci + span * 0.03,
+                        ypos[i],
+                        f"{_fmt_num(mu, span, um)} [{_fmt_num(mu - ci, span, um)}, {_fmt_num(mu + ci, span, um)}]",
+                        va="center",
+                        ha="left",
+                        fontsize=max(6.0, font_pt - 0.9),
+                        color="#11161C",
+                    )
+            pad_base = max(span, abs(max(hi_all)) * 0.25, 1e-3) if max(hi_all) == min(lo_all) else span
+            ax.set_xlim(min(lo_all) - pad_base * 0.12, max(hi_all) + pad_base * (0.46 if direct_labels else 0.12))
+            ax.set_yticks(ypos)
+            ax.set_yticklabels(labels, fontsize=max(6.4, font_pt - 0.2))
+            # Avoid redundant y-axis label when row names carry group labels + n
+            if ylabel.strip().lower() in ("group", "groups", "组别", "分组"):
+                ylabel = ""
 
     elif chart_type == "grouped_comparison":
-        colors = _build_colors(palette_name, len(groups), hero_idx)
-        xpos = np.arange(len(groups))
-        means = [float(np.mean(np.asarray(g.get("values", [0]), dtype=float))) for g in groups]
-        sds = [float(np.std(np.asarray(g.get("values", [0]), dtype=float), ddof=1)) if len(g.get("values", [])) > 1 else 0.0 for g in groups]
-        ax.bar(xpos, means, yerr=sds, capsize=2.8, width=0.58, color=colors, edgecolor="#232B33" if is_default_cmp else "#FFFFFF", linewidth=0.6, zorder=3)
-        ax.set_xticks(xpos)
-        ax.set_xticklabels([str(g.get("name", f"G{i+1}")) for i, g in enumerate(groups)], fontsize=max(6.2, font_pt - 0.4))
-        ax.set_ylim(bottom=0.0, top=max(1.0, max(m + s for m, s in zip(means, sds)) * 1.18))
-        if direct_labels:
-            for i, (m_v, s_v) in enumerate(zip(means, sds)):
-                ax.text(xpos[i], m_v + s_v + max(means) * 0.025, f"{m_v:.1f}", ha="center", va="bottom", fontsize=max(6.0, font_pt - 0.9), color="#11161C")
+        valid_groups = []
+        for i, g in enumerate(groups):
+            if not isinstance(g, dict):
+                continue
+            vals = np.asarray(g.get("values", []), dtype=float)
+            vals = vals[np.isfinite(vals)]
+            if len(vals) == 0:
+                continue
+            valid_groups.append((str(g.get("name", f"G{i+1}")), vals))
+        if not valid_groups:
+            _draw_empty_notice(ax, font_pt=font_pt)
+        else:
+            colors = _build_colors(palette_name, len(valid_groups), hero_idx)
+            xpos = np.arange(len(valid_groups))
+            means = [float(np.mean(vals)) for _, vals in valid_groups]
+            sds = [float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0 for _, vals in valid_groups]
+            labels = [_sanitize_scripts_for_active_font(gn)[0] for gn, _ in valid_groups]
+            ax.bar(xpos, means, yerr=sds, capsize=2.8, width=0.58, color=colors, edgecolor="#232B33" if is_default_cmp else "#FFFFFF", linewidth=0.6, zorder=3)
+            ax.set_xticks(xpos)
+            ax.set_xticklabels(labels, fontsize=max(6.2, font_pt - 0.4))
+            hi = max(m + s for m, s in zip(means, sds))
+            lo = min(min(m - s for m, s in zip(means, sds)), 0.0)
+            span = max(1e-6, hi - lo)
+            top_pad = max(hi * 1.18, hi + span * 0.16) if hi > 0 else max(0.5, span * 0.18)
+            bot_pad = 0.0 if lo >= 0 else lo - span * (0.20 if direct_labels else 0.14)
+            ax.set_ylim(bottom=bot_pad, top=top_pad)
+            if direct_labels:
+                for i, (m_v, s_v) in enumerate(zip(means, sds)):
+                    if m_v < 0:
+                        ax.text(xpos[i], m_v - s_v - span * 0.032, _fmt_num(m_v, span, unicode_minus=not is_default_cmp), ha="center", va="top", fontsize=max(6.0, font_pt - 0.9), color="#11161C")
+                    else:
+                        ax.text(xpos[i], m_v + s_v + span * 0.028, _fmt_num(m_v, span, unicode_minus=not is_default_cmp), ha="center", va="bottom", fontsize=max(6.0, font_pt - 0.9), color="#11161C")
 
     elif chart_type == "scatter_ols":
         colors = _build_colors(palette_name, 2, 0)
         xs = np.asarray(scat.get("x", []), dtype=float)
         ys = np.asarray(scat.get("y", []), dtype=float)
-        if len(xs) >= 2 and len(xs) == len(ys):
+        if len(xs) == len(ys) and len(xs) > 0:
+            mask = np.isfinite(xs) & np.isfinite(ys)
+            xs, ys = xs[mask], ys[mask]
+        else:
+            xs = ys = np.array([], dtype=float)
+        if len(xs) == 0:
+            _draw_empty_notice(ax, font_pt=font_pt)
+        else:
             ax.scatter(xs, ys, color=colors[0], s=36, alpha=0.88, edgecolor="#FFFFFF", linewidth=0.6, zorder=4, label="Observations")
-            slope, intercept = np.polyfit(xs, ys, 1)
-            xline = np.linspace(float(xs.min()), float(xs.max()), 80)
-            yline = slope * xline + intercept
-            ax.plot(xline, yline, color="#232B33", linewidth=1.4, linestyle="--", zorder=3, label="OLS fit")
-            r = float(np.corrcoef(xs, ys)[0, 1]) if np.std(xs) > 0 and np.std(ys) > 0 else 0.0
-            if direct_labels:
-                ax.text(0.04, 0.92, f"y = {slope:.2f}x + {intercept:.2f}  (r = {r:.2f}, n = {len(xs)})", transform=ax.transAxes, fontsize=max(6.2, font_pt - 0.6), color="#11161C", va="top")
-            else:
-                ax.legend(frameon=True, framealpha=1.0, edgecolor="#CBD5E1", fontsize=max(6.0, font_pt - 0.9))
+            if len(xs) >= 2 and float(np.ptp(xs)) > 1e-12:
+                slope, intercept = np.polyfit(xs, ys, 1)
+                xline = np.linspace(float(xs.min()), float(xs.max()), 80)
+                yline = slope * xline + intercept
+                ax.plot(xline, yline, color="#232B33", linewidth=1.4, linestyle="--", zorder=3, label="OLS fit")
+                r = float(np.corrcoef(xs, ys)[0, 1]) if float(np.std(xs)) > 0 and float(np.std(ys)) > 0 else 0.0
+                if not np.isfinite(r):
+                    r = 0.0
+                if direct_labels:
+                    um = not is_default_cmp
+                    minus = "\u2212" if um else "-"
+                    sign_s = "+" if intercept >= 0 else minus
+                    sl_s = f"{slope:.2f}".replace("-", minus)
+                    r_s = f"{r:.2f}".replace("-", minus)
+                    ax.text(0.04, 0.92, f"y = {sl_s}x {sign_s} {abs(intercept):.2f}  (r = {r_s}, n = {len(xs)})", transform=ax.transAxes, fontsize=max(6.2, font_pt - 0.6), color="#11161C", va="top")
+                else:
+                    ax.legend(frameon=True, framealpha=1.0, edgecolor="#CBD5E1", fontsize=max(6.0, font_pt - 0.9))
+            elif direct_labels:
+                ax.text(0.04, 0.92, f"n = {len(xs)} (constant or single x; OLS skipped)", transform=ax.transAxes, fontsize=max(6.2, font_pt - 0.6), color="#52606D", va="top")
 
     ax.set_xlabel(xlabel, fontsize=font_pt, color="#232B33")
     ax.set_ylabel(ylabel, fontsize=font_pt, color="#232B33")

@@ -218,6 +218,17 @@ function readSpec() {
   };
 }
 function el(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+function bytesToBase64(bytes) {
+  let bin = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(bin);
+}
 
 function writeSpec(s) {
   for (const k of SPEC_FIELDS) {
@@ -267,7 +278,7 @@ async function renderNow() {
       const b = d.aesthetic.band;
       el("aesPill").textContent = b;
       el("aesPill").className = "pill " + (b === "exemplary" ? "pass" : (b === "polished" ? "warn" : "fail"));
-      el("aesAxes").innerHTML = Object.entries(d.aesthetic.axes).map(([k,v]) => `<span>${k}</span><b>${Number(v).toFixed(1)}</b>`).join("");
+      el("aesAxes").innerHTML = Object.entries(d.aesthetic.axes).map(([k,v]) => `<span>${esc(k)}</span><b>${Number(v).toFixed(1)}</b>`).join("");
       const fixes = (d.critic && d.critic.fixes && d.critic.fixes.length) ? ("Critic fixes: " + d.critic.fixes.join(" | ")) : "";
       const tips = d.aesthetic.recommendations.length ? ("Craft tips: " + d.aesthetic.recommendations.join(" | ")) : "No composition warnings.";
       el("tipsBox").textContent = [fixes, tips].filter(Boolean).join("  —  ");
@@ -330,20 +341,21 @@ async function sendFeedback(verdict) {
 el("csvFile").onchange = async (e) => {
   const f = e.target.files[0];
   if (!f) return;
-  const text = await f.text();
+  const bytes = new Uint8Array(await f.arrayBuffer());
   const r = await fetch("/api/advise", {
     method:"POST", headers:{"Content-Type":"application/json"},
-    body: JSON.stringify({csv_text: text, filename: f.name, intent: "auto"})
+    body: JSON.stringify({csv_b64: bytesToBase64(bytes), filename: f.name, intent: "auto"})
   });
   const d = await r.json();
-  if (!r.ok) { el("advisorBox").innerHTML = `<div class="warnbox">${d.error}</div>`; return; }
-  DATA = { ...DATA, ...d.data };
+  if (!r.ok) { el("advisorBox").innerHTML = `<div class="warnbox">${esc(d.error)}</div>`; return; }
+  // Replace stale demo arrays with uploaded data so synthetic points never mix with real data
+  DATA = { series: [], groups: [], scatter: { x: [], y: [] }, ...(d.data || {}) };
   const rep = d.report;
   let html = "";
-  for (const w of rep.warnings || []) html += `<div class="warnbox"><b>${w.code}:</b> ${w.message}</div>`;
+  for (const w of rep.warnings || []) html += `<div class="warnbox"><b>${esc(w.code)}:</b> ${esc(w.message)}</div>`;
   if (rep.recommendations && rep.recommendations.length) {
     el("chart_type").value = rep.recommendations[0].studio_type;
-    html += `<div style="font-size:11px;color:var(--muted);margin-top:4px;"><b>Recommended:</b> ${rep.recommendations[0].chart}<br><b>Rejected:</b> ${(rep.rejected||[]).map(x=>x.chart).join(", ")}</div>`;
+    html += `<div style="font-size:11px;color:var(--muted);margin-top:4px;"><b>Recommended:</b> ${esc(rep.recommendations[0].chart)}<br><b>Rejected:</b> ${esc((rep.rejected||[]).map(x=>x.chart).join(", "))}</div>`;
   }
   el("advisorBox").innerHTML = html;
   renderNow();

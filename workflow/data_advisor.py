@@ -60,7 +60,7 @@ def profile_and_advise(df: pd.DataFrame, intent: str = "auto", source_name: str 
         miss = int(df[col].isna().sum())
         if miss > 0:
             missing_summary[str(col)] = miss
-        if pd.api.types.is_numeric_dtype(df[col]):
+        if pd.api.types.is_numeric_dtype(df[col]) and not pd.api.types.is_bool_dtype(df[col]):
             numeric_cols.append(str(col))
         else:
             cat_cols.append(str(col))
@@ -120,7 +120,14 @@ def profile_and_advise(df: pd.DataFrame, intent: str = "auto", source_name: str 
     if eff_intent == "auto":
         if group_col and numeric_cols:
             eff_intent = "comparison"
-        elif len(numeric_cols) >= 2 and any(k in c.lower() for c in numeric_cols for k in ("time", "year", "step", "epoch", "day", "month", "x")):
+        elif len(numeric_cols) >= 2 and any(
+            k in c.lower()
+            for c in numeric_cols
+            for k in (
+                "time", "year", "step", "epoch", "day", "month", "week", "date", "x",
+                "时间", "年份", "年度", "日期", "步数", "轮次", "天数", "月份", "周次", "周期",
+            )
+        ):
             eff_intent = "trend"
         elif len(numeric_cols) >= 2:
             eff_intent = "relationship"

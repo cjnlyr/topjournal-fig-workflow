@@ -19,6 +19,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from .deai_features import _decode_bgr_to_rgb_uint8, _normalize_to_uint8, _safe_quad_diff
+
 DEFAULT_WEIGHTS: Dict[str, float] = {
     "visual_balance": 0.22,
     "data_ink_restraint": 0.22,
@@ -35,21 +37,13 @@ def _clamp10(value: float) -> float:
 
 
 def _load_rgb(path: Path) -> np.ndarray:
-    """Load an image as uint8 RGB safely on Windows Unicode paths."""
+    """Load an image as uint8 RGB safely on Windows Unicode paths (incl. 16-bit & RGBA)."""
     raw = np.fromfile(str(path), dtype=np.uint8)
     bgr = cv2.imdecode(raw, cv2.IMREAD_UNCHANGED)
     if bgr is not None:
-        if bgr.ndim == 2:
-            return cv2.cvtColor(bgr, cv2.COLOR_GRAY2RGB)
-        if bgr.shape[2] == 4:
-            # Composite alpha on pure white so transparent charts measure cleanly
-            alpha = bgr[:, :, 3:4].astype(np.float32) / 255.0
-            rgb = bgr[:, :, 2::-1].astype(np.float32)
-            composited = rgb * alpha + 255.0 * (1.0 - alpha)
-            return np.clip(composited, 0, 255).astype(np.uint8)
-        return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+        return _decode_bgr_to_rgb_uint8(bgr)
 
-    # Pillow fallback (e.g. WebP variants)
+    # Pillow fallback (e.g. WebP / palette / CMYK variants)
     with Image.open(path) as im:
         rgba = im.convert("RGBA")
         bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
@@ -115,16 +109,7 @@ def _compute_axes(rgb_full: np.ndarray) -> Tuple[Dict[str, Dict[str, Any]], Dict
     frame_ink = float(np.mean(ink_mask[frame_mask]))
     margin_penalty = max(0.0, (frame_ink - 0.04) * 14.0)
 
-    mid_y, mid_x = max(1, h // 2), max(1, w // 2)
-    q_densities = [
-        float(np.mean(ink_mask[:mid_y, :mid_x])),
-        float(np.mean(ink_mask[:mid_y, mid_x:])),
-        float(np.mean(ink_mask[mid_y:, :mid_x])),
-        float(np.mean(ink_mask[mid_y:, mid_x:])),
-    ]
-    lr_diff = abs((q_densities[0] + q_densities[2]) - (q_densities[1] + q_densities[3])) / 2.0
-    tb_diff = abs((q_densities[0] + q_densities[1]) - (q_densities[2] + q_densities[3])) / 2.0
-    imbalance = max(lr_diff, tb_diff)
+    imbalance = _safe_quad_diff(ink_mask)
     balance_penalty = max(0.0, (imbalance - 0.14) * 14.0)
     visual_balance = _clamp10(ws_score - min(3.5, margin_penalty) - min(2.5, balance_penalty))
 
@@ -347,12 +332,11 @@ def _compute_axes(rgb_full: np.ndarray) -> Tuple[Dict[str, Dict[str, Any]], Dict
 
 def score_aesthetic_array(rgb: np.ndarray, weights: Dict[str, float] | None = None) -> Dict[str, Any]:
     """Compute independent 0-10 aesthetic composition score from an RGB uint8 array."""
-    if rgb is None or rgb.ndim != 3 or rgb.shape[2] < 3:
-        raise ValueError("Expected RGB image array with shape (H, W, 3)")
+    if rgb is None or rgb.ndim != 3 or rgb.shape[2] < 3 or rgb.shape[0] == 0 or rgb.shape[1] == 0:
+        raise ValueError("Expected non-empty RGB image array with shape (H, W, 3)")
     if rgb.shape[2] > 3:
         rgb = rgb[:, :, :3]
-    if rgb.dtype != np.uint8:
-        rgb = np.clip(rgb, 0, 255).astype(np.uint8)
+    rgb = _normalize_to_uint8(rgb)
 
     w = dict(DEFAULT_WEIGHTS if weights is None else weights)
     total_w = sum(w.values())
