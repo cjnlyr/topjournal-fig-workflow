@@ -20,7 +20,7 @@ import pandas as pd
 from PIL import Image
 
 from aesthetic import score_aesthetic_array, score_aesthetic_image
-from aesthetic.deai_features import DEAI_FEATURE_NAMES, extract_deai_dict
+from aesthetic.deai_features import DEAI_FEATURE_NAMES, compute_box_soup_metrics, extract_deai_dict
 from aesthetic.taste_memory import record_feedback
 from studio.renderer import CHART_TYPES, demo_payload, render_spec
 from studio.server import make_server
@@ -205,6 +205,46 @@ def test_edge_cases_and_bilingual_portability() -> None:
             assert (Path(rtmp) / "figure_out.png").exists()
             assert (Path(rtmp) / "figure_out.pdf").read_bytes()[:4] == b"%PDF"
             assert (Path(rtmp) / "figure_out.svg").exists()
+        # Verify V6.3 shape-for-box template (EN + ZH) + box-soup diagnostic detector
+        from templates.shape_for_box import plot_shape_for_box_architecture
+        from templates.topjournal_styles import plot_nature_stage_architecture
+        from aesthetic.deai_features import _load_rgb_array
+
+        with tempfile.TemporaryDirectory(prefix="tj_sfb_t_") as stmp:
+            stp = Path(stmp)
+            leg_stages = [
+                {"header": "(a) A", "nodes": [{"title": "Step 1", "detail": "in", "tone": "sky"}, {"title": "Step 2", "detail": "ref", "tone": "sky"}]},
+                {"header": "(b) B", "nodes": [{"title": "Step 3", "detail": "eng", "tone": "mint"}, {"title": "Step 4", "detail": "opt", "tone": "lavender"}]},
+                {"header": "(c) C", "nodes": [{"title": "Step 5", "detail": "gate", "tone": "amber"}, {"title": "Step 6", "detail": "score", "tone": "coral"}]},
+            ]
+            b_png, _ = plot_nature_stage_architecture(leg_stages, [("A", "sky"), ("B", "mint")], "Legacy Box Grid", stp / "b")
+            a_png, a_pdf = plot_shape_for_box_architecture(
+                nodes=[
+                    {"id": "n1", "x": 1.0, "y": 2.4, "glyph": "corpus_cards", "title": "图库 Corpus"},
+                    {"id": "n2", "x": 1.0, "y": 1.0, "glyph": "table", "title": "数据 CSV", "bold": True},
+                    {"id": "n3", "x": 3.1, "y": 2.4, "glyph": "neural_layers", "title": "网络 Layers", "layer_states": ["frozen", "frozen", "active", "active"]},
+                    {"id": "n4", "x": 3.1, "y": 1.0, "glyph": "database", "title": "缓存 Cache"},
+                    {"id": "n5", "x": 5.0, "y": 2.4, "glyph": "shield_gate", "layout": "side", "title": "Critic", "bar_fill": 0.8},
+                    {"id": "n6", "x": 5.0, "y": 1.0, "glyph": "radar_pentagon", "layout": "side", "title": "Aesthetic", "swatches": ["#0B4F8A", "#9AA5B1"]},
+                    {"id": "n7", "x": 7.9, "y": 1.9, "glyph": "stacked_files", "title": "Output"},
+                ],
+                edges=[
+                    {"pts": [(1.5, 2.4), (2.5, 2.4)], "style": "dashed", "label": "参考", "label_pos": (2.0, 2.55)},
+                    {"pts": [(1.5, 1.0), (2.6, 1.0)], "style": "dotted"},
+                    {"pts": [(3.7, 2.4), (4.3, 2.4)], "style": "primary", "label": "双审", "label_pos": (4.0, 2.55)},
+                    {"pts": [(7.1, 1.9), (7.5, 1.9)], "style": "primary"},
+                ],
+                title="双语以形换框模板测试 (Shape-for-Box)",
+                focus_zone={"rect": (4.38, 0.35, 2.66, 2.8), "isolation_label": "隔离 · Isolated"},
+                out_stem=stp / "a",
+                save_svg=True,
+            )
+            assert a_png.exists() and a_pdf.read_bytes()[:4] == b"%PDF" and (stp / "a.svg").exists()
+            bs_b = compute_box_soup_metrics(_load_rgb_array(b_png))
+            bs_a = compute_box_soup_metrics(_load_rgb_array(a_png))
+            assert bs_b["box_soup_risk"] > bs_a["box_soup_risk"], (bs_b, bs_a)
+            assert bs_b["box_soup_risk"] >= 0.8 and bs_a["box_soup_risk"] <= 0.3, (bs_b, bs_a)
+
         bad_warns = [str(w.message) for w in wrec if any(k in str(w.message).lower() for k in ("empty slice", "missing from font", "glyph"))]
         assert not bad_warns, bad_warns
     print(f"OK test_edge_cases_and_bilingual_portability (ZH critic={zh_res['critic']['score']} [{zh_res['critic']['verdict']}])")

@@ -247,10 +247,72 @@ def compute_tab10_tint_hit(rgb: np.ndarray, perp_tol: float = 12.0) -> float:
     return float(np.mean(np.min(dist, axis=1) < perp_tol))
 
 
+def compute_box_soup_metrics(rgb: np.ndarray) -> Dict[str, float]:
+    """Diagnostic detector for uniform 'equal-box soup' schematics vs. shape-for-box layouts.
+
+    Measures large dark-outlined rectangular boxes via contour approximation. Kept separate from
+    `extract_deai_vector()` so `aesthetic_ranker_v2.npz` feature distributions remain unchanged.
+    """
+    if rgb is None or rgb.ndim != 3 or rgb.shape[2] < 3 or rgb.shape[0] < 32 or rgb.shape[1] < 32:
+        return {"rect_box_count": 0.0, "rect_area_cv": 0.0, "non_rect_shape_ratio": 0.0, "box_soup_risk": 0.0}
+    rgb = _normalize_to_uint8(rgb[:, :, :3])
+    h, w = rgb.shape[:2]
+    if max(h, w) > 960:
+        sc = 960.0 / float(max(h, w))
+        rgb = cv2.resize(rgb, (max(1, int(w * sc)), max(1, int(h * sc))), interpolation=cv2.INTER_AREA)
+        h, w = rgb.shape[:2]
+    canvas_area = float(h * w)
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    # Detect crisp dark-stroked shapes (typical architecture outlines)
+    edges = cv2.Canny(gray, 60, 160)
+    k = cv2.getStructuringElement(cv2.MORPH_RECT, (3, 3))
+    closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, k)
+    contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+    rect_areas: List[float] = []
+    non_rect = 0
+    for cnt in contours:
+        area = float(cv2.contourArea(cnt))
+        frac = area / canvas_area
+        if frac < 0.012 or frac > 0.45:
+            continue
+        x, y, bw, bh = cv2.boundingRect(cnt)
+        if bw < 24 or bh < 18:
+            continue
+        extent = area / max(1.0, float(bw * bh))
+        peri = float(cv2.arcLength(cnt, True))
+        approx = cv2.approxPolyDP(cnt, 0.03 * peri, True)
+        if len(approx) in (4, 5, 6, 7, 8) and extent >= 0.84:
+            # Exclude wide thin horizontal bars (e.g. full-width legend containers) only if extreme aspect
+            if max(bw, bh) / max(1.0, min(bw, bh)) <= 6.5:
+                rect_areas.append(frac)
+        else:
+            non_rect += 1
+
+    total = len(rect_areas) + non_rect
+    n_rect = len(rect_areas)
+    area_cv = float(np.std(rect_areas) / max(1e-6, float(np.mean(rect_areas)))) if n_rect >= 2 else 0.0
+    non_rect_ratio = float(non_rect) / max(1.0, float(total)) if total > 0 else 0.0
+    # High risk when >= 4 nearly equal-sized framed rectangles dominate without shape diversity
+    if n_rect >= 5 and area_cv < 0.16 and non_rect_ratio < 0.35:
+        risk = 1.0
+    elif n_rect >= 4 and area_cv < 0.22 and non_rect_ratio < 0.45:
+        risk = round(float(np.clip(0.55 + (0.22 - area_cv) * 1.8, 0.5, 0.95)), 4)
+    else:
+        risk = round(float(np.clip((n_rect - 3) * 0.10 * (1.0 - non_rect_ratio), 0.0, 0.45)), 4)
+    return {
+        "rect_box_count": float(n_rect),
+        "rect_area_cv": round(area_cv, 4),
+        "non_rect_shape_ratio": round(non_rect_ratio, 4),
+        "box_soup_risk": round(risk, 4),
+    }
+
+
 def extract_deai_dict(image_or_path: str | Path | np.ndarray, include_diagnostics: bool = False) -> Dict[str, float]:
     rgb = _load_rgb_array(image_or_path) if isinstance(image_or_path, (str, Path)) else image_or_path
     vec = extract_deai_vector(rgb)
     out = {name: round(float(val), 4) for name, val in zip(DEAI_FEATURE_NAMES, vec)}
     if include_diagnostics:
         out["tab10_tint_hit"] = round(compute_tab10_tint_hit(rgb), 4)
+        out.update(compute_box_soup_metrics(rgb))
     return out

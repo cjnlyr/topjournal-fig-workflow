@@ -96,7 +96,18 @@ What the checker catches deterministically on CPU (`PyMuPDF` + `OpenCV` + `118 K
 - Non-white/tinted backgrounds, harsh contrast, clipped edges, tiny `<6 pt` text, ASCII hyphens used as minus signs
 - **V5.1 static integrity & accessibility** (`critic/scientific_integrity_audit.py` + `critic/color_accessibility_audit.py`, calibrated on `6,133` white-bg CC-BY statistical charts): truncated non-zero bar baselines, `jet`/`rainbow` colormaps (AST + spectral pixel sweep, zero false positives on `viridis`), `twinx()` dual-axis warnings, `dropna()` silent line bridges, unmarked broken axes, PDF text WCAG `< 2.0:1`, grayscale `|dL*|`, and Machado (2009) red-green CVD collisions
 
-### 3. Combine panels into a `(a)–(d)` figure (Optional)
+### 3. Combine panels or draw "shape-for-box" De-AI architecture diagrams (Optional)
+
+![Before and After: Legacy 6-Box Grid vs Declarative Shape-for-Box Architecture](docs/samples/v63_shape_for_box_architecture.jpg)
+
+```python
+from templates.shape_for_box import plot_shape_for_box_architecture
+
+# Declarative EN/ZH schematic: semantic icons (table, corpus_cards, plot_canvas,
+# shield_gate, radar_pentagon, neural_layers, database, stacked_files), 2x focus zone,
+# dashed isolation barrier, and orthogonal planar connectors (zero legend soup).
+# Legacy `plot_nature_stage_architecture()` remains intact for compatibility.
+```
 
 ```python
 from workflow.panel_composer import compose_multipanel
@@ -119,7 +130,8 @@ Rendered from clearly labeled **synthetic demo data** (MIT-licensed original cod
 
 | Module | Templates | Gallery |
 | :--- | :--- | :--- |
-| `templates/topjournal_styles.py` | `#1–#6`: Raincloud+Delta, Pareto, Polar DNA Ring, Split-Triangle Matrix, 1:1 Architecture, Forest+Waterfall | [`invented_styles_gallery.jpg`](docs/samples/invented_styles_gallery.jpg) |
+| `templates/topjournal_styles.py` | `#1–#6`: Raincloud+Delta, Pareto, Polar DNA Ring, Split-Triangle Matrix, 1:1 Architecture (legacy), Forest+Waterfall | [`invented_styles_gallery.jpg`](docs/samples/invented_styles_gallery.jpg) |
+| `templates/shape_for_box.py` | **V6.3 Shape-for-Box De-AI Architecture** (10 semantic vector glyphs, 2× focus zone, isolation barrier, planar orthogonal arrows, EN+ZH) | [`v63_shape_for_box_architecture.jpg`](docs/samples/v63_shape_for_box_architecture.jpg) |
 | `templates/extended_templates.py` | `#7–#18`: Kaplan–Meier, Clustered Heatmap, Volcano, UMAP, DID Event Study, ROC/PR/Calib, Sankey, Ternary, Ridgeline, Time-Series Zoom, Dumbbell, XPS Deconv | [`v4_extended_templates_gallery.jpg`](docs/samples/v4_extended_templates_gallery.jpg) |
 | `templates/extended_templates_v4b.py` | `#19–#30`: Confusion Matrix, Radar, Stacked Area, Ashby Quadrant, UpSet, Bland–Altman, SHAP Waterfall, ECDF/Q–Q, Violin+Swarm, Lag CCF, Phylo Cladogram, Taylor | [`v4b_extended_templates_gallery.jpg`](docs/samples/v4b_extended_templates_gallery.jpg) |
 | `templates/extended_templates_v5.py` | `#31–#50`: GO DotPlot, Manhattan, 4PL IC50, Cum. Incidence, scRNA DotPlot, Spec Curve, RDD, Lorenz/Gini, Marginal Effects, Scaling Law, Attention Map, Loss Landscape, Hyperparam Grid, Wind Rose, Stacked Spectra, Streamplot, Ternary Contour, Gantt, Box+ECDF, Subgroup Forest | [`v5_extended_templates_gallery.jpg`](docs/samples/v5_extended_templates_gallery.jpg) |
