@@ -11,6 +11,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import pprint
 import tempfile
 import threading
 import time
@@ -470,13 +471,15 @@ def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
 
 
 def generate_reproducible_script(spec: Dict[str, Any], data: Dict[str, Any]) -> str:
-    """Emit a self-contained pure-Python plotting script matching the Studio view."""
+    """Emit an executable pure-Python plotting script matching the Studio view."""
+    spec_py = pprint.pformat(spec, sort_dicts=False, width=100)
+    data_py = pprint.pformat(data, sort_dicts=False, width=100)
     return (
         '"""Auto-exported reproducible plotting script from topjournal-fig-workflow Figure Studio."""\n'
         "from pathlib import Path\n"
         "from studio.renderer import _create_figure\n\n"
-        f"SPEC = {json.dumps(spec, ensure_ascii=False, indent=2)}\n\n"
-        f"DATA = {json.dumps(data, ensure_ascii=False, indent=2)}\n\n"
+        f"SPEC = {spec_py}\n\n"
+        f"DATA = {data_py}\n\n"
         "if __name__ == '__main__':\n"
         "    fig = _create_figure(SPEC, DATA)\n"
         "    fig.savefig(Path('figure_out.png'), dpi=300, facecolor='#FFFFFF')\n"

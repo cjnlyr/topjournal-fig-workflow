@@ -6,6 +6,8 @@ import base64
 import concurrent.futures
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import threading
 import urllib.error
@@ -190,9 +192,19 @@ def test_edge_cases_and_bilingual_portability() -> None:
         assert zh_res["critic"]["verdict"] in ("PASS", "WARN"), zh_res["critic"]
         zh_pdf, _ = render_spec(zh_spec, zh_data, export_format="pdf")
         assert zh_pdf[:4] == b"%PDF"
-        # Exported .py compiles cleanly
+        # Exported .py executes cleanly (not just compile() — catches JSON true/false/null!)
         py_blob, _ = render_spec(zh_spec, zh_data, export_format="py")
-        compile(py_blob.decode("utf-8"), "exported_zh_figure.py", "exec")
+        py_text = py_blob.decode("utf-8")
+        compile(py_text, "exported_zh_figure.py", "exec")
+        with tempfile.TemporaryDirectory(prefix="tj_pyrun_") as rtmp:
+            rp = Path(rtmp) / "run_fig.py"
+            rp.write_text(py_text, encoding="utf-8")
+            env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parent.parent))
+            cp = subprocess.run([sys.executable, str(rp)], cwd=rtmp, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            assert cp.returncode == 0, f"Exported .py failed: {cp.stderr}"
+            assert (Path(rtmp) / "figure_out.png").exists()
+            assert (Path(rtmp) / "figure_out.pdf").read_bytes()[:4] == b"%PDF"
+            assert (Path(rtmp) / "figure_out.svg").exists()
         bad_warns = [str(w.message) for w in wrec if any(k in str(w.message).lower() for k in ("empty slice", "missing from font", "glyph"))]
         assert not bad_warns, bad_warns
     print(f"OK test_edge_cases_and_bilingual_portability (ZH critic={zh_res['critic']['score']} [{zh_res['critic']['verdict']}])")
