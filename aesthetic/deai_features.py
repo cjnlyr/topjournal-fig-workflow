@@ -167,7 +167,48 @@ def extract_deai_vector(rgb: np.ndarray) -> np.ndarray:
     )
 
 
-def extract_deai_dict(image_or_path: str | Path | np.ndarray) -> Dict[str, float]:
+TAB10_CHROMATIC_RGB = TAB10_RGB[[0, 1, 2, 3, 4, 5, 6, 8, 9]]  # exclude neutral gray #7f7f7f
+
+
+def compute_tab10_tint_hit(rgb: np.ndarray, perp_tol: float = 12.0) -> float:
+    """Detect both solid AND alpha-blended (on white) chromatic Matplotlib default tab10 fills.
+
+    Computes perpendicular RGB distance from chromatic pixels to each segment
+    from pure white (255, 255, 255) to the 9 chromatic TAB10 swatches (t in [0.18, 1.0]);
+    neutral gray (#7f7f7f) is excluded so intentional focus-grey palettes are not flagged.
+    Kept separate from `extract_deai_vector()` so `aesthetic_ranker_v2.npz`
+    feature distributions remain 100% unchanged.
+    """
+    h, w = rgb.shape[:2]
+    if max(h, w) > 960:
+        sc = 960.0 / float(max(h, w))
+        rgb = cv2.resize(rgb, (max(1, int(w * sc)), max(1, int(h * sc))), interpolation=cv2.INTER_AREA)
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255.0
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV).astype(np.float32)
+    sat = hsv[:, :, 1] / 255.0
+    val = hsv[:, :, 2] / 255.0
+    # Require meaningful chroma so muted neutral greys never trigger tab10 tint alarms
+    mask = (sat >= 0.14) & (val >= 0.12) & ~((gray >= 0.96) & (sat <= 0.06))
+    if np.sum(mask) < 40:
+        return 0.0
+    pts = rgb[mask].astype(np.float32)
+    if len(pts) > 3000:
+        pts = pts[:: max(1, len(pts) // 3000)]
+
+    white = np.array([255.0, 255.0, 255.0], dtype=np.float32)
+    v = pts - white[None, :]  # (N, 3)
+    d = TAB10_CHROMATIC_RGB - white[None, :]  # (9, 3)
+    d_norm2 = np.sum(d * d, axis=1) + 1e-6  # (9,)
+    t = np.clip((v @ d.T) / d_norm2[None, :], 0.18, 1.0)  # (N, 9)
+    proj = t[:, :, None] * d[None, :, :]  # (N, 9, 3)
+    dist = np.linalg.norm(v[:, None, :] - proj, axis=2)  # (N, 9)
+    return float(np.mean(np.min(dist, axis=1) < perp_tol))
+
+
+def extract_deai_dict(image_or_path: str | Path | np.ndarray, include_diagnostics: bool = False) -> Dict[str, float]:
     rgb = _load_rgb_array(image_or_path) if isinstance(image_or_path, (str, Path)) else image_or_path
     vec = extract_deai_vector(rgb)
-    return {name: round(float(val), 4) for name, val in zip(DEAI_FEATURE_NAMES, vec)}
+    out = {name: round(float(val), 4) for name, val in zip(DEAI_FEATURE_NAMES, vec)}
+    if include_diagnostics:
+        out["tab10_tint_hit"] = round(compute_tab10_tint_hit(rgb), 4)
+    return out

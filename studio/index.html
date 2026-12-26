@@ -121,7 +121,10 @@
     <label class="check"><input type="checkbox" id="keep_box_spines"> Keep Top/Right Box Spines</label>
     <label class="check"><input type="checkbox" id="show_raw_points" checked> Show Raw Points (small n)</label>
     <label class="check"><input type="checkbox" id="grayscale_preview"> Grayscale Print Preview</label>
-    <button class="btn primary" id="renderBtn">Re-render & Audit</button>
+    <div class="row2">
+      <button class="btn primary" id="renderBtn">Re-render & Audit</button>
+      <button class="btn" id="resetBtn">Reset Demo</button>
+    </div>
   </div>
 
   <!-- Center: Preview + Export -->
@@ -265,20 +268,25 @@ async function renderNow() {
       el("aesPill").textContent = b;
       el("aesPill").className = "pill " + (b === "exemplary" ? "pass" : (b === "polished" ? "warn" : "fail"));
       el("aesAxes").innerHTML = Object.entries(d.aesthetic.axes).map(([k,v]) => `<span>${k}</span><b>${Number(v).toFixed(1)}</b>`).join("");
-      el("tipsBox").textContent = d.aesthetic.recommendations.length ? "Tips: " + d.aesthetic.recommendations.join(" | ") : "No composition warnings.";
+      const fixes = (d.critic && d.critic.fixes && d.critic.fixes.length) ? ("Critic fixes: " + d.critic.fixes.join(" | ")) : "";
+      const tips = d.aesthetic.recommendations.length ? ("Craft tips: " + d.aesthetic.recommendations.join(" | ")) : "No composition warnings.";
+      el("tipsBox").textContent = [fixes, tips].filter(Boolean).join("  —  ");
     }
     if (d.deai) {
       const m = d.deai;
+      const badge = (ok, txt) => `<b style="color:${ok ? 'var(--ok)' : 'var(--bad)'}">${txt}</b>`;
+      const tint = m.tab10_tint_hit !== undefined ? m.tab10_tint_hit : m.tab10_hit;
       el("deaiKv").innerHTML = [
-        ["tab10_hit", (m.tab10_hit*100).toFixed(1) + "% (want low)"],
-        ["long_lines", (m.long_lines*100).toFixed(2) + "% (want <3%)"],
-        ["gray_wash", (m.gray_wash*100).toFixed(1) + "% (want low)"],
-        ["white_ratio", (m.white_ratio*100).toFixed(1) + "% (45-92%)"],
-        ["accent_ratio", (m.accent_ratio*100).toFixed(2) + "% (focal)"],
-        ["med_sat", m.med_sat.toFixed(2) + " (muted)"],
-      ].map(([k,v]) => `<span>${k}</span><b>${v}</b>`).join("");
+        ["tab10_tint_hit", badge(tint < 0.15, (tint*100).toFixed(1) + "%")],
+        ["tab10_hit (solid)", badge(m.tab10_hit < 0.15, (m.tab10_hit*100).toFixed(1) + "%")],
+        ["long_lines", badge(m.long_lines < 0.03, (m.long_lines*100).toFixed(2) + "%")],
+        ["gray_wash", badge(m.gray_wash < 0.15, (m.gray_wash*100).toFixed(1) + "%")],
+        ["white_ratio", badge(m.white_ratio >= 0.45 && m.white_ratio <= 0.94, (m.white_ratio*100).toFixed(1) + "%")],
+        ["accent_ratio", badge(m.accent_ratio <= 0.12, (m.accent_ratio*100).toFixed(2) + "%")],
+        ["med_sat", badge(m.med_sat <= 0.55, m.med_sat.toFixed(2))],
+      ].map(([k,v]) => `<span>${k}</span>${v}`).join("");
     }
-    el("status").textContent = "Updated";
+    el("status").textContent = `Updated (${d.elapsed_ms ? Math.round(d.elapsed_ms) + " ms" : "ok"})`;
   } catch (e) {
     if (seq === renderSeq) el("status").textContent = "Failed: " + e;
   }
@@ -355,6 +363,13 @@ el("chart_type").addEventListener("change", () => {
   }
 });
 el("renderBtn").onclick = renderNow;
+el("resetBtn").onclick = async () => {
+  const demo = await (await fetch("/api/demo")).json();
+  DATA = demo.data;
+  writeSpec(demo.spec);
+  el("advisorBox").innerHTML = "";
+  renderNow();
+};
 
 (async () => {
   const demo = await (await fetch("/api/demo")).json();

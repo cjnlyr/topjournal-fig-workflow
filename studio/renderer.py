@@ -11,9 +11,9 @@ from __future__ import annotations
 import base64
 import io
 import json
-import subprocess
-import sys
 import tempfile
+import threading
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -28,6 +28,17 @@ from aesthetic import score_aesthetic_image
 from aesthetic.deai_features import extract_deai_dict
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+_RENDER_LOCK = threading.Lock()
+_CRITIC_EVAL_FN = None
+
+
+def _get_critic_eval():
+    global _CRITIC_EVAL_FN
+    if _CRITIC_EVAL_FN is None:
+        from critic.score_figure import evaluate_figure
+
+        _CRITIC_EVAL_FN = evaluate_figure
+    return _CRITIC_EVAL_FN
 
 PALETTES: Dict[str, List[str]] = {
     "focus_grey_blue": ["#0B4F8A", "#D55E00", "#8C98A4", "#A6B0BA", "#C2CAD2", "#D5DBE1"],
@@ -149,16 +160,18 @@ def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
     )
 
     fig, ax = plt.subplots(figsize=(w_in, h_in), dpi=300, facecolor="#FFFFFF")
+    left_margin = 0.19 if chart_type == "dot_ci_forest" else 0.14
     right_margin = 0.83 if (direct_labels and chart_type == "trajectory_focus_grey") else 0.96
     top_margin = 0.80 if (title and subtitle) else (0.86 if title else 0.94)
-    fig.subplots_adjust(left=0.14, right=right_margin, top=top_margin, bottom=0.19)
+    fig.subplots_adjust(left=left_margin, right=right_margin, top=top_margin, bottom=0.19)
 
+    title_x = 0.04 if chart_type == "dot_ci_forest" else 0.14
     if title:
-        fig.text(0.14, 0.94, title, fontsize=font_pt + 2.0, fontweight="bold", color="#11161C", va="top")
+        fig.text(title_x, 0.94, title, fontsize=font_pt + 2.0, fontweight="bold", color="#11161C", va="top")
     if subtitle:
-        fig.text(0.14, 0.88, subtitle, fontsize=max(6.2, font_pt - 0.9), color="#52606D", va="top")
+        fig.text(title_x, 0.88, subtitle, fontsize=max(6.2, font_pt - 0.9), color="#52606D", va="top")
     if source_note:
-        fig.text(0.14, 0.035, source_note, fontsize=max(6.0, font_pt - 1.6), color="#616E7C", va="bottom")
+        fig.text(title_x, 0.035, source_note, fontsize=max(6.0, font_pt - 1.6), color="#616E7C", va="bottom")
 
     series = data.get("series") or demo_payload()["data"]["series"]
     groups = data.get("groups") or demo_payload()["data"]["groups"]
@@ -225,6 +238,7 @@ def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
 
     elif chart_type == "dot_ci_forest":
         colors = _build_colors(palette_name, len(groups), hero_idx)
+        markers = ["o", "s", "D", "^", "v", "P", "X", "*"]
         ypos = np.arange(len(groups))[::-1]
         labels = []
         lo_all, hi_all = [], []
@@ -239,14 +253,17 @@ def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
             hi_all.append(mu + ci)
             labels.append(f"{g.get('name', f'G{i+1}')} (n={len(vals)})")
             is_hero = i == hero_idx
-            ax.plot([mu - ci, mu + ci], [ypos[i], ypos[i]], color=colors[i], linewidth=2.0 if is_hero else 1.4, zorder=3)
-            ax.scatter([mu], [ypos[i]], color=colors[i], s=58 if is_hero else 38, edgecolor="#FFFFFF", linewidth=0.7, zorder=4)
+            ax.plot([mu - ci, mu + ci], [ypos[i], ypos[i]], color=colors[i], linewidth=2.2 if is_hero else 1.5, zorder=3)
+            ax.scatter([mu], [ypos[i]], color=colors[i], marker=markers[i % len(markers)], s=60 if is_hero else 42, edgecolor="#FFFFFF", linewidth=0.7, zorder=4)
             if direct_labels:
                 ax.text(mu + ci + 0.6, ypos[i], f"{mu:.1f} [{mu-ci:.1f}, {mu+ci:.1f}]", va="center", ha="left", fontsize=max(6.0, font_pt - 0.9), color="#11161C")
         span = max(1.0, max(hi_all) - min(lo_all))
-        ax.set_xlim(min(lo_all) - span * 0.12, max(hi_all) + span * (0.42 if direct_labels else 0.12))
+        ax.set_xlim(min(lo_all) - span * 0.12, max(hi_all) + span * (0.44 if direct_labels else 0.12))
         ax.set_yticks(ypos)
-        ax.set_yticklabels(labels, fontsize=max(6.2, font_pt - 0.4))
+        ax.set_yticklabels(labels, fontsize=max(6.4, font_pt - 0.2))
+        # Redundant y-axis label avoided when row names carry units/n
+        if ylabel.lower() == "group":
+            ylabel = ""
 
     elif chart_type == "grouped_comparison":
         colors = _build_colors(palette_name, len(groups), hero_idx)
@@ -307,24 +324,15 @@ def generate_reproducible_script(spec: Dict[str, Any], data: Dict[str, Any]) -> 
     )
 
 
-def _run_critic_subprocess(png_path: Path, pdf_path: Path) -> Dict[str, Any]:
-    r = subprocess.run(
-        [sys.executable, "-m", "critic.score_figure", str(png_path), "--pdf", str(pdf_path), "--json"],
-        cwd=str(REPO_ROOT),
-        capture_output=True,
-        text=True,
-        timeout=35,
-    )
-    txt = r.stdout or ""
-    idx = txt.find("{")
-    if idx >= 0:
-        try:
-            d = json.loads(txt[idx:])
-            d["_returncode"] = r.returncode
-            return d
-        except json.JSONDecodeError:
-            pass
-    return {"final_score": None, "verdict": "ERROR", "_returncode": r.returncode, "stderr": (r.stderr or "")[:200]}
+def _run_critic_fast(png_path: Path, pdf_path: Path) -> Dict[str, Any]:
+    """Call critic.score_figure.evaluate_figure in-process (~30x faster than subprocess)."""
+    try:
+        ev = _get_critic_eval()
+        d = ev(png_path, discipline="multidisciplinary", pdf_path=pdf_path, check_accessibility=True)
+        d["_returncode"] = 0 if d.get("verdict") in ("PASS", "WARN") else 1
+        return d
+    except Exception as exc:
+        return {"final_score": None, "verdict": "ERROR", "_returncode": 2, "actionable_fixes": [str(exc)[:180]]}
 
 
 def render_spec(
@@ -334,59 +342,63 @@ def render_spec(
     export_format: str | None = None,
 ) -> Tuple[bytes | Dict[str, Any], str]:
     """Render FigureSpec cleanly; optionally run isolated critic/ + aesthetic/ + De-AI checks."""
-    fig = _create_figure(spec, data)
-    try:
-        if export_format == "pdf":
-            buf = io.BytesIO()
-            fig.savefig(buf, format="pdf", facecolor="#FFFFFF")
-            return buf.getvalue(), "application/pdf"
-        if export_format == "svg":
-            buf = io.BytesIO()
-            fig.savefig(buf, format="svg", facecolor="#FFFFFF")
-            return buf.getvalue(), "image/svg+xml"
-        if export_format == "png":
-            buf = io.BytesIO()
-            fig.savefig(buf, format="png", dpi=300, facecolor="#FFFFFF")
-            return buf.getvalue(), "image/png"
-        if export_format == "py":
-            return generate_reproducible_script(spec, data).encode("utf-8"), "text/x-python; charset=utf-8"
+    t0 = time.perf_counter()
+    with _RENDER_LOCK:
+        fig = _create_figure(spec, data)
+        try:
+            if export_format == "pdf":
+                buf = io.BytesIO()
+                fig.savefig(buf, format="pdf", facecolor="#FFFFFF")
+                return buf.getvalue(), "application/pdf"
+            if export_format == "svg":
+                buf = io.BytesIO()
+                fig.savefig(buf, format="svg", facecolor="#FFFFFF")
+                return buf.getvalue(), "image/svg+xml"
+            if export_format == "png":
+                buf = io.BytesIO()
+                fig.savefig(buf, format="png", dpi=300, facecolor="#FFFFFF")
+                return buf.getvalue(), "image/png"
+            if export_format == "py":
+                return generate_reproducible_script(spec, data).encode("utf-8"), "text/x-python; charset=utf-8"
 
-        # Interactive JSON payload with base64 PNG preview (optional grayscale) + dual audit
-        with tempfile.TemporaryDirectory(prefix="tj_studio_") as tmp:
-            tp = Path(tmp)
-            png_p = tp / "preview.png"
-            pdf_p = tp / "preview.pdf"
-            fig.savefig(png_p, dpi=220, facecolor="#FFFFFF")
-            fig.savefig(pdf_p, facecolor="#FFFFFF")
+            # Interactive JSON payload with base64 PNG preview (optional grayscale) + dual audit
+            with tempfile.TemporaryDirectory(prefix="tj_studio_") as tmp:
+                tp = Path(tmp)
+                png_p = tp / "preview.png"
+                pdf_p = tp / "preview.pdf"
+                fig.savefig(png_p, dpi=220, facecolor="#FFFFFF")
+                fig.savefig(pdf_p, facecolor="#FFFFFF")
 
-            preview_bytes = png_p.read_bytes()
-            if spec.get("grayscale_preview"):
-                with Image.open(io.BytesIO(preview_bytes)) as im:
-                    gray_buf = io.BytesIO()
-                    im.convert("L").convert("RGB").save(gray_buf, format="PNG")
-                    preview_bytes = gray_buf.getvalue()
+                preview_bytes = png_p.read_bytes()
+                if spec.get("grayscale_preview"):
+                    with Image.open(io.BytesIO(preview_bytes)) as im:
+                        gray_buf = io.BytesIO()
+                        im.convert("L").convert("RGB").save(gray_buf, format="PNG")
+                        preview_bytes = gray_buf.getvalue()
 
-            result: Dict[str, Any] = {
-                "image_b64": base64.b64encode(preview_bytes).decode("ascii"),
-                "width_mm": float(spec.get("width_mm", 183)),
-                "chart_type": str(spec.get("chart_type", "trajectory_focus_grey")),
-            }
-            if run_audit:
-                aes = score_aesthetic_image(png_p)
-                deai = extract_deai_dict(png_p)
-                crit = _run_critic_subprocess(png_p, pdf_p)
-                result["critic"] = {
-                    "score": crit.get("final_score"),
-                    "verdict": crit.get("verdict") or ("PASS" if crit.get("_returncode") == 0 else "FAIL"),
-                    "returncode": crit.get("_returncode"),
+                result: Dict[str, Any] = {
+                    "image_b64": base64.b64encode(preview_bytes).decode("ascii"),
+                    "width_mm": float(spec.get("width_mm", 183)),
+                    "chart_type": str(spec.get("chart_type", "trajectory_focus_grey")),
                 }
-                result["aesthetic"] = {
-                    "score_0_10": aes["score_0_10"],
-                    "band": aes["band"],
-                    "axes": {k: v["score"] for k, v in aes["axes"].items()},
-                    "recommendations": aes["recommendations"],
-                }
-                result["deai"] = deai
-            return result, "application/json"
-    finally:
-        plt.close(fig)
+                if run_audit:
+                    aes = score_aesthetic_image(png_p)
+                    deai = extract_deai_dict(png_p, include_diagnostics=True)
+                    crit = _run_critic_fast(png_p, pdf_p)
+                    result["critic"] = {
+                        "score": crit.get("final_score"),
+                        "verdict": crit.get("verdict") or ("PASS" if crit.get("_returncode") == 0 else "FAIL"),
+                        "returncode": crit.get("_returncode"),
+                        "fixes": (crit.get("actionable_fixes") or [])[:4],
+                    }
+                    result["aesthetic"] = {
+                        "score_0_10": aes["score_0_10"],
+                        "band": aes["band"],
+                        "axes": {k: v["score"] for k, v in aes["axes"].items()},
+                        "recommendations": aes["recommendations"],
+                    }
+                    result["deai"] = deai
+                result["elapsed_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
+                return result, "application/json"
+        finally:
+            plt.close(fig)
