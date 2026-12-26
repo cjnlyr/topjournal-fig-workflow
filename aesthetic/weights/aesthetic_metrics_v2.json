@@ -1,0 +1,91 @@
+{
+  "model_name": "aesthetic_ranker_v2",
+  "backbone": "google/siglip-so400m-patch14-384",
+  "isolated_from_critic": true,
+  "n_items": 159,
+  "n_gold": 105,
+  "n_control": 54,
+  "n_real_control": 30,
+  "n_unique_dois": 118,
+  "publishers": [
+    "Copernicus_GMD",
+    "OWID",
+    "PLoS_Biol",
+    "PLoS_CompBiol",
+    "PLoS_Med",
+    "SpringerNature",
+    "Synthetic_MPL"
+  ],
+  "winner": {
+    "label": "SigLIP+3.5*DeAI_z",
+    "C": 0.05,
+    "oof_auc_all": 0.8226,
+    "oof_auc_real_only": 0.6886,
+    "pair_acc_real_only": 0.6886,
+    "fold_aucs": [
+      0.8727,
+      0.8208,
+      0.9008,
+      0.7909,
+      0.7283
+    ]
+  },
+  "ablation": [
+    {
+      "label": "SigLIP_only",
+      "C": 0.05,
+      "oof_auc_all": 0.8143,
+      "oof_auc_real_only": 0.6746,
+      "pair_acc_real_only": 0.6746,
+      "fold_aucs": [
+        0.8545,
+        0.825,
+        0.9127,
+        0.7591,
+        0.712
+      ]
+    },
+    {
+      "label": "DeAI_12d_only",
+      "C": 0.2,
+      "oof_auc_all": 0.791,
+      "oof_auc_real_only": 0.6381,
+      "pair_acc_real_only": 0.6381,
+      "fold_aucs": [
+        0.8909,
+        0.775,
+        0.7698,
+        0.8409,
+        0.7772
+      ]
+    },
+    {
+      "label": "SigLIP+DeAI_12d",
+      "C": 0.05,
+      "oof_auc_all": 0.8152,
+      "oof_auc_real_only": 0.6759,
+      "pair_acc_real_only": 0.6759,
+      "fold_aucs": [
+        0.8545,
+        0.8292,
+        0.9087,
+        0.7636,
+        0.7174
+      ]
+    },
+    {
+      "label": "SigLIP+3.5*DeAI_z",
+      "C": 0.05,
+      "oof_auc_all": 0.8226,
+      "oof_auc_real_only": 0.6886,
+      "pair_acc_real_only": 0.6886,
+      "fold_aucs": [
+        0.8727,
+        0.8208,
+        0.9008,
+        0.7909,
+        0.7283
+      ]
+    }
+  ]
+}
