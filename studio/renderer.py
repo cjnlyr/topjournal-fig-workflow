@@ -62,6 +62,7 @@ CHART_TYPES: List[str] = [
     "dot_ci_forest",
     "grouped_comparison",
     "scatter_ols",
+    "shape_for_box_arch",
 ]
 
 MM_TO_IN = 1.0 / 25.4
@@ -249,6 +250,132 @@ def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
         fig.text(title_x, 0.88, subtitle, fontsize=max(6.2, font_pt - 0.9), color="#52606D", va="top")
     if source_note:
         fig.text(title_x, 0.035, source_note, fontsize=max(6.0, font_pt - 1.6), color="#616E7C", va="bottom")
+
+    if chart_type == "shape_for_box_arch":
+        from templates.shape_for_box import (
+            _draw_corpus_cards,
+            _draw_document_script,
+            _draw_plot_canvas,
+            _draw_radar_pentagon,
+            _draw_shield_gate,
+            _draw_stacked_files,
+            _draw_table,
+            _ortho_arrow,
+        )
+        from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
+
+        plt.close(fig)
+        if is_default_cmp:
+            # Render intentional legacy uniform 6-box soup for instant live A/B comparison
+            fig = plt.figure(figsize=(w_in, max(2.8, w_in * 0.56)), dpi=300, facecolor="#FFFFFF")
+            ax = fig.add_axes([0.04, 0.08, 0.92, 0.72])
+            ax.set_xlim(0.0, 9.0)
+            ax.set_ylim(0.0, 3.6)
+            ax.set_aspect("equal")
+            ax.axis("off")
+            if title:
+                fig.text(0.05, 0.94, title, fontsize=font_pt + 2.0, fontweight="bold", color="#11161C", va="top")
+            if subtitle:
+                fig.text(0.05, 0.87, subtitle, fontsize=max(6.2, font_pt - 0.9), color="#52606D", va="top")
+            if source_note:
+                fig.text(0.05, 0.03, source_note, fontsize=max(6.0, font_pt - 1.6), color="#616E7C", va="bottom")
+            cols_def = [
+                ("(a) Intake", [("Data Intake", "CSV / GB18030", "#C6E0F5"), ("Corpus Index", "8,000 CC-BY", "#C6E0F5")]),
+                ("(b) Render", [("Matplotlib", "PNG/PDF/SVG", "#C8EAD3"), ("Origin Handoff", "UTF-8-SIG", "#DDD4F0")]),
+                ("(c) Audit", [("Critic Gate", "L1+L2", "#FBD9A5"), ("Aesthetic", "5-Axis+DeAI", "#F9CFCB")]),
+            ]
+            for ci, (hdr, items_c) in enumerate(cols_def):
+                bx = 0.35 + ci * 2.95
+                ax.text(bx + 1.15, 3.30, hdr, ha="center", va="center", fontsize=font_pt + 0.3, fontweight="bold", color="#232B33")
+                for ri, (nt, nd, fc) in enumerate(items_c):
+                    by = 2.05 - ri * 1.15
+                    ax.add_patch(FancyBboxPatch((bx, by), 2.30, 0.82, boxstyle="round,pad=0.0,rounding_size=0.06", facecolor=fc, edgecolor="#232B33", linewidth=1.1))
+                    ax.text(bx + 1.15, by + 0.50, nt, ha="center", va="center", fontsize=font_pt, fontweight="bold", color="#11161C")
+                    ax.text(bx + 1.15, by + 0.24, nd, ha="center", va="center", fontsize=max(6.0, font_pt - 1.0), color="#3E4C59")
+                if ci < 2:
+                    _ortho_arrow(ax, [(bx + 2.36, 1.88), (bx + 2.88, 1.88)], color="#232B33", lw=1.2)
+            # Redundant 5-color bottom legend bar
+            ax.add_patch(FancyBboxPatch((0.35, 0.12), 8.20, 0.46, boxstyle="round,pad=0.0,rounding_size=0.05", facecolor="#FFFFFF", edgecolor="#232B33", linewidth=1.0))
+            for li, (lnm, lfc) in enumerate([("Data", "#C6E0F5"), ("MPL", "#C8EAD3"), ("Origin", "#DDD4F0"), ("Critic", "#FBD9A5"), ("Aesthetic", "#F9CFCB")]):
+                lx = 0.65 + li * 1.62
+                ax.add_patch(Rectangle((lx, 0.25), 0.22, 0.20, facecolor=lfc, edgecolor="#232B33", linewidth=0.9))
+                ax.text(lx + 0.32, 0.35, lnm, ha="left", va="center", fontsize=max(6.0, font_pt - 0.8), color="#232B33")
+            return fig
+
+        # Declarative shape-for-box De-AI architecture
+        pal_arch = PALETTES.get(palette_name, PALETTES["focus_grey_blue"])
+        hero_c = pal_arch[0] if palette_name != "focus_grey_blue" else "#0B4F8A"
+        fig = plt.figure(figsize=(w_in, max(2.8, w_in * 0.54)), dpi=300, facecolor="#FFFFFF")
+        ax = fig.add_axes([0.02, 0.06, 0.96, 0.74])
+        ax.set_xlim(0.0, 8.64)
+        ax.set_ylim(0.0, 3.80)
+        ax.set_aspect("equal")
+        ax.axis("off")
+        if title:
+            fig.text(0.04, 0.945, title, fontsize=font_pt + 2.0, fontweight="bold", color="#11161C", va="top")
+        if subtitle:
+            fig.text(0.04, 0.875, subtitle, fontsize=max(6.2, font_pt - 0.9), color="#52606D", va="top")
+        if source_note:
+            fig.text(0.04, 0.028, source_note, fontsize=max(6.0, font_pt - 1.6), color="#616E7C", va="bottom")
+
+        hdrs = [(0.92, "1. 数据摄入"), (3.16, "2. 双轨渲染"), (5.72, "3. 隔离双审（核心区）"), (7.94, "4. 产物")] if cjk_active else [(0.92, "1. Intake"), (3.16, "2. Render"), (5.72, "3. Isolated Dual Audit"), (7.94, "4. Output")]
+        for hx, ht in hdrs:
+            ax.text(hx, 3.55, ht, ha="center", va="center", fontsize=max(6.8, font_pt), fontweight="bold", color="#232B33")
+
+        _draw_corpus_cards(ax, 0.92, 2.48)
+        ax.text(0.92, 1.98, "8,000 CC-BY 图库" if cjk_active else "8,000 CC-BY Corpus", ha="center", va="center", fontsize=max(6.2, font_pt - 0.9), color="#232B33")
+        ax.text(0.92, 1.77, "50 模板 · 质心检索" if cjk_active else "50 templates · centroids", ha="center", va="center", fontsize=max(5.8, font_pt - 1.8), color="#616E7C")
+        _draw_table(ax, 0.92, 0.96, tone="sky")
+        ax.text(0.92, 0.44, "CSV / TSV / XLSX", ha="center", va="center", fontsize=max(6.2, font_pt - 0.9), fontweight="bold", color="#232B33")
+        ax.text(0.92, 0.23, "UTF-8-SIG · GB18030", ha="center", va="center", fontsize=max(5.8, font_pt - 1.8), color="#616E7C")
+
+        _draw_plot_canvas(ax, 3.16, 2.48)
+        ax.text(3.16, 1.92, "Matplotlib 主引擎" if cjk_active else "Matplotlib Engine", ha="center", va="center", fontsize=max(6.5, font_pt - 0.6), fontweight="bold", color=hero_c)
+        ax.text(3.16, 1.70, "CJK 自动提权 · 真负号" if cjk_active else "Auto CJK · true minus", ha="center", va="center", fontsize=max(5.8, font_pt - 1.8), color="#616E7C")
+        _draw_document_script(ax, 3.16, 0.96, tone="lavender")
+        ax.text(3.16, 0.44, "Origin 交接包" if cjk_active else "Origin Handoff (opt.)", ha="center", va="center", fontsize=max(6.1, font_pt - 1.0), color="#232B33")
+        ax.text(3.16, 0.23, "带单位表头 + LabTalk" if cjk_active else "Units CSV + LabTalk", ha="center", va="center", fontsize=max(5.8, font_pt - 1.8), color="#616E7C")
+
+        ax.add_patch(FancyBboxPatch((4.38, 0.30), 2.68, 2.94, boxstyle="round,pad=0.0,rounding_size=0.07", facecolor="#F4F6F9", edgecolor="#232B33", linewidth=1.15, zorder=1))
+        _draw_shield_gate(ax, 4.98, 2.52, tone="amber")
+        ax.text(5.46, 2.70, "Critic 合规门控" if cjk_active else "Critic Gate", ha="left", va="center", fontsize=max(6.8, font_pt - 0.2), fontweight="bold", color="#232B33", zorder=5)
+        ax.text(5.46, 2.44, "L1 静态 + PDF 碰撞" if cjk_active else "L1 static + PDF OBB", ha="left", va="center", fontsize=max(5.9, font_pt - 1.7), color="#616E7C", zorder=5)
+        ax.text(5.46, 2.22, "L2 轻量网络 · PASS/FAIL" if cjk_active else "L2 net · PASS / FAIL", ha="left", va="center", fontsize=max(5.9, font_pt - 1.7), color="#232B33", zorder=5)
+        ax.add_patch(Rectangle((5.46, 1.98), 1.32, 0.085, facecolor="#E1E6EC", edgecolor="none", zorder=4))
+        ax.add_patch(Rectangle((5.46, 1.98), 1.12, 0.085, facecolor="#E69F00", edgecolor="#232B33", linewidth=0.55, zorder=5))
+
+        iso_txt = "物理隔离 · 零权重共享" if cjk_active else "Physically Isolated"
+        ax.plot([4.54, 6.90], [1.66, 1.66], color="#B91C1C", linewidth=1.15, linestyle=(0, (4, 2.5)), zorder=4)
+        pw = 1.48 if cjk_active else 1.46
+        ax.add_patch(FancyBboxPatch((5.72 - pw / 2, 1.54), pw, 0.24, boxstyle="round,pad=0.0,rounding_size=0.04", facecolor="#FFFFFF", edgecolor="#B91C1C", linewidth=0.75, zorder=5))
+        ax.text(5.72, 1.66, iso_txt, ha="center", va="center", fontsize=max(5.8, font_pt - 1.9), fontweight="bold", color="#991B1B", zorder=6)
+
+        _draw_radar_pentagon(ax, 4.98, 0.96, tone="coral")
+        ax.text(5.46, 1.14, "Aesthetic + 去 AI" if cjk_active else "Aesthetic + De-AI", ha="left", va="center", fontsize=max(6.8, font_pt - 0.2), fontweight="bold", color="#232B33", zorder=5)
+        ax.text(5.46, 0.88, "5 轴构图 (0–10)" if cjk_active else "5-axis craft (0-10)", ha="left", va="center", fontsize=max(5.9, font_pt - 1.7), color="#616E7C", zorder=5)
+        ax.text(5.46, 0.66, "12 维特征 · 独立退出码" if cjk_active else "12-d features · isolated", ha="left", va="center", fontsize=max(5.9, font_pt - 1.7), color="#232B33", zorder=5)
+        for si, sc in enumerate((hero_c, "#9AA5B1", "#D55E00")):
+            ax.add_patch(Circle((5.54 + si * 0.19, 0.44), 0.055, facecolor=sc, edgecolor="#232B33", linewidth=0.6, zorder=5))
+        ax.text(6.12, 0.44, "克制色板" if cjk_active else "Restrained", ha="left", va="center", fontsize=max(5.6, font_pt - 2.1), color="#616E7C", zorder=5)
+
+        _draw_stacked_files(ax, 7.94, 2.02, file_labels=["PDF", "PNG", ".py"], tone="mint")
+        ax.text(7.94, 1.38, "可编辑矢量 & 脚本" if cjk_active else "Vector & Script", ha="center", va="center", fontsize=max(6.1, font_pt - 1.0), fontweight="bold", color="#232B33")
+        ax.text(7.94, 1.16, "子进程真跑校验" if cjk_active else "Subprocess-verified", ha="center", va="center", fontsize=max(5.8, font_pt - 1.8), color="#616E7C")
+
+        _ortho_arrow(ax, [(1.38, 2.58), (2.47, 2.58)], color="#9AA5B1", lw=1.0, ls="--")
+        ax.text(1.92, 2.71, "参考" if cjk_active else "Ref", ha="center", va="bottom", fontsize=max(5.8, font_pt - 1.8), color="#616E7C")
+        ax.plot([1.40, 2.02], [0.96, 0.96], color="#232B33", linewidth=1.45, zorder=2)
+        _ortho_arrow(ax, [(2.02, 0.96), (2.02, 2.34), (2.47, 2.34)], color="#232B33", lw=1.45)
+        ax.text(2.11, 1.82, "解码" if cjk_active else "Decode", ha="left", va="center", fontsize=max(5.9, font_pt - 1.7), color="#232B33")
+        _ortho_arrow(ax, [(2.02, 0.96), (2.63, 0.96)], color="#6F7C8A", lw=0.95, ls=(0, (3, 2)))
+        ax.text(2.32, 1.09, "导出" if cjk_active else "Export", ha="center", va="bottom", fontsize=max(5.8, font_pt - 1.8), color="#616E7C")
+        ax.plot([3.83, 4.09], [2.48, 2.48], color="#232B33", linewidth=1.45, zorder=2)
+        _ortho_arrow(ax, [(4.09, 2.48), (4.34, 2.48)], color="#232B33", lw=1.45)
+        _ortho_arrow(ax, [(4.09, 2.48), (4.09, 0.96), (4.34, 0.96)], color="#232B33", lw=1.15)
+        ax.text(4.09, 2.64, "双审" if cjk_active else "Audit", ha="center", va="bottom", fontsize=max(5.9, font_pt - 1.7), color="#232B33")
+        _ortho_arrow(ax, [(7.10, 2.02), (7.52, 2.02)], color="#232B33", lw=1.45)
+        ax.text(7.31, 2.19, "交付" if cjk_active else "Emit", ha="center", va="bottom", fontsize=max(5.9, font_pt - 1.7), color="#232B33")
+        return fig
 
     if chart_type == "trajectory_focus_grey":
         valid_series = []

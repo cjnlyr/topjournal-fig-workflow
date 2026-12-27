@@ -71,6 +71,7 @@
         <option value="dot_ci_forest">Dot-and-95% CI Forest</option>
         <option value="grouped_comparison">Grouped Bar (mean ± SD)</option>
         <option value="scatter_ols">Scatter + OLS Fit</option>
+        <option value="shape_for_box_arch">Architecture (Shape-for-Box · De-AI)</option>
       </select>
     </label>
     <label>Palette
@@ -290,6 +291,7 @@ async function renderNow() {
       el("deaiKv").innerHTML = [
         ["tab10_tint_hit", badge(tint < 0.15, (tint*100).toFixed(1) + "%")],
         ["tab10_hit (solid)", badge(m.tab10_hit < 0.15, (m.tab10_hit*100).toFixed(1) + "%")],
+        ["box_soup_risk", badge((m.box_soup_risk || 0) < 0.45, ((m.box_soup_risk || 0)*100).toFixed(0) + "%")],
         ["long_lines", badge(m.long_lines < 0.03, (m.long_lines*100).toFixed(2) + "%")],
         ["gray_wash", badge(m.gray_wash < 0.15, (m.gray_wash*100).toFixed(1) + "%")],
         ["white_ratio", badge(m.white_ratio >= 0.45 && m.white_ratio <= 0.94, (m.white_ratio*100).toFixed(1) + "%")],

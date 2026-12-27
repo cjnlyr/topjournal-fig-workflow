@@ -34,7 +34,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         res = score_aesthetic_image(p)
         if args.deai:
-            res["deai_features"] = extract_deai_dict(p)
+            all_feats = extract_deai_dict(p, include_diagnostics=True)
+            diag_keys = ("tab10_tint_hit", "rect_box_count", "rect_area_cv", "max_equal_cluster", "box_soup_risk")
+            res["deai_features"] = {k: v for k, v in all_feats.items() if k not in diag_keys}
+            res["diagnostics_non_v2"] = {k: all_feats[k] for k in diag_keys if k in all_feats}
     except Exception as exc:
         print(f"ERROR: failed to score image: {exc}", file=sys.stderr)
         return 2
@@ -52,6 +55,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("  De-AI 12-dim features:")
         for k, v in res["deai_features"].items():
             print(f"    * {k:20s}: {v:.4f}")
+        if res.get("diagnostics_non_v2"):
+            print("  Diagnostics (separate from v2 vector):")
+            for k, v in res["diagnostics_non_v2"].items():
+                print(f"    * {k:20s}: {v:.4f}")
     if res["recommendations"]:
         print("  Suggestions:")
         for tip in res["recommendations"]:

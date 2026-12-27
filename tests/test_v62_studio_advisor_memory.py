@@ -100,7 +100,7 @@ def test_studio_renderer_all_types() -> None:
     for fmt, mime_prefix in [("png", "image/png"), ("pdf", "application/pdf"), ("svg", "image/svg+xml"), ("py", "text/x-python")]:
         blob, mime = render_spec(demo["spec"], demo["data"], run_audit=False, export_format=fmt)
         assert isinstance(blob, bytes) and len(blob) > 200 and mime.startswith(mime_prefix), (fmt, mime, len(blob))
-    print("OK test_studio_renderer_all_types (5 types + grayscale + 4 exports)")
+    print(f"OK test_studio_renderer_all_types ({len(CHART_TYPES)} types + grayscale + 4 exports)")
 
 
 def test_edge_cases_and_bilingual_portability() -> None:
@@ -245,6 +245,11 @@ def test_edge_cases_and_bilingual_portability() -> None:
             assert bs_b["box_soup_risk"] > bs_a["box_soup_risk"], (bs_b, bs_a)
             assert bs_b["box_soup_risk"] >= 0.8 and bs_a["box_soup_risk"] <= 0.3, (bs_b, bs_a)
 
+        # Test Studio shape_for_box_arch live A/B: De-AI vs default 6-box soup
+        s_good, _ = render_spec(dict(demo["spec"], chart_type="shape_for_box_arch", palette="focus_grey_blue"), demo["data"], run_audit=True)
+        s_bad, _ = render_spec(dict(demo["spec"], chart_type="shape_for_box_arch", palette="default_mpl_compare"), demo["data"], run_audit=True)
+        assert s_good["critic"]["verdict"] == "PASS", s_good["critic"]
+        assert s_bad["deai"]["box_soup_risk"] > s_good["deai"]["box_soup_risk"], (s_bad["deai"], s_good["deai"])
         bad_warns = [str(w.message) for w in wrec if any(k in str(w.message).lower() for k in ("empty slice", "missing from font", "glyph"))]
         assert not bad_warns, bad_warns
     print(f"OK test_edge_cases_and_bilingual_portability (ZH critic={zh_res['critic']['score']} [{zh_res['critic']['verdict']}])")
@@ -263,7 +268,7 @@ def test_studio_http_server() -> None:
             html = urllib.request.urlopen(base + "/?v=check", timeout=10).read().decode("utf-8")
             assert "Interactive Figure Studio" in html
             demo = json.loads(urllib.request.urlopen(base + "/api/demo", timeout=10).read().decode("utf-8"))
-            assert len(demo["chart_types"]) == 5
+            assert len(demo["chart_types"]) == 6
 
             def post(path: str, payload: object) -> bytes:
                 req = urllib.request.Request(
