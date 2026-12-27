@@ -25,6 +25,58 @@ import numpy as np
 from scipy.stats import gaussian_kde
 
 OKABE_ITO = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#7F7F7F"]
+
+# Unified low-saturation Morandi / Earth system with locked cross-figure semantic roles.
+# Always pair with `MORANDI_STYLES` (line style + marker shape) because Terracotta (#C06C46,
+# gray_Y=0.483) and Sage (#6F9280, gray_Y=0.538) sit close in grayscale luminance.
+MORANDI_EARTH: Dict[str, str] = {
+    "primary": "#486E91",      # Fog Blue: proposed method / focal path
+    "primary_pale": "#DCE5EE",
+    "feasible": "#6F9280",     # Sage Green: feasible region / validated / ablation
+    "feasible_pale": "#E2ECE6",
+    "optimum": "#C06C46",      # Terracotta: optimum star / critical threshold
+    "baseline": "#C29E5E",     # Ochre: baseline / control / reference
+    "baseline_pale": "#F3ECDC",
+    "neutral": "#8E969E",      # Warm Slate: grids / hatched infeasible zones
+    "grid": "#E6E9EC",
+}
+MORANDI_EARTH_LIST: List[str] = [
+    MORANDI_EARTH["primary"],
+    MORANDI_EARTH["optimum"],
+    MORANDI_EARTH["feasible"],
+    MORANDI_EARTH["baseline"],
+    MORANDI_EARTH["neutral"],
+]
+MORANDI_STYLES: Dict[str, Dict[str, object]] = {
+    "primary": {"linestyle": "-", "marker": "s", "linewidth": 1.4},
+    "feasible": {"linestyle": "-.", "marker": "o", "linewidth": 1.15},
+    "optimum": {"linestyle": ":", "marker": "*", "linewidth": 1.1},
+    "baseline": {"linestyle": "--", "marker": "^", "linewidth": 1.15},
+}
+
+
+def get_morandi_cmaps():
+    """Return perceptually restrained (sequential_fog, diverging_fog_terracotta) colormaps."""
+    from matplotlib.colors import LinearSegmentedColormap
+
+    seq = LinearSegmentedColormap.from_list(
+        "morandi_fog_seq", ["#F4F6F7", "#D9E3EC", "#A7BFCF", "#6D90AE", "#355573"]
+    )
+    div = LinearSegmentedColormap.from_list(
+        "morandi_earth_div", ["#365674", "#6B8EAD", "#D8E1E8", "#E6D2B8", "#C06C46"]
+    )
+    return seq, div
+
+
+def style_clean_3d_axes(ax, edge_color: str = "#D5DCE4", grid_color: str = "#E6E9EC") -> None:
+    """Strip heavy default Matplotlib gray 3D panes for clean publication surfaces."""
+    for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
+        axis.pane.fill = False
+        axis.pane.set_edgecolor(edge_color)
+        axis._axinfo["grid"]["color"] = grid_color
+        axis._axinfo["grid"]["linewidth"] = 0.55
+
+
 PASTELS = {
     "sky": "#C6E0F5",
     "lavender": "#DDD4F0",

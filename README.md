@@ -96,7 +96,11 @@ What the checker catches deterministically on CPU (`PyMuPDF` + `OpenCV` + `118 K
 - Non-white/tinted backgrounds, harsh contrast, clipped edges, tiny `<6 pt` text, ASCII hyphens used as minus signs
 - **V5.1 static integrity & accessibility** (`critic/scientific_integrity_audit.py` + `critic/color_accessibility_audit.py`, calibrated on `6,133` white-bg CC-BY statistical charts): truncated non-zero bar baselines, `jet`/`rainbow` colormaps (AST + spectral pixel sweep, zero false positives on `viridis`), `twinx()` dual-axis warnings, `dropna()` silent line bridges, unmarked broken axes, PDF text WCAG `< 2.0:1`, grayscale `|dL*|`, and Machado (2009) red-green CVD collisions
 
-### 3. Combine panels or draw "shape-for-box" De-AI architecture diagrams (Optional)
+### 3. Combine panels, "shape-for-box" diagrams, or the unified Morandi Earth palette (Optional)
+
+![Unified Morandi Earth Palette Across 2D Heatmap, 3D Surface, Survival & Event Study](docs/samples/v64_morandi_earth_palette.jpg)
+
+`MORANDI_EARTH` + `MORANDI_STYLES` + `get_morandi_cmaps()` + `style_clean_3d_axes()` live in [`templates/topjournal_styles.py`](templates/topjournal_styles.py) (and as the `morandi_earth` palette in `studio/`), locking consistent color roles across all figures with redundant line/marker encoding for grayscale print safety.
 
 ![Before and After: Legacy 6-Box Grid vs Declarative Shape-for-Box Architecture](docs/samples/v63_shape_for_box_architecture.jpg)
 

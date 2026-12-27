@@ -245,7 +245,13 @@ def test_edge_cases_and_bilingual_portability() -> None:
             assert bs_b["box_soup_risk"] > bs_a["box_soup_risk"], (bs_b, bs_a)
             assert bs_b["box_soup_risk"] >= 0.8 and bs_a["box_soup_risk"] <= 0.3, (bs_b, bs_a)
 
-        # Test Studio shape_for_box_arch live A/B: De-AI vs default 6-box soup
+        # Test Studio shape_for_box_arch live A/B: De-AI vs default 6-box soup + morandi_earth palette
+        from templates.topjournal_styles import MORANDI_EARTH, MORANDI_STYLES, get_morandi_cmaps, style_clean_3d_axes
+        seq_cm, div_cm = get_morandi_cmaps()
+        assert seq_cm is not None and div_cm is not None and MORANDI_EARTH["primary"] == "#486E91"
+        assert set(MORANDI_STYLES.keys()) == {"primary", "feasible", "optimum", "baseline"}
+        m_res, _ = render_spec(dict(demo["spec"], chart_type="trajectory_focus_grey", palette="morandi_earth"), demo["data"], run_audit=True)
+        assert m_res["critic"]["verdict"] == "PASS", m_res["critic"]
         s_good, _ = render_spec(dict(demo["spec"], chart_type="shape_for_box_arch", palette="focus_grey_blue"), demo["data"], run_audit=True)
         s_bad, _ = render_spec(dict(demo["spec"], chart_type="shape_for_box_arch", palette="default_mpl_compare"), demo["data"], run_audit=True)
         assert s_good["critic"]["verdict"] == "PASS", s_good["critic"]

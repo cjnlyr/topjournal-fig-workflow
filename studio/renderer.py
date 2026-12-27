@@ -52,6 +52,7 @@ PALETTES: Dict[str, List[str]] = {
     "nature_muted": ["#3C5488", "#E64B35", "#00A087", "#4DBBD5", "#F39B7F", "#8491B4"],
     "lancet_slate": ["#00468B", "#ED0000", "#42B540", "#0099B4", "#925E9F", "#ADB6B6"],
     "copernicus_earth": ["#2B5C8F", "#C85A32", "#4E8D7C", "#B89B5E", "#6F7C8A", "#9EB0C2"],
+    "morandi_earth": ["#486E91", "#C06C46", "#6F9280", "#C29E5E", "#8E969E", "#A7BFCF"],
     "monochrome_ink": ["#11161C", "#4E5B68", "#7E8B97", "#A3AEB8", "#C1C9D0", "#D9DFE4"],
     "default_mpl_compare": ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b"],
 }
@@ -401,7 +402,10 @@ def _create_figure(spec: Dict[str, Any], data: Dict[str, Any]) -> plt.Figure:
                 lbl = _sanitize_scripts_for_active_font(lbl)[0]
                 is_hero = orig_i == hero_idx
                 lw = 2.0 if (is_hero and not is_default_cmp) else 1.25
-                ax.plot(xs, ys, color=colors[j], linewidth=lw, marker="o" if is_hero else None, markersize=3.8, label=lbl, zorder=4 if is_hero else 2)
+                if palette_name == "morandi_earth":
+                    ax.plot(xs, ys, color=colors[j], linewidth=lw, linestyle=("-", "--", "-.", ":")[j % 4], marker="o" if is_hero else None, markersize=3.8, label=lbl, zorder=4 if is_hero else 2)
+                else:
+                    ax.plot(xs, ys, color=colors[j], linewidth=lw, marker="o" if is_hero else None, markersize=3.8, label=lbl, zorder=4 if is_hero else 2)
                 if direct_labels:
                     x_span = float(np.ptp(xs))
                     dx = max(1e-3, x_span * 0.02) if x_span > 0 else 0.1
