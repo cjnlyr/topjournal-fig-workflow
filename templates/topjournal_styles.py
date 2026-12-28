@@ -180,14 +180,27 @@ def _collect_non_ascii(obj: object, out: set) -> None:
             _collect_non_ascii(item, out)
 
 
-def _ensure_glyph_font(*texts: object) -> None:
-    """Promote the highest-priority font in current sans-serif chain that covers all figure glyphs.
+def _has_cjk_and_inline_math(obj: object) -> bool:
+    if isinstance(obj, str):
+        if obj.count("$") < 2:
+            return False
+        return any(0x2E80 <= ord(ch) <= 0x9FFF or 0xAC00 <= ord(ch) <= 0xD7AF or 0xF900 <= ord(ch) <= 0xFAFF for ch in obj)
+    if isinstance(obj, dict):
+        return any(_has_cjk_and_inline_math(v) for v in obj.values())
+    if isinstance(obj, (list, tuple, set)):
+        return any(_has_cjk_and_inline_math(x) for x in obj)
+    return False
 
-    Matplotlib's Type-42 PDF backend binds ONE font per Text artist (`font.sans-serif[0]`) and does
-    not fall back per-character to `font.sans-serif[1]`. Promoting a glyph-complete CJK/Unicode font
-    whenever non-ASCII characters (e.g. Chinese CJK or geometric symbols) are missing from index 0
-    eliminates PDF tofu boxes across Windows, Linux, and macOS while keeping Arial/Liberation Sans
-    for standard Latin/Greek figures.
+
+def _ensure_glyph_font(*texts: object) -> None:
+    """Ensure crisp Arial-first typography with zero tofu across PNG and Type-42 PDF.
+
+    - Pure Latin/Greek figures keep `font.family="sans-serif"` with `Arial` at index 0.
+    - Mixed CJK/non-ASCII figures WITHOUT inline `$...$` mathtext in any CJK string
+      use `font.family=[western_primary, cjk_best, ...]` so Matplotlib embeds Arial for
+      Latin/digits/true-minus and Microsoft YaHei/Noto Sans CJK for Chinese per glyph.
+    - Mixed CJK strings WITH inline `$...$` mathtext promote the glyph-complete CJK
+      font to index 0 (avoiding Matplotlib's mathtext CJK `¤¤¤¤` placeholder bug).
     """
     req: set = set()
     _collect_non_ascii(texts, req)
@@ -219,7 +232,14 @@ def _ensure_glyph_font(*texts: object) -> None:
                 break
 
     if best_font != candidates[0]:
-        plt.rcParams["font.sans-serif"] = [best_font] + [f for f in candidates if f != best_font]
+        if _has_cjk_and_inline_math(texts):
+            plt.rcParams["font.family"] = "sans-serif"
+            plt.rcParams["font.sans-serif"] = [best_font] + [f for f in candidates if f != best_font]
+        else:
+            # Per-glyph fallback list keeps Arial for Latin/digits/minus/Greek and CJK font for Hanzi
+            ordered = [candidates[0], best_font] + [f for f in candidates if f not in (candidates[0], best_font)]
+            plt.rcParams["font.family"] = ordered
+            plt.rcParams["font.sans-serif"] = ordered
 
 
 def _wrap_label(s: str, width: int = 16, max_lines: int = 2) -> str:
@@ -292,7 +312,16 @@ def _sanitize_scripts_for_active_font(*objs):
     missing_cps = {ord(ch) for ch in script_chars if ord(ch) not in cm}
     if not missing_cps:
         return objs
-    return tuple(_rewrite_missing_scripts(o, missing_cps) for o in objs)
+    out = tuple(_rewrite_missing_scripts(o, missing_cps) for o in objs)
+    # Re-check: if rewriting Unicode sub/superscripts introduced `$...$` inside a CJK string
+    # while using a per-glyph fallback family list (NOT `["sans-serif"]`!), promote the CJK font
+    # to index 0 so Matplotlib mathtext never emits `¤` dummy symbols.
+    fam = plt.rcParams.get("font.family")
+    if isinstance(fam, list) and len(fam) >= 2 and fam[0] != "sans-serif" and len(cur_chain) >= 2 and _has_cjk_and_inline_math(out):
+        cjk_font = cur_chain[1]
+        plt.rcParams["font.family"] = "sans-serif"
+        plt.rcParams["font.sans-serif"] = [cjk_font] + [f for f in cur_chain if f != cjk_font]
+    return out
 
 
 def _short_label(s: str, max_len: int = 18) -> str:
