@@ -44,6 +44,9 @@ python -m aesthetic.taste_memory --verdict approve --chart-type trajectory_focus
 
 # 4. Standalone aesthetic + 12-d De-AI feature CLI (isolated from critic/)
 python -m aesthetic.score_aesthetic path/to/figure.png --deai
+
+# 5. Machado (2009) CVD ΔE, grayscale |ΔL*|, and WCAG 2.1 contrast palette auditor
+python -m aesthetic.palette_audit "#2166AC,#D6604D,#64748B" --bg "#FFFFFF"
 ```
 
 ---
@@ -136,6 +139,8 @@ Rendered from clearly labeled **synthetic demo data** (MIT-licensed original cod
 | :--- | :--- | :--- |
 | `templates/topjournal_styles.py` | `#1–#6`: Raincloud+Delta, Pareto, Polar DNA Ring, Split-Triangle Matrix, 1:1 Architecture (legacy), Forest+Waterfall | [`invented_styles_gallery.jpg`](docs/samples/invented_styles_gallery.jpg) |
 | `templates/shape_for_box.py` | **V6.3 Shape-for-Box De-AI Architecture** (10 semantic vector glyphs, 2× focus zone, isolation barrier, planar orthogonal arrows, EN+ZH) | [`v63_shape_for_box_architecture.jpg`](docs/samples/v63_shape_for_box_architecture.jpg) |
+| `templates/v12_paradigms.py` | **V6.9 Double-Column Arial Paradigms** (`7.20 in`, `RdBu-8 + Slate`): 2D Error Crosshairs + `Pchip` Envelope, Top-Bar Dual-Encoded Heatmap, Paired Rank-Flip Heatmaps w/ RGB S-Curves | [`v69_paradigms_plate.jpg`](docs/samples/v69_paradigms_plate.jpg) |
+| `templates/notion_v70_templates.py` | **V7.0 Radial Chord, Zero-Inflated & 3D Architecture**: Borderless Source-Colored Radial Chord + Microforms, Zero-Inflated Discrete vs. KDE Pitfall, 3D Tensor Pyramid w/ Pure-Vector Add/Gate Badges | [`v70_radial_chord_microforms.jpg`](docs/samples/v70_radial_chord_microforms.jpg) · [`v70_zero_inflated_discrete.jpg`](docs/samples/v70_zero_inflated_discrete.jpg) · [`v70_3d_tensor_architecture.jpg`](docs/samples/v70_3d_tensor_architecture.jpg) |
 | `templates/extended_templates.py` | `#7–#18`: Kaplan–Meier, Clustered Heatmap, Volcano, UMAP, DID Event Study, ROC/PR/Calib, Sankey, Ternary, Ridgeline, Time-Series Zoom, Dumbbell, XPS Deconv | [`v4_extended_templates_gallery.jpg`](docs/samples/v4_extended_templates_gallery.jpg) |
 | `templates/extended_templates_v4b.py` | `#19–#30`: Confusion Matrix, Radar, Stacked Area, Ashby Quadrant, UpSet, Bland–Altman, SHAP Waterfall, ECDF/Q–Q, Violin+Swarm, Lag CCF, Phylo Cladogram, Taylor | [`v4b_extended_templates_gallery.jpg`](docs/samples/v4b_extended_templates_gallery.jpg) |
 | `templates/extended_templates_v5.py` | `#31–#50`: GO DotPlot, Manhattan, 4PL IC50, Cum. Incidence, scRNA DotPlot, Spec Curve, RDD, Lorenz/Gini, Marginal Effects, Scaling Law, Attention Map, Loss Landscape, Hyperparam Grid, Wind Rose, Stacked Spectra, Streamplot, Ternary Contour, Gantt, Box+ECDF, Subgroup Forest | [`v5_extended_templates_gallery.jpg`](docs/samples/v5_extended_templates_gallery.jpg) |
