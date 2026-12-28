@@ -114,6 +114,20 @@ def profile_and_advise(df: pd.DataFrame, intent: str = "auto", source_name: str 
                 "message": f"n={n_rows} rows with {len(numeric_cols)} numeric columns. Consider transparency, hexbin/2D density, or marginal contours.",
             }
         )
+    # Zero-inflated count guard: default smooth KDE flattens exact-zero spikes!
+    for nc in numeric_cols:
+        vals = df[nc].dropna()
+        if len(vals) >= 10 and float(vals.min()) >= 0.0:
+            z_frac = float((vals == 0).mean())
+            if z_frac >= 0.25:
+                warnings.append(
+                    {
+                        "code": "ZERO_INFLATED_NO_DEFAULT_KDE",
+                        "severity": "warn",
+                        "message": f"Column '{nc}' has {z_frac*100:.0f}% exact zeros (>=25%). Avoid default smooth KDE (it flattens zero spikes); use discrete grouped bars or a bootstrap histogram.",
+                    }
+                )
+                break
 
     # Intent inference
     eff_intent = intent.lower().strip()

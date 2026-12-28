@@ -53,6 +53,7 @@ PALETTES: Dict[str, List[str]] = {
     "lancet_slate": ["#00468B", "#ED0000", "#42B540", "#0099B4", "#925E9F", "#ADB6B6"],
     "copernicus_earth": ["#2B5C8F", "#C85A32", "#4E8D7C", "#B89B5E", "#6F7C8A", "#9EB0C2"],
     "morandi_earth": ["#486E91", "#C06C46", "#6F9280", "#C29E5E", "#8E969E", "#A7BFCF"],
+    "rdbu8_slate": ["#2166AC", "#D6604D", "#64748B", "#4393C3", "#B2182B", "#94A3B8"],
     "monochrome_ink": ["#11161C", "#4E5B68", "#7E8B97", "#A3AEB8", "#C1C9D0", "#D9DFE4"],
     "default_mpl_compare": ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd", "#8c564b"],
 }

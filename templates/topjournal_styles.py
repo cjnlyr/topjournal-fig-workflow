@@ -68,6 +68,40 @@ def get_morandi_cmaps():
     return seq, div
 
 
+# Unified master ColorBrewer RdBu-8 + Slate semantic palette (high CVD & print contrast).
+RDBU8_SLATE: Dict[str, str] = {
+    "blue_deep": "#2166AC",    # Proposed / positive gain / TP
+    "blue_strong": "#4393C3",
+    "blue_mid": "#92C5DE",
+    "blue_light": "#D1E5F0",
+    "red_light": "#FDDBC7",
+    "red_mid": "#F4A582",
+    "red_strong": "#D6604D",     # Conflict / negative shift / FP
+    "red_deep": "#B2182B",
+    "slate_dark": "#64748B",     # Baseline / neutral
+    "slate_mid": "#94A3B8",
+    "slate_light": "#CBD5E1",
+}
+RDBU8_SLATE_LIST: List[str] = [
+    RDBU8_SLATE["blue_deep"],
+    RDBU8_SLATE["red_strong"],
+    RDBU8_SLATE["slate_dark"],
+    RDBU8_SLATE["blue_strong"],
+    RDBU8_SLATE["red_deep"],
+    RDBU8_SLATE["slate_mid"],
+]
+
+
+def get_rdbu8_cmap():
+    """Return symmetric diverging ColorBrewer RdBu-8 colormap."""
+    from matplotlib.colors import LinearSegmentedColormap
+
+    return LinearSegmentedColormap.from_list(
+        "cb_rdbu8",
+        ["#B2182B", "#D6604D", "#F4A582", "#FDDBC7", "#D1E5F0", "#92C5DE", "#4393C3", "#2166AC"],
+    )
+
+
 def style_clean_3d_axes(ax, edge_color: str = "#D5DCE4", grid_color: str = "#E6E9EC") -> None:
     """Strip heavy default Matplotlib gray 3D panes for clean publication surfaces."""
     for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
