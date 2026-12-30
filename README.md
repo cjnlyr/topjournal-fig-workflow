@@ -51,6 +51,9 @@ python -m aesthetic.palette_audit "#2166AC,#D6604D,#64748B" --bg "#FFFFFF"
 
 # 6. Deterministic aesthetic/De-AI rule engine (isolated from critic/, exit code 0)
 python -m aesthetic.score_aesthetic path/to/figure.png --deai --rules --role data_chart --journal nature --pdf path/to/figure.pdf --script plot.py
+
+# 7. Optional SigLIP + DeAI18 Ranker v3 inference (lazy-loads torch + timm only when --v3 is passed)
+python -m aesthetic.score_aesthetic path/to/figure.png --rules --v3 --role data_chart
 ```
 
 ---
@@ -77,7 +80,10 @@ pip install -r requirements.txt
 
 ```python
 from pathlib import Path
-from templates.extended_templates import plot_kaplan_meier_survival
+from templates import list_templates, plot_kaplan_meier_survival
+
+# Browse all 57 built-in templates directly from `templates`:
+# print(list_templates(search="heatmap"))
 
 png_path, pdf_path = plot_kaplan_meier_survival(
     times=[6, 12, 18, 24, 36, 48],

@@ -26,6 +26,7 @@ import numpy as np
 
 from .composition_scorer import _load_rgb
 from .deai_features import (
+    TAB10_CHROMATIC_RGB,
     _normalize_to_uint8,
     _safe_quad_diff,
     compute_box_soup_metrics,
@@ -92,6 +93,7 @@ JOURNAL_SPECS: Dict[str, Dict[str, Any]] = {
 VALID_ROLES = (
     "auto",
     "data_chart",
+    "heatmap",
     "multipanel",
     "overview_schematic",
     "detail_schematic",
@@ -201,6 +203,99 @@ def _compute_squint_metrics(rgb: np.ndarray) -> Dict[str, float]:
         "squint_mean": round(mean_b, 4),
         "squint_com_eccentricity": round(ecc, 4),
     }
+
+
+def _count_distinct_tab10_tint_swatches(
+    rgb: np.ndarray,
+    perp_tol: float = 12.0,
+    min_swatch_share: float = 0.04,
+) -> int:
+    """Count how many distinct chromatic TAB10 hue lines each hold >= min_swatch_share of chromatic pixels.
+
+    Used ONLY in rule evaluation (never alters `extract_engine_rule_vector()`), preventing
+    deliberate single-hue blue / RdBu-8 publication palettes from being flagged as default tab10.
+    """
+    small = _resize_960(rgb)
+    gray = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255.0
+    hsv = cv2.cvtColor(small, cv2.COLOR_RGB2HSV).astype(np.float32)
+    sat = hsv[:, :, 1] / 255.0
+    val = hsv[:, :, 2] / 255.0
+    mask = (sat >= 0.14) & (val >= 0.12) & ~((gray >= 0.96) & (sat <= 0.06))
+    if int(np.sum(mask)) < 40:
+        return 0
+    pts = small[mask].astype(np.float32)
+    if len(pts) > 3000:
+        pts = pts[:: max(1, len(pts) // 3000)]
+    white = np.array([255.0, 255.0, 255.0], dtype=np.float32)
+    v = pts - white[None, :]
+    d = TAB10_CHROMATIC_RGB - white[None, :]
+    d_norm2 = np.sum(d * d, axis=1) + 1e-6
+    t = np.clip((v @ d.T) / d_norm2[None, :], 0.18, 1.0)
+    proj = t[:, :, None] * d[None, :, :]
+    dist = np.linalg.norm(v[:, None, :] - proj, axis=2)  # (N, 9)
+    best_idx = np.argmin(dist, axis=1)
+    best_dist = dist[np.arange(len(pts)), best_idx]
+    hit_swatches = 0
+    n_pts = float(len(pts))
+    for k in range(TAB10_CHROMATIC_RGB.shape[0]):
+        share = float(np.sum((best_idx == k) & (best_dist < perp_tol))) / n_pts
+        if share >= min_swatch_share:
+            hit_swatches += 1
+    return hit_swatches
+
+
+def _collapse_hue_families(dom_hex: Sequence[str], hue_bin_deg: float = 30.0) -> List[str]:
+    """Keep one representative color per hue family so continuous lightness ramps of the same hue
+    (e.g., RdBu-8 blue_light -> blue_deep) do not trigger false discrete-category CVD collisions.
+
+    Used ONLY in rule evaluation (never alters `extract_engine_rule_vector()`).
+    """
+    seen_bins: List[float] = []
+    out: List[str] = []
+    for hx in dom_hex:
+        s = hx.lstrip("#")
+        if len(s) != 6:
+            continue
+        rgb_px = np.uint8([[[int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)]]])
+        hsv_px = cv2.cvtColor(rgb_px, cv2.COLOR_RGB2HSV)[0, 0]
+        hue_deg = float(hsv_px[0]) * 2.0  # OpenCV H is [0, 179] -> [0, 358] deg
+        if any(min(abs(hue_deg - b), 360.0 - abs(hue_deg - b)) < hue_bin_deg for b in seen_bins):
+            continue
+        seen_bins.append(hue_deg)
+        out.append(hx)
+    return out
+
+
+def _is_solid_matrix_interior(rgb: np.ndarray) -> bool:
+    """Detect solid chromatic matrix/heatmap interiors inside a 4-sided frame.
+
+    Heatmaps naturally carry closed borders; gray-background XY charts (`ggplot`/`darkgrid`)
+    have low saturation (`sat < 0.08`) inside the frame and are NOT exempted.
+    """
+    small = _resize_960(rgb)
+    h, w = small.shape[:2]
+    if h < 40 or w < 40:
+        return False
+    gray = cv2.cvtColor(small, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255.0
+    hsv = cv2.cvtColor(small, cv2.COLOR_RGB2HSV).astype(np.float32)
+    sat = hsv[:, :, 1] / 255.0
+    dark = (gray < 0.65).astype(np.uint8)
+    hk = cv2.getStructuringElement(cv2.MORPH_RECT, (max(24, w // 4), 1))
+    vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(24, h // 4)))
+    h_lines = cv2.morphologyEx(dark, cv2.MORPH_OPEN, hk)
+    v_lines = cv2.morphologyEx(dark, cv2.MORPH_OPEN, vk)
+    ys = np.where(np.any(h_lines > 0, axis=1))[0]
+    xs = np.where(np.any(v_lines > 0, axis=0))[0]
+    if len(ys) < 2 or len(xs) < 2:
+        return False
+    y0, y1 = int(ys[0]), int(ys[-1])
+    x0, x1 = int(xs[0]), int(xs[-1])
+    if (y1 - y0) < h * 0.20 or (x1 - x0) < w * 0.20:
+        return False
+    interior_sat = sat[y0 + 2 : max(y0 + 3, y1 - 2), x0 + 2 : max(x0 + 3, x1 - 2)]
+    if interior_sat.size < 100:
+        return False
+    return float(np.mean(interior_sat >= 0.10)) >= 0.45
 
 
 def _compute_four_side_frame_score(rgb: np.ndarray) -> float:
@@ -750,20 +845,29 @@ def evaluate_aesthetic_rules(
     )
 
     # 3. Alpha-diluted tab10 tint hit (Rule #41 / V6.2.1)
-    tt_status = "pass" if tint_hit <= 0.28 else "warn"
+    # Use a tight 6-RGB perpendicular tolerance + >=2 distinct tab10 swatches (or solid tab10_hit > 0.15)
+    # so ColorBrewer RdBu-8 blue/coral ramps (solid <= 0.04, tint6 <= 0.32) are not misflagged as default tab10.
+    tint_tight = compute_tab10_tint_hit(small, perp_tol=6.0)
+    distinct_tab10_swatches = _count_distinct_tab10_tint_swatches(small, perp_tol=6.0)
+    tt_warn = (tint_tight > 0.40 and distinct_tab10_swatches >= 2) or (tab10_hit > 0.15)
+    tt_status = "warn" if tt_warn else "pass"
     rules.append(
         _rule_entry(
             "NO_DEFAULT_TAB10_TINT",
             "N41/V6.2.1",
             "deai_default_face",
             tt_status,
-            "medium" if tint_hit > 0.28 else "info",
-            round(tint_hit, 4),
-            "tab10_tint_hit <= 0.28 (advisory; deep blue bars may share hue line)",
+            "medium" if tt_warn else "info",
+            {
+                "tab10_tint_hit_tol12": round(tint_hit, 4),
+                "tab10_tint_hit_tol6": round(tint_tight, 4),
+                "distinct_tab10_swatches": distinct_tab10_swatches,
+            },
+            "tab10_tint_hit(tol=6) <= 0.40 or <= 1 swatch (non-tab10 semantic ramp)",
             (
-                f"Low alpha-blended tab10 tint hit ({tint_hit*100:.1f}%)."
+                f"No multi-swatch default tab10 tint detected (tol6={tint_tight*100:.1f}%, swatches={distinct_tab10_swatches})."
                 if tt_status == "pass"
-                else f"Possible alpha-diluted tab10 tint detected ({tint_hit*100:.1f}%)."
+                else f"Multi-swatch alpha-diluted tab10 tint detected (tol6={tint_tight*100:.1f}%, swatches={distinct_tab10_swatches})."
             ),
             "Verify hues are intentional semantic slots rather than faded default tab10 fills."
             if tt_status != "pass"
@@ -772,10 +876,13 @@ def evaluate_aesthetic_rules(
     )
 
     # 4. Four-sided frame / top+right spine closure (Rules #17, #37, #41)
-    # Note: matrices/heatmaps/diagrams legitimately carry closed borders -> warn only on data_chart/auto
-    frame_exempt = role in ("overview_schematic", "detail_schematic", "nn_architecture", "graphical_abstract")
+    # Note: matrices/heatmaps/diagrams legitimately carry closed borders -> exempt schematics & solid matrix interiors
+    frame_exempt = role in ("heatmap", "overview_schematic", "detail_schematic", "nn_architecture", "graphical_abstract")
+    is_matrix_interior = (not frame_exempt) and (frame_score >= 1.0) and _is_solid_matrix_interior(small)
     if frame_exempt:
         f_status, f_msg = "skip", f"Closed frames allowed on role={role}."
+    elif is_matrix_interior:
+        f_status, f_msg = "skip", "Closed 4-sided border expected on solid-fill heatmap/matrix interior."
     elif frame_score >= 1.0:
         f_status, f_msg = "warn", "Closed 4-sided frame detected (check if top/right spines can be removed)."
     elif frame_score >= 0.5:
@@ -842,8 +949,12 @@ def evaluate_aesthetic_rules(
         )
     )
 
-    # 6. Machado (2009) CVD & grayscale separation across extracted dominant colors (Rules #11, #35)
-    if pa is None:
+    # 6. Machado (2009) CVD & grayscale separation across distinct hue families (Rules #11, #35)
+    # Collapse lightness steps within the same 30-deg hue family so continuous ramps (e.g. RdBu-8
+    # blue_light -> blue_deep) are not falsely flagged as colliding discrete categories.
+    distinct_hue_hex = _collapse_hue_families(dom_hex, hue_bin_deg=30.0)
+    pa_hue = audit_palette(distinct_hue_hex) if len(distinct_hue_hex) >= 2 else None
+    if pa_hue is None:
         rules.append(
             _rule_entry(
                 "COLOR_CVD_AND_GRAYSCALE",
@@ -851,14 +962,19 @@ def evaluate_aesthetic_rules(
                 "color_cvd",
                 "pass",
                 "info",
-                {"dominant_hex": dom_hex},
-                "min CVD dE >= 12.0, |dL*| >= 6.0",
-                "Monochrome or single-hue figure (naturally CVD-safe).",
+                {"dominant_hex": dom_hex, "distinct_hue_hex": distinct_hue_hex},
+                "min CVD dE >= 12.0, |dL*| >= 6.0 across distinct hue families",
+                "Monochrome or single-hue-family figure (naturally CVD-safe).",
             )
         )
     else:
-        cvd_ok = min_cvd_de is not None and min_cvd_de >= 12.0
-        dl_ok = min_gray_dl is not None and min_gray_dl >= 6.0
+        hue_min_cvd = round(min(min(float(p["de_deut"]), float(p["de_prot"])) for p in pa_hue["pairs"]), 1)
+        hue_min_dl = round(min(float(p["abs_dL"]) for p in pa_hue["pairs"]), 1)
+        cvd_ok = hue_min_cvd >= 12.0
+        # Diverging blue-coral ramps (e.g. ColorBrewer RdBu) have strong CVD separation (>=25 dE)
+        # while intentionally balancing lightness across +/- endpoints; only warn when CVD itself
+        # is weak (<12 dE) or moderate (<25 dE) without grayscale luminance separation.
+        dl_ok = hue_min_dl >= 6.0 or hue_min_cvd >= 25.0
         st = "pass" if (cvd_ok and dl_ok) else "warn"
         rules.append(
             _rule_entry(
@@ -867,12 +983,17 @@ def evaluate_aesthetic_rules(
                 "color_cvd",
                 st,
                 "medium" if st == "warn" else "info",
-                {"dominant_hex": dom_hex, "min_cvd_dE": min_cvd_de, "min_gray_dL": min_gray_dl},
-                "min(deut, prot) dE >= 12.0, min |dL*| >= 6.0 (or add redundant shape/dash)",
+                {
+                    "dominant_hex": dom_hex,
+                    "distinct_hue_hex": distinct_hue_hex,
+                    "min_cvd_dE": hue_min_cvd,
+                    "min_gray_dL": hue_min_dl,
+                },
+                "min(deut, prot) dE >= 12.0, min |dL*| >= 6.0 across distinct hue families",
                 (
-                    f"Dominant palette passes CVD (min dE={min_cvd_de}) and grayscale (min |dL*|={min_gray_dl})."
+                    f"Distinct hue families pass CVD (min dE={hue_min_cvd}) and grayscale (min |dL*|={hue_min_dl})."
                     if st == "pass"
-                    else f"Close dominant colors under CVD/grayscale (min dE={min_cvd_de}, min |dL*|={min_gray_dl})."
+                    else f"Close hue families under CVD/grayscale (min dE={hue_min_cvd}, min |dL*|={hue_min_dl})."
                 ),
                 "Pair close hues with distinct luminance, marker shapes, linestyles, or direct labels."
                 if st == "warn"
@@ -906,7 +1027,7 @@ def evaluate_aesthetic_rules(
 
     # 8. Role-gated Box-Soup check (Rules #1, #5, #18, #31 + V6.3 + V7.0 NN exemption!)
     bs_risk = float(box_m["box_soup_risk"])
-    if role in ("nn_architecture", "data_chart", "multipanel"):
+    if role in ("heatmap", "nn_architecture", "data_chart", "multipanel"):
         rules.append(
             _rule_entry(
                 "SHAPE_FOR_BOX_NO_SOUP",

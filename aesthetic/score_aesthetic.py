@@ -29,6 +29,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--journal", default="generic", choices=list(JOURNAL_SPECS.keys()), help="Journal spec preset for rule engine.")
     parser.add_argument("--pdf", default=None, help="Optional vector PDF for font/LaTeX/size rule checks.")
     parser.add_argument("--script", default=None, help="Optional Python plotting script for static hygiene checks.")
+    parser.add_argument("--v3", action="store_true", help="Run optional SigLIP+DeAI18 Ranker v3 inference (requires torch + timm).")
     parser.add_argument("--json", action="store_true", help="Emit JSON output.")
     args = parser.parse_args(argv)
 
@@ -52,6 +53,10 @@ def main(argv: Optional[List[str]] = None) -> int:
                 pdf_path=args.pdf,
                 script_path=args.script,
             )
+        if args.v3:
+            from .ranker_v3 import score_ranker_v3
+
+            res["ranker_v3"] = score_ranker_v3(p)
     except Exception as exc:
         print(f"ERROR: failed to score image: {exc}", file=sys.stderr)
         return 2
@@ -84,6 +89,16 @@ def main(argv: Optional[List[str]] = None) -> int:
         for rr in re_out["rules"]:
             if rr["status"] in ("warn", "fail", "manual"):
                 print(f"    [{rr['status'].upper():6s}] {rr['rule_id']} ({rr['source_ref']}): {rr['message']}")
+    if args.v3 and "ranker_v3" in res:
+        v3 = res["ranker_v3"]
+        if v3.get("available"):
+            print(
+                f"  Aesthetic Ranker v3 ({v3['model_id']}, device={v3['device']}): "
+                f"P(Gold)={v3['v3_prob_gold']:.4f} (logit={v3['v3_logit']:+.4f})"
+            )
+        else:
+            hint = f" [{v3['install_hint']}]" if v3.get("install_hint") else ""
+            print(f"  Aesthetic Ranker v3: unavailable — {v3.get('error', 'unknown error')}{hint}")
     if res["recommendations"]:
         print("  Suggestions:")
         for tip in res["recommendations"]:

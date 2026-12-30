@@ -337,13 +337,13 @@ def plot_3d_tensor_architecture(
     apply_topjournal_rc()
     _ensure_glyph_font(title, subtitle, [c[1] for c in stage_chips])
 
-    fig = plt.figure(figsize=(7.60, 4.35), dpi=300, facecolor="#FFFFFF")
+    fig = plt.figure(figsize=(7.60, 4.48), dpi=300, facecolor="#FFFFFF")
     ax = fig.add_axes([0.02, 0.03, 0.96, 0.87])
-    ax.set_xlim(0.0, 10.0); ax.set_ylim(0.0, 5.2)
+    ax.set_xlim(0.0, 10.0); ax.set_ylim(0.0, 5.40)
     ax.set_aspect("equal"); ax.axis("off")
 
-    fig.text(0.03, 0.955, title, fontsize=9.2, fontweight="bold", color="#11161C", va="top")
-    fig.text(0.03, 0.905, subtitle, fontsize=6.5, color="#52606D", va="top")
+    fig.text(0.03, 0.960, title, fontsize=9.2, fontweight="bold", color="#11161C", va="top")
+    fig.text(0.03, 0.912, subtitle, fontsize=6.5, color="#52606D", va="top")
 
     lanes = [
         (0.20, 1.32, 2.75, 2.95, "#F5F8FB", RDBU8_SLATE["blue_strong"], "Backbone (P1–P5)"),
@@ -355,10 +355,10 @@ def plot_3d_tensor_architecture(
                                     facecolor=fc, edgecolor=ec, lw=0.85, ls=(0, (4, 3)), zorder=0))
         ax.text(lx + 0.14, ly + lh - 0.22, ltitle, fontsize=6.6, fontweight="bold", color=ec, va="center")
 
-    # Zoom inset shifted right so dashed connectors cleanly clear the 'Gated fusion' header!
-    ax.add_patch(FancyBboxPatch((4.55, 4.42), 3.15, 0.66, boxstyle="round,pad=0.0,rounding_size=0.08",
+    # Zoom inset shifted right & given generous vertical clearance above 'Gated fusion' dashed border
+    ax.add_patch(FancyBboxPatch((4.55, 4.56), 3.15, 0.66, boxstyle="round,pad=0.0,rounding_size=0.08",
                                 facecolor="#FFFFFF", edgecolor=CHARCOAL, lw=0.75, ls=(0, (3, 2)), zorder=1))
-    ax.text(4.72, 4.90, "SCALAR-LEVEL GATE  (1D weights)", fontsize=6.0, fontweight="bold", color=CHARCOAL, va="center")
+    ax.text(4.72, 5.04, "SCALAR-LEVEL GATE  (1D weights)", fontsize=6.0, fontweight="bold", color=CHARCOAL, va="center")
     seg_w = [0.25, 0.17, 0.32, 0.21, 0.37, 0.19, 0.29, 0.23, 0.34, 0.21]
     seg_c = [
         RDBU8_SLATE["blue_deep"], RDBU8_SLATE["slate_light"], RDBU8_SLATE["blue_strong"], RDBU8_SLATE["red_strong"],
@@ -367,10 +367,10 @@ def plot_3d_tensor_architecture(
     ]
     sx = 4.835
     for sw, sc in zip(seg_w, seg_c):
-        ax.add_patch(Rectangle((sx, 4.53), sw, 0.22, facecolor=sc, edgecolor="#FFFFFF", lw=0.6, zorder=2))
+        ax.add_patch(Rectangle((sx, 4.67), sw, 0.22, facecolor=sc, edgecolor="#FFFFFF", lw=0.6, zorder=2))
         sx += sw
-    ax.plot([4.92, 4.80], [2.90, 4.42], color="#64748B", lw=0.65, ls="--", zorder=1)
-    ax.plot([5.05, 6.72], [2.90, 4.42], color="#64748B", lw=0.65, ls="--", zorder=1)
+    ax.plot([4.92, 4.80], [2.90, 4.56], color="#64748B", lw=0.65, ls="--", zorder=1)
+    ax.plot([5.05, 6.72], [2.90, 4.56], color="#64748B", lw=0.65, ls="--", zorder=1)
 
     slabs = [
         (0.45, 1.85, 0.18, 1.65, 0.30, RDBU8_SLATE["slate_light"], "P1"),
