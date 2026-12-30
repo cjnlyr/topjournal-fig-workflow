@@ -15,6 +15,7 @@ from typing import List, Optional
 
 from .composition_scorer import score_aesthetic_image
 from .deai_features import extract_deai_dict
+from .rule_engine import JOURNAL_SPECS, VALID_ROLES, evaluate_aesthetic_rules
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -23,6 +24,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     parser.add_argument("image", help="Path to rendered figure (PNG/JPG/WebP).")
     parser.add_argument("--deai", action="store_true", help="Include 12-dim De-AI visual features.")
+    parser.add_argument("--rules", action="store_true", help="Run deterministic Notion-distilled aesthetic/De-AI rule engine.")
+    parser.add_argument("--role", default="auto", choices=list(VALID_ROLES), help="Figure role preset for rule engine.")
+    parser.add_argument("--journal", default="generic", choices=list(JOURNAL_SPECS.keys()), help="Journal spec preset for rule engine.")
+    parser.add_argument("--pdf", default=None, help="Optional vector PDF for font/LaTeX/size rule checks.")
+    parser.add_argument("--script", default=None, help="Optional Python plotting script for static hygiene checks.")
     parser.add_argument("--json", action="store_true", help="Emit JSON output.")
     args = parser.parse_args(argv)
 
@@ -38,6 +44,14 @@ def main(argv: Optional[List[str]] = None) -> int:
             diag_keys = ("tab10_tint_hit", "rect_box_count", "rect_area_cv", "max_equal_cluster", "box_soup_risk")
             res["deai_features"] = {k: v for k, v in all_feats.items() if k not in diag_keys}
             res["diagnostics_non_v2"] = {k: all_feats[k] for k in diag_keys if k in all_feats}
+        if args.rules:
+            res["rule_engine"] = evaluate_aesthetic_rules(
+                p,
+                role=args.role,
+                journal=args.journal,
+                pdf_path=args.pdf,
+                script_path=args.script,
+            )
     except Exception as exc:
         print(f"ERROR: failed to score image: {exc}", file=sys.stderr)
         return 2
@@ -59,6 +73,17 @@ def main(argv: Optional[List[str]] = None) -> int:
             print("  Diagnostics (separate from v2 vector):")
             for k, v in res["diagnostics_non_v2"].items():
                 print(f"    * {k:20s}: {v:.4f}")
+    if args.rules and "rule_engine" in res:
+        re_out = res["rule_engine"]
+        sm = re_out["summary"]
+        print(
+            f"  Deterministic Rule Engine ({re_out['engine_version']}, role={re_out['role']}, journal={re_out['journal']}): "
+            f"{re_out['engine_score_0_100']:.1f}/100 "
+            f"[pass={sm['pass']} warn={sm['warn']} fail={sm['fail']} skip={sm['skip']} manual={sm['manual']}]"
+        )
+        for rr in re_out["rules"]:
+            if rr["status"] in ("warn", "fail", "manual"):
+                print(f"    [{rr['status'].upper():6s}] {rr['rule_id']} ({rr['source_ref']}): {rr['message']}")
     if res["recommendations"]:
         print("  Suggestions:")
         for tip in res["recommendations"]:
