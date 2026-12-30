@@ -4,11 +4,11 @@
 [![Cross-Platform CI](https://github.com/cjnlyr/topjournal-fig-workflow/actions/workflows/ci.yml/badge.svg)](https://github.com/cjnlyr/topjournal-fig-workflow/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-0072B2.svg)](LICENSE)
 
-**Publication-style Python plotting templates, a multi-panel figure composer, a fast local PDF/PNG quality checker, and an independent aesthetic scorer — no PyTorch, no GPU, and no corpus download required.**
+**57 Python publication figure templates, an offline interactive Figure Studio, a zero-PyTorch PDF/PNG quality checker, and an isolated De-AI rule engine + v3 aesthetic ranker — no GPU and no corpus download required.**
 
-Most researchers just want clean, colorblind-safe Matplotlib figures without overlapping labels, tiny fonts, or gray backgrounds. Start with **Tier 1** below in under a minute; the full workflow and reference figure library are strictly optional.
+Most researchers just want clean, colorblind-safe Matplotlib figures without overlapping labels, tiny fonts, or default gray boxes. Start with **Tier 1** below in under a minute; the full paper workflow, offline Figure Studio, and 9,082-figure open-access corpus are strictly optional.
 
-![Before and After: Default Matplotlib vs Multi-Panel Composition](docs/samples/modex_closed_loop_before_after.jpg)
+![Before and After: Default Matplotlib vs V7.1 Top-Journal Workflow](docs/samples/v71_before_vs_after.jpg)
 
 ## Aesthetic Scorer (Independent from the Compliance Gate)
 
@@ -59,9 +59,9 @@ python -m aesthetic.score_aesthetic path/to/figure.png --deai --rules --role dat
 
 | Tier | What It Gives You | Download / Dependencies |
 | :--- | :--- | :--- |
-| **1. Core (Recommended)** | **50 ready-to-use Python templates** (`300 DPI PNG` + editable Type-42 vector `PDF`) + **local figure checker** (`<60 ms` CPU) | Small repo clone + standard scientific Python (`pip install -r requirements.txt`). **No PyTorch, no corpus download.** Bundled checker weights are `118 KB` (pure NumPy). |
-| **2. Full Paper Workflow** | Multi-panel `(a)–(f)` composer (`workflow/panel_composer.py`), palette/layout rotation to avoid repetitive figures (`workflow/diversity_engine.py`), and optional OriginPro CSV handoff (`workflow/origin_handoff.py`) | Same lightweight install. |
-| **3. Optional Reference Corpus** | Browse **CC-BY / CC0 scientific figure thumbnails** online via **[GitHub Pages Explorer](https://cjnlyr.github.io/topjournal-fig-workflow/corpus_library/)** and pull only the categories or IDs you pick | **Optional.** Raw shards live on GitHub Releases — never downloaded unless you explicitly run `fetch_library.py`. |
+| **1. Core (Recommended)** | **57 ready-to-use Python templates & V6.3–V7.0 paradigms** (`300 DPI PNG` + editable Type-42 vector `PDF`) + **local figure checker** (`<60 ms` CPU) | Small repo clone + standard scientific Python (`pip install -r requirements.txt`). **No PyTorch, no corpus download.** Bundled checker weights are `118 KB` (pure NumPy). |
+| **2. Full Paper Workflow & Studio** | Offline browser **Figure Studio** (`studio/server.py`), multi-panel `(a)–(f)` composer (`workflow/panel_composer.py`), **De-AI rule engine** + **ranker v3** (`aesthetic/`), palette/layout rotation (`workflow/diversity_engine.py`), and optional OriginPro CSV handoff (`workflow/origin_handoff.py`) | Same lightweight install (`<0.5 s` startup; zero Electron/Node). |
+| **3. Optional Reference Corpus** | Browse **9,082 CC-BY / CC0 scientific figure thumbnails** online via **[GitHub Pages Explorer](https://cjnlyr.github.io/topjournal-fig-workflow/corpus_library/)** and pull only the categories or IDs you pick | **Optional.** Raw shards live on GitHub Releases — never downloaded unless you explicitly run `fetch_library.py`. |
 
 ---
 
@@ -88,7 +88,7 @@ png_path, pdf_path = plot_kaplan_meier_survival(
 )
 ```
 
-*(See all 50 functions across [`templates/topjournal_styles.py`](templates/topjournal_styles.py) `#1–#6`, [`templates/extended_templates.py`](templates/extended_templates.py) `#7–#18`, [`templates/extended_templates_v4b.py`](templates/extended_templates_v4b.py) `#19–#30`, and [`templates/extended_templates_v5.py`](templates/extended_templates_v5.py) `#31–#50`.)*
+*(See all 57 functions across [`templates/topjournal_styles.py`](templates/topjournal_styles.py) `#1–#6`, [`templates/extended_templates.py`](templates/extended_templates.py) `#7–#18`, [`templates/extended_templates_v4b.py`](templates/extended_templates_v4b.py) `#19–#30`, [`templates/extended_templates_v5.py`](templates/extended_templates_v5.py) `#31–#50`, [`templates/shape_for_box.py`](templates/shape_for_box.py) `#51`, [`templates/v12_paradigms.py`](templates/v12_paradigms.py) `#52–#54`, and [`templates/notion_v70_templates.py`](templates/notion_v70_templates.py) `#55–#57`.)*
 
 ### 2. Check any PNG + PDF for layout issues locally
 
@@ -135,7 +135,7 @@ compose_multipanel(
 
 ---
 
-## Visual Preview of All 50 Built-In Templates
+## Visual Preview of All 57 Built-In Templates & Paradigms
 
 Rendered from clearly labeled **synthetic demo data** (MIT-licensed original code):
 
