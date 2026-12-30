@@ -1,0 +1,208 @@
+{
+  "model_name": "aesthetic_ranker_v3",
+  "backbone": "timm/vit_so400m_patch14_siglip_384",
+  "trained_on": "local_RTX_4050_Laptop_GPU",
+  "isolated_from_critic": true,
+  "dataset_version": "v6.6",
+  "n_items": 472,
+  "n_gold": 320,
+  "n_control": 152,
+  "n_real_control": 112,
+  "n_unique_dois": 374,
+  "normalization": "unit_l2_siglip_plus_alpha_unit_l2_zscored_hand",
+  "verdict": "GO",
+  "v2_baseline": {
+    "oof_auc_all": 0.8226,
+    "oof_auc_real_only": 0.6886
+  },
+  "nested_5fold": {
+    "oof_auc_all": 0.9212,
+    "oof_auc_real_only": 0.8979
+  },
+  "winner": {
+    "name": "Sig+0.45*L2(DeAI18)_C1",
+    "alpha_l2": 0.45,
+    "C": 1.0,
+    "all_auc": 0.9182,
+    "real_auc": 0.8928,
+    "real_schem_auc": 0.9608,
+    "v64_auc": 0.9635,
+    "v65_auc": 0.9928,
+    "v66_auc": 0.9722,
+    "zs_pair_wins": 14,
+    "zs_pair_total": 16,
+    "zs_pair_acc": 0.875,
+    "folds": [
+      0.936,
+      0.8964,
+      0.9337,
+      0.9287,
+      0.9169
+    ]
+  },
+  "ablation": [
+    {
+      "name": "SigLIP_only_C1",
+      "alpha_l2": 0.0,
+      "C": 1.0,
+      "all_auc": 0.9029,
+      "real_auc": 0.8828,
+      "real_schem_auc": 0.9619,
+      "v64_auc": 0.954,
+      "v65_auc": 1.0,
+      "v66_auc": 0.925,
+      "zs_pair_wins": 7,
+      "zs_pair_total": 16,
+      "zs_pair_acc": 0.4375,
+      "folds": [
+        0.9393,
+        0.8785,
+        0.9204,
+        0.8806,
+        0.9044
+      ]
+    },
+    {
+      "name": "DeAI_12d_only_C1",
+      "alpha_l2": 1.0,
+      "C": 1.0,
+      "all_auc": 0.8015,
+      "real_auc": 0.7781,
+      "real_schem_auc": 0.7942,
+      "v64_auc": 0.8704,
+      "v65_auc": 0.8211,
+      "v66_auc": 0.8556,
+      "zs_pair_wins": 5,
+      "zs_pair_total": 16,
+      "zs_pair_acc": 0.3125,
+      "folds": [
+        0.8234,
+        0.8272,
+        0.8364,
+        0.7888,
+        0.7574
+      ]
+    },
+    {
+      "name": "DeAI18_SquintFrame_only_C1",
+      "alpha_l2": 1.0,
+      "C": 1.0,
+      "all_auc": 0.845,
+      "real_auc": 0.8031,
+      "real_schem_auc": 0.8618,
+      "v64_auc": 0.8746,
+      "v65_auc": 0.88,
+      "v66_auc": 0.9444,
+      "zs_pair_wins": 15,
+      "zs_pair_total": 16,
+      "zs_pair_acc": 0.9375,
+      "folds": [
+        0.8465,
+        0.8545,
+        0.8823,
+        0.8507,
+        0.8269
+      ]
+    },
+    {
+      "name": "Sig+0.45*L2(DeAI18)_C1",
+      "alpha_l2": 0.45,
+      "C": 1.0,
+      "all_auc": 0.9182,
+      "real_auc": 0.8928,
+      "real_schem_auc": 0.9608,
+      "v64_auc": 0.9635,
+      "v65_auc": 0.9928,
+      "v66_auc": 0.9722,
+      "zs_pair_wins": 14,
+      "zs_pair_total": 16,
+      "zs_pair_acc": 0.875,
+      "folds": [
+        0.936,
+        0.8964,
+        0.9337,
+        0.9287,
+        0.9169
+      ]
+    }
+  ],
+  "within_publisher_oof": {
+    "Copernicus (EGU)": {
+      "gold": 24,
+      "ctrl": 6,
+      "oof_auc": 0.8958
+    },
+    "OWID": {
+      "gold": 12,
+      "ctrl": 5,
+      "oof_auc": 0.35
+    },
+    "PLOS": {
+      "gold": 73,
+      "ctrl": 65,
+      "oof_auc": 0.9749
+    },
+    "Springer Nature": {
+      "gold": 83,
+      "ctrl": 16,
+      "oof_auc": 0.5881
+    },
+    "arXiv (CC-BY)": {
+      "gold": 67,
+      "ctrl": 17,
+      "oof_auc": 0.8499
+    },
+    "eLife": {
+      "gold": 45,
+      "ctrl": 3,
+      "oof_auc": 0.963
+    }
+  },
+  "leave_one_publisher_out": {
+    "Copernicus (EGU)": {
+      "gold": 24,
+      "ctrl": 6,
+      "lopo_auc": 0.9167
+    },
+    "OWID": {
+      "gold": 12,
+      "ctrl": 5,
+      "lopo_auc": 0.3333
+    },
+    "PLOS": {
+      "gold": 73,
+      "ctrl": 65,
+      "lopo_auc": 0.9627
+    },
+    "Springer Nature": {
+      "gold": 83,
+      "ctrl": 16,
+      "lopo_auc": 0.4157
+    },
+    "arXiv (CC-BY)": {
+      "gold": 67,
+      "ctrl": 17,
+      "lopo_auc": 0.8639
+    }
+  },
+  "hand_names": [
+    "white_ratio",
+    "gray_wash",
+    "long_lines",
+    "quad_diff",
+    "edge_density",
+    "peak_speckle",
+    "accent_ratio",
+    "med_sat",
+    "luma_std",
+    "tab10_hit",
+    "dom_hues_norm",
+    "aspect_ratio_scaled",
+    "rect_box_count_scaled",
+    "rect_area_cv",
+    "max_equal_cluster_scaled",
+    "box_soup_risk",
+    "squint_hierarchy_ratio",
+    "four_side_frame_score"
+  ]
+}

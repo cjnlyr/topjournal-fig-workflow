@@ -19,6 +19,7 @@ Most researchers just want clean, colorblind-safe Matplotlib figures without ove
 Optional experimental L2 ranker weights ship in `aesthetic/weights/` (not wired into the default path; dataset expansion ongoing):
 - **`v1`** (`13.8 KB`, `137` items): `SigLIP-SO400M`, `OOF DOI-grouped ROC-AUC = 0.9052`
 - **`v2`** (`14.9 KB`, `159` resolution-normalized `<=1280 px` multi-publisher items across *SpringerNature*, *PLOS*, *Copernicus GMD*, and *OWID*, incl. **`30` real non-synthetic controls**): fusing **12 De-AI visual features** with `SigLIP-SO400M` improved both `ALL` (`0.8143 → 0.8226`) and **`REAL-ONLY` (`0.6746 → 0.6886`)**.
+- **`v3`** (`8.2 KB`, `472` items / `374` unique DOIs across 6 sources, `timm/vit_so400m_patch14_siglip_384`): **unit-L2 balanced fusion** (`Sig + 0.45*L2(DeAI18)`, adding `BoxSoup_4d` + 3-second squint hierarchy + 4-side frame) reached **`ALL = 0.9182`**, **`REAL-ONLY = 0.8928`**, **`V66 = 0.9722`**, **`ZERO-SHOT PAIR = 14/16`**, and unbiased **Nested 5-Fold CV `0.9212 / 0.8979`** (LOPO: `PLOS 0.9627`, `Copernicus EGU 0.9167`, `arXiv CC-BY 0.8639`).
 
 ```bash
 python -m aesthetic.score_aesthetic path/to/figure.png
@@ -47,6 +48,9 @@ python -m aesthetic.score_aesthetic path/to/figure.png --deai
 
 # 5. Machado (2009) CVD ΔE, grayscale |ΔL*|, and WCAG 2.1 contrast palette auditor
 python -m aesthetic.palette_audit "#2166AC,#D6604D,#64748B" --bg "#FFFFFF"
+
+# 6. Deterministic aesthetic/De-AI rule engine (isolated from critic/, exit code 0)
+python -m aesthetic.score_aesthetic path/to/figure.png --deai --rules --role data_chart --journal nature --pdf path/to/figure.pdf --script plot.py
 ```
 
 ---
